@@ -4,30 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <title>Become a Supplier — Zaure</title>
-  <meta name="description" content="Apply to become a verified Zaure supplier. Sell your products to thousands of buyers across Nigeria.">
+  <meta name="description" content="Apply to become a verified Zaure supplier.">
   <meta name="theme-color" content="#1a3650">
   <link rel="icon" type="image/svg+xml" href="/assets/logo-icon.svg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
   <style>
     .container { padding-left: 16px; padding-right: 16px; }
     @media (min-width: 1024px) { .container { padding-left: 24px; padding-right: 24px; } }
 
-    .supplier-page {
+    /* ============================================================
+       LANDING (choose path)
+       ============================================================ */
+    .sup-landing {
       max-width: 760px;
       margin: 0 auto;
-      padding: 24px 0 60px;
-    }
-
-    /* ============================================================
-       PAGE HEADER
-       ============================================================ */
-    .supplier-head {
+      padding: 40px 0 60px;
       text-align: center;
-      margin-bottom: 28px;
     }
-    .supplier-head .eyebrow {
+    .sup-eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -40,87 +36,175 @@
       border: 1px solid rgba(180,148,80,0.3);
       background: rgba(212,184,122,0.08);
       border-radius: 40px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
-    .supplier-head h1 {
+    .sup-eyebrow i { font-size: 0.55rem; }
+    .sup-landing h1 {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-size: clamp(1.8rem, 4.5vw, 2.6rem);
       font-weight: 800;
       color: var(--text);
-      letter-spacing: -0.6px;
-      margin: 0 0 6px;
+      letter-spacing: -0.8px;
+      line-height: 1.1;
+      margin: 0 0 12px;
     }
-    .supplier-head p {
-      font-size: 0.9rem;
+    .sup-landing .lead {
+      font-size: 0.95rem;
       color: var(--text-secondary);
+      line-height: 1.6;
+      max-width: 520px;
+      margin: 0 auto 32px;
+    }
+    .sup-paths {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+    @media (min-width: 640px) { .sup-paths { grid-template-columns: 1fr 1fr; } }
+    .sup-path {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 22px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s;
+      -webkit-tap-highlight-color: transparent;
+      font-family: inherit;
+    }
+    .sup-path:hover {
+      border-color: #1a3650;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(15,41,64,0.12);
+    }
+    [data-theme="dark"] .sup-path:hover {
+      border-color: #D4B87A;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.3);
+    }
+    .sup-path .path-icon {
+      width: 46px; height: 46px;
+      border-radius: 12px;
+      background: rgba(26,54,80,0.08);
+      color: #1a3650;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+    }
+    [data-theme="dark"] .sup-path .path-icon {
+      background: rgba(212,184,122,0.12);
+      color: #D4B87A;
+    }
+    .sup-path h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0 0 4px;
+    }
+    .sup-path p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
       margin: 0;
-      max-width: 500px;
-      margin-left: auto;
-      margin-right: auto;
-      line-height: 1.55;
     }
 
     /* ============================================================
-       SECTION CARDS
+       WIZARD WRAPPER
        ============================================================ */
-    .supplier-section {
-      margin-bottom: 28px;
+    .wizard-wrap {
+      display: none;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 0 60px;
     }
-    .supplier-section-head {
+    .wizard-wrap.active { display: block; }
+
+    .wizard-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 20px;
       flex-wrap: wrap;
     }
-    .supplier-section-head h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--text);
-      letter-spacing: -0.3px;
-      margin: 0;
+    .wizard-back {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-    }
-    .supplier-section-head h2 .num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 26px; height: 26px;
-      border-radius: 50%;
-      background: #1a3650;
-      color: #fff;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-    [data-theme="dark"] .supplier-section-head h2 .num {
-      background: #D4B87A;
-      color: #0f2940;
-    }
-    .supplier-section-head .tag {
-      font-size: 0.66rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--text-secondary);
-      background: var(--surface-alt);
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 30px;
       border: 1px solid var(--border);
-      padding: 3px 10px;
-      border-radius: 20px;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .wizard-back:hover { border-color: #1a3650; }
+    [data-theme="dark"] .wizard-back:hover { border-color: #D4B87A; }
+    .wizard-back i { font-size: 0.6rem; }
+
+    .wizard-step-pill {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+    .wizard-step-pill strong { color: var(--text); }
+
+    .wizard-progress {
+      height: 4px;
+      background: var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+    .wizard-progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #1a3650, #B49450);
+      width: 0;
+      transition: width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    [data-theme="dark"] .wizard-progress-bar {
+      background: linear-gradient(90deg, #D4B87A, #B49450);
     }
 
-    .supplier-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
+    /* ============================================================
+       WIZARD STEP
+       ============================================================ */
+    .wizard-step { display: none; animation: stepIn 0.35s ease both; }
+    .wizard-step.active { display: block; }
+    @keyframes stepIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: none; }
     }
-    @media (min-width: 640px) { .supplier-card { padding: 28px; } }
+
+    .wizard-head {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .wizard-head h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.2rem, 3vw, 1.5rem);
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.4px;
+      margin: 0 0 6px;
+    }
+    .wizard-head p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin: 0;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
 
     /* ============================================================
        FIELDS
@@ -128,7 +212,7 @@
     .field { margin-bottom: 18px; }
     .field label {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.8px;
@@ -136,7 +220,11 @@
       margin-bottom: 6px;
     }
     .field label .req { color: #e74c3c; }
-    .field input,
+    .field input[type="text"],
+    .field input[type="tel"],
+    .field input[type="email"],
+    .field input[type="number"],
+    .field input[type="url"],
     .field textarea,
     .field select {
       width: 100%;
@@ -151,9 +239,7 @@
       transition: border-color 0.2s, box-shadow 0.2s;
       box-sizing: border-box;
     }
-    .field input:focus,
-    .field textarea:focus,
-    .field select:focus {
+    .field input:focus, .field textarea:focus, .field select:focus {
       border-color: #1a3650;
       box-shadow: 0 0 0 3px rgba(26,54,80,0.08);
     }
@@ -178,9 +264,7 @@
     }
     .field.has-error input,
     .field.has-error textarea,
-    .field.has-error select {
-      border-color: #e74c3c;
-    }
+    .field.has-error select { border-color: #e74c3c; }
     .field.has-error .err { display: block; }
 
     .field-row {
@@ -188,20 +272,28 @@
       grid-template-columns: 1fr;
       gap: 14px;
     }
-    @media (min-width: 560px) {
-      .field-row.two { grid-template-columns: 1fr 1fr; }
-    }
+    @media (min-width: 560px) { .field-row.two { grid-template-columns: 1fr 1fr; } }
 
     /* Checkbox line */
     .check-line {
       display: flex;
       align-items: flex-start;
-      gap: 8px;
-      font-size: 0.84rem;
+      gap: 10px;
+      font-size: 0.86rem;
       color: var(--text);
       line-height: 1.5;
       cursor: pointer;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
       margin-bottom: 10px;
+      transition: all 0.15s;
+    }
+    .check-line:hover { border-color: #B49450; background: var(--surface-alt); }
+    .check-line.checked { border-color: #1a3650; background: rgba(26,54,80,0.05); }
+    [data-theme="dark"] .check-line.checked {
+      border-color: #D4B87A;
+      background: rgba(212,184,122,0.08);
     }
     .check-line input[type="checkbox"] {
       width: auto;
@@ -212,54 +304,18 @@
     [data-theme="dark"] .check-line input[type="checkbox"] {
       accent-color: #D4B87A;
     }
-    .check-line small {
+    .check-line .check-body strong {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .check-line .check-body small {
+      display: block;
+      font-size: 0.74rem;
       color: var(--text-secondary);
-      margin-top: 2px;
+      line-height: 1.4;
     }
-
-    /* ============================================================
-       HELP BUTTON
-       ============================================================ */
-    .help-btn {
-      width: 22px; height: 22px;
-      border-radius: 50%;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      font-size: 0.6rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-left: 4px;
-      vertical-align: middle;
-      transition: all 0.15s;
-    }
-    .help-btn:hover {
-      border-color: #1a3650;
-      color: #1a3650;
-    }
-    [data-theme="dark"] .help-btn:hover {
-      border-color: #D4B87A;
-      color: #D4B87A;
-    }
-    .help-popover {
-      display: none;
-      margin-top: 8px;
-      padding: 12px 14px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-left: 3px solid #B49450;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      line-height: 1.55;
-    }
-    .help-popover.show { display: block; }
-    .help-popover strong { color: var(--text); }
 
     /* ============================================================
        TILES
@@ -275,12 +331,12 @@
       cursor: pointer;
       border: 1.5px solid var(--border);
       border-radius: 12px;
-      padding: 14px 12px;
+      padding: 14px 10px;
       text-align: center;
       background: var(--surface);
-      transition: all 0.18s;
+      transition: all 0.15s;
     }
-    .opt-tile:hover { border-color: #B49450; background: var(--surface-alt); }
+    .opt-tile:hover { border-color: #B49450; }
     .opt-tile.selected {
       border-color: #1a3650;
       background: rgba(26,54,80,0.06);
@@ -298,21 +354,95 @@
     [data-theme="dark"] .opt-tile i { color: #D4B87A; }
     .opt-tile strong {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--text);
+      line-height: 1.2;
     }
     .opt-tile input { position: absolute; opacity: 0; pointer-events: none; }
 
     /* ============================================================
-       PHOTO PREVIEW
+       IMAGE UPLOADER
        ============================================================ */
-    .photo-list {
+    .uploader {
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      padding: 22px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+      background: var(--surface);
+    }
+    .uploader:hover, .uploader.dragover {
+      border-color: #B49450;
+      background: rgba(212,184,122,0.05);
+    }
+    .uploader .up-icon {
+      font-size: 1.6rem;
+      color: #B49450;
+      margin-bottom: 8px;
+    }
+    .uploader h4 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 4px;
+    }
+    .uploader p {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.4;
+    }
+    .uploader .or {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      margin: 12px 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+    .url-add-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .url-add-row input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      outline: none;
+      font-family: inherit;
+    }
+    .url-add-row input:focus { border-color: #1a3650; }
+    [data-theme="dark"] .url-add-row input:focus { border-color: #D4B87A; }
+    .url-add-row button {
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: #1a3650;
+      color: #fff;
+      border: none;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .url-add-row button {
+      background: #D4B87A;
+      color: #0f2940;
+    }
+    .photo-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 12px;
     }
+    @media (min-width: 480px) { .photo-grid { grid-template-columns: repeat(4, 1fr); } }
     .photo-thumb {
       position: relative;
       aspect-ratio: 1;
@@ -327,7 +457,7 @@
       top: 4px; right: 4px;
       width: 22px; height: 22px;
       border-radius: 50%;
-      background: rgba(0,0,0,0.6);
+      background: rgba(0,0,0,0.65);
       color: #fff;
       border: none;
       cursor: pointer;
@@ -335,51 +465,140 @@
       display: flex; align-items: center; justify-content: center;
     }
     .photo-thumb .rm:hover { background: rgba(231,76,60,0.9); }
+    .photo-thumb .uploading {
+      position: absolute; inset: 0;
+      background: rgba(26,54,80,0.75);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    /* Help button */
+    .help-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.58rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+    .help-btn:hover { border-color: #1a3650; color: #1a3650; }
+    .help-pop {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      border-left: 3px solid #B49450;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .help-pop.show { display: block; }
+    .help-pop strong { color: var(--text); }
 
     /* ============================================================
-       BUTTONS
+       REVIEW
        ============================================================ */
-    .supplier-btn {
-      padding: 13px 28px;
+    .review-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+    .review-block h4 {
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #B49450;
+      margin: 0 0 12px;
+    }
+    .review-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 7px 0;
+      font-size: 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .review-row:last-child { border-bottom: none; }
+    .review-row .rk { color: var(--text-secondary); flex-shrink: 0; }
+    .review-row .rv {
+      color: var(--text);
+      font-weight: 600;
+      text-align: right;
+      word-break: break-word;
+      max-width: 60%;
+    }
+    .review-photos {
+      display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px;
+    }
+    .review-photos img {
+      width: 56px; height: 56px; object-fit: cover;
+      border-radius: 8px; border: 1px solid var(--border);
+    }
+
+    /* ============================================================
+       NAV BUTTONS
+       ============================================================ */
+    .wizard-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 26px;
+    }
+    .wiz-btn {
+      padding: 13px 26px;
       border-radius: 40px;
-      border: 1px solid #1a3650;
-      background: #1a3650;
-      color: #fff;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
       font-family: inherit;
       font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
+      gap: 7px;
       transition: all 0.2s;
-      width: 100%;
     }
-    .supplier-btn:hover { filter: brightness(1.1); }
-    .supplier-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    [data-theme="dark"] .supplier-btn {
+    .wiz-btn:hover { border-color: #1a3650; }
+    .wiz-btn.primary {
+      background: #1a3650;
+      color: #fff;
+      border-color: #1a3650;
+    }
+    .wiz-btn.primary:hover { filter: brightness(1.1); }
+    [data-theme="dark"] .wiz-btn.primary {
       background: #D4B87A;
       color: #0f2940;
       border-color: #D4B87A;
     }
-    .supplier-btn.ghost {
-      background: transparent;
-      color: var(--text);
-      border-color: var(--border);
-    }
-    .supplier-btn.ghost:hover { border-color: #1a3650; }
-    [data-theme="dark"] .supplier-btn.ghost:hover { border-color: #D4B87A; }
+    .wiz-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .wiz-btn.ghost { border-color: transparent; color: var(--text-secondary); }
+    .wiz-btn.ghost:hover { color: var(--text); }
 
     /* ============================================================
-       SUCCESS SCREEN
+       SUCCESS
        ============================================================ */
     .success-card {
       text-align: center;
-      padding: 36px 24px;
+      padding: 40px 24px;
     }
     .success-card .icon {
-      width: 72px; height: 72px;
+      width: 76px; height: 76px;
       border-radius: 50%;
       background: rgba(37,211,102,0.12);
       color: #25D366;
@@ -398,183 +617,38 @@
       color: var(--text-secondary);
       font-size: 0.9rem;
       line-height: 1.6;
-      max-width: 420px;
+      max-width: 440px;
       margin: 0 auto 16px;
     }
     .ref-box {
       display: inline-block;
-      padding: 10px 20px;
+      padding: 12px 22px;
       background: var(--surface-alt);
       border: 1px dashed var(--border);
       border-radius: 10px;
       font-family: 'Inter', monospace;
-      font-size: 0.9rem;
+      font-size: 0.94rem;
       font-weight: 700;
       color: var(--text);
-      letter-spacing: 1px;
-      margin: 10px 0 16px;
+      letter-spacing: 1.5px;
+      margin: 10px 0 18px;
     }
 
     /* ============================================================
-       PASSCODE GATE
+       PRODUCT CARDS (dashboard)
        ============================================================ */
-    .gate-card {
-      text-align: center;
-      padding: 32px 24px;
-    }
-    .gate-card .icon {
-      width: 56px; height: 56px;
-      border-radius: 50%;
-      background: rgba(26,54,80,0.08);
-      color: #1a3650;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.2rem;
-      margin: 0 auto 16px;
-    }
-    [data-theme="dark"] .gate-card .icon {
-      background: rgba(212,184,122,0.1);
-      color: #D4B87A;
-    }
-    .gate-card h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--text);
-      margin: 0 0 6px;
-    }
-    .gate-card p {
-      color: var(--text-secondary);
-      font-size: 0.85rem;
-      line-height: 1.55;
-      margin: 0 0 20px;
-      max-width: 380px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .gate-input-wrap {
-      display: flex;
-      gap: 8px;
-      max-width: 380px;
-      margin: 0 auto;
-    }
-    .gate-input-wrap input {
-      flex: 1;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface);
-      color: var(--text);
-      font-family: 'Inter', monospace;
-      font-size: 1rem;
-      font-weight: 600;
-      letter-spacing: 2px;
-      text-align: center;
-      outline: none;
-    }
-    .gate-input-wrap input:focus {
-      border-color: #1a3650;
-      box-shadow: 0 0 0 3px rgba(26,54,80,0.08);
-    }
-    [data-theme="dark"] .gate-input-wrap input:focus {
-      border-color: #D4B87A;
-      box-shadow: 0 0 0 3px rgba(212,184,122,0.12);
-    }
-    .gate-input-wrap button {
-      padding: 12px 20px;
-      border-radius: 10px;
-      background: #1a3650;
-      color: #fff;
-      border: none;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    [data-theme="dark"] .gate-input-wrap button {
-      background: #D4B87A;
-      color: #0f2940;
-    }
-    .gate-error {
-      color: #e74c3c;
-      font-size: 0.78rem;
-      margin-top: 10px;
-      display: none;
-    }
-    .gate-error.show { display: block; }
-
-    /* ============================================================
-       SUPPLIER DASHBOARD
-       ============================================================ */
-    .supplier-welcome {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 16px 18px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
-    .supplier-welcome .avatar {
-      width: 44px; height: 44px;
-      border-radius: 50%;
-      background: #1a3650;
-      color: #fff;
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'Playfair Display', serif;
-      font-size: 1rem;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-    .supplier-welcome .info { flex: 1; min-width: 0; }
-    .supplier-welcome .info h3 {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text);
-      margin: 0 0 2px;
-    }
-    .supplier-welcome .info p {
-      font-size: 0.74rem;
-      color: var(--text-secondary);
-      margin: 0;
-    }
-    .supplier-welcome .badge {
-      font-size: 0.6rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: #25D366;
-      background: rgba(37,211,102,0.1);
-      border: 1px solid rgba(37,211,102,0.3);
-      padding: 4px 10px;
-      border-radius: 20px;
-    }
-    .supplier-welcome .logout {
-      font-size: 0.72rem;
-      color: var(--text-secondary);
-      background: none;
-      border: none;
-      cursor: pointer;
-      text-decoration: underline;
-      padding: 4px;
-    }
-    .supplier-welcome .logout:hover { color: #e74c3c; }
-
-    /* Product uploader */
     .product-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
+      border-radius: 16px;
+      padding: 22px;
       margin-bottom: 14px;
       position: relative;
     }
     .product-card .remove-product {
       position: absolute;
-      top: 12px; right: 12px;
-      width: 28px; height: 28px;
+      top: 14px; right: 14px;
+      width: 30px; height: 30px;
       border-radius: 50%;
       background: rgba(231,76,60,0.1);
       color: #e74c3c;
@@ -594,30 +668,30 @@
       text-transform: uppercase;
       letter-spacing: 1px;
       color: #B49450;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
     }
     .product-card .field:last-of-type { margin-bottom: 0; }
 
     .add-product-btn {
       width: 100%;
-      padding: 14px;
+      padding: 16px;
       border: 1.5px dashed var(--border);
       border-radius: 14px;
       background: transparent;
       color: var(--text-secondary);
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: all 0.18s;
-      margin-bottom: 14px;
+      transition: all 0.15s;
+      margin-bottom: 16px;
     }
     .add-product-btn:hover {
       border-color: #B49450;
@@ -625,6 +699,150 @@
       background: rgba(212,184,122,0.05);
     }
 
+    /* ============================================================
+       PASSCODE GATE
+       ============================================================ */
+    .gate-wrap {
+      max-width: 440px;
+      margin: 60px auto;
+      text-align: center;
+      padding: 0 16px;
+    }
+    .gate-icon {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: rgba(26,54,80,0.08);
+      color: #1a3650;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      margin: 0 auto 20px;
+    }
+    [data-theme="dark"] .gate-icon {
+      background: rgba(212,184,122,0.1);
+      color: #D4B87A;
+    }
+    .gate-wrap h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0 0 8px;
+    }
+    .gate-wrap p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin: 0 0 22px;
+    }
+    .gate-input-row {
+      display: flex;
+      gap: 8px;
+    }
+    .gate-input-row input {
+      flex: 1;
+      padding: 13px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: 'Inter', monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-align: center;
+      outline: none;
+    }
+    .gate-input-row input:focus {
+      border-color: #1a3650;
+      box-shadow: 0 0 0 3px rgba(26,54,80,0.08);
+    }
+    [data-theme="dark"] .gate-input-row input:focus {
+      border-color: #D4B87A;
+      box-shadow: 0 0 0 3px rgba(212,184,122,0.12);
+    }
+    .gate-input-row button {
+      padding: 13px 22px;
+      border-radius: 10px;
+      background: #1a3650;
+      color: #fff;
+      border: none;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .gate-input-row button {
+      background: #D4B87A;
+      color: #0f2940;
+    }
+    .gate-err {
+      color: #e74c3c;
+      font-size: 0.78rem;
+      margin-top: 12px;
+      display: none;
+    }
+    .gate-err.show { display: block; }
+
+    /* ============================================================
+       SUPPLIER WELCOME
+       ============================================================ */
+    .welcome-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .welcome-bar .wb-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: #1a3650;
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .welcome-bar .wb-info { flex: 1; min-width: 0; }
+    .welcome-bar .wb-info h3 {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 2px;
+    }
+    .welcome-bar .wb-info p {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+    .welcome-bar .wb-badge {
+      font-size: 0.6rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #25D366;
+      background: rgba(37,211,102,0.1);
+      border: 1px solid rgba(37,211,102,0.3);
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+    .welcome-bar .wb-logout {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .welcome-bar .wb-logout:hover { color: #e74c3c; }
+
+    /* Publish bar */
     .publish-bar {
       display: flex;
       align-items: center;
@@ -635,19 +853,19 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       flex-wrap: wrap;
+      margin-top: 16px;
     }
     .publish-bar .count {
       font-size: 0.82rem;
       color: var(--text-secondary);
     }
     .publish-bar .count strong { color: var(--text); }
-    .publish-bar .supplier-btn { width: auto; }
 
-    /* WhatsApp alternative */
+    /* WhatsApp alt */
     .whatsapp-alt {
       text-align: center;
       padding: 18px;
-      margin-top: 18px;
+      margin-top: 20px;
       background: rgba(37,211,102,0.06);
       border: 1px solid rgba(37,211,102,0.2);
       border-radius: 14px;
@@ -662,16 +880,31 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 22px;
+      padding: 11px 24px;
       border-radius: 40px;
       background: #25D366;
       color: #fff;
       text-decoration: none;
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       font-weight: 700;
       transition: filter 0.2s;
     }
     .whatsapp-alt a:hover { filter: brightness(1.08); }
+
+    /* ============================================================
+       SPINNER
+       ============================================================ */
+    .spin {
+      display: inline-block;
+      width: 14px; height: 14px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }
@@ -708,253 +941,301 @@
   </nav>
 
   <div class="container">
-    <div class="supplier-page">
 
-      <div class="supplier-head">
-        <span class="eyebrow"><i class="fas fa-store"></i> Zaure Supplier</span>
-        <h1>Become a verified supplier</h1>
-        <p>Get verified. List products in bulk. Reach thousands of buyers across Nigeria.</p>
+    <!-- ============================================================
+         LANDING — choose path
+         ============================================================ -->
+    <div class="sup-landing" id="landing">
+      <span class="sup-eyebrow"><i class="fas fa-store"></i> Zaure Supplier</span>
+      <h1>Sell to thousands.<br>Become a verified supplier.</h1>
+      <p class="lead">Join Zaure as a business. Get verified, list your products, and reach buyers across Nigeria.</p>
+      <div class="sup-paths">
+        <button type="button" class="sup-path" data-path="apply">
+          <div class="path-icon"><i class="fas fa-file-signature"></i></div>
+          <h3>Apply for verification</h3>
+          <p>New to Zaure? Start here. Takes about 3 minutes.</p>
+        </button>
+        <button type="button" class="sup-path" data-path="dashboard">
+          <div class="path-icon"><i class="fas fa-lock"></i></div>
+          <h3>I'm already approved</h3>
+          <p>Enter your passcode to unlock your dashboard.</p>
+        </button>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         FORM 1 — APPLY (WIZARD)
+         ============================================================ -->
+    <div class="wizard-wrap" id="applyWizard">
+      <div class="wizard-top">
+        <button type="button" class="wizard-back" id="applyExitBtn">
+          <i class="fas fa-arrow-left"></i> Exit
+        </button>
+        <div class="wizard-step-pill">Step <strong id="applyStepNum">1</strong> of 6</div>
+      </div>
+      <div class="wizard-progress"><div class="wizard-progress-bar" id="applyProgress"></div></div>
+
+      <!-- STEP 1: Business -->
+      <div class="wizard-step active" data-step="0">
+        <div class="wizard-head">
+          <h2>Tell us about your business</h2>
+          <p>Basic details so we know who you are.</p>
+        </div>
+        <div class="field">
+          <label for="fName">Your full name <span class="req">*</span></label>
+          <input type="text" id="fName" placeholder="e.g. Musa Ibrahim" autocomplete="name">
+          <div class="err">Please enter your full name.</div>
+        </div>
+        <div class="field">
+          <label for="fBusiness">Business name <span class="req">*</span></label>
+          <input type="text" id="fBusiness" placeholder="e.g. Ibrahim Phones &amp; Accessories" autocomplete="organization">
+          <div class="err">Please enter your business name.</div>
+        </div>
+        <div class="field">
+          <label for="fType">Business type <span class="req">*</span></label>
+          <select id="fType">
+            <option value="">Select type</option>
+            <option value="retail">Retail shop</option>
+            <option value="wholesale">Wholesale / distributor</option>
+            <option value="farm">Farm / agriculture</option>
+            <option value="services">Service provider</option>
+            <option value="manufacturer">Manufacturer</option>
+            <option value="individual">Individual reseller</option>
+          </select>
+          <div class="err">Please select a business type.</div>
+        </div>
+        <div class="field">
+          <label>What do you sell? <span class="req">*</span></label>
+          <div class="opt-tiles" id="fSells">
+            <label class="opt-tile" data-value="electronics"><input type="checkbox" value="electronics"><i class="fas fa-mobile-screen"></i><strong>Electronics</strong></label>
+            <label class="opt-tile" data-value="fashion"><input type="checkbox" value="fashion"><i class="fas fa-shirt"></i><strong>Fashion</strong></label>
+            <label class="opt-tile" data-value="furniture"><input type="checkbox" value="furniture"><i class="fas fa-couch"></i><strong>Furniture</strong></label>
+            <label class="opt-tile" data-value="land"><input type="checkbox" value="land"><i class="fas fa-map-marked-alt"></i><strong>Land</strong></label>
+            <label class="opt-tile" data-value="food"><input type="checkbox" value="food"><i class="fas fa-bowl-food"></i><strong>Food</strong></label>
+            <label class="opt-tile" data-value="services"><input type="checkbox" value="services"><i class="fas fa-briefcase"></i><strong>Services</strong></label>
+          </div>
+          <div class="err" id="fSellsErr">Please pick at least one category.</div>
+        </div>
       </div>
 
-      <!-- ============================================================
-           FORM 1: SUPPLIER APPLICATION
-           ============================================================ -->
-      <section class="supplier-section" id="applySection">
-        <div class="supplier-section-head">
-          <h2><span class="num">1</span> Apply for verification</h2>
-          <span class="tag">Open to all</span>
+      <!-- STEP 2: Contact -->
+      <div class="wizard-step" data-step="1">
+        <div class="wizard-head">
+          <h2>How can we reach you?</h2>
+          <p>We'll WhatsApp you within 24 hours after review.</p>
         </div>
-
-        <div class="supplier-card" id="applyFormCard">
-          <form id="applyForm" novalidate>
-
-            <div class="field-row two">
-              <div class="field">
-                <label for="appName">Your full name <span class="req">*</span></label>
-                <input type="text" id="appName" placeholder="e.g. Musa Ibrahim" autocomplete="name">
-                <div class="err">Please enter your name.</div>
-              </div>
-              <div class="field">
-                <label for="appBusiness">Business name <span class="req">*</span></label>
-                <input type="text" id="appBusiness" placeholder="e.g. Ibrahim Phones &amp; Accessories" autocomplete="organization">
-                <div class="err">Please enter your business name.</div>
-              </div>
-            </div>
-
-            <div class="field-row two">
-              <div class="field">
-                <label for="appPhone">WhatsApp number <span class="req">*</span></label>
-                <input type="tel" id="appPhone" placeholder="0803 000 0000" inputmode="tel" autocomplete="tel">
-                <div class="err">Enter a valid phone number (at least 10 digits).</div>
-              </div>
-              <div class="field">
-                <label for="appEmail">Email (optional)</label>
-                <input type="email" id="appEmail" placeholder="you@business.com" autocomplete="email">
-              </div>
-            </div>
-
-            <div class="field-row two">
-              <div class="field">
-                <label for="appState">State <span class="req">*</span></label>
-                <select id="appState">
-                  <option value="">Select your state</option>
-                </select>
-                <div class="err">Please select a state.</div>
-              </div>
-              <div class="field">
-                <label for="appArea">City / area <span class="req">*</span></label>
-                <input type="text" id="appArea" placeholder="e.g. Barnawa, Kaduna">
-                <div class="err">Please enter your area.</div>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="appType">Business type <span class="req">*</span></label>
-              <select id="appType">
-                <option value="">Select business type</option>
-                <option value="retail">Retail shop</option>
-                <option value="wholesale">Wholesale / distributor</option>
-                <option value="farm">Farm / agriculture</option>
-                <option value="services">Service provider</option>
-                <option value="manufacturer">Manufacturer</option>
-                <option value="individual">Individual reseller</option>
-              </select>
-              <div class="err">Please select a business type.</div>
-            </div>
-
-            <div class="field">
-              <label>What do you sell? <span class="req">*</span></label>
-              <div class="opt-tiles" id="sellTiles">
-                <label class="opt-tile" data-value="electronics">
-                  <input type="checkbox" value="electronics">
-                  <i class="fas fa-mobile-screen"></i>
-                  <strong>Electronics</strong>
-                </label>
-                <label class="opt-tile" data-value="fashion">
-                  <input type="checkbox" value="fashion">
-                  <i class="fas fa-shirt"></i>
-                  <strong>Fashion</strong>
-                </label>
-                <label class="opt-tile" data-value="furniture">
-                  <input type="checkbox" value="furniture">
-                  <i class="fas fa-couch"></i>
-                  <strong>Furniture</strong>
-                </label>
-                <label class="opt-tile" data-value="land">
-                  <input type="checkbox" value="land">
-                  <i class="fas fa-map-marked-alt"></i>
-                  <strong>Land / Property</strong>
-                </label>
-                <label class="opt-tile" data-value="food">
-                  <input type="checkbox" value="food">
-                  <i class="fas fa-bowl-food"></i>
-                  <strong>Food &amp; Groceries</strong>
-                </label>
-                <label class="opt-tile" data-value="services">
-                  <input type="checkbox" value="services">
-                  <i class="fas fa-briefcase"></i>
-                  <strong>Services</strong>
-                </label>
-              </div>
-              <div class="err" id="sellErr" style="display:none;">Please select at least one category.</div>
-            </div>
-
-            <div class="field">
-              <label for="appAbout">About your business (optional)</label>
-              <textarea id="appAbout" placeholder="Tell us what you sell, how long you've been in business, and anything else we should know." maxlength="500"></textarea>
-              <div class="hint"><span id="aboutCount">0</span> / 500</div>
-            </div>
-
-            <!-- Product image / storefront photo -->
-            <div class="field">
-              <label>
-                Product or storefront photo <span class="req">*</span>
-                <button type="button" class="help-btn" id="photoHelpBtn" aria-label="Help">?</button>
-              </label>
-              <div class="help-popover" id="photoHelp">
-                <strong>What to upload:</strong><br>
-                A clear photo of products you have in stock, <em>or</em> a photo of your physical store front. This helps us verify you're a real business. You can upload more than one — just add each URL separately.
-              </div>
-              <div style="display:flex;gap:8px;">
-                <input type="url" id="appPhotoInput" placeholder="Paste image URL (e.g. https://…)" style="flex:1;">
-                <button type="button" class="supplier-btn ghost" id="appAddPhotoBtn" style="width:auto;padding:12px 16px;flex-shrink:0;">
-                  <i class="fas fa-plus"></i> Add
-                </button>
-              </div>
-              <div class="hint">Tip: upload to Imgur or WhatsApp yourself, then paste the link here. Or use the WhatsApp option below.</div>
-              <div class="err" id="photoErr">Please add at least one photo.</div>
-              <div class="photo-list" id="appPhotoList"></div>
-            </div>
-
-            <!-- Delivery / Move partnership -->
-            <div class="field">
-              <label>Partnership preferences (optional)</label>
-              <label class="check-line">
-                <input type="checkbox" id="appPartnerDelivery">
-                <span>Partner with <strong>Zaure Delivery</strong> <small>Pickup and delivery within Kaduna city only.</small></span>
-              </label>
-              <label class="check-line">
-                <input type="checkbox" id="appPartnerMove">
-                <span>Partner with <strong>Zaure Move</strong> <small>For medium to small packages and bulk moves.</small></span>
-              </label>
-            </div>
-
-            <!-- WhatsApp alternative -->
-            <div class="whatsapp-alt">
-              <p><i class="fab fa-whatsapp" style="color:#25D366;margin-right:4px;"></i> Prefer to send your details via WhatsApp? You can skip this form and message us directly — we'll help you apply.</p>
-              <a href="https://wa.me/2349042339411?text=Hello%20Zaure%2C%20I%20want%20to%20become%20a%20supplier.%20Here%20are%20my%20details%3A" target="_blank" rel="noopener">
-                <i class="fab fa-whatsapp"></i> Apply on WhatsApp
-              </a>
-            </div>
-
-            <button type="submit" class="supplier-btn" id="applySubmitBtn" style="margin-top:20px;">
-              <i class="fas fa-paper-plane"></i> Submit application
-            </button>
-          </form>
-
-          <!-- Success -->
-          <div class="success-card" id="applySuccess" style="display:none;">
-            <div class="icon"><i class="fas fa-check"></i></div>
-            <h2>Application received</h2>
-            <p>We've got your details. Our team will review your application and WhatsApp you within <strong>24 hours</strong>.</p>
-            <div class="ref-box" id="applyRef">SUP-000000</div>
-            <p style="font-size:0.78rem;">Save this reference number. If you don't hear from us in 24 hours, message us on WhatsApp with it.</p>
-            <a href="https://wa.me/2349042339411" target="_blank" rel="noopener" class="supplier-btn ghost" style="text-decoration:none;margin-top:8px;">
-              <i class="fab fa-whatsapp"></i> Message us on WhatsApp
-            </a>
+        <div class="field">
+          <label for="fPhone">WhatsApp number <span class="req">*</span></label>
+          <input type="tel" id="fPhone" placeholder="0803 000 0000" inputmode="tel" autocomplete="tel">
+          <div class="err">Enter a valid phone (at least 10 digits).</div>
+        </div>
+        <div class="field">
+          <label for="fEmail">Email (optional)</label>
+          <input type="email" id="fEmail" placeholder="you@business.com" autocomplete="email">
+        </div>
+        <div class="field-row two">
+          <div class="field">
+            <label for="fState">State <span class="req">*</span></label>
+            <select id="fState"><option value="">Select state</option></select>
+            <div class="err">Please select a state.</div>
+          </div>
+          <div class="field">
+            <label for="fArea">City / area <span class="req">*</span></label>
+            <input type="text" id="fArea" placeholder="e.g. Barnawa, Kaduna">
+            <div class="err">Please enter your area.</div>
           </div>
         </div>
-      </section>
+        <div class="field">
+          <label for="fAddress">Business address (optional)</label>
+          <input type="text" id="fAddress" placeholder="Street address or landmark">
+        </div>
+      </div>
 
-      <!-- ============================================================
-           FORM 2: SUPPLIER DASHBOARD (PASSCODE GATED)
-           ============================================================ -->
-      <section class="supplier-section" id="dashboardSection">
-        <div class="supplier-section-head">
-          <h2><span class="num">2</span> Supplier dashboard</h2>
-          <span class="tag">For approved suppliers</span>
+      <!-- STEP 3: Verification photos -->
+      <div class="wizard-step" data-step="2">
+        <div class="wizard-head">
+          <h2>Verify your business</h2>
+          <p>Upload photos of your products in stock, or your storefront. At least 1 required.</p>
         </div>
 
-        <div class="supplier-card" id="gateCard">
-          <div class="gate-card">
-            <div class="icon"><i class="fas fa-lock"></i></div>
-            <h2>Already approved?</h2>
-            <p>Enter the passcode we sent you on WhatsApp to unlock your product uploader.</p>
-            <div class="gate-input-wrap">
-              <input type="text" id="passcodeInput" placeholder="ZAURE-XXXX-XXXX" maxlength="24" autocomplete="off">
-              <button type="button" id="unlockBtn">Unlock</button>
+        <div class="field">
+          <label>
+            Photos of stock or storefront <span class="req">*</span>
+            <button type="button" class="help-btn" id="photoHelpBtn" aria-label="Help">?</button>
+          </label>
+          <div class="help-pop" id="photoHelp">
+            <strong>What to upload:</strong> Clear photos of products you have in stock, or a photo of your physical storefront. This helps us verify you're a real business. Photos are uploaded to our secure drive.
+          </div>
+
+          <div class="uploader" id="photoUploader">
+            <div class="up-icon"><i class="fas fa-cloud-arrow-up"></i></div>
+            <h4>Upload photos</h4>
+            <p>Tap to select, or drag &amp; drop. JPG or PNG, up to 3MB each.</p>
+            <input type="file" id="photoFileInput" accept="image/*" multiple style="display:none;">
+            <div class="or">— or paste a URL —</div>
+            <div class="url-add-row">
+              <input type="url" id="photoUrlInput" placeholder="https://…">
+              <button type="button" id="photoUrlAddBtn">Add</button>
             </div>
-            <div class="gate-error" id="gateError"></div>
-            <p style="font-size:0.76rem;margin-top:16px;color:var(--text-secondary);">
-              Don't have a passcode yet? Apply above first. Or <a href="https://wa.me/2349042339411" target="_blank" rel="noopener" style="color:#B49450;font-weight:600;">message us on WhatsApp</a>.
-            </p>
           </div>
+
+          <div class="photo-grid" id="photoGrid"></div>
+          <div class="err" id="photoErr">Please add at least one photo.</div>
+        </div>
+      </div>
+
+      <!-- STEP 4: Partnership -->
+      <div class="wizard-step" data-step="3">
+        <div class="wizard-head">
+          <h2>Partner with Zaure services?</h2>
+          <p>Optional — but it makes your products reach further.</p>
         </div>
 
-        <!-- Dashboard (hidden until unlocked) -->
-        <div id="dashboardContent" style="display:none;">
-          <div class="supplier-welcome" id="supplierWelcome">
-            <div class="avatar" id="supplierAvatar">Z</div>
-            <div class="info">
-              <h3 id="supplierName">—</h3>
-              <p id="supplierMeta">—</p>
-            </div>
-            <span class="badge"><i class="fas fa-check-circle"></i> Verified</span>
-            <button type="button" class="logout" id="logoutBtn">Log out</button>
-          </div>
+        <label class="check-line" id="partnerDeliveryLine">
+          <input type="checkbox" id="fPartnerDelivery">
+          <span class="check-body">
+            <strong>Partner with Zaure Delivery</strong>
+            <small>Pickup and delivery within Kaduna city only. Buyers pay delivery, you get more sales.</small>
+          </span>
+        </label>
 
-          <div id="productsContainer">
-            <!-- Product cards inserted here -->
-          </div>
+        <label class="check-line" id="partnerMoveLine">
+          <input type="checkbox" id="fPartnerMove">
+          <span class="check-body">
+            <strong>Partner with Zaure Move</strong>
+            <small>For medium to small packages. Ideal if you sell bulkier items that need careful moving.</small>
+          </span>
+        </label>
+      </div>
 
-          <button type="button" class="add-product-btn" id="addProductBtn">
-            <i class="fas fa-plus"></i> Add another product
-          </button>
-
-          <div class="publish-bar">
-            <div class="count"><strong id="productCount">0</strong> product(s) ready to send</div>
-            <button type="button" class="supplier-btn" id="publishBtn">
-              <i class="fas fa-paper-plane"></i> Send for review
-            </button>
-          </div>
-
-          <div class="whatsapp-alt">
-            <p><i class="fab fa-whatsapp" style="color:#25D366;margin-right:4px;"></i> You can also send your product details via WhatsApp instead of uploading here.</p>
-            <a href="https://wa.me/2349042339411?text=Hello%20Zaure%2C%20here%20are%20my%20product%20details%20for%20review%3A" target="_blank" rel="noopener">
-              <i class="fab fa-whatsapp"></i> Send products on WhatsApp
-            </a>
-          </div>
-
-          <div class="success-card" id="publishSuccess" style="display:none;">
-            <div class="icon"><i class="fas fa-check"></i></div>
-            <h2>Products sent for review</h2>
-            <p>We've received your product details. Our team will review them and get back to you on WhatsApp within <strong>24 hours</strong>.</p>
-            <div class="ref-box" id="publishRef">PRD-000000</div>
-          </div>
+      <!-- STEP 5: About -->
+      <div class="wizard-step" data-step="4">
+        <div class="wizard-head">
+          <h2>Anything else?</h2>
+          <p>Optional — helps us review faster.</p>
         </div>
-      </section>
+        <div class="field">
+          <label for="fAbout">About your business (optional)</label>
+          <textarea id="fAbout" placeholder="What you sell, how long you've been in business, your typical stock, etc." maxlength="500"></textarea>
+          <div class="hint"><span id="aboutCount">0</span> / 500</div>
+        </div>
+      </div>
 
+      <!-- STEP 6: Review -->
+      <div class="wizard-step" data-step="5">
+        <div class="wizard-head">
+          <h2>Review &amp; submit</h2>
+          <p>Check everything below. We'll review within 24 hours.</p>
+        </div>
+        <div id="applyReview"></div>
+      </div>
+
+      <!-- NAV -->
+      <div class="wizard-nav">
+        <button type="button" class="wiz-btn ghost" id="applyBackBtn" style="visibility:hidden;">
+          <i class="fas fa-arrow-left"></i> Back
+        </button>
+        <button type="button" class="wiz-btn primary" id="applyNextBtn">
+          Continue <i class="fas fa-arrow-right"></i>
+        </button>
+        <button type="button" class="wiz-btn primary" id="applySubmitBtn" style="display:none;">
+          <i class="fas fa-paper-plane"></i> Submit application
+        </button>
+      </div>
     </div>
+
+    <!-- Apply success -->
+    <div class="wizard-wrap" id="applySuccessWrap">
+      <div class="success-card">
+        <div class="icon"><i class="fas fa-check"></i></div>
+        <h2>Application received</h2>
+        <p>We've got your details. Our team will review your application and WhatsApp you within <strong>24 hours</strong>.</p>
+        <div class="ref-box" id="applyRef">SUP-000000</div>
+        <p style="font-size:0.78rem;">Save this reference. If you don't hear from us in 24 hours, message us on WhatsApp with it.</p>
+        <a href="https://wa.me/2349042339411" target="_blank" rel="noopener" class="wiz-btn" style="text-decoration:none;margin-top:8px;">
+          <i class="fab fa-whatsapp"></i> Message on WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         FORM 2 — DASHBOARD (passcode → products)
+         ============================================================ -->
+    <div class="wizard-wrap" id="dashboardGate">
+      <div class="gate-wrap">
+        <div class="gate-icon"><i class="fas fa-lock"></i></div>
+        <h2>Enter your passcode</h2>
+        <p>Use the passcode we sent you on WhatsApp after approval.</p>
+        <div class="gate-input-row">
+          <input type="text" id="passcodeInput" placeholder="ZAURE-XXXX-XXXX" maxlength="24" autocomplete="off">
+          <button type="button" id="unlockBtn">Unlock</button>
+        </div>
+        <div class="gate-err" id="gateErr"></div>
+        <p style="font-size:0.76rem;margin-top:18px;color:var(--text-secondary);">
+          Don't have one yet? <a href="#" id="gateBackToApply" style="color:#B49450;font-weight:600;text-decoration:none;">Apply first</a> · or <a href="https://wa.me/2349042339411" target="_blank" rel="noopener" style="color:#B49450;font-weight:600;text-decoration:none;">WhatsApp us</a>.
+        </p>
+        <button type="button" class="wiz-btn ghost" id="gateExitBtn" style="margin-top:16px;">
+          <i class="fas fa-arrow-left"></i> Back
+        </button>
+      </div>
+    </div>
+
+    <div class="wizard-wrap" id="dashboardWizard">
+      <div class="welcome-bar">
+        <div class="wb-avatar" id="wbAvatar">Z</div>
+        <div class="wb-info">
+          <h3 id="wbName">—</h3>
+          <p id="wbMeta">—</p>
+        </div>
+        <span class="wb-badge"><i class="fas fa-check-circle"></i> Verified</span>
+        <button type="button" class="wb-logout" id="wbLogout">Log out</button>
+      </div>
+
+      <div class="wizard-top">
+        <button type="button" class="wizard-back" id="dashExitBtn">
+          <i class="fas fa-arrow-left"></i> Exit
+        </button>
+        <div class="wizard-step-pill">Add products</div>
+      </div>
+
+      <div class="wizard-head">
+        <h2>Upload your products</h2>
+        <p>Add as many products as you like. Fill in each one and send for review.</p>
+      </div>
+
+      <div id="productsContainer"></div>
+
+      <button type="button" class="add-product-btn" id="addProductBtn">
+        <i class="fas fa-plus"></i> Add another product
+      </button>
+
+      <div class="publish-bar">
+        <div class="count"><strong id="productCount">0</strong> product(s) ready</div>
+        <button type="button" class="wiz-btn primary" id="publishBtn">
+          <i class="fas fa-paper-plane"></i> Send for review
+        </button>
+      </div>
+
+      <div class="whatsapp-alt">
+        <p><i class="fab fa-whatsapp" style="color:#25D366;margin-right:4px;"></i> You can also send your product details via WhatsApp.</p>
+        <a href="https://wa.me/2349042339411?text=Hello%20Zaure%2C%20here%20are%20my%20product%20details%3A" target="_blank" rel="noopener">
+          <i class="fab fa-whatsapp"></i> Send products on WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="wizard-wrap" id="publishSuccessWrap">
+      <div class="success-card">
+        <div class="icon"><i class="fas fa-check"></i></div>
+        <h2>Products sent for review</h2>
+        <p>We've received your products. We'll review them and get back to you on WhatsApp within <strong>24 hours</strong>.</p>
+        <div class="ref-box" id="publishRef">PRD-000000</div>
+        <button type="button" class="wiz-btn" id="publishAnotherBtn" style="margin-top:12px;">
+          <i class="fas fa-plus"></i> Add more products
+        </button>
+      </div>
+    </div>
+
   </div>
 
   <!-- Bottom nav -->
@@ -1002,37 +1283,25 @@
   <script src="/js/main.js"></script>
   <script>
     /* ============================================================
-       CONFIG
+       CONFIG — update after Google Apps Script deployment
        ============================================================ */
-    // Replace with your Google Apps Script Web App URL (after deploying)
-    // See SETUP NOTES below.
-    const GOOGLE_SHEET_ENDPOINT = 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec';
+    const SHEET_ENDPOINT = 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec';
 
-    // Passcode source: fetched from /data/supplier-passcodes.json
-    // Fallback: obfuscated inline (base64-encoded, split)
-    // To generate a new passcode entry: btoa("ZAURE-XXXX-XXXX")
+    // Passcodes — fetched from /data/.vendors-2026.json (same-origin, ideally htaccess-protected)
+    // Falls back to base64-encoded list if fetch fails.
+    const PASSCODE_URL = '/data/.vendors-2026.json';
     const FALLBACK_PASSCODES_B64 = [
       'WkFVUkUtS0QtMjAyNi0wMDE=', // ZAURE-KD-2026-001
-      'WkFVUkUtS0QtMjAyNi0wMDI=', // ZAURE-KD-2026-002
-      'WkFVUkUtS0QtMjAyNi0wMDM='  // ZAURE-KD-2026-003
+      'WkFVUkUtS0QtMjAyNi0wMDI='  // ZAURE-KD-2026-002
     ];
 
     const WHATSAPP = '2349042339411';
 
     /* ============================================================
-       STATE
+       HELPERS
        ============================================================ */
-    let appPhotos = [];
-    let supplier = null; // { name, business, state, area, code }
-    let products = []; // array of product objects
-    let passcodes = []; // array of valid codes
-
     const $ = s => document.querySelector(s);
     const $$ = s => document.querySelectorAll(s);
-
-    /* ============================================================
-       STATE LIST
-       ============================================================ */
     const NIGERIAN_STATES = [
       'Abia','Adamawa','Akwa Ibom','Anambra','Bauchi','Bayelsa','Benue','Borno',
       'Cross River','Delta','Ebonyi','Edo','Ekiti','Enugu','FCT','Gombe','Imo',
@@ -1040,23 +1309,155 @@
       'Niger','Ogun','Ondo','Osun','Oyo','Plateau','Rivers','Sokoto','Taraba','Yobe','Zamfara'
     ];
 
-    function populateStateSelects() {
-      const sel = $('#appState');
-      if (!sel) return;
-      NIGERIAN_STATES.forEach(s => {
-        const o = document.createElement('option');
-        o.value = s;
-        o.textContent = s;
-        sel.appendChild(o);
+    /* ============================================================
+       STATE
+       ============================================================ */
+    let currentApplyStep = 0;
+    const APPLY_STEPS = 6;
+
+    const applyData = {
+      name: '', business: '', businessType: '', sells: [],
+      phone: '', email: '', state: '', area: '', address: '',
+      photos: [],           // array of { url, uploading?: bool }
+      partnerDelivery: false, partnerMove: false,
+      about: ''
+    };
+
+    let passcodes = [];
+    let supplier = null;
+    let products = [];
+    let productCounter = 0;
+
+    /* ============================================================
+       SHOW/HIDE SECTIONS
+       ============================================================ */
+    function hideAll() {
+      ['landing','applyWizard','applySuccessWrap','dashboardGate','dashboardWizard','publishSuccessWrap'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('active');
       });
+    }
+    function showSection(id) {
+      hideAll();
+      const el = document.getElementById(id);
+      if (el) el.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     /* ============================================================
-       PASSCODES — load from JSON, fallback to obfuscated
+       BOOT
+       ============================================================ */
+    document.addEventListener('DOMContentLoaded', async function () {
+      // Fill state dropdowns
+      const s1 = $('#fState');
+      NIGERIAN_STATES.forEach(s => {
+        const o = document.createElement('option');
+        o.value = s; o.textContent = s;
+        s1.appendChild(o);
+      });
+
+      // Load passcodes
+      await loadPasscodes();
+
+      // Landing path buttons
+      $$('.sup-path').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const path = btn.dataset.path;
+          if (path === 'apply') {
+            currentApplyStep = 0;
+            renderApplyStep();
+            showSection('applyWizard');
+          } else {
+            showSection('dashboardGate');
+            setTimeout(() => $('#passcodeInput').focus(), 200);
+          }
+        });
+      });
+
+      // Exit buttons
+      $('#applyExitBtn').addEventListener('click', () => showSection('landing'));
+      $('#gateExitBtn').addEventListener('click', () => showSection('landing'));
+      $('#dashExitBtn').addEventListener('click', () => showSection('landing'));
+      $('#gateBackToApply').addEventListener('click', (e) => {
+        e.preventDefault();
+        currentApplyStep = 0;
+        renderApplyStep();
+        showSection('applyWizard');
+      });
+
+      // Apply next/back
+      $('#applyNextBtn').addEventListener('click', applyNext);
+      $('#applyBackBtn').addEventListener('click', applyBack);
+      $('#applySubmitBtn').addEventListener('click', applySubmit);
+
+      // Photo uploader
+      initPhotoUploader();
+      initHelp();
+
+      // Sell tiles
+      $$('#fSells .opt-tile').forEach(tile => {
+        tile.addEventListener('click', () => {
+          const input = tile.querySelector('input');
+          input.checked = !input.checked;
+          tile.classList.toggle('selected', input.checked);
+        });
+      });
+
+      // Partner lines (checkbox visual)
+      ['#partnerDeliveryLine', '#partnerMoveLine'].forEach(sel => {
+        const el = $(sel);
+        if (!el) return;
+        const cb = el.querySelector('input');
+        el.addEventListener('click', (e) => {
+          if (e.target === cb) return;
+          setTimeout(() => el.classList.toggle('checked', cb.checked), 0);
+        });
+        cb.addEventListener('change', () => el.classList.toggle('checked', cb.checked));
+      });
+
+      // About counter
+      $('#fAbout')?.addEventListener('input', function () {
+        $('#aboutCount').textContent = this.value.length;
+      });
+
+      // Gate unlock
+      $('#unlockBtn').addEventListener('click', unlockDashboard);
+      $('#passcodeInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); unlockDashboard(); }
+      });
+
+      // Dashboard
+      $('#addProductBtn').addEventListener('click', addProductCard);
+      $('#publishBtn').addEventListener('click', publishProducts);
+      $('#wbLogout').addEventListener('click', () => {
+        supplier = null;
+        products = [];
+        $('#productsContainer').innerHTML = '';
+        showSection('landing');
+      });
+      $('#publishAnotherBtn').addEventListener('click', () => {
+        $('#publishSuccessWrap').classList.remove('active');
+        showSection('dashboardWizard');
+      });
+
+      // Post button
+      $('#fabPostAd').addEventListener('click', () => {
+        if (!currentUser) { openSignup(); } else { window.location.href = '/post.html'; }
+      });
+
+      // Theme
+      if (typeof initTheme === 'function') initTheme();
+      if (typeof updateFavoriteBadge === 'function') updateFavoriteBadge();
+
+      showSection('landing');
+    });
+
+    /* ============================================================
+       PASSCODES
        ============================================================ */
     async function loadPasscodes() {
       try {
-        const res = await fetch('/data/supplier-passcodes.json', { cache: 'no-store' });
+        const res = await fetch(PASSCODE_URL, { cache: 'no-store' });
         if (res.ok) {
           const data = await res.json();
           if (Array.isArray(data) && data.length > 0) {
@@ -1065,31 +1466,27 @@
           }
         }
       } catch (e) { /* silent */ }
-
-      // Fallback: decode obfuscated list
+      // Fallback decode
       passcodes = FALLBACK_PASSCODES_B64.map(b64 => {
         try { return atob(b64); } catch (e) { return ''; }
       }).filter(Boolean);
     }
 
     function findSupplierByCode(code) {
-      // Passcodes can be:
-      // - array of strings: ["ZAURE-KD-2026-001", ...]
-      // - array of objects: [{ code: "ZAURE-KD-2026-001", name: "...", business: "...", ... }]
-      const normalized = String(code).trim().toUpperCase();
+      const norm = String(code).trim().toUpperCase();
       for (const entry of passcodes) {
         if (typeof entry === 'string') {
-          if (entry.toUpperCase() === normalized) {
-            return { name: 'Supplier', business: 'Zaure Supplier', state: '', area: '', code: normalized };
+          if (entry.toUpperCase() === norm) {
+            return { code: norm, name: 'Supplier', business: 'Zaure Supplier', state: '', area: '' };
           }
         } else if (entry && entry.code) {
-          if (String(entry.code).toUpperCase() === normalized) {
+          if (String(entry.code).toUpperCase() === norm) {
             return {
+              code: norm,
               name: entry.name || 'Supplier',
               business: entry.business || 'Zaure Supplier',
               state: entry.state || '',
-              area: entry.area || '',
-              code: normalized
+              area: entry.area || ''
             };
           }
         }
@@ -1098,106 +1495,252 @@
     }
 
     /* ============================================================
-       PHOTOS (application form)
+       APPLY WIZARD — STEP MANAGEMENT
        ============================================================ */
-    function renderAppPhotos() {
-      const list = $('#appPhotoList');
-      list.innerHTML = appPhotos.map((url, i) => `
-        <div class="photo-thumb">
-          <img src="${url}" alt="Photo ${i + 1}" onerror="this.src='https://placehold.co/200x200?text=Invalid'">
-          <button type="button" class="rm" data-rm="${i}" aria-label="Remove">
-            <i class="fas fa-times"></i>
-          </button>
-        </div>
-      `).join('');
-      list.querySelectorAll('.rm').forEach(btn => {
-        btn.addEventListener('click', () => {
-          appPhotos.splice(Number(btn.dataset.rm), 1);
-          renderAppPhotos();
+    function renderApplyStep() {
+      $$('#applyWizard .wizard-step').forEach((el, i) => el.classList.toggle('active', i === currentApplyStep));
+      $('#applyStepNum').textContent = currentApplyStep + 1;
+      $('#applyProgress').style.width = ((currentApplyStep + 1) / APPLY_STEPS * 100) + '%';
+      $('#applyBackBtn').style.visibility = currentApplyStep === 0 ? 'hidden' : 'visible';
+      const isLast = currentApplyStep === APPLY_STEPS - 1;
+      $('#applyNextBtn').style.display = isLast ? 'none' : 'inline-flex';
+      $('#applySubmitBtn').style.display = isLast ? 'inline-flex' : 'none';
+      if (isLast) buildApplyReview();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function markErr(sel, on) {
+      const el = $(sel);
+      if (!el) return;
+      el.classList.toggle('has-error', !!on);
+    }
+
+    function validateApplyStep(step) {
+      if (step === 0) {
+        let ok = true;
+        if ($('#fName').value.trim().length < 2) { markErr('#fName', true); ok = false; } else markErr('#fName', false);
+        if ($('#fBusiness').value.trim().length < 2) { markErr('#fBusiness', true); ok = false; } else markErr('#fBusiness', false);
+        if (!$('#fType').value) { markErr('#fType', true); ok = false; } else markErr('#fType', false);
+        const sells = Array.from($$('#fSells input:checked')).map(i => i.value);
+        if (sells.length === 0) { $('#fSellsErr').style.display = 'block'; ok = false; } else $('#fSellsErr').style.display = 'none';
+        if (ok) {
+          applyData.name = $('#fName').value.trim();
+          applyData.business = $('#fBusiness').value.trim();
+          applyData.businessType = $('#fType').value;
+          applyData.sells = sells;
+        }
+        return ok;
+      }
+      if (step === 1) {
+        let ok = true;
+        if ($('#fPhone').value.replace(/\D/g,'').length < 10) { markErr('#fPhone', true); ok = false; } else markErr('#fPhone', false);
+        if (!$('#fState').value) { markErr('#fState', true); ok = false; } else markErr('#fState', false);
+        if (!$('#fArea').value.trim()) { markErr('#fArea', true); ok = false; } else markErr('#fArea', false);
+        if (ok) {
+          applyData.phone = $('#fPhone').value.trim();
+          applyData.email = $('#fEmail').value.trim();
+          applyData.state = $('#fState').value;
+          applyData.area = $('#fArea').value.trim();
+          applyData.address = $('#fAddress').value.trim();
+        }
+        return ok;
+      }
+      if (step === 2) {
+        const done = applyData.photos.filter(p => !p.uploading && p.url);
+        if (done.length === 0) { $('#photoErr').style.display = 'block'; return false; }
+        $('#photoErr').style.display = 'none';
+        return true;
+      }
+      if (step === 3) {
+        applyData.partnerDelivery = $('#fPartnerDelivery').checked;
+        applyData.partnerMove = $('#fPartnerMove').checked;
+        return true;
+      }
+      if (step === 4) {
+        applyData.about = $('#fAbout').value.trim();
+        return true;
+      }
+      return true;
+    }
+
+    function applyNext() {
+      if (!validateApplyStep(currentApplyStep)) return;
+      if (currentApplyStep < APPLY_STEPS - 1) {
+        currentApplyStep++;
+        renderApplyStep();
+      }
+    }
+    function applyBack() {
+      if (currentApplyStep > 0) {
+        currentApplyStep--;
+        renderApplyStep();
+      }
+    }
+
+    /* ============================================================
+       PHOTOS — upload to Drive via Apps Script, or accept URL
+       ============================================================ */
+    function initPhotoUploader() {
+      const uploader = $('#photoUploader');
+      const input = $('#photoFileInput');
+      const urlInput = $('#photoUrlInput');
+      const urlAdd = $('#photoUrlAddBtn');
+
+      uploader.addEventListener('click', (e) => {
+        if (e.target === urlInput || e.target === urlAdd) return;
+        input.click();
+      });
+      ['dragover','dragenter'].forEach(ev => {
+        uploader.addEventListener(ev, e => { e.preventDefault(); uploader.classList.add('dragover'); });
+      });
+      ['dragleave','drop'].forEach(ev => {
+        uploader.addEventListener(ev, e => { e.preventDefault(); uploader.classList.remove('dragover'); });
+      });
+      uploader.addEventListener('drop', e => {
+        if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+      });
+      input.addEventListener('change', e => {
+        if (e.target.files.length) handleFiles(e.target.files);
+        input.value = '';
+      });
+      urlAdd.addEventListener('click', addUrlPhoto);
+      urlInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); addUrlPhoto(); }
+      });
+    }
+
+    function addUrlPhoto() {
+      const input = $('#photoUrlInput');
+      const url = input.value.trim();
+      if (!url) return;
+      try { new URL(url); } catch (e) { return; }
+      applyData.photos.push({ url });
+      input.value = '';
+      renderPhotos();
+    }
+
+    function handleFiles(files) {
+      Array.from(files).forEach(file => {
+        if (!file.type.startsWith('image/')) return;
+        if (file.size > 3 * 1024 * 1024) { alert(file.name + ' is over 3MB.'); return; }
+        if (applyData.photos.length >= 6) { alert('Up to 6 photos.'); return; }
+
+        const photo = { url: '', uploading: true, name: file.name };
+        applyData.photos.push(photo);
+        renderPhotos();
+
+        uploadToDrive(file).then(result => {
+          if (result && result.url) {
+            photo.url = result.url;
+            photo.uploading = false;
+            // Replace the object in array (for state consistency)
+            const idx = applyData.photos.indexOf(photo);
+            if (idx > -1) applyData.photos[idx] = { url: result.url };
+          } else {
+            const idx = applyData.photos.indexOf(photo);
+            if (idx > -1) applyData.photos.splice(idx, 1);
+            alert('Upload failed for ' + file.name + '. Try pasting a URL instead.');
+          }
+          renderPhotos();
         });
       });
     }
 
-    function addAppPhoto() {
-      const input = $('#appPhotoInput');
-      const url = input.value.trim();
-      if (!url) return;
-      if (appPhotos.length >= 5) { alert('Up to 5 photos.'); return; }
-      try { new URL(url); } catch (e) { $('#photoErr').style.display = 'block'; return; }
-      $('#photoErr').style.display = 'none';
-      appPhotos.push(url);
-      input.value = '';
-      renderAppPhotos();
+    async function uploadToDrive(file) {
+      if (!SHEET_ENDPOINT || SHEET_ENDPOINT.includes('YOUR_DEPLOYMENT_ID')) {
+        // Demo mode: return a placeholder
+        return new Promise(r => setTimeout(() => r({ url: 'https://placehold.co/400x400?text=Demo+Upload' }), 800));
+      }
+      try {
+        const reader = new FileReader();
+        const base64 = await new Promise((res, rej) => {
+          reader.onload = () => res(reader.result.split(',')[1]);
+          reader.onerror = rej;
+          reader.readAsDataURL(file);
+        });
+        const body = new URLSearchParams({
+          action: 'upload',
+          fileName: file.name,
+          mimeType: file.type,
+          base64
+        });
+        const r = await fetch(SHEET_ENDPOINT, { method: 'POST', body });
+        if (!r.ok) return null;
+        const j = await r.json();
+        return j.url ? { url: j.url } : null;
+      } catch (e) {
+        return null;
+      }
     }
 
-    /* ============================================================
-       HELP POPOVER
-       ============================================================ */
+    function renderPhotos() {
+      const grid = $('#photoGrid');
+      grid.innerHTML = applyData.photos.map((p, i) => `
+        <div class="photo-thumb">
+          ${p.uploading
+            ? `<div class="uploading"><i class="fas fa-spinner fa-spin"></i></div>`
+            : `<img src="${p.url}" onerror="this.src='https://placehold.co/100x100?text=Err'">`}
+          ${!p.uploading ? `<button type="button" class="rm" data-rm="${i}"><i class="fas fa-times"></i></button>` : ''}
+        </div>
+      `).join('');
+      grid.querySelectorAll('.rm').forEach(b => {
+        b.addEventListener('click', () => {
+          applyData.photos.splice(Number(b.dataset.rm), 1);
+          renderPhotos();
+        });
+      });
+    }
+
     function initHelp() {
       const btn = $('#photoHelpBtn');
       const pop = $('#photoHelp');
       if (!btn || !pop) return;
-      btn.addEventListener('click', () => pop.classList.toggle('show'));
-    }
-
-    /* ============================================================
-       SELL TILES (multi-select)
-       ============================================================ */
-    function initSellTiles() {
-      $$('#sellTiles .opt-tile').forEach(tile => {
-        tile.addEventListener('click', () => {
-          const input = tile.querySelector('input');
-          input.checked = !input.checked;
-          tile.classList.toggle('selected', input.checked);
-          $('#sellErr').style.display = 'none';
-        });
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        pop.classList.toggle('show');
       });
     }
 
-    function getSellSelection() {
-      return Array.from($$('#sellTiles input:checked')).map(i => i.value);
-    }
-
     /* ============================================================
-       APPLICATION FORM — validate + submit to Google Sheets
+       APPLY — review + submit
        ============================================================ */
-    function markError(field, on) {
-      field.classList.toggle('has-error', !!on);
+    function buildApplyReview() {
+      const photos = applyData.photos.filter(p => !p.uploading && p.url);
+      const partnerList = [];
+      if (applyData.partnerDelivery) partnerList.push('Zaure Delivery');
+      if (applyData.partnerMove) partnerList.push('Zaure Move');
+
+      $('#applyReview').innerHTML = `
+        <div class="review-block">
+          <h4>Business</h4>
+          <div class="review-row"><span class="rk">Full name</span><span class="rv">${esc(applyData.name)}</span></div>
+          <div class="review-row"><span class="rk">Business</span><span class="rv">${esc(applyData.business)}</span></div>
+          <div class="review-row"><span class="rk">Type</span><span class="rv">${esc(applyData.businessType)}</span></div>
+          <div class="review-row"><span class="rk">Sells</span><span class="rv">${applyData.sells.map(esc).join(', ')}</span></div>
+        </div>
+        <div class="review-block">
+          <h4>Contact</h4>
+          <div class="review-row"><span class="rk">WhatsApp</span><span class="rv">${esc(applyData.phone)}</span></div>
+          ${applyData.email ? `<div class="review-row"><span class="rk">Email</span><span class="rv">${esc(applyData.email)}</span></div>` : ''}
+          <div class="review-row"><span class="rk">Location</span><span class="rv">${esc(applyData.area)}, ${esc(applyData.state)}</span></div>
+        </div>
+        <div class="review-block">
+          <h4>Verification photos (${photos.length})</h4>
+          <div class="review-photos">${photos.map(p => `<img src="${p.url}" alt="">`).join('')}</div>
+        </div>
+        ${partnerList.length ? `
+          <div class="review-block">
+            <h4>Partnerships</h4>
+            <div class="review-row"><span class="rk">Interested in</span><span class="rv">${partnerList.join(', ')}</span></div>
+          </div>
+        ` : ''}
+      `;
     }
 
-    function validateApplication() {
-      let ok = true;
-
-      const name = $('#appName').value.trim();
-      if (name.length < 2) { markError($('#appName').closest('.field'), true); ok = false; }
-      else markError($('#appName').closest('.field'), false);
-
-      const business = $('#appBusiness').value.trim();
-      if (business.length < 2) { markError($('#appBusiness').closest('.field'), true); ok = false; }
-      else markError($('#appBusiness').closest('.field'), false);
-
-      const phone = $('#appPhone').value.trim();
-      if (phone.replace(/\D/g, '').length < 10) { markError($('#appPhone').closest('.field'), true); ok = false; }
-      else markError($('#appPhone').closest('.field'), false);
-
-      const state = $('#appState').value;
-      if (!state) { markError($('#appState').closest('.field'), true); ok = false; }
-      else markError($('#appState').closest('.field'), false);
-
-      const area = $('#appArea').value.trim();
-      if (!area) { markError($('#appArea').closest('.field'), true); ok = false; }
-      else markError($('#appArea').closest('.field'), false);
-
-      const type = $('#appType').value;
-      if (!type) { markError($('#appType').closest('.field'), true); ok = false; }
-      else markError($('#appType').closest('.field'), false);
-
-      if (getSellSelection().length === 0) { $('#sellErr').style.display = 'block'; ok = false; }
-
-      if (appPhotos.length === 0) { $('#photoErr').style.display = 'block'; ok = false; }
-      else $('#photoErr').style.display = 'none';
-
-      return ok;
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
     }
 
     function generateRef(prefix) {
@@ -1205,135 +1748,82 @@
       return `${prefix}-${new Date().getFullYear()}-${n}`;
     }
 
-    async function submitApplication(e) {
-      e.preventDefault();
-      if (!validateApplication()) {
-        window.scrollTo({ top: $('#applyFormCard').offsetTop - 20, behavior: 'smooth' });
-        return;
-      }
-
+    async function applySubmit() {
       const btn = $('#applySubmitBtn');
       btn.disabled = true;
-      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+      btn.innerHTML = '<span class="spin"></span> Sending...';
 
       const ref = generateRef('SUP');
+      const photoUrls = applyData.photos.filter(p => !p.uploading && p.url).map(p => p.url);
       const payload = {
-        type: 'supplier_application',
+        action: 'supplier_application',
         reference: ref,
-        name: $('#appName').value.trim(),
-        business: $('#appBusiness').value.trim(),
-        phone: $('#appPhone').value.trim(),
-        email: $('#appEmail').value.trim(),
-        state: $('#appState').value,
-        area: $('#appArea').value.trim(),
-        businessType: $('#appType').value,
-        sells: getSellSelection().join(', '),
-        about: $('#appAbout').value.trim(),
-        photos: appPhotos.join(', '),
-        partnerDelivery: $('#appPartnerDelivery').checked ? 'Yes' : 'No',
-        partnerMove: $('#appPartnerMove').checked ? 'Yes' : 'No',
+        name: applyData.name,
+        business: applyData.business,
+        businessType: applyData.businessType,
+        sells: applyData.sells.join(', '),
+        phone: applyData.phone,
+        email: applyData.email,
+        state: applyData.state,
+        area: applyData.area,
+        address: applyData.address,
+        photos: photoUrls.join(', '),
+        partnerDelivery: applyData.partnerDelivery ? 'Yes' : 'No',
+        partnerMove: applyData.partnerMove ? 'Yes' : 'No',
+        about: applyData.about,
         submittedAt: new Date().toISOString()
       };
 
-      const sent = await sendToGoogleSheet(payload);
+      const ok = await sendToSheet(payload);
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit application';
 
-      if (!sent) {
-        btn.disabled = false;
-        btn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit application';
-        alert('Could not send. Please try again or message us on WhatsApp.');
-        return;
-      }
+      if (!ok) { alert('Could not send. Please try again or WhatsApp us.'); return; }
 
-      // Show success
-      $('#applyForm').style.display = 'none';
-      $('#applySuccess').style.display = 'block';
       $('#applyRef').textContent = ref;
-      window.scrollTo({ top: $('#applySection').offsetTop - 20, behavior: 'smooth' });
-    }
-
-    /* ============================================================
-       GOOGLE SHEET SUBMIT
-       ============================================================ */
-    async function sendToGoogleSheet(payload) {
-      if (!GOOGLE_SHEET_ENDPOINT || GOOGLE_SHEET_ENDPOINT.includes('YOUR_DEPLOYMENT_ID')) {
-        console.warn('Google Sheets endpoint not configured. Data not sent.');
-        // For testing: simulate success
-        return true;
-      }
-      try {
-        const res = await fetch(GOOGLE_SHEET_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams(payload).toString()
-        });
-        return res.ok;
-      } catch (err) {
-        console.error('Sheets submit error:', err);
-        return false;
-      }
+      showSection('applySuccessWrap');
     }
 
     /* ============================================================
        PASSCODE GATE
        ============================================================ */
-    async function unlockDashboard() {
+    function unlockDashboard() {
       const input = $('#passcodeInput');
-      const err = $('#gateError');
-      const code = input.value.trim().toUpperCase();
+      const err = $('#gateErr');
       err.classList.remove('show');
-
-      if (!code) { err.textContent = 'Please enter your passcode.'; err.classList.add('show'); return; }
+      const code = input.value.trim().toUpperCase();
+      if (!code) { err.textContent = 'Enter your passcode.'; err.classList.add('show'); return; }
 
       const found = findSupplierByCode(code);
       if (!found) {
-        err.textContent = 'Invalid passcode. Check the code we sent on WhatsApp, or contact us for help.';
+        err.textContent = 'Invalid passcode. Check WhatsApp, or contact us for help.';
         err.classList.add('show');
         return;
       }
 
       supplier = found;
+      $('#wbAvatar').textContent = (found.business || 'Z').charAt(0).toUpperCase();
+      $('#wbName').textContent = found.business;
+      $('#wbMeta').textContent = [found.name, found.state, found.area].filter(Boolean).join(' · ');
 
-      // Show dashboard
-      $('#gateCard').style.display = 'none';
-      $('#dashboardContent').style.display = 'block';
-
-      // Welcome
-      $('#supplierAvatar').textContent = (supplier.business || 'Z').charAt(0).toUpperCase();
-      $('#supplierName').textContent = supplier.business;
-      $('#supplierMeta').textContent = [supplier.name, supplier.state, supplier.area].filter(Boolean).join(' · ');
-
-      // Initialise with one empty product
+      // Initial empty product
       if (products.length === 0) addProductCard();
       updateProductCount();
 
-      window.scrollTo({ top: $('#dashboardSection').offsetTop - 20, behavior: 'smooth' });
-    }
-
-    function logoutSupplier() {
-      supplier = null;
-      products = [];
-      $('#dashboardContent').style.display = 'none';
-      $('#gateCard').style.display = 'block';
-      $('#passcodeInput').value = '';
-      $('#productsContainer').innerHTML = '';
-      window.scrollTo({ top: $('#dashboardSection').offsetTop - 20, behavior: 'smooth' });
+      showSection('dashboardWizard');
     }
 
     /* ============================================================
-       PRODUCT CARDS (multi-upload)
+       PRODUCTS (dashboard)
        ============================================================ */
-    let productCounter = 0;
-
     function addProductCard() {
       productCounter++;
-      const id = 'prod_' + Date.now() + '_' + productCounter;
+      const id = 'p' + Date.now() + '_' + productCounter;
       const card = document.createElement('div');
       card.className = 'product-card';
       card.dataset.id = id;
       card.innerHTML = `
-        <button type="button" class="remove-product" title="Remove" data-remove="${id}">
-          <i class="fas fa-times"></i>
-        </button>
+        <button type="button" class="remove-product" data-remove="${id}"><i class="fas fa-times"></i></button>
         <div class="product-num"><i class="fas fa-box"></i> Product ${products.length + 1}</div>
 
         <div class="field">
@@ -1349,11 +1839,11 @@
         <div class="field-row two">
           <div class="field">
             <label>Price (₦) <span class="req">*</span></label>
-            <input type="number" class="p-price" placeholder="e.g. 850000" min="0">
+            <input type="number" class="p-price" placeholder="850000" min="0">
           </div>
           <div class="field">
             <label>Stock (optional)</label>
-            <input type="number" class="p-stock" placeholder="e.g. 5" min="0">
+            <input type="number" class="p-stock" placeholder="5" min="0">
           </div>
         </div>
 
@@ -1372,88 +1862,117 @@
         </div>
 
         <div class="field">
-          <label>Photo URLs (up to 3)</label>
-          <div style="display:flex;gap:6px;">
-            <input type="url" class="p-photo-input" placeholder="https://…" style="flex:1;">
-            <button type="button" class="supplier-btn ghost p-add-photo" style="width:auto;padding:10px 14px;flex-shrink:0;">
-              <i class="fas fa-plus"></i>
-            </button>
+          <label>Product photos</label>
+          <div class="uploader" data-p-uploader="${id}" style="padding:16px;">
+            <div class="up-icon" style="font-size:1.2rem;"><i class="fas fa-cloud-arrow-up"></i></div>
+            <h4 style="font-size:0.8rem;">Upload photos</h4>
+            <p style="font-size:0.7rem;">Or paste a URL below</p>
+            <input type="file" class="p-file-input" accept="image/*" multiple style="display:none;">
+            <div class="url-add-row" style="margin-top:6px;">
+              <input type="url" class="p-url-input" placeholder="https://…" style="padding:8px 10px;font-size:0.8rem;">
+              <button type="button" class="p-url-add" style="padding:8px 12px;font-size:0.76rem;">Add</button>
+            </div>
           </div>
-          <div class="photo-list p-photo-list"></div>
+          <div class="photo-grid p-photo-grid" style="margin-top:10px;"></div>
         </div>
       `;
       $('#productsContainer').appendChild(card);
+      products.push({ _id: id, photos: [] });
 
-      // Remove button
+      // Wire remove
       card.querySelector('[data-remove]').addEventListener('click', () => {
-        card.remove();
         products = products.filter(p => p._id !== id);
+        card.remove();
         updateProductCount();
       });
 
-      // Photo add
-      const photoInput = card.querySelector('.p-photo-input');
-      const photoList = card.querySelector('.p-photo-list');
-      const photos = [];
-      card.querySelector('.p-add-photo').addEventListener('click', () => {
-        const url = photoInput.value.trim();
-        if (!url) return;
-        if (photos.length >= 3) { alert('Up to 3 photos per product.'); return; }
-        try { new URL(url); } catch (e) { return; }
-        photos.push(url);
-        photoInput.value = '';
-        photoList.innerHTML = photos.map((u, i) => `
+      // Wire photo uploader
+      const pData = products.find(p => p._id === id);
+      initProductUploader(card, pData);
+
+      updateProductCount();
+    }
+
+    function initProductUploader(card, pData) {
+      const uploader = card.querySelector('[data-p-uploader]');
+      const fileInput = card.querySelector('.p-file-input');
+      const urlInput = card.querySelector('.p-url-input');
+      const urlAdd = card.querySelector('.p-url-add');
+      const grid = card.querySelector('.p-photo-grid');
+
+      function renderGrid() {
+        grid.innerHTML = pData.photos.map((p, i) => `
           <div class="photo-thumb">
-            <img src="${u}" onerror="this.src='https://placehold.co/100x100?text=Err'">
-            <button type="button" class="rm" data-rm="${i}"><i class="fas fa-times"></i></button>
+            ${p.uploading
+              ? `<div class="uploading"><i class="fas fa-spinner fa-spin"></i></div>`
+              : `<img src="${p.url}" onerror="this.src='https://placehold.co/100x100?text=Err'">`}
+            ${!p.uploading ? `<button type="button" class="rm" data-rm="${i}"><i class="fas fa-times"></i></button>` : ''}
           </div>
         `).join('');
-        photoList.querySelectorAll('.rm').forEach(b => {
+        grid.querySelectorAll('.rm').forEach(b => {
           b.addEventListener('click', () => {
-            photos.splice(Number(b.dataset.rm), 1);
-            photoList.innerHTML = photos.map((u, i) => `
-              <div class="photo-thumb">
-                <img src="${u}" onerror="this.src='https://placehold.co/100x100?text=Err'">
-                <button type="button" class="rm" data-rm="${i}"><i class="fas fa-times"></i></button>
-              </div>
-            `).join('');
-            photoList.querySelectorAll('.rm').forEach(bb => {
-              bb.addEventListener('click', () => {
-                photos.splice(Number(bb.dataset.rm), 1);
-                bb.closest('.photo-thumb').remove();
-              });
-            });
+            pData.photos.splice(Number(b.dataset.rm), 1);
+            renderGrid();
           });
         });
-      });
+      }
 
-      // Track product object
-      products.push({ _id: id, photosRef: photos });
-      updateProductCount();
+      uploader.addEventListener('click', e => {
+        if (e.target === urlInput || e.target === urlAdd) return;
+        fileInput.click();
+      });
+      fileInput.addEventListener('change', e => {
+        Array.from(e.target.files).forEach(file => {
+          if (!file.type.startsWith('image/')) return;
+          if (file.size > 3 * 1024 * 1024) { alert(file.name + ' too big (max 3MB).'); return; }
+          if (pData.photos.length >= 3) { alert('Up to 3 photos per product.'); return; }
+          const photo = { url: '', uploading: true };
+          pData.photos.push(photo);
+          renderGrid();
+          uploadToDrive(file).then(r => {
+            if (r && r.url) { photo.url = r.url; photo.uploading = false; }
+            else {
+              const idx = pData.photos.indexOf(photo);
+              if (idx > -1) pData.photos.splice(idx, 1);
+              alert('Upload failed. Try pasting a URL.');
+            }
+            renderGrid();
+          });
+        });
+        fileInput.value = '';
+      });
+      urlAdd.addEventListener('click', () => {
+        const url = urlInput.value.trim();
+        if (!url) return;
+        try { new URL(url); } catch (e) { return; }
+        if (pData.photos.length >= 3) { alert('Up to 3 photos per product.'); return; }
+        pData.photos.push({ url });
+        urlInput.value = '';
+        renderGrid();
+      });
+      urlInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); urlAdd.click(); }
+      });
     }
 
     function updateProductCount() {
       $('#productCount').textContent = products.length;
     }
 
-    /* ============================================================
-       PUBLISH PRODUCTS
-       ============================================================ */
     async function publishProducts() {
       if (products.length === 0) { alert('Add at least one product.'); return; }
 
       const rows = [];
       let valid = true;
-
       for (const p of products) {
         const card = document.querySelector(`.product-card[data-id="${p._id}"]`);
         if (!card) continue;
-
         const title = card.querySelector('.p-title').value.trim();
         const desc = card.querySelector('.p-desc').value.trim();
         const price = card.querySelector('.p-price').value;
         const stock = card.querySelector('.p-stock').value;
         const category = card.querySelector('.p-category').value;
+        const photos = (p.photos || []).filter(x => !x.uploading && x.url).map(x => x.url);
 
         if (title.length < 3 || desc.length < 10 || !price || Number(price) < 0 || !category) {
           card.style.borderColor = '#e74c3c';
@@ -1461,99 +1980,63 @@
           continue;
         }
         card.style.borderColor = '';
-
-        rows.push({
-          title,
-          desc,
-          price: Number(price),
-          stock: stock ? Number(stock) : '',
-          category,
-          photos: (p.photosRef || []).join(', ')
-        });
+        rows.push({ title, desc, price: Number(price), stock: stock || '', category, photos });
       }
 
       if (!valid || rows.length === 0) {
-        alert('Please fill in title, description, price, and category for each product.');
+        alert('Please fill title, description, price and category for each product.');
         return;
       }
 
       const btn = $('#publishBtn');
       btn.disabled = true;
-      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+      btn.innerHTML = '<span class="spin"></span> Sending...';
 
       const ref = generateRef('PRD');
       const payload = {
-        type: 'supplier_products',
+        action: 'supplier_products',
         reference: ref,
-        supplierCode: supplier ? supplier.code : '',
-        supplierBusiness: supplier ? supplier.business : '',
-        supplierName: supplier ? supplier.name : '',
-        supplierState: supplier ? supplier.state : '',
-        supplierArea: supplier ? supplier.area : '',
+        supplierCode: supplier.code,
+        supplierBusiness: supplier.business,
+        supplierName: supplier.name,
+        supplierState: supplier.state,
+        supplierArea: supplier.area,
         productCount: rows.length,
         products: rows.map((r, i) =>
-          `[${i + 1}] ${r.title} | ₦${r.price.toLocaleString()} | ${r.category} | Stock: ${r.stock || '—'} | ${r.desc} | Photos: ${r.photos || '—'}`
+          `[${i+1}] ${r.title} | ₦${r.price.toLocaleString()} | ${r.category} | Stock: ${r.stock || '—'} | ${r.desc} | Photos: ${r.photos.join(', ') || '—'}`
         ).join(' || '),
         submittedAt: new Date().toISOString()
       };
 
-      const sent = await sendToGoogleSheet(payload);
-
+      const ok = await sendToSheet(payload);
       btn.disabled = false;
       btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send for review';
 
-      if (!sent) {
-        alert('Could not send. Please try again or message us on WhatsApp.');
-        return;
-      }
+      if (!ok) { alert('Could not send. Try again or WhatsApp us.'); return; }
 
-      $('#publishSuccess').style.display = 'block';
       $('#publishRef').textContent = ref;
-      window.scrollTo({ top: $('#publishSuccess').offsetTop - 20, behavior: 'smooth' });
+      showSection('publishSuccessWrap');
     }
 
     /* ============================================================
-       BOOT
+       GOOGLE SHEET SUBMIT
        ============================================================ */
-    document.addEventListener('DOMContentLoaded', async function () {
-      populateStateSelects();
-      initHelp();
-      initSellTiles();
-      await loadPasscodes();
-
-      // Photo add
-      $('#appAddPhotoBtn')?.addEventListener('click', addAppPhoto);
-      $('#appPhotoInput')?.addEventListener('keydown', e => {
-        if (e.key === 'Enter') { e.preventDefault(); addAppPhoto(); }
-      });
-
-      // About char counter
-      $('#appAbout')?.addEventListener('input', function () {
-        $('#aboutCount').textContent = this.value.length;
-      });
-
-      // Apply form submit
-      $('#applyForm')?.addEventListener('submit', submitApplication);
-
-      // Gate
-      $('#unlockBtn')?.addEventListener('click', unlockDashboard);
-      $('#passcodeInput')?.addEventListener('keydown', e => {
-        if (e.key === 'Enter') { e.preventDefault(); unlockDashboard(); }
-      });
-      $('#logoutBtn')?.addEventListener('click', logoutSupplier);
-
-      // Products
-      $('#addProductBtn')?.addEventListener('click', addProductCard);
-      $('#publishBtn')?.addEventListener('click', publishProducts);
-
-      // Post button
-      $('#fabPostAd')?.addEventListener('click', () => {
-        if (!currentUser) { openSignup(); } else { window.location.href = '/post.html'; }
-      });
-
-      if (typeof initTheme === 'function') initTheme();
-      if (typeof updateFavoriteBadge === 'function') updateFavoriteBadge();
-    });
+    async function sendToSheet(payload) {
+      if (!SHEET_ENDPOINT || SHEET_ENDPOINT.includes('YOUR_DEPLOYMENT_ID')) {
+        console.warn('Sheet endpoint not configured. Simulating success.');
+        return new Promise(r => setTimeout(() => r(true), 500));
+      }
+      try {
+        const res = await fetch(SHEET_ENDPOINT, {
+          method: 'POST',
+          body: new URLSearchParams(payload)
+        });
+        return res.ok;
+      } catch (e) {
+        console.error('Sheet send error:', e);
+        return false;
+      }
+    }
   </script>
 </body>
 </html>
