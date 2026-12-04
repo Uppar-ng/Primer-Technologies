@@ -1418,7 +1418,7 @@
     /* ============================================================
        CONFIG
        ============================================================ */
-    const SHEET_ENDPOINT = 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec';
+    const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxlpppBGsBc8fCuQGp-UdaYOl_cy8Lg7U_glZOcu5-A1xXBHxDuPqSBgM-Y4BGKFGPs8w/exec';
     const PASSCODE_URL = '/data/.vendors-2026.json';
     const FALLBACK_PASSCODES_B64 = [
       'WkFVUkUtS0QtMjAyNi0wMDE=',
@@ -1453,7 +1453,7 @@
     ];
 
     /* ============================================================
-       SECTION SWITCHING — only one section visible
+       SECTION SWITCHING
        ============================================================ */
     function showSection(id) {
       $$('.sup-section').forEach(s => s.classList.remove('active'));
@@ -1463,7 +1463,7 @@
     }
 
     /* ============================================================
-       CUSTOM DROPDOWN COMPONENT
+       CUSTOM DROPDOWN
        ============================================================ */
     function createDropdown(containerEl, options, opts) {
       const trigger = containerEl.querySelector('.cdd-trigger');
@@ -1579,20 +1579,17 @@
     let products = [];
     let productCounter = 0;
 
-    // Dropdown instances
     let ddType, ddState;
 
     /* ============================================================
        BOOT
        ============================================================ */
     document.addEventListener('DOMContentLoaded', async function () {
-      // Build custom dropdowns
       ddType = createDropdown($('#fTypeDD'), BUSINESS_TYPES, { placeholder: 'Select business type' });
       ddState = createDropdown($('#fStateDD'), NIGERIAN_STATES, { placeholder: 'Select state' });
 
       await loadPasscodes();
 
-      // Landing path buttons
       $$('.sup-path').forEach(btn => {
         btn.addEventListener('click', () => {
           const path = btn.dataset.path;
@@ -1607,7 +1604,6 @@
         });
       });
 
-      // Exit buttons
       $('#applyExitBtn').addEventListener('click', () => showSection('secLanding'));
       $('#gateExitBtn').addEventListener('click', () => showSection('secLanding'));
       $('#dashExitBtn').addEventListener('click', () => showSection('secLanding'));
@@ -1618,16 +1614,13 @@
         showSection('secApply');
       });
 
-      // Apply nav
       $('#applyNextBtn').addEventListener('click', applyNext);
       $('#applyBackBtn').addEventListener('click', applyBack);
       $('#applySubmitBtn').addEventListener('click', applySubmit);
 
-      // Photo uploader
       initPhotoUploader();
       initHelp();
 
-      // Sell tiles
       $$('#fSells .opt-tile').forEach(tile => {
         tile.addEventListener('click', () => {
           const input = tile.querySelector('input');
@@ -1636,7 +1629,6 @@
         });
       });
 
-      // Partner lines
       ['#partnerDeliveryLine', '#partnerMoveLine'].forEach(sel => {
         const el = $(sel);
         if (!el) return;
@@ -1648,18 +1640,15 @@
         cb.addEventListener('change', () => el.classList.toggle('checked', cb.checked));
       });
 
-      // About counter
       $('#fAbout')?.addEventListener('input', function () {
         $('#aboutCount').textContent = this.value.length;
       });
 
-      // Gate
       $('#unlockBtn').addEventListener('click', unlockDashboard);
       $('#passcodeInput').addEventListener('keydown', e => {
         if (e.key === 'Enter') { e.preventDefault(); unlockDashboard(); }
       });
 
-      // Dashboard
       $('#addProductBtn').addEventListener('click', addProductCard);
       $('#publishBtn').addEventListener('click', publishProducts);
       $('#wbLogout').addEventListener('click', () => {
@@ -1670,7 +1659,6 @@
       });
       $('#publishAnotherBtn').addEventListener('click', () => showSection('secDashboard'));
 
-      // Post button
       $('#fabPostAd').addEventListener('click', () => {
         if (!currentUser) { openSignup(); } else { window.location.href = '/post.html'; }
       });
@@ -1861,8 +1849,7 @@
           } else {
             const idx = applyData.photos.indexOf(photo);
             if (idx > -1) applyData.photos.splice(idx, 1);
-            // Not an alert — inline message
-            $('#photoErr').textContent = 'Could not upload ' + file.name + '. Please paste a URL instead.';
+            $('#photoErr').textContent = 'Could not upload ' + file.name + '. ' + (result && result.error ? result.error : 'Please paste a URL instead.');
             $('#photoErr').style.display = 'block';
           }
           renderPhotos();
@@ -1870,8 +1857,13 @@
       });
     }
 
+    /* ============================================================
+       UPLOAD TO DRIVE — returns { url } or { error }
+       ============================================================ */
     async function uploadToDrive(file) {
-      if (!SHEET_CONFIGURED) return null; // No fake success
+      if (!SHEET_CONFIGURED) {
+        return { error: 'Backend not configured. Please paste a URL instead.' };
+      }
       try {
         const reader = new FileReader();
         const base64 = await new Promise((res, rej) => {
@@ -1886,11 +1878,12 @@
           base64
         });
         const r = await fetch(SHEET_ENDPOINT, { method: 'POST', body });
-        if (!r.ok) return null;
+        if (!r.ok) return { error: 'Server responded with ' + r.status + '. Please paste a URL instead.' };
         const j = await r.json();
-        return j.url ? { url: j.url } : null;
+        if (j && j.url) return { url: j.url };
+        return { error: (j && j.message) ? j.message : 'Upload failed — no URL returned. Please paste a URL instead.' };
       } catch (e) {
-        return null;
+        return { error: 'Network error. Please check your connection and paste a URL instead.' };
       }
     }
 
@@ -1966,7 +1959,6 @@
     }
 
     async function applySubmit() {
-      // If backend not configured, show banner and stop
       if (!SHEET_CONFIGURED) {
         $('#applyErrBanner').classList.add('show');
         window.scrollTo({ top: $('#applyErrBanner').offsetTop - 20, behavior: 'smooth' });
@@ -2105,13 +2097,11 @@
       const pData = { _id: id, photos: [], category: '' };
       products.push(pData);
 
-      // Category dropdown
       const catDd = createDropdown(card.querySelector('.p-cat-dd'), CATEGORIES, {
         placeholder: 'Select category',
         onChange: v => { pData.category = v; }
       });
 
-      // Remove
       card.querySelector('[data-remove]').addEventListener('click', () => {
         products = products.filter(p => p._id !== id);
         card.remove();
@@ -2163,6 +2153,7 @@
             else {
               const idx = pData.photos.indexOf(photo);
               if (idx > -1) pData.photos.splice(idx, 1);
+              alert('Upload failed: ' + (r && r.error ? r.error : 'Try pasting a URL instead.'));
             }
             renderGrid();
           });
@@ -2256,7 +2247,7 @@
     }
 
     /* ============================================================
-       SEND TO SHEET
+       SEND TO SHEET — verifies JSON response
        ============================================================ */
     async function sendToSheet(payload) {
       if (!SHEET_CONFIGURED) return false;
@@ -2265,8 +2256,11 @@
           method: 'POST',
           body: new URLSearchParams(payload)
         });
-        return res.ok;
+        if (!res.ok) return false;
+        const data = await res.json();
+        return data && data.result === 'success';
       } catch (e) {
+        console.error('Sheet send failed:', e);
         return false;
       }
     }
