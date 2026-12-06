@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard – Zaure</title>
+  <title>Admin Dashboard – Zaure</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0f2940">
   <link rel="icon" type="image/svg+xml" href="/assets/logo-icon.svg">
@@ -11,7 +11,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-
     :root {
       --navy: #0f2940;
       --navy-2: #1a3650;
@@ -27,7 +26,6 @@
       --red: #e63946;
       --blue: #2563eb;
     }
-
     body {
       font-family: 'Inter', -apple-system, sans-serif;
       background: var(--bg);
@@ -37,24 +35,20 @@
       min-height: 100vh;
     }
 
-    /* ============================================================
-       SIDEBAR
-       ============================================================ */
+    /* SIDEBAR */
     .sidebar {
       width: 240px;
       background: linear-gradient(180deg, #0f2940 0%, #0a1c2d 100%);
       color: #fff;
       position: fixed;
-      top: 0;
-      bottom: 0;
-      left: 0;
+      top: 0; bottom: 0; left: 0;
       display: flex;
       flex-direction: column;
       z-index: 100;
       transition: transform 0.3s ease;
     }
     .sidebar-brand {
-      padding: 22px 22px 20px;
+      padding: 22px;
       display: flex;
       align-items: center;
       gap: 11px;
@@ -66,7 +60,6 @@
       font-size: 1.1rem;
       font-weight: 800;
       color: #fff;
-      letter-spacing: -0.3px;
       line-height: 1;
     }
     .sidebar-brand .brand-text .sub {
@@ -77,7 +70,6 @@
       color: var(--gold);
       margin-top: 4px;
     }
-
     .sidebar-nav {
       flex: 1;
       padding: 16px 12px;
@@ -117,17 +109,13 @@
       text-align: center;
       color: rgba(212,184,122,0.75);
     }
-    .nav-item:hover {
-      background: rgba(255,255,255,0.06);
-      color: #fff;
-    }
+    .nav-item:hover { background: rgba(255,255,255,0.06); color: #fff; }
     .nav-item.active {
       background: linear-gradient(135deg, rgba(212,184,122,0.18), rgba(212,184,122,0.08));
       color: #fff;
       box-shadow: inset 0 0 0 1px rgba(212,184,122,0.25);
     }
     .nav-item.active i { color: var(--gold); }
-
     .sidebar-footer {
       padding: 16px;
       border-top: 1px solid rgba(255,255,255,0.06);
@@ -136,14 +124,9 @@
       text-align: center;
       line-height: 1.6;
     }
-    .sidebar-footer a {
-      color: var(--gold);
-      text-decoration: none;
-    }
+    .sidebar-footer a { color: var(--gold); text-decoration: none; }
 
-    /* ============================================================
-       MAIN
-       ============================================================ */
+    /* MAIN */
     .main {
       flex: 1;
       margin-left: 240px;
@@ -151,7 +134,6 @@
       flex-direction: column;
       min-width: 0;
     }
-
     .topbar {
       background: #fff;
       border-bottom: 1px solid var(--border);
@@ -188,18 +170,13 @@
       font-size: 1rem;
       font-weight: 800;
       color: var(--navy);
-      letter-spacing: -0.2px;
     }
     .page-subtitle {
       font-size: 0.72rem;
       color: var(--text-2);
       margin-top: 1px;
     }
-    .topbar-right {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
+    .topbar-right { display: flex; gap: 8px; align-items: center; }
     .top-btn {
       padding: 9px 16px;
       border-radius: 40px;
@@ -213,7 +190,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      transition: background 0.15s, border-color 0.15s, transform 0.15s;
+      transition: all 0.15s;
       text-decoration: none;
     }
     .top-btn i { font-size: 0.8rem; color: var(--gold-2); }
@@ -229,23 +206,17 @@
       box-shadow: 0 6px 16px rgba(15,41,64,0.22);
     }
     .top-btn.primary i { color: var(--gold); }
-    .top-btn.primary:hover { filter: brightness(1.1); }
+    .content { padding: 26px; flex: 1; }
 
-    .content {
-      padding: 26px;
-      flex: 1;
-    }
-
-    /* Sections */
+    /* SECTIONS */
     .section { display: none; animation: fadeUp 0.35s ease both; }
     .section.active { display: block; }
-
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Stats */
+    /* STATS */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -259,10 +230,10 @@
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 18px 18px 16px;
+      padding: 18px;
       position: relative;
       overflow: hidden;
-      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      transition: all 0.2s;
     }
     .stat-card::before {
       content: '';
@@ -306,7 +277,7 @@
       color: var(--text-2);
     }
 
-    /* Panels */
+    /* PANELS */
     .panel {
       background: #fff;
       border: 1px solid var(--border);
@@ -334,7 +305,7 @@
     }
     .panel-title i { font-size: 0.75rem; }
 
-    /* Filters */
+    /* FILTERS */
     .filters {
       display: flex;
       gap: 10px;
@@ -342,11 +313,7 @@
       align-items: center;
       margin-bottom: 18px;
     }
-    .filter-group {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
+    .filter-group { position: relative; display: flex; align-items: center; }
     .filter-group i {
       position: absolute;
       left: 12px;
@@ -365,13 +332,11 @@
       background: #fff;
       color: var(--navy);
       outline: none;
-      transition: border-color 0.18s, box-shadow 0.18s;
+      transition: all 0.18s;
       min-height: 40px;
     }
     .filter-group input { padding-left: 34px; }
-    .filters input[type="text"]:focus,
-    .filters input[type="date"]:focus,
-    .filters select:focus {
+    .filters input:focus, .filters select:focus {
       border-color: var(--navy);
       box-shadow: 0 0 0 3px rgba(15,41,64,0.08);
     }
@@ -384,7 +349,7 @@
     }
     .filters .result-count strong { color: var(--navy); }
 
-    /* Data table */
+    /* TABLE */
     .data-table-wrap {
       overflow-x: auto;
       border-radius: 14px;
@@ -448,7 +413,6 @@
       border-radius: 30px;
       font-size: 0.66rem;
       font-weight: 700;
-      letter-spacing: 0.2px;
       white-space: nowrap;
     }
     .pill.gold { background: rgba(212,184,122,0.15); color: #8a6f36; }
@@ -457,7 +421,6 @@
     .pill.gray { background: rgba(148,163,184,0.15); color: #475569; }
     .pill.red { background: rgba(230,57,70,0.1); color: #b91c1c; }
 
-    /* Empty state */
     .empty-state {
       padding: 60px 24px;
       text-align: center;
@@ -470,16 +433,10 @@
       margin-bottom: 12px;
       opacity: 0.7;
     }
-    .empty-state h3 {
-      font-size: 1rem;
-      color: var(--navy);
-      margin-bottom: 4px;
-    }
+    .empty-state h3 { font-size: 1rem; color: var(--navy); margin-bottom: 4px; }
     .empty-state p { font-size: 0.83rem; }
 
-    /* ============================================================
-       DRAWER
-       ============================================================ */
+    /* DRAWER */
     .drawer-overlay {
       display: none;
       position: fixed;
@@ -487,11 +444,8 @@
       background: rgba(15,41,64,0.5);
       backdrop-filter: blur(4px);
       z-index: 200;
-      animation: fadeIn 0.2s ease;
     }
     .drawer-overlay.show { display: block; }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
     .drawer {
       position: fixed;
       top: 0; right: 0; bottom: 0;
@@ -506,7 +460,6 @@
       box-shadow: -20px 0 60px rgba(15,41,64,0.15);
     }
     .drawer.show { transform: translateX(0); }
-
     .drawer-head {
       padding: 22px 24px;
       background: linear-gradient(135deg, var(--navy-2), var(--navy));
@@ -554,7 +507,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.2s;
     }
     .drawer-close:hover { background: rgba(255,255,255,0.2); }
     .drawer-name {
@@ -574,7 +526,6 @@
     }
     .drawer-sub span { display: inline-flex; align-items: center; gap: 6px; }
     .drawer-sub i { color: var(--gold); font-size: 0.75rem; }
-
     .drawer-body {
       flex: 1;
       overflow-y: auto;
@@ -608,7 +559,6 @@
       color: var(--text-2);
       margin-top: 5px;
     }
-
     .drawer-section { margin-bottom: 22px; }
     .drawer-section-title {
       font-size: 0.62rem;
@@ -621,11 +571,7 @@
       align-items: center;
       gap: 6px;
     }
-    .drawer-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .drawer-list { display: flex; flex-direction: column; gap: 8px; }
     .drawer-item {
       background: #f8fbfe;
       border: 1px solid var(--border);
@@ -653,7 +599,7 @@
       color: var(--text-2);
     }
 
-    /* Toast */
+    /* TOAST */
     .toast {
       position: fixed;
       bottom: 28px;
@@ -667,7 +613,7 @@
       font-weight: 600;
       box-shadow: 0 14px 32px rgba(0,0,0,0.25);
       opacity: 0;
-      transition: all 0.3s ease;
+      transition: all 0.3s;
       z-index: 9999;
       pointer-events: none;
       display: flex;
@@ -679,7 +625,7 @@
     .toast i { color: var(--gold); }
     .toast.error i { color: #ff8585; }
 
-    /* Mobile */
+    /* MOBILE */
     .mobile-backdrop {
       display: none;
       position: fixed;
@@ -698,21 +644,22 @@
     }
     @media (max-width: 640px) {
       .stats-grid { gap: 10px; }
-      .stat-card { padding: 14px 14px 12px; }
+      .stat-card { padding: 14px; }
       .stat-value { font-size: 1.3rem; }
       .filters input[type="text"] { min-width: 0; }
+      .drawer-stat-row { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .drawer-stat .v { font-size: 1rem; }
     }
   </style>
 </head>
 <body>
 
-  <!-- SIDEBAR -->
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-brand">
       <img src="/assets/logo-icon.svg" alt="Zaure">
       <div class="brand-text">
         <div class="name">Zaure</div>
-        <div class="sub">Dashboard</div>
+        <div class="sub">Admin</div>
       </div>
     </div>
 
@@ -722,7 +669,15 @@
         <i class="fas fa-chart-pie"></i> Dashboard
       </a>
 
-      <div class="nav-section">Data</div>
+      <div class="nav-section">Supplier</div>
+      <a class="nav-item" data-section="applications">
+        <i class="fas fa-file-signature"></i> Applications
+      </a>
+      <a class="nav-item" data-section="products">
+        <i class="fas fa-box"></i> Products Submitted
+      </a>
+
+      <div class="nav-section">Field Data</div>
       <a class="nav-item" data-section="reports">
         <i class="fas fa-file-alt"></i> Field Reports
       </a>
@@ -737,41 +692,29 @@
       </a>
 
       <div class="nav-section">Actions</div>
-      <a class="nav-item" href="/field-report">
-        <i class="fas fa-paper-plane"></i> Submit Report
-      </a>
       <a class="nav-item" href="/" target="_blank">
         <i class="fas fa-external-link-alt"></i> View Site
       </a>
     </nav>
 
     <div class="sidebar-footer">
-      Zaure Admin Dashboard<br>
+      Zaure Admin<br>
       <a href="/">zauretech.xyz</a>
     </div>
   </aside>
   <div class="mobile-backdrop" id="mobileBackdrop"></div>
 
-  <!-- MAIN -->
   <main class="main">
-
     <header class="topbar">
       <div class="topbar-left">
-        <button class="mobile-toggle" id="mobileToggle">
-          <i class="fas fa-bars"></i>
-        </button>
+        <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
         <div>
           <div class="page-title" id="pageTitle">Dashboard</div>
           <div class="page-subtitle" id="pageSubtitle">Overview of Zaure activity</div>
         </div>
       </div>
       <div class="topbar-right">
-        <button class="top-btn" id="refreshBtn">
-          <i class="fas fa-sync-alt"></i> Refresh
-        </button>
-        <a class="top-btn primary" href="/field-report">
-          <i class="fas fa-paper-plane"></i> Submit Report
-        </a>
+        <button class="top-btn" id="refreshBtn"><i class="fas fa-sync-alt"></i> Refresh</button>
       </div>
     </header>
 
@@ -779,74 +722,108 @@
 
       <!-- OVERVIEW -->
       <section class="section active" data-section="overview">
-
         <div class="stats-grid">
           <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-file-signature"></i></div>
+            <div class="stat-value" id="ovApplications">—</div>
+            <div class="stat-label">Supplier Applications</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-box"></i></div>
+            <div class="stat-value" id="ovProducts">—</div>
+            <div class="stat-label">Product Submissions</div>
+          </div>
+          <div class="stat-card">
             <div class="stat-icon"><i class="fas fa-file-alt"></i></div>
-            <div class="stat-value" id="ovTotalReports">—</div>
-            <div class="stat-label">Total Reports</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-icon"><i class="fas fa-store"></i></div>
-            <div class="stat-value" id="ovSellers">—</div>
-            <div class="stat-label">Sellers Onboarded</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-icon"><i class="fas fa-user-tie"></i></div>
-            <div class="stat-value" id="ovPros">—</div>
-            <div class="stat-label">Pros Onboarded</div>
+            <div class="stat-value" id="ovReports">—</div>
+            <div class="stat-label">Field Reports</div>
           </div>
           <div class="stat-card">
             <div class="stat-icon"><i class="fas fa-mouse-pointer"></i></div>
             <div class="stat-value" id="ovClicks">—</div>
-            <div class="stat-label">Total Clicks</div>
-          </div>
-        </div>
-
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-icon"><i class="fas fa-phone"></i></div>
-            <div class="stat-value" id="ovCalls">—</div>
-            <div class="stat-label">Call Clicks</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-icon"><i class="fab fa-whatsapp"></i></div>
-            <div class="stat-value" id="ovWhats">—</div>
-            <div class="stat-label">WhatsApp Clicks</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-icon"><i class="fas fa-users"></i></div>
-            <div class="stat-value" id="ovUniqueUsers">—</div>
-            <div class="stat-label">Unique Users</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-icon"><i class="fas fa-user-shield"></i></div>
-            <div class="stat-value" id="ovOperators">—</div>
-            <div class="stat-label">Active Operators</div>
+            <div class="stat-label">Clicks Tracked</div>
           </div>
         </div>
 
         <div class="panel">
           <div class="panel-head">
-            <div class="panel-title"><i class="fas fa-trophy"></i> Top Providers by Clicks</div>
+            <div class="panel-title"><i class="fas fa-clock"></i> Latest Applications</div>
           </div>
-          <div id="ovTopProviders"><div class="empty-state"><i class="fas fa-spinner fa-spin"></i></div></div>
+          <div id="ovLatestApps"></div>
         </div>
 
         <div class="panel">
           <div class="panel-head">
-            <div class="panel-title"><i class="fas fa-clock"></i> Recent Field Reports</div>
+            <div class="panel-title"><i class="fas fa-box"></i> Latest Product Submissions</div>
           </div>
-          <div id="ovRecentReports"><div class="empty-state"><i class="fas fa-spinner fa-spin"></i></div></div>
+          <div id="ovLatestProducts"></div>
+        </div>
+      </section>
+
+      <!-- APPLICATIONS -->
+      <section class="section" data-section="applications">
+        <div class="filters">
+          <div class="filter-group">
+            <i class="fas fa-search"></i>
+            <input type="text" id="appSearch" placeholder="Search name, business, phone, area…">
+          </div>
+          <select id="appState"><option value="">All states</option></select>
+          <span class="result-count">Showing <strong id="appCount">0</strong> applications</span>
         </div>
 
-        <div class="panel">
-          <div class="panel-head">
-            <div class="panel-title"><i class="fas fa-bolt"></i> Recent Activity</div>
+        <div class="panel" style="padding:0;overflow:hidden;">
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Business</th>
+                  <th>Contact</th>
+                  <th>State</th>
+                  <th>Type</th>
+                  <th>Partners</th>
+                  <th>When</th>
+                </tr>
+              </thead>
+              <tbody id="appTableBody">
+                <tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text-2);">
+                  <i class="fas fa-spinner fa-spin"></i> Loading…
+                </td></tr>
+              </tbody>
+            </table>
           </div>
-          <div id="ovRecentActivity"><div class="empty-state"><i class="fas fa-spinner fa-spin"></i></div></div>
+        </div>
+      </section>
+
+      <!-- PRODUCTS -->
+      <section class="section" data-section="products">
+        <div class="filters">
+          <div class="filter-group">
+            <i class="fas fa-search"></i>
+            <input type="text" id="prodSearch" placeholder="Search business, reference, products…">
+          </div>
+          <span class="result-count">Showing <strong id="prodCount">0</strong> submissions</span>
         </div>
 
+        <div class="panel" style="padding:0;overflow:hidden;">
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Supplier</th>
+                  <th>Products</th>
+                  <th>Count</th>
+                  <th>State</th>
+                  <th>When</th>
+                </tr>
+              </thead>
+              <tbody id="prodTableBody">
+                <tr><td colspan="5" style="text-align:center;padding:40px;color:var(--text-2);">
+                  <i class="fas fa-spinner fa-spin"></i> Loading…
+                </td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
       <!-- FIELD REPORTS -->
@@ -854,21 +831,12 @@
         <div class="filters">
           <div class="filter-group">
             <i class="fas fa-search"></i>
-            <input type="text" id="repSearch" placeholder="Search name, location, intel, blockers…">
+            <input type="text" id="repSearch" placeholder="Search…">
           </div>
           <select id="repOperator"><option value="">All operators</option></select>
           <select id="repLocation"><option value="">All locations</option></select>
-          <select id="repContent">
-            <option value="">Any content</option>
-            <option value="blockers">Has blockers</option>
-            <option value="intel">Has intel</option>
-            <option value="photo">Has photo</option>
-          </select>
-          <input type="date" id="repDateFrom">
-          <input type="date" id="repDateTo">
           <span class="result-count">Showing <strong id="repCount">0</strong> reports</span>
         </div>
-
         <div class="panel" style="padding:0;overflow:hidden;">
           <div class="data-table-wrap">
             <table class="data-table">
@@ -878,13 +846,11 @@
                   <th>Location</th>
                   <th>Sellers</th>
                   <th>Pros</th>
-                  <th>Blockers</th>
-                  <th>Intel</th>
                   <th>When</th>
                 </tr>
               </thead>
               <tbody id="repTableBody">
-                <tr><td colspan="7" style="text-align:center;padding:40px;color:var(--text-2);">
+                <tr><td colspan="5" style="text-align:center;padding:40px;color:var(--text-2);">
                   <i class="fas fa-spinner fa-spin"></i> Loading…
                 </td></tr>
               </tbody>
@@ -893,32 +859,20 @@
         </div>
       </section>
 
-      <!-- CLICK ACTIVITY -->
+      <!-- ACTIVITY -->
       <section class="section" data-section="activity">
         <div class="filters">
           <div class="filter-group">
             <i class="fas fa-search"></i>
-            <input type="text" id="actSearch" placeholder="Search user, provider, service, phone…">
+            <input type="text" id="actSearch" placeholder="Search user, provider…">
           </div>
           <select id="actType">
             <option value="">All actions</option>
             <option value="call_click">Call clicks</option>
             <option value="whatsapp_click">WhatsApp clicks</option>
-            <option value="whatsapp_click_detail">WhatsApp (detail)</option>
-            <option value="manual_test">Manual tests</option>
           </select>
-          <select id="actProvider"><option value="">All providers</option></select>
-          <select id="actUser"><option value="">All users</option></select>
-          <select id="actPrimer">
-            <option value="">All listings</option>
-            <option value="true">Primer-owned only</option>
-            <option value="false">External only</option>
-          </select>
-          <input type="date" id="actDateFrom">
-          <input type="date" id="actDateTo">
           <span class="result-count">Showing <strong id="actCount">0</strong> clicks</span>
         </div>
-
         <div class="panel" style="padding:0;overflow:hidden;">
           <div class="data-table-wrap">
             <table class="data-table">
@@ -927,13 +881,11 @@
                   <th>User</th>
                   <th>Action</th>
                   <th>Provider</th>
-                  <th>Service</th>
-                  <th>City</th>
                   <th>When</th>
                 </tr>
               </thead>
               <tbody id="actTableBody">
-                <tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text-2);">
+                <tr><td colspan="4" style="text-align:center;padding:40px;color:var(--text-2);">
                   <i class="fas fa-spinner fa-spin"></i> Loading…
                 </td></tr>
               </tbody>
@@ -949,30 +901,21 @@
             <i class="fas fa-search"></i>
             <input type="text" id="provSearch" placeholder="Search providers…">
           </div>
-          <select id="provService"><option value="">All services</option></select>
-          <select id="provPrimer">
-            <option value="">All</option>
-            <option value="true">Primer-owned</option>
-            <option value="false">External</option>
-          </select>
           <span class="result-count">Showing <strong id="provCount">0</strong> providers</span>
         </div>
-
         <div class="panel" style="padding:0;overflow:hidden;">
           <div class="data-table-wrap">
             <table class="data-table">
               <thead>
                 <tr>
                   <th>Provider</th>
-                  <th>Service</th>
                   <th>Calls</th>
                   <th>WhatsApp</th>
-                  <th>Total Clicks</th>
-                  <th>Status</th>
+                  <th>Total</th>
                 </tr>
               </thead>
               <tbody id="provTableBody">
-                <tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text-2);">
+                <tr><td colspan="4" style="text-align:center;padding:40px;color:var(--text-2);">
                   <i class="fas fa-spinner fa-spin"></i> Loading…
                 </td></tr>
               </tbody>
@@ -988,10 +931,8 @@
             <i class="fas fa-search"></i>
             <input type="text" id="usrSearch" placeholder="Search users…">
           </div>
-          <select id="usrCity"><option value="">All cities</option></select>
           <span class="result-count">Showing <strong id="usrCount">0</strong> users</span>
         </div>
-
         <div class="panel" style="padding:0;overflow:hidden;">
           <div class="data-table-wrap">
             <table class="data-table">
@@ -1000,13 +941,12 @@
                   <th>User</th>
                   <th>Phone</th>
                   <th>City</th>
-                  <th>Total Clicks</th>
-                  <th>Unique Providers</th>
+                  <th>Clicks</th>
                   <th>Last Active</th>
                 </tr>
               </thead>
               <tbody id="usrTableBody">
-                <tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text-2);">
+                <tr><td colspan="5" style="text-align:center;padding:40px;color:var(--text-2);">
                   <i class="fas fa-spinner fa-spin"></i> Loading…
                 </td></tr>
               </tbody>
@@ -1018,7 +958,6 @@
     </div>
   </main>
 
-  <!-- DRAWER -->
   <div class="drawer-overlay" id="drawerOverlay"></div>
   <aside class="drawer" id="drawer">
     <div class="drawer-head">
@@ -1032,31 +971,34 @@
     <div class="drawer-body" id="drawerBody"></div>
   </aside>
 
-  <!-- TOAST -->
   <div class="toast" id="toast">
     <i class="fas fa-check-circle"></i> <span id="toastMsg">Done</span>
   </div>
 
   <script>
     // ============================================================
+    // CONFIG — paste your Apps Script Web App URL here
+    // ============================================================
+    const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxlpppBGsBc8fCuQGp-UdaYOl_cy8Lg7U_glZOcu5-A1xXBHxDuPqSBgM-Y4BGKFGPs8w/exec';
+
+    // ============================================================
     // STATE
     // ============================================================
+    let allApplications = [];
+    let allProducts = [];
     let allReports = [];
     let allActivity = [];
 
     // ============================================================
     // HELPERS
     // ============================================================
-    function str(v) {
-      if (v === null || v === undefined) return '';
-      return String(v).trim();
-    }
-    function escapeHtml(s) {
-      return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
-        '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
-      }[c]));
-    }
-    function getInitials(name) {
+    const $ = s => document.querySelector(s);
+    const $$ = s => document.querySelectorAll(s);
+    const str = v => (v == null ? '' : String(v).trim());
+    const escapeHtml = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[c]));
+    function initials(name) {
       const parts = str(name || '?').split(/\s+/);
       if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
       return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
@@ -1065,14 +1007,14 @@
       if (!iso) return '—';
       try {
         const d = new Date(iso);
-        if (isNaN(d.getTime())) return String(iso);
+        if (isNaN(d.getTime())) return str(iso);
         const diff = (Date.now() - d) / 1000;
         if (diff < 60) return 'Just now';
         if (diff < 3600) return Math.floor(diff / 60) + ' min ago';
         if (diff < 86400) return Math.floor(diff / 3600) + ' hr ago';
-        if (diff < 604800) return Math.floor(diff / 86400) + ' day' + (Math.floor(diff / 86400) > 1 ? 's' : '') + ' ago';
+        if (diff < 604800) return Math.floor(diff / 86400) + 'd ago';
         return d.toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' });
-      } catch { return String(iso); }
+      } catch { return str(iso); }
     }
     function formatPhone(num) {
       const d = str(num).replace(/\D/g, '');
@@ -1080,324 +1022,353 @@
       return str(num);
     }
     function toast(msg, type = 'success') {
-      const t = document.getElementById('toast');
-      const m = document.getElementById('toastMsg');
-      m.textContent = msg;
+      const t = $('#toast');
+      $('#toastMsg').textContent = msg;
       t.className = 'toast ' + type;
       t.querySelector('i').className = type === 'error' ? 'fas fa-exclamation-circle' : 'fas fa-check-circle';
       t.classList.add('show');
       clearTimeout(window.__toastT);
       window.__toastT = setTimeout(() => t.classList.remove('show'), 2800);
     }
-    function inDateRange(iso, from, to) {
-      if (!from && !to) return true;
-      const t = new Date(iso).getTime();
-      if (isNaN(t)) return true;
-      if (from) {
-        const f = new Date(from + 'T00:00:00').getTime();
-        if (t < f) return false;
-      }
-      if (to) {
-        const e = new Date(to + 'T23:59:59').getTime();
-        if (t > e) return false;
-      }
-      return true;
-    }
     function actionLabel(action) {
       const a = str(action);
       if (a.startsWith('call_click')) return '📞 Call';
       if (a.startsWith('whatsapp_click')) return '💬 WhatsApp';
-      if (a === 'manual_test') return '🧪 Test';
       return a;
     }
 
     // ============================================================
-    // NAVIGATION
+    // FETCH FROM APPS SCRIPT
     // ============================================================
-    const SECTION_META = {
+    async function fetchFromSheet() {
+      try {
+        const res = await fetch(SHEET_ENDPOINT + '?action=list', { cache: 'no-store' });
+        if (!res.ok) throw new Error('Sheet responded ' + res.status);
+        const data = await res.json();
+        if (!data || !data.ok) throw new Error(data.error || 'Sheet returned error');
+
+        allApplications = (data.applications || []).map((row, i) => ({
+          id: row.reference || ('app_' + i),
+          reference: str(row.reference),
+          name: str(row.name),
+          business: str(row.business),
+          businessType: str(row.businessType),
+          sells: str(row.sells),
+          phone: str(row.phone),
+          email: str(row.email),
+          state: str(row.state),
+          area: str(row.area),
+          address: str(row.address),
+          photos: str(row.photos),
+          partnerDelivery: str(row.partnerDelivery),
+          partnerMove: str(row.partnerMove),
+          about: str(row.about),
+          submittedAt: str(row.submittedAt),
+          timestamp: str(row.submittedAt)
+        }));
+
+        allProducts = (data.products || []).map((row, i) => ({
+          id: row.reference || ('prod_' + i),
+          reference: str(row.reference),
+          supplierName: str(row.supplierName),
+          supplierBusiness: str(row.supplierBusiness),
+          supplierState: str(row.supplierState),
+          supplierArea: str(row.supplierArea),
+          productCount: str(row.productCount),
+          products: str(row.products),
+          submittedAt: str(row.submittedAt),
+          timestamp: str(row.submittedAt)
+        }));
+
+        allReports = (data.reports || []).map((row, i) => ({
+          id: 'rep_' + i,
+          operator: str(row.operator),
+          location: str(row.location),
+          sellers: str(row.sellers),
+          pros: str(row.pros),
+          intel: str(row.intel),
+          blockers: str(row.blockers),
+          timestamp: str(row.timestamp)
+        }));
+
+        allActivity = (data.activity || []).map((row, i) => ({
+          id: 'act_' + i,
+          user_name: str(row.user_name),
+          user_phone: str(row.user_phone),
+          user_city: str(row.user_city),
+          action: str(row.action),
+          provider_name: str(row.provider_name),
+          service: str(row.service),
+          timestamp: str(row.timestamp)
+        }));
+
+        return true;
+      } catch (err) {
+        console.error('Sheet fetch failed:', err);
+        throw err;
+      }
+    }
+
+    // ============================================================
+    // SECTION SWITCHING
+    // ============================================================
+    const SECTIONS = {
       overview: { title: 'Dashboard', subtitle: 'Overview of Zaure activity' },
-      reports: { title: 'Field Reports', subtitle: 'Every field submission in one place' },
-      activity: { title: 'Click Activity', subtitle: 'Every call and WhatsApp click tracked' },
+      applications: { title: 'Supplier Applications', subtitle: 'Everyone who applied to become a supplier' },
+      products: { title: 'Product Submissions', subtitle: 'Products sent by verified suppliers' },
+      reports: { title: 'Field Reports', subtitle: 'Every field submission' },
+      activity: { title: 'Click Activity', subtitle: 'Every call and WhatsApp click' },
       providers: { title: 'Providers', subtitle: 'Service providers and their engagement' },
       users: { title: 'Users', subtitle: 'Everyone interacting with your site' }
     };
 
-    document.querySelectorAll('.nav-item[data-section]').forEach(item => {
-      item.addEventListener('click', () => {
-        const section = item.dataset.section;
-        document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
-        item.classList.add('active');
-        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-        document.querySelector(`.section[data-section="${section}"]`).classList.add('active');
-
-        const meta = SECTION_META[section];
-        if (meta) {
-          document.getElementById('pageTitle').textContent = meta.title;
-          document.getElementById('pageSubtitle').textContent = meta.subtitle;
-        }
-
-        document.getElementById('sidebar').classList.remove('open');
-        document.getElementById('mobileBackdrop').classList.remove('show');
-      });
-    });
-
-    document.getElementById('mobileToggle').addEventListener('click', () => {
-      document.getElementById('sidebar').classList.toggle('open');
-      document.getElementById('mobileBackdrop').classList.toggle('show');
-    });
-    document.getElementById('mobileBackdrop').addEventListener('click', () => {
-      document.getElementById('sidebar').classList.remove('open');
-      document.getElementById('mobileBackdrop').classList.remove('show');
-    });
-
-    // ============================================================
-    // LOAD DATA
-    // ============================================================
-    async function loadReports() {
-      try {
-        const res = await fetch('/api/field-reports/list', { cache: 'no-store' });
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.error || 'Load failed');
-        allReports = data.reports || [];
-        populateReportFilters();
-        renderReports();
-        renderRecentReports();
-      } catch (err) {
-        console.error(err);
-        document.getElementById('repTableBody').innerHTML =
-          `<tr><td colspan="7"><div class="empty-state"><i class="fas fa-exclamation-triangle" style="color:var(--red);"></i><h3>Could not load reports</h3><p>${escapeHtml(err.message)}</p></div></td></tr>`;
+    function showSection(name) {
+      $$('.nav-item[data-section]').forEach(n => n.classList.toggle('active', n.dataset.section === name));
+      $$('.section').forEach(s => s.classList.toggle('active', s.dataset.section === name));
+      const meta = SECTIONS[name];
+      if (meta) {
+        $('#pageTitle').textContent = meta.title;
+        $('#pageSubtitle').textContent = meta.subtitle;
       }
+      $('#sidebar').classList.remove('open');
+      $('#mobileBackdrop').classList.remove('show');
     }
-
-    async function loadActivity() {
-      try {
-        const res = await fetch('/api/field-reports/activity', { cache: 'no-store' });
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.error || 'Load failed');
-        allActivity = data.activity || [];
-        populateActivityFilters();
-        renderActivity();
-        renderProviders();
-        renderUsers();
-        renderRecentActivity();
-        renderOverviewStats();
-      } catch (err) {
-        console.error(err);
-        document.getElementById('actTableBody').innerHTML =
-          `<tr><td colspan="6"><div class="empty-state"><i class="fas fa-exclamation-triangle" style="color:var(--red);"></i><h3>Could not load activity</h3><p>${escapeHtml(err.message)}</p></div></td></tr>`;
-      }
-    }
+    $$('.nav-item[data-section]').forEach(item => {
+      item.addEventListener('click', () => showSection(item.dataset.section));
+    });
+    $('#mobileToggle').addEventListener('click', () => {
+      $('#sidebar').classList.toggle('open');
+      $('#mobileBackdrop').classList.toggle('show');
+    });
+    $('#mobileBackdrop').addEventListener('click', () => {
+      $('#sidebar').classList.remove('open');
+      $('#mobileBackdrop').classList.remove('show');
+    });
 
     // ============================================================
     // OVERVIEW
     // ============================================================
-    function renderOverviewStats() {
-      const total = allReports.length;
-      const sellers = allReports.reduce((s, r) => s + (parseInt(r.sellers) || 0), 0);
-      const pros = allReports.reduce((s, r) => s + (parseInt(r.pros) || 0), 0);
-      const clicks = allActivity.length;
-      const calls = allActivity.filter(a => str(a.action).startsWith('call_click')).length;
-      const whats = allActivity.filter(a => str(a.action).startsWith('whatsapp_click')).length;
-      const uniqueUsers = new Set(allActivity.map(a => str(a.user_phone)).filter(Boolean)).size;
-      const ops = new Set(allReports.map(r => str(r.operator)).filter(Boolean)).size;
+    function renderOverview() {
+      $('#ovApplications').textContent = allApplications.length;
+      $('#ovProducts').textContent = allProducts.length;
+      $('#ovReports').textContent = allReports.length;
+      $('#ovClicks').textContent = allActivity.length;
 
-      document.getElementById('ovTotalReports').textContent = total;
-      document.getElementById('ovSellers').textContent = sellers;
-      document.getElementById('ovPros').textContent = pros;
-      document.getElementById('ovClicks').textContent = clicks;
-      document.getElementById('ovCalls').textContent = calls;
-      document.getElementById('ovWhats').textContent = whats;
-      document.getElementById('ovUniqueUsers').textContent = uniqueUsers;
-      document.getElementById('ovOperators').textContent = ops;
-
-      const providerCounts = {};
-      allActivity.forEach(a => {
-        if (str(a.action) === 'manual_test') return;
-        const name = str(a.provider_name);
-        if (!name) return;
-        providerCounts[name] = (providerCounts[name] || 0) + 1;
-      });
-      const sorted = Object.entries(providerCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
-
-      const el = document.getElementById('ovTopProviders');
-      if (sorted.length === 0) {
-        el.innerHTML = '<div class="empty-state"><i class="fas fa-inbox"></i><h3>No clicks yet</h3><p>Provider engagement will appear here.</p></div>';
+      const appsEl = $('#ovLatestApps');
+      if (allApplications.length === 0) {
+        appsEl.innerHTML = '<div class="empty-state"><i class="fas fa-inbox"></i><h3>No applications yet</h3></div>';
       } else {
-        el.innerHTML = '<div class="drawer-list">' + sorted.map(([name, count], i) => `
-          <div class="drawer-item" style="cursor:pointer;" onclick="openProvider('${escapeHtml(name).replace(/'/g,"\\'")}')">
-            <div class="top">
-              <span class="t">${i + 1}. ${escapeHtml(name)}</span>
-              <span class="d">${count} click${count !== 1 ? 's' : ''}</span>
+        appsEl.innerHTML = '<div class="drawer-list">' +
+          allApplications.slice(0, 5).map(a => `
+            <div class="drawer-item" style="cursor:pointer;" onclick="openApplication('${escapeHtml(a.id).replace(/'/g,"\\'")}')">
+              <div class="top">
+                <span class="t">${escapeHtml(a.business || a.name || 'Untitled')}</span>
+                <span class="d">${escapeHtml(formatDate(a.timestamp))}</span>
+              </div>
+              <div class="sub">${escapeHtml(a.state)} · ${escapeHtml(a.businessType)}</div>
             </div>
-          </div>
-        `).join('') + '</div>';
+          `).join('') + '</div>';
+      }
+
+      const prodEl = $('#ovLatestProducts');
+      if (allProducts.length === 0) {
+        prodEl.innerHTML = '<div class="empty-state"><i class="fas fa-inbox"></i><h3>No product submissions yet</h3></div>';
+      } else {
+        prodEl.innerHTML = '<div class="drawer-list">' +
+          allProducts.slice(0, 5).map(p => `
+            <div class="drawer-item" style="cursor:pointer;" onclick="openProducts('${escapeHtml(p.id).replace(/'/g,"\\'")}')">
+              <div class="top">
+                <span class="t">${escapeHtml(p.supplierBusiness || p.supplierName || 'Unknown')}</span>
+                <span class="d">${escapeHtml(formatDate(p.timestamp))}</span>
+              </div>
+              <div class="sub">${escapeHtml(p.productCount)} product(s) · ${escapeHtml(p.supplierState)}</div>
+            </div>
+          `).join('') + '</div>';
       }
     }
 
-    function renderRecentReports() {
-      const el = document.getElementById('ovRecentReports');
-      const recent = allReports.slice(0, 5);
-      if (recent.length === 0) {
-        el.innerHTML = '<div class="empty-state"><i class="fas fa-inbox"></i><h3>No reports yet</h3></div>';
-        return;
-      }
-      el.innerHTML = '<div class="drawer-list">' + recent.map(r => `
-        <div class="drawer-item">
-          <div class="top">
-            <span class="t">${escapeHtml(str(r.operator) || 'Unknown')}</span>
-            <span class="d">${formatDate(r.timestamp)}</span>
-          </div>
-          <div class="sub">${escapeHtml(str(r.location))} · ${parseInt(r.sellers) || 0} sellers · ${parseInt(r.pros) || 0} pros</div>
-        </div>
-      `).join('') + '</div>';
+    // ============================================================
+    // APPLICATIONS
+    // ============================================================
+    function populateAppFilters() {
+      const states = [...new Set(allApplications.map(a => a.state).filter(Boolean))].sort();
+      $('#appState').innerHTML = '<option value="">All states</option>' +
+        states.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
     }
 
-    function renderRecentActivity() {
-      const el = document.getElementById('ovRecentActivity');
-      const recent = allActivity.slice(0, 5);
-      if (recent.length === 0) {
-        el.innerHTML = '<div class="empty-state"><i class="fas fa-inbox"></i><h3>No activity yet</h3></div>';
+    function renderApplications() {
+      const q = str($('#appSearch').value).toLowerCase();
+      const st = str($('#appState').value);
+
+      const filtered = allApplications.filter(a => {
+        if (st && a.state !== st) return false;
+        if (q) {
+          const hay = [a.name, a.business, a.phone, a.area, a.email].map(str).join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      $('#appCount').textContent = filtered.length;
+
+      const tbody = $('#appTableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><i class="fas fa-inbox"></i><h3>No applications match</h3></div></td></tr>';
         return;
       }
-      el.innerHTML = '<div class="drawer-list">' + recent.map(a => `
-        <div class="drawer-item">
-          <div class="top">
-            <span class="t">${escapeHtml(str(a.user_name) || 'Anonymous')}</span>
-            <span class="d">${formatDate(a.timestamp)}</span>
-          </div>
-          <div class="sub">${actionLabel(a.action)} → ${escapeHtml(str(a.provider_name))}</div>
-        </div>
-      `).join('') + '</div>';
+
+      tbody.innerHTML = filtered.map(a => `
+        <tr>
+          <td>
+            <div class="table-person" onclick="openApplication('${escapeHtml(a.id).replace(/'/g,"\\'")}')">
+              <div class="table-avatar">${escapeHtml(initials(a.business || a.name))}</div>
+              <div>
+                <strong>${escapeHtml(a.business || a.name || 'Untitled')}</strong>
+                <div style="font-size:0.72rem;color:var(--text-2);">${escapeHtml(a.name)}</div>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div style="font-size:0.82rem;">${escapeHtml(formatPhone(a.phone))}</div>
+            <div style="font-size:0.72rem;color:var(--text-2);">${escapeHtml(a.email || '—')}</div>
+          </td>
+          <td>${escapeHtml(a.state)}${a.area ? ' · ' + escapeHtml(a.area) : ''}</td>
+          <td><span class="pill gold">${escapeHtml(a.businessType || '—')}</span></td>
+          <td>
+            ${a.partnerDelivery === 'Yes' ? '<span class="pill green"><i class="fas fa-truck-fast"></i> Delivery</span>' : ''}
+            ${a.partnerMove === 'Yes' ? '<span class="pill blue"><i class="fas fa-truck-moving"></i> Move</span>' : ''}
+            ${a.partnerDelivery !== 'Yes' && a.partnerMove !== 'Yes' ? '<span class="pill gray">—</span>' : ''}
+          </td>
+          <td style="white-space:nowrap;">${escapeHtml(formatDate(a.timestamp))}</td>
+        </tr>
+      `).join('');
+    }
+
+    // ============================================================
+    // PRODUCTS
+    // ============================================================
+    function renderProducts() {
+      const q = str($('#prodSearch').value).toLowerCase();
+
+      const filtered = allProducts.filter(p => {
+        if (q) {
+          const hay = [p.supplierBusiness, p.supplierName, p.reference, p.products].map(str).join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      $('#prodCount').textContent = filtered.length;
+
+      const tbody = $('#prodTableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5"><div class="empty-state"><i class="fas fa-inbox"></i><h3>No product submissions match</h3></div></td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(p => `
+        <tr>
+          <td>
+            <div class="table-person" onclick="openProducts('${escapeHtml(p.id).replace(/'/g,"\\'")}')">
+              <div class="table-avatar">${escapeHtml(initials(p.supplierBusiness || p.supplierName))}</div>
+              <div>
+                <strong>${escapeHtml(p.supplierBusiness || 'Unknown')}</strong>
+                <div style="font-size:0.72rem;color:var(--text-2);">${escapeHtml(p.supplierName)} · ${escapeHtml(p.reference)}</div>
+              </div>
+            </div>
+          </td>
+          <td style="max-width:340px;font-size:0.78rem;line-height:1.5;">${escapeHtml(p.products).substring(0, 120)}${p.products.length > 120 ? '…' : ''}</td>
+          <td><span class="pill gold">${escapeHtml(p.productCount)}</span></td>
+          <td>${escapeHtml(p.supplierState)}</td>
+          <td style="white-space:nowrap;">${escapeHtml(formatDate(p.timestamp))}</td>
+        </tr>
+      `).join('');
     }
 
     // ============================================================
     // FIELD REPORTS
     // ============================================================
     function populateReportFilters() {
-      const ops = [...new Set(allReports.map(r => str(r.operator)).filter(Boolean))].sort();
-      const locs = [...new Set(allReports.map(r => str(r.location)).filter(Boolean))].sort();
-      document.getElementById('repOperator').innerHTML = '<option value="">All operators</option>' +
+      const ops = [...new Set(allReports.map(r => r.operator).filter(Boolean))].sort();
+      const locs = [...new Set(allReports.map(r => r.location).filter(Boolean))].sort();
+      $('#repOperator').innerHTML = '<option value="">All operators</option>' +
         ops.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
-      document.getElementById('repLocation').innerHTML = '<option value="">All locations</option>' +
+      $('#repLocation').innerHTML = '<option value="">All locations</option>' +
         locs.map(l => `<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`).join('');
     }
 
     function renderReports() {
-      const q = str(document.getElementById('repSearch').value).toLowerCase();
-      const op = str(document.getElementById('repOperator').value);
-      const loc = str(document.getElementById('repLocation').value);
-      const content = str(document.getElementById('repContent').value);
-      const from = document.getElementById('repDateFrom').value;
-      const to = document.getElementById('repDateTo').value;
+      const q = str($('#repSearch').value).toLowerCase();
+      const op = str($('#repOperator').value);
+      const loc = str($('#repLocation').value);
 
       const filtered = allReports.filter(r => {
-        if (op && str(r.operator) !== op) return false;
-        if (loc && str(r.location) !== loc) return false;
-        if (content === 'blockers' && !str(r.blockers)) return false;
-        if (content === 'intel' && !str(r.intel)) return false;
-        if (content === 'photo' && !str(r.photo_link || r.photo)) return false;
-        if (!inDateRange(r.timestamp, from, to)) return false;
+        if (op && r.operator !== op) return false;
+        if (loc && r.location !== loc) return false;
         if (q) {
-          const hay = [r.operator, r.location, r.intel, r.blockers].map(str).join(' ').toLowerCase();
+          const hay = [r.operator, r.location].map(str).join(' ').toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
 
-      document.getElementById('repCount').textContent = filtered.length;
-
-      const tbody = document.getElementById('repTableBody');
+      $('#repCount').textContent = filtered.length;
+      const tbody = $('#repTableBody');
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><i class="fas fa-inbox"></i><h3>No reports match</h3><p>Try different filters.</p></div></td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5"><div class="empty-state"><i class="fas fa-inbox"></i><h3>No reports match</h3></div></td></tr>';
         return;
       }
-
-      tbody.innerHTML = filtered.map(r => {
-        const name = str(r.operator) || 'Unknown';
-        const initials = getInitials(name);
-        return `<tr>
+      tbody.innerHTML = filtered.map(r => `
+        <tr>
           <td>
-            <div class="table-person" onclick="openOperator('${escapeHtml(name).replace(/'/g,"\\'")}')">
-              <div class="table-avatar">${escapeHtml(initials)}</div>
-              <strong>${escapeHtml(name)}</strong>
+            <div class="table-person">
+              <div class="table-avatar">${escapeHtml(initials(r.operator))}</div>
+              <strong>${escapeHtml(r.operator)}</strong>
             </div>
           </td>
-          <td>${escapeHtml(str(r.location) || '—')}</td>
+          <td>${escapeHtml(r.location)}</td>
           <td>${parseInt(r.sellers) || 0}</td>
           <td>${parseInt(r.pros) || 0}</td>
-          <td>${str(r.blockers) ? '<span class="pill red"><i class="fas fa-exclamation-circle"></i> Yes</span>' : '<span class="pill gray">—</span>'}</td>
-          <td>${str(r.intel) ? '<span class="pill gold"><i class="fas fa-binoculars"></i> Yes</span>' : '<span class="pill gray">—</span>'}</td>
           <td style="white-space:nowrap;">${escapeHtml(formatDate(r.timestamp))}</td>
-        </tr>`;
-      }).join('');
+        </tr>
+      `).join('');
     }
 
     // ============================================================
     // ACTIVITY
     // ============================================================
-    function populateActivityFilters() {
-      const providers = [...new Set(allActivity.map(a => str(a.provider_name)).filter(Boolean))].sort();
-      const users = [...new Set(allActivity.map(a => str(a.user_name)).filter(Boolean))].sort();
-      document.getElementById('actProvider').innerHTML = '<option value="">All providers</option>' +
-        providers.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
-      document.getElementById('actUser').innerHTML = '<option value="">All users</option>' +
-        users.map(u => `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`).join('');
-    }
-
     function renderActivity() {
-      const q = str(document.getElementById('actSearch').value).toLowerCase();
-      const type = str(document.getElementById('actType').value);
-      const prov = str(document.getElementById('actProvider').value);
-      const usr = str(document.getElementById('actUser').value);
-      const primer = str(document.getElementById('actPrimer').value);
-      const from = document.getElementById('actDateFrom').value;
-      const to = document.getElementById('actDateTo').value;
+      const q = str($('#actSearch').value).toLowerCase();
+      const type = str($('#actType').value);
 
       const filtered = allActivity.filter(a => {
-        if (type && str(a.action) !== type) return false;
-        if (prov && str(a.provider_name) !== prov) return false;
-        if (usr && str(a.user_name) !== usr) return false;
-        if (primer) {
-          const isP = str(a.is_primer_owned).toUpperCase() === 'TRUE';
-          if (primer === 'true' && !isP) return false;
-          if (primer === 'false' && isP) return false;
-        }
-        if (!inDateRange(a.timestamp, from, to)) return false;
+        if (type && !a.action.startsWith(type)) return false;
         if (q) {
-          const hay = [a.user_name, a.user_phone, a.provider_name, a.service, a.user_city].map(str).join(' ').toLowerCase();
+          const hay = [a.user_name, a.user_phone, a.provider_name].map(str).join(' ').toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
 
-      document.getElementById('actCount').textContent = filtered.length;
-
-      const tbody = document.getElementById('actTableBody');
+      $('#actCount').textContent = filtered.length;
+      const tbody = $('#actTableBody');
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><i class="fas fa-mouse-pointer"></i><h3>No clicks match</h3><p>Try different filters.</p></div></td></tr>';
+        tbody.innerHTML = '<tr><td colspan="4"><div class="empty-state"><i class="fas fa-mouse-pointer"></i><h3>No activity match</h3></div></td></tr>';
         return;
       }
-
-      tbody.innerHTML = filtered.map(a => {
-        const action = str(a.action);
-        const userName = str(a.user_name) || 'Anonymous';
-        const initials = getInitials(userName);
+      tbody.innerHTML = filtered.slice(0, 200).map(a => {
         let pillClass = 'gray', pillIcon = 'fa-mouse-pointer';
-        if (action.startsWith('call_click')) { pillClass = 'blue'; pillIcon = 'fa-phone'; }
-        else if (action.startsWith('whatsapp_click')) { pillClass = 'green'; pillIcon = 'fa-whatsapp'; }
-        else if (action === 'manual_test') { pillClass = 'gray'; pillIcon = 'fa-flask'; }
-
+        if (a.action.startsWith('call_click')) { pillClass = 'blue'; pillIcon = 'fa-phone'; }
+        else if (a.action.startsWith('whatsapp_click')) { pillClass = 'green'; pillIcon = 'fa-whatsapp'; }
         return `<tr>
           <td>
-            <div class="table-person" onclick="openUser('${escapeHtml(str(a.user_phone)).replace(/'/g,"\\'")}')">
-              <div class="table-avatar">${escapeHtml(initials)}</div>
-              <strong>${escapeHtml(userName)}</strong>
+            <div class="table-person">
+              <div class="table-avatar">${escapeHtml(initials(a.user_name || 'Anonymous'))}</div>
+              <strong>${escapeHtml(a.user_name || 'Anonymous')}</strong>
             </div>
           </td>
-          <td><span class="pill ${pillClass}"><i class="fab ${pillIcon}"></i> ${escapeHtml(action)}</span></td>
-          <td>${escapeHtml(str(a.provider_name))}</td>
-          <td>${escapeHtml(str(a.service))}</td>
-          <td>${escapeHtml(str(a.user_city) || '—')}</td>
+          <td><span class="pill ${pillClass}"><i class="fab ${pillIcon}"></i> ${escapeHtml(actionLabel(a.action))}</span></td>
+          <td>${escapeHtml(a.provider_name)}</td>
           <td style="white-space:nowrap;">${escapeHtml(formatDate(a.timestamp))}</td>
         </tr>`;
       }).join('');
@@ -1407,288 +1378,192 @@
     // PROVIDERS
     // ============================================================
     function renderProviders() {
-      const q = str(document.getElementById('provSearch').value).toLowerCase();
-      const svc = str(document.getElementById('provService').value);
-      const primer = str(document.getElementById('provPrimer').value);
-
+      const q = str($('#provSearch').value).toLowerCase();
       const map = {};
       allActivity.forEach(a => {
-        const name = str(a.provider_name);
-        if (!name) return;
-        if (!map[name]) map[name] = {
-          name,
-          service: str(a.service),
-          isPrimer: str(a.is_primer_owned).toUpperCase() === 'TRUE',
-          calls: 0,
-          whatsapp: 0,
-          total: 0
-        };
-        const action = str(a.action);
-        if (action.startsWith('call_click')) map[name].calls++;
-        else if (action.startsWith('whatsapp_click')) map[name].whatsapp++;
-        if (action !== 'manual_test') map[name].total++;
+        if (!a.provider_name) return;
+        if (!map[a.provider_name]) map[a.provider_name] = { name: a.provider_name, calls: 0, whats: 0, total: 0 };
+        if (a.action.startsWith('call_click')) map[a.provider_name].calls++;
+        else if (a.action.startsWith('whatsapp_click')) map[a.provider_name].whats++;
+        map[a.provider_name].total++;
       });
-
       let list = Object.values(map);
-      if (svc) list = list.filter(p => p.service === svc);
-      if (primer === 'true') list = list.filter(p => p.isPrimer);
-      if (primer === 'false') list = list.filter(p => !p.isPrimer);
       if (q) list = list.filter(p => p.name.toLowerCase().includes(q));
       list.sort((a, b) => b.total - a.total);
-
-      const svcs = [...new Set(Object.values(map).map(p => p.service).filter(Boolean))].sort();
-      const svcSel = document.getElementById('provService');
-      if (svcSel.options.length <= 1) {
-        svcSel.innerHTML = '<option value="">All services</option>' +
-          svcs.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
-      }
-
-      document.getElementById('provCount').textContent = list.length;
-
-      const tbody = document.getElementById('provTableBody');
+      $('#provCount').textContent = list.length;
+      const tbody = $('#provTableBody');
       if (list.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><i class="fas fa-user-tie"></i><h3>No providers yet</h3></div></td></tr>';
+        tbody.innerHTML = '<tr><td colspan="4"><div class="empty-state"><i class="fas fa-user-tie"></i><h3>No providers yet</h3></div></td></tr>';
         return;
       }
-
-      tbody.innerHTML = list.map(p => {
-        const initials = getInitials(p.name);
-        return `<tr>
+      tbody.innerHTML = list.map(p => `
+        <tr>
           <td>
-            <div class="table-person" onclick="openProvider('${escapeHtml(p.name).replace(/'/g,"\\'")}')">
-              <div class="table-avatar">${escapeHtml(initials)}</div>
+            <div class="table-person">
+              <div class="table-avatar">${escapeHtml(initials(p.name))}</div>
               <strong>${escapeHtml(p.name)}</strong>
             </div>
           </td>
-          <td>${escapeHtml(p.service || '—')}</td>
           <td>${p.calls}</td>
-          <td>${p.whatsapp}</td>
+          <td>${p.whats}</td>
           <td><strong style="color:var(--gold-2);">${p.total}</strong></td>
-          <td>${p.isPrimer ? '<span class="pill gold">Primer</span>' : '<span class="pill gray">External</span>'}</td>
-        </tr>`;
-      }).join('');
+        </tr>
+      `).join('');
     }
 
     // ============================================================
     // USERS
     // ============================================================
     function renderUsers() {
-      const q = str(document.getElementById('usrSearch').value).toLowerCase();
-      const city = str(document.getElementById('usrCity').value);
-
+      const q = str($('#usrSearch').value).toLowerCase();
       const map = {};
       allActivity.forEach(a => {
-        const phone = str(a.user_phone);
-        const name = str(a.user_name) || 'Anonymous';
-        if (!phone) return;
-        if (!map[phone]) map[phone] = {
-          name, phone,
-          city: str(a.user_city),
+        if (!a.user_phone) return;
+        if (!map[a.user_phone]) map[a.user_phone] = {
+          name: a.user_name || 'Anonymous',
+          phone: a.user_phone,
+          city: a.user_city,
           clicks: 0,
-          providers: new Set(),
           last: a.timestamp
         };
-        map[phone].clicks++;
-        const p = str(a.provider_name);
-        if (p) map[phone].providers.add(p);
-        if (new Date(a.timestamp) > new Date(map[phone].last)) map[phone].last = a.timestamp;
+        map[a.user_phone].clicks++;
+        if (new Date(a.timestamp) > new Date(map[a.user_phone].last)) map[a.user_phone].last = a.timestamp;
       });
-
       let list = Object.values(map);
-      if (city) list = list.filter(u => u.city === city);
       if (q) list = list.filter(u => u.name.toLowerCase().includes(q) || u.phone.includes(q));
       list.sort((a, b) => b.clicks - a.clicks);
-
-      const cities = [...new Set(Object.values(map).map(u => u.city).filter(Boolean))].sort();
-      const citySel = document.getElementById('usrCity');
-      if (citySel.options.length <= 1) {
-        citySel.innerHTML = '<option value="">All cities</option>' +
-          cities.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-      }
-
-      document.getElementById('usrCount').textContent = list.length;
-
-      const tbody = document.getElementById('usrTableBody');
+      $('#usrCount').textContent = list.length;
+      const tbody = $('#usrTableBody');
       if (list.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><i class="fas fa-users"></i><h3>No users yet</h3></div></td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5"><div class="empty-state"><i class="fas fa-users"></i><h3>No users yet</h3></div></td></tr>';
         return;
       }
-
-      tbody.innerHTML = list.map(u => {
-        const initials = getInitials(u.name);
-        return `<tr>
+      tbody.innerHTML = list.map(u => `
+        <tr>
           <td>
-            <div class="table-person" onclick="openUser('${escapeHtml(u.phone).replace(/'/g,"\\'")}')">
-              <div class="table-avatar">${escapeHtml(initials)}</div>
+            <div class="table-person">
+              <div class="table-avatar">${escapeHtml(initials(u.name))}</div>
               <strong>${escapeHtml(u.name)}</strong>
             </div>
           </td>
           <td>${escapeHtml(formatPhone(u.phone))}</td>
           <td>${escapeHtml(u.city || '—')}</td>
           <td><strong style="color:var(--gold-2);">${u.clicks}</strong></td>
-          <td>${u.providers.size}</td>
           <td style="white-space:nowrap;">${escapeHtml(formatDate(u.last))}</td>
-        </tr>`;
-      }).join('');
+        </tr>
+      `).join('');
     }
 
     // ============================================================
-    // DRAWER PROFILES
+    // DRAWERS
     // ============================================================
     function openDrawer() {
-      document.getElementById('drawerOverlay').classList.add('show');
-      document.getElementById('drawer').classList.add('show');
+      $('#drawerOverlay').classList.add('show');
+      $('#drawer').classList.add('show');
     }
     function closeDrawer() {
-      document.getElementById('drawerOverlay').classList.remove('show');
-      document.getElementById('drawer').classList.remove('show');
+      $('#drawerOverlay').classList.remove('show');
+      $('#drawer').classList.remove('show');
     }
-    document.getElementById('drawerClose').addEventListener('click', closeDrawer);
-    document.getElementById('drawerOverlay').addEventListener('click', closeDrawer);
+    $('#drawerClose').addEventListener('click', closeDrawer);
+    $('#drawerOverlay').addEventListener('click', closeDrawer);
 
-    window.openUser = function(phone) {
-      const userActivity = allActivity.filter(a => str(a.user_phone) === phone);
-      if (userActivity.length === 0) return;
+    window.openApplication = function (id) {
+      const a = allApplications.find(x => x.id === id);
+      if (!a) return;
 
-      const name = str(userActivity[0].user_name) || 'Anonymous';
-      const city = str(userActivity[0].user_city);
-      const providers = new Set(userActivity.map(a => str(a.provider_name)).filter(Boolean));
-
-      document.getElementById('drawerAvatar').textContent = getInitials(name);
-      document.getElementById('drawerName').textContent = name;
-      document.getElementById('drawerSub').innerHTML = `
-        ${city ? `<span><i class="fas fa-map-marker-alt"></i> ${escapeHtml(city)}</span>` : ''}
-        <span><i class="fas fa-phone"></i> ${escapeHtml(formatPhone(phone))}</span>
+      $('#drawerAvatar').textContent = initials(a.business || a.name);
+      $('#drawerName').textContent = a.business || a.name || 'Untitled';
+      $('#drawerSub').innerHTML = `
+        <span><i class="fas fa-user"></i> ${escapeHtml(a.name)}</span>
+        <span><i class="fas fa-phone"></i> ${escapeHtml(formatPhone(a.phone))}</span>
       `;
 
-      const calls = userActivity.filter(a => str(a.action).startsWith('call_click')).length;
-      const whats = userActivity.filter(a => str(a.action).startsWith('whatsapp_click')).length;
+      const photoUrls = (a.photos || '').split(',').map(s => s.trim()).filter(Boolean);
 
-      document.getElementById('drawerBody').innerHTML = `
+      $('#drawerBody').innerHTML = `
         <div class="drawer-stat-row">
-          <div class="drawer-stat"><div class="v">${userActivity.length}</div><div class="l">Total</div></div>
-          <div class="drawer-stat"><div class="v">${calls}</div><div class="l">Calls</div></div>
-          <div class="drawer-stat"><div class="v">${whats}</div><div class="l">WhatsApp</div></div>
+          <div class="drawer-stat"><div class="v">${escapeHtml(a.state || '—')}</div><div class="l">State</div></div>
+          <div class="drawer-stat"><div class="v">${escapeHtml(a.area || '—')}</div><div class="l">Area</div></div>
+          <div class="drawer-stat"><div class="v">${escapeHtml(a.businessType || '—').substring(0, 8)}</div><div class="l">Type</div></div>
         </div>
+
         <div class="drawer-section">
-          <div class="drawer-section-title"><i class="fas fa-user-tie"></i> Providers engaged (${providers.size})</div>
+          <div class="drawer-section-title"><i class="fas fa-info-circle"></i> Details</div>
           <div class="drawer-list">
-            ${[...providers].map(p => `<div class="drawer-item"><div class="top"><span class="t">${escapeHtml(p)}</span></div></div>`).join('') || '<div class="empty-state" style="padding:20px;"><p>No providers</p></div>'}
+            <div class="drawer-item"><div class="top"><span class="t">Email</span></div><div class="sub">${escapeHtml(a.email || '—')}</div></div>
+            <div class="drawer-item"><div class="top"><span class="t">Address</span></div><div class="sub">${escapeHtml(a.address || '—')}</div></div>
+            <div class="drawer-item"><div class="top"><span class="t">Sells</span></div><div class="sub">${escapeHtml(a.sells || '—')}</div></div>
+            <div class="drawer-item"><div class="top"><span class="t">About</span></div><div class="sub">${escapeHtml(a.about || '—')}</div></div>
+            <div class="drawer-item"><div class="top"><span class="t">Partnerships</span></div><div class="sub">
+              ${a.partnerDelivery === 'Yes' ? '✓ Delivery ' : ''}${a.partnerMove === 'Yes' ? '✓ Move' : ''}${a.partnerDelivery !== 'Yes' && a.partnerMove !== 'Yes' ? 'None' : ''}
+            </div></div>
+            <div class="drawer-item"><div class="top"><span class="t">Reference</span><span class="d">${escapeHtml(formatDate(a.timestamp))}</span></div><div class="sub">${escapeHtml(a.reference)}</div></div>
           </div>
         </div>
+
+        ${photoUrls.length ? `
+          <div class="drawer-section">
+            <div class="drawer-section-title"><i class="fas fa-image"></i> Verification photos (${photoUrls.length})</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+              ${photoUrls.map(url => `
+                <a href="${escapeHtml(url)}" target="_blank" rel="noopener" style="display:block;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--border);">
+                  <img src="${escapeHtml(url)}" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none';this.parentElement.style.background='#f0f4f8';">
+                </a>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+
         <div class="drawer-section">
-          <div class="drawer-section-title"><i class="fas fa-history"></i> Recent activity</div>
+          <div class="drawer-section-title"><i class="fas fa-paper-plane"></i> Quick actions</div>
           <div class="drawer-list">
-            ${userActivity.slice(0, 20).map(a => `
-              <div class="drawer-item">
-                <div class="top">
-                  <span class="t">${actionLabel(a.action)}</span>
-                  <span class="d">${escapeHtml(formatDate(a.timestamp))}</span>
-                </div>
-                <div class="sub">${escapeHtml(str(a.provider_name))} · ${escapeHtml(str(a.service))}</div>
-              </div>
-            `).join('')}
+            <a href="https://wa.me/${escapeHtml(a.phone.replace(/\\D/g, '').replace(/^0/, '234'))}" target="_blank" rel="noopener" class="drawer-item" style="display:block;text-decoration:none;color:var(--navy);">
+              <div class="top"><span class="t"><i class="fab fa-whatsapp" style="color:#25D366;"></i> Message on WhatsApp</span></div>
+            </a>
           </div>
         </div>
       `;
       openDrawer();
     };
 
-    window.openProvider = function(name) {
-      const provActivity = allActivity.filter(a => str(a.provider_name) === name);
-      if (provActivity.length === 0) return;
+    window.openProducts = function (id) {
+      const p = allProducts.find(x => x.id === id);
+      if (!p) return;
 
-      const service = str(provActivity[0].service);
-      const isPrimer = str(provActivity[0].is_primer_owned).toUpperCase() === 'TRUE';
-      const users = new Set(provActivity.map(a => str(a.user_phone)).filter(Boolean));
-
-      document.getElementById('drawerAvatar').textContent = getInitials(name);
-      document.getElementById('drawerName').textContent = name;
-      document.getElementById('drawerSub').innerHTML = `
-        ${service ? `<span><i class="fas fa-briefcase"></i> ${escapeHtml(service)}</span>` : ''}
-        ${isPrimer ? `<span><i class="fas fa-star" style="color:var(--gold);"></i> Primer-owned</span>` : ''}
+      $('#drawerAvatar').textContent = initials(p.supplierBusiness || p.supplierName);
+      $('#drawerName').textContent = p.supplierBusiness || 'Unknown';
+      $('#drawerSub').innerHTML = `
+        <span><i class="fas fa-user"></i> ${escapeHtml(p.supplierName)}</span>
+        <span><i class="fas fa-hashtag"></i> ${escapeHtml(p.reference)}</span>
       `;
 
-      const calls = provActivity.filter(a => str(a.action).startsWith('call_click')).length;
-      const whats = provActivity.filter(a => str(a.action).startsWith('whatsapp_click')).length;
+      const productsList = (p.products || '').split('||').map(s => s.trim()).filter(Boolean);
 
-      document.getElementById('drawerBody').innerHTML = `
+      $('#drawerBody').innerHTML = `
         <div class="drawer-stat-row">
-          <div class="drawer-stat"><div class="v">${provActivity.length}</div><div class="l">Total</div></div>
-          <div class="drawer-stat"><div class="v">${calls}</div><div class="l">Calls</div></div>
-          <div class="drawer-stat"><div class="v">${whats}</div><div class="l">WhatsApp</div></div>
+          <div class="drawer-stat"><div class="v">${escapeHtml(p.productCount)}</div><div class="l">Products</div></div>
+          <div class="drawer-stat"><div class="v">${escapeHtml(p.supplierState || '—')}</div><div class="l">State</div></div>
+          <div class="drawer-stat"><div class="v">${escapeHtml(formatDate(p.timestamp))}</div><div class="l">When</div></div>
         </div>
+
         <div class="drawer-section">
-          <div class="drawer-section-title"><i class="fas fa-users"></i> Users interested (${users.size})</div>
+          <div class="drawer-section-title"><i class="fas fa-box"></i> Products submitted (${productsList.length})</div>
           <div class="drawer-list">
-            ${[...users].slice(0, 20).map(phone => {
-              const u = provActivity.find(a => str(a.user_phone) === phone);
-              return `<div class="drawer-item" style="cursor:pointer;" onclick="closeDrawer();setTimeout(()=>openUser('${escapeHtml(phone).replace(/'/g,"\\'")}'),100);">
-                <div class="top">
-                  <span class="t">${escapeHtml(str(u.user_name) || 'Anonymous')}</span>
-                  <span class="d">${escapeHtml(formatPhone(phone))}</span>
-                </div>
-              </div>`;
-            }).join('') || '<div class="empty-state" style="padding:20px;"><p>No users</p></div>'}
-          </div>
-        </div>
-        <div class="drawer-section">
-          <div class="drawer-section-title"><i class="fas fa-history"></i> Recent clicks</div>
-          <div class="drawer-list">
-            ${provActivity.slice(0, 20).map(a => `
+            ${productsList.map((prod, i) => `
               <div class="drawer-item">
-                <div class="top">
-                  <span class="t">${escapeHtml(str(a.user_name) || 'Anonymous')}</span>
-                  <span class="d">${escapeHtml(formatDate(a.timestamp))}</span>
-                </div>
-                <div class="sub">${actionLabel(a.action)} · ${escapeHtml(str(a.user_city))}</div>
+                <div class="top"><span class="t">${escapeHtml(prod.split('|')[0] || prod)}</span><span class="d">#${i + 1}</span></div>
+                <div class="sub">${escapeHtml(prod)}</div>
               </div>
             `).join('')}
           </div>
         </div>
-      `;
-      openDrawer();
-    };
 
-    window.openOperator = function(name) {
-      const opReports = allReports.filter(r => str(r.operator) === name);
-      if (opReports.length === 0) return;
-
-      document.getElementById('drawerAvatar').textContent = getInitials(name);
-      document.getElementById('drawerName').textContent = name;
-      document.getElementById('drawerSub').innerHTML = `
-        <span><i class="fas fa-briefcase"></i> Field Operator</span>
-        <span><i class="fas fa-file-alt"></i> ${opReports.length} reports</span>
-      `;
-
-      const sellers = opReports.reduce((s, r) => s + (parseInt(r.sellers) || 0), 0);
-      const pros = opReports.reduce((s, r) => s + (parseInt(r.pros) || 0), 0);
-      const locations = new Set(opReports.map(r => str(r.location)).filter(Boolean));
-
-      document.getElementById('drawerBody').innerHTML = `
-        <div class="drawer-stat-row">
-          <div class="drawer-stat"><div class="v">${opReports.length}</div><div class="l">Reports</div></div>
-          <div class="drawer-stat"><div class="v">${sellers}</div><div class="l">Sellers</div></div>
-          <div class="drawer-stat"><div class="v">${pros}</div><div class="l">Pros</div></div>
-        </div>
         <div class="drawer-section">
-          <div class="drawer-section-title"><i class="fas fa-map-marker-alt"></i> Locations covered (${locations.size})</div>
+          <div class="drawer-section-title"><i class="fas fa-info-circle"></i> Supplier</div>
           <div class="drawer-list">
-            ${[...locations].map(l => `<div class="drawer-item"><div class="top"><span class="t">${escapeHtml(l)}</span></div></div>`).join('')}
-          </div>
-        </div>
-        <div class="drawer-section">
-          <div class="drawer-section-title"><i class="fas fa-history"></i> Recent reports</div>
-          <div class="drawer-list">
-            ${opReports.slice(0, 15).map(r => `
-              <div class="drawer-item">
-                <div class="top">
-                  <span class="t">${escapeHtml(str(r.location))}</span>
-                  <span class="d">${escapeHtml(formatDate(r.timestamp))}</span>
-                </div>
-                <div class="sub">${parseInt(r.sellers) || 0} sellers · ${parseInt(r.pros) || 0} pros${str(r.blockers) ? ' · ⚠️ blockers' : ''}</div>
-              </div>
-            `).join('')}
+            <div class="drawer-item"><div class="top"><span class="t">Area</span></div><div class="sub">${escapeHtml(p.supplierArea || '—')}</div></div>
+            <div class="drawer-item"><div class="top"><span class="t">State</span></div><div class="sub">${escapeHtml(p.supplierState || '—')}</div></div>
           </div>
         </div>
       `;
@@ -1698,51 +1573,55 @@
     // ============================================================
     // FILTER LISTENERS
     // ============================================================
-    ['repSearch','repOperator','repLocation','repContent','repDateFrom','repDateTo'].forEach(id => {
-      const el = document.getElementById(id);
-      el.addEventListener('input', renderReports);
-      el.addEventListener('change', renderReports);
+    ['appSearch', 'appState'].forEach(id => {
+      $('#' + id).addEventListener('input', renderApplications);
+      $('#' + id).addEventListener('change', renderApplications);
     });
-    ['actSearch','actType','actProvider','actUser','actPrimer','actDateFrom','actDateTo'].forEach(id => {
-      const el = document.getElementById(id);
-      el.addEventListener('input', renderActivity);
-      el.addEventListener('change', renderActivity);
+    $('#prodSearch').addEventListener('input', renderProducts);
+    ['repSearch', 'repOperator', 'repLocation'].forEach(id => {
+      $('#' + id).addEventListener('input', renderReports);
+      $('#' + id).addEventListener('change', renderReports);
     });
-    ['provSearch','provService','provPrimer'].forEach(id => {
-      const el = document.getElementById(id);
-      el.addEventListener('input', renderProviders);
-      el.addEventListener('change', renderProviders);
+    ['actSearch', 'actType'].forEach(id => {
+      $('#' + id).addEventListener('input', renderActivity);
+      $('#' + id).addEventListener('change', renderActivity);
     });
-    ['usrSearch','usrCity'].forEach(id => {
-      const el = document.getElementById(id);
-      el.addEventListener('input', renderUsers);
-      el.addEventListener('change', renderUsers);
-    });
+    $('#provSearch').addEventListener('input', renderProviders);
+    $('#usrSearch').addEventListener('input', renderUsers);
 
-    // Refresh
-    document.getElementById('refreshBtn').addEventListener('click', async function() {
-      this.innerHTML = '<i class="fas fa-sync-alt fa-spin"></i> Refreshing';
-      this.disabled = true;
-      await Promise.all([loadReports(), loadActivity()]);
-      this.innerHTML = '<i class="fas fa-sync-alt"></i> Refresh';
-      this.disabled = false;
-      toast('Data refreshed', 'success');
-    });
+    // ============================================================
+    // REFRESH
+    // ============================================================
+    async function refreshAll() {
+      const btn = $('#refreshBtn');
+      const old = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-sync-alt fa-spin"></i> Refreshing';
+      btn.disabled = true;
+      try {
+        await fetchFromSheet();
+        renderOverview();
+        populateAppFilters();
+        renderApplications();
+        renderProducts();
+        populateReportFilters();
+        renderReports();
+        renderActivity();
+        renderProviders();
+        renderUsers();
+        toast('Data refreshed', 'success');
+      } catch (err) {
+        toast('Could not load data', 'error');
+      } finally {
+        btn.innerHTML = old;
+        btn.disabled = false;
+      }
+    }
+    $('#refreshBtn').addEventListener('click', refreshAll);
 
     // Boot
     (async function boot() {
-      await Promise.all([loadReports(), loadActivity()]);
-      renderOverviewStats();
-      renderRecentReports();
-      renderRecentActivity();
+      await refreshAll();
     })();
-
-    // Auto-refresh every 60s
-    setInterval(async () => {
-      await Promise.all([loadReports(), loadActivity()]);
-      renderOverviewStats();
-    }, 60000);
   </script>
-
 </body>
 </html>
