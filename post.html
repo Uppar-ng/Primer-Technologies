@@ -1753,415 +1753,900 @@
 
   <script src="/js/main.js"></script>
   <script>
-    /* ============================================================
-       CONFIG
-       ============================================================ */
-    const SUPPLIER_API = 'https://script.google.com/macros/s/AKfycbwgJ2gyI893liW8GyjziKDYaOXgO_Lv6trq1XK9gqdyN9ZzXzmZO3DrwranJ_y6CQWz/exec';
-    const API_CONFIGURED = !!SUPPLIER_API && SUPPLIER_API.indexOf('YOUR_DEPLOYMENT_ID') === -1;
+(function () {
+  'use strict';
 
-    const $ = s => document.querySelector(s);
-    const $$ = s => document.querySelectorAll(s);
+  /* ============================================================
+     CONFIG
+     ============================================================ */
+  const SUPPLIER_API = 'https://script.google.com/macros/s/AKfycbwgJ2gyI893liW8GyjziKDYaOXgO_Lv6trq1XK9gqdyN9ZzXzmZO3DrwranJ_y6CQWz/exec';
+  const API_CONFIGURED = !!SUPPLIER_API && SUPPLIER_API.indexOf('YOUR_DEPLOYMENT_ID') === -1;
 
-    const NIGERIAN_STATES = [
-      'Abia','Adamawa','Akwa Ibom','Anambra','Bauchi','Bayelsa','Benue','Borno',
-      'Cross River','Delta','Ebonyi','Edo','Ekiti','Enugu','FCT','Gombe','Imo',
-      'Jigawa','Kaduna','Kano','Katsina','Kebbi','Kogi','Kwara','Lagos','Nasarawa',
-      'Niger','Ogun','Ondo','Osun','Oyo','Plateau','Rivers','Sokoto','Taraba','Yobe','Zamfara'
-    ];
-    const BUSINESS_TYPES = [
-      { v: 'retail', l: 'Retail shop' },
-      { v: 'wholesale', l: 'Wholesale / distributor' },
-      { v: 'farm', l: 'Farm / agriculture' },
-      { v: 'services', l: 'Service provider' },
-      { v: 'manufacturer', l: 'Manufacturer' },
-      { v: 'individual', l: 'Individual reseller' }
-    ];
-    const CATEGORIES = [
-      { v: 'electronics', l: 'Electronics' },
-      { v: 'fashion', l: 'Fashion' },
-      { v: 'furniture', l: 'Furniture' },
-      { v: 'land', l: 'Land / Property' },
-      { v: 'food', l: 'Food & Groceries' },
-      { v: 'services', l: 'Services' },
-      { v: 'other', l: 'Other' }
-    ];
-    const RESERVED_SLUGS = [
-      'store','admin','api','about','search','category','categories','land',
-      'hotspots','login','signup','dashboard','zaure','product','products',
-      'detail','favorites','profile','field-report','storefront','stores'
-    ];
+  const $ = s => document.querySelector(s);
+  const $$ = s => document.querySelectorAll(s);
 
-    /* ============================================================
-       SECTION SWITCHING
-       ============================================================ */
-    function showSection(id) {
-      $$('.sup-section').forEach(s => s.classList.remove('active'));
-      const el = document.getElementById(id);
-      if (el) el.classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+  const NIGERIAN_STATES = [
+    'Abia','Adamawa','Akwa Ibom','Anambra','Bauchi','Bayelsa','Benue','Borno',
+    'Cross River','Delta','Ebonyi','Edo','Ekiti','Enugu','FCT','Gombe','Imo',
+    'Jigawa','Kaduna','Kano','Katsina','Kebbi','Kogi','Kwara','Lagos','Nasarawa',
+    'Niger','Ogun','Ondo','Osun','Oyo','Plateau','Rivers','Sokoto','Taraba','Yobe','Zamfara'
+  ];
+  const BUSINESS_TYPES = [
+    { v: 'retail', l: 'Retail shop' },
+    { v: 'wholesale', l: 'Wholesale / distributor' },
+    { v: 'farm', l: 'Farm / agriculture' },
+    { v: 'services', l: 'Service provider' },
+    { v: 'manufacturer', l: 'Manufacturer' },
+    { v: 'individual', l: 'Individual reseller' }
+  ];
+  const CATEGORIES = [
+    { v: 'electronics', l: 'Electronics' },
+    { v: 'fashion', l: 'Fashion' },
+    { v: 'furniture', l: 'Furniture' },
+    { v: 'land', l: 'Land / Property' },
+    { v: 'food', l: 'Food & Groceries' },
+    { v: 'services', l: 'Services' },
+    { v: 'other', l: 'Other' }
+  ];
+  const RESERVED_SLUGS = [
+    'store','admin','api','about','search','category','categories','land',
+    'hotspots','login','signup','dashboard','zaure','product','products',
+    'detail','favorites','profile','field-report','storefront','stores'
+  ];
+
+  /* ============================================================
+     HELPERS
+     ============================================================ */
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  function escapeAttr(s) { return String(s).replace(/"/g, '&quot;'); }
+
+  function showSection(id) {
+    $$('.sup-section').forEach(s => s.classList.remove('active'));
+    const el = document.getElementById(id);
+    if (el) el.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function logErr(where, e) {
+    console.error('[Zaure Supplier] ' + where + ':', e);
+  }
+
+  /* ============================================================
+     STATE
+     ============================================================ */
+  let currentApplyStep = 0;
+  const APPLY_STEPS = 6;
+  const applyData = {
+    name: '', business: '', businessType: '', sells: [],
+    phone: '', email: '', state: '', area: '', address: '',
+    photos: [], partnerDelivery: false, partnerMove: false, about: ''
+  };
+
+  let sessionToken = sessionStorage.getItem('zaure_sup_token') || null;
+  let supplier = null;
+  let products = [];
+  let productCounter = 0;
+  let editingStorefront = false;
+  let storefrontDraft = { logo_url: '' };
+  let ddType = null;
+  let ddState = null;
+
+  /* ============================================================
+     CUSTOM DROPDOWN
+     ============================================================ */
+  function createDropdown(containerEl, options, opts) {
+    if (!containerEl) {
+      console.warn('[Zaure] createDropdown: container is null');
+      return { getValue: () => '', setValue: () => {}, reset: () => {} };
+    }
+    const trigger = containerEl.querySelector('.cdd-trigger');
+    const labelEl = trigger && trigger.querySelector('.cdd-label');
+    const menu = containerEl.querySelector('.cdd-menu');
+    if (!trigger || !labelEl || !menu) {
+      console.warn('[Zaure] createDropdown: missing trigger/label/menu', containerEl.id);
+      return { getValue: () => '', setValue: () => {}, reset: () => {} };
     }
 
-    /* ============================================================
-       CUSTOM DROPDOWN
-       ============================================================ */
-    function createDropdown(containerEl, options, opts) {
-      const trigger = containerEl.querySelector('.cdd-trigger');
-      const labelEl = trigger.querySelector('.cdd-label');
-      const menu = containerEl.querySelector('.cdd-menu');
-      let value = '';
-      let focusIdx = -1;
-      let isOpen = false;
-      const placeholder = opts.placeholder || 'Select';
+    let value = '';
+    let focusIdx = -1;
+    let isOpen = false;
+    const placeholder = (opts && opts.placeholder) || 'Select';
 
-      function renderMenu() {
-        menu.innerHTML = options.map((o, i) => {
-          const val = typeof o === 'string' ? o : o.v;
-          const lbl = typeof o === 'string' ? o : o.l;
-          const isSel = val === value;
-          const isFocus = i === focusIdx;
-          return `<div class="cdd-option${isSel ? ' selected' : ''}${isFocus ? ' focus' : ''}" data-value="${escapeAttr(val)}" data-idx="${i}">${escapeHtml(lbl)}</div>`;
-        }).join('');
-        menu.querySelectorAll('.cdd-option').forEach(el => {
-          el.addEventListener('click', () => {
-            select(el.dataset.value);
-            closeMenu();
-          });
+    function renderMenu() {
+      menu.innerHTML = options.map((o, i) => {
+        const val = typeof o === 'string' ? o : o.v;
+        const lbl = typeof o === 'string' ? o : o.l;
+        const isSel = val === value;
+        return `<div class="cdd-option${isSel ? ' selected' : ''}" data-value="${escapeAttr(val)}" data-idx="${i}">${escapeHtml(lbl)}</div>`;
+      }).join('');
+      menu.querySelectorAll('.cdd-option').forEach(el => {
+        el.addEventListener('click', () => {
+          select(el.dataset.value);
+          closeMenu();
         });
-      }
-
-      function select(val) {
-        value = val;
-        const found = options.find(o => (typeof o === 'string' ? o : o.v) === val);
-        const lbl = found ? (typeof found === 'string' ? found : found.l) : placeholder;
-        labelEl.textContent = lbl;
-        labelEl.classList.toggle('selected', !!val);
-        renderMenu();
-        if (opts.onChange) opts.onChange(val);
-      }
-
-      function openMenu() {
-        isOpen = true;
-        containerEl.classList.add('open');
-        focusIdx = -1;
-        renderMenu();
-      }
-      function closeMenu() {
-        isOpen = false;
-        containerEl.classList.remove('open');
-      }
-      function toggleMenu() {
-        if (isOpen) closeMenu(); else openMenu();
-      }
-
-      trigger.addEventListener('click', e => {
-        e.stopPropagation();
-        toggleMenu();
       });
+    }
 
-      document.addEventListener('click', e => {
-        if (isOpen && !containerEl.contains(e.target)) closeMenu();
-      });
-
+    function select(val) {
+      value = val;
+      const found = options.find(o => (typeof o === 'string' ? o : o.v) === val);
+      const lbl = found ? (typeof found === 'string' ? found : found.l) : placeholder;
+      labelEl.textContent = lbl;
+      labelEl.classList.toggle('selected', !!val);
       renderMenu();
-
-      return {
-        getValue: () => value,
-        setValue: v => select(v),
-        reset: () => { value = ''; labelEl.textContent = placeholder; labelEl.classList.remove('selected'); renderMenu(); }
-      };
+      if (opts && opts.onChange) opts.onChange(val);
     }
 
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    }
-    function escapeAttr(s) {
-      return String(s).replace(/"/g, '&quot;');
-    }
+    function openMenu() { isOpen = true; containerEl.classList.add('open'); renderMenu(); }
+    function closeMenu() { isOpen = false; containerEl.classList.remove('open'); }
 
-    /* ============================================================
-       STATE
-       ============================================================ */
-    let currentApplyStep = 0;
-    const APPLY_STEPS = 6;
-    const applyData = {
-      name: '', business: '', businessType: '', sells: [],
-      phone: '', email: '', state: '', area: '', address: '',
-      photos: [], partnerDelivery: false, partnerMove: false, about: ''
-    };
-
-    let sessionToken = sessionStorage.getItem('zaure_sup_token') || null;
-    let supplier = null;
-    let products = [];
-    let productCounter = 0;
-    let editingStorefront = false;
-    let storefrontDraft = {
-      business: '', tagline: '', bio: '', response_time: '', slug: '',
-      phone_whatsapp: '', phone_call: '', state: '', area: '',
-      store_hours: '', logo_url: '', payment_methods: '',
-      bank_name: '', bank_account_number: '', bank_account_name: '',
-      delivery_available: false, delivery_areas: '', min_order: '',
-      return_policy: ''
-    };
-
-    let ddType, ddState;
-
-    /* ============================================================
-       BOOT
-       ============================================================ */
-    document.addEventListener('DOMContentLoaded', async function () {
-      ddType = createDropdown($('#fTypeDD'), BUSINESS_TYPES, { placeholder: 'Select business type' });
-      ddState = createDropdown($('#fStateDD'), NIGERIAN_STATES, { placeholder: 'Select state' });
-
-      $$('.sup-path').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          const path = btn.dataset.path;
-          if (path === 'apply') {
-            currentApplyStep = 0;
-            renderApplyStep();
-            showSection('secApply');
-          } else {
-            // Try existing token first
-            if (sessionToken) {
-              const r = await verifyTokenServer(sessionToken);
-              if (r.ok) {
-                supplier = r.supplier;
-                await afterLogin();
-                return;
-              }
-              sessionStorage.removeItem('zaure_sup_token');
-              sessionToken = null;
-            }
-            showSection('secGate');
-            setTimeout(() => $('#passcodeInput').focus(), 200);
-          }
-        });
-      });
-
-      $('#applyExitBtn').addEventListener('click', () => showSection('secLanding'));
-      $('#gateExitBtn').addEventListener('click', () => showSection('secLanding'));
-      $('#dashExitBtn').addEventListener('click', () => showSection('secLanding'));
-      $('#sfExitBtn').addEventListener('click', () => showSection('secLanding'));
-      $('#gateBackToApply').addEventListener('click', (e) => {
-        e.preventDefault();
-        currentApplyStep = 0;
-        renderApplyStep();
-        showSection('secApply');
-      });
-
-      $('#applyNextBtn').addEventListener('click', applyNext);
-      $('#applyBackBtn').addEventListener('click', applyBack);
-      $('#applySubmitBtn').addEventListener('click', applySubmit);
-
-      initPhotoUploader();
-      initHelp();
-      initSellsTiles();
-      initPartnerLines();
-      initAboutCounter();
-      initGate();
-      initStorefrontForm();
-      initDashboard();
-      initProductArea();
-
-      if (typeof initTheme === 'function') initTheme();
-      if (typeof updateFavoriteBadge === 'function') updateFavoriteBadge();
+    trigger.addEventListener('click', e => {
+      e.stopPropagation();
+      if (isOpen) closeMenu(); else openMenu();
     });
 
-    /* ============================================================
-       API HELPERS
-       ============================================================ */
-    async function apiPost(payload) {
-      if (!API_CONFIGURED) throw new Error('API not configured');
-      const res = await fetch(SUPPLIER_API, {
-        method: 'POST',
-        body: new URLSearchParams(payload)
-      });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
-    }
+    document.addEventListener('click', e => {
+      if (isOpen && !containerEl.contains(e.target)) closeMenu();
+    });
 
-    async function verifyPasscodeServer(code) {
-      try {
-        const data = await apiPost({ action: 'verify_passcode', code });
-        if (data.result === 'success') {
-          return { ok: true, token: data.token, supplier: data.supplier, profileComplete: data.profile_complete };
-        }
-        return { ok: false, message: data.message || 'Invalid passcode.' };
-      } catch (e) {
-        return { ok: false, message: 'Connection error. Please try again.' };
+    renderMenu();
+
+    return {
+      getValue: () => value,
+      setValue: v => select(v),
+      reset: () => { value = ''; labelEl.textContent = placeholder; labelEl.classList.remove('selected'); renderMenu(); }
+    };
+  }
+
+  /* ============================================================
+     API
+     ============================================================ */
+  async function apiPost(payload) {
+    if (!API_CONFIGURED) throw new Error('API not configured');
+    const res = await fetch(SUPPLIER_API, { method: 'POST', body: new URLSearchParams(payload) });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  }
+
+  async function verifyPasscodeServer(code) {
+    try {
+      const data = await apiPost({ action: 'verify_passcode', code });
+      if (data.result === 'success') {
+        return { ok: true, token: data.token, supplier: data.supplier, profileComplete: data.profile_complete };
       }
+      return { ok: false, message: data.message || 'Invalid passcode.' };
+    } catch (e) {
+      return { ok: false, message: 'Connection error. Please try again.' };
     }
+  }
 
-    async function verifyTokenServer(token) {
-      try {
-        const data = await apiPost({ action: 'verify_token', token });
-        if (data.result === 'success') {
-          return { ok: true, supplier: data.supplier, profileComplete: data.profile_complete };
-        }
-        return { ok: false };
-      } catch (e) { return { ok: false }; }
-    }
+  async function verifyTokenServer(token) {
+    try {
+      const data = await apiPost({ action: 'verify_token', token });
+      if (data.result === 'success') {
+        return { ok: true, supplier: data.supplier, profileComplete: data.profile_complete };
+      }
+      return { ok: false };
+    } catch (e) { return { ok: false }; }
+  }
 
-    async function saveStorefront(updates) {
+  async function uploadToDrive(file, kind) {
+    try {
+      const base64 = await new Promise((res, rej) => {
+        const r = new FileReader();
+        r.onload = () => res(r.result.split(',')[1]);
+        r.onerror = rej;
+        r.readAsDataURL(file);
+      });
       const data = await apiPost({
-        action: 'my_storefront_update',
-        token: sessionToken,
-        updates: JSON.stringify(updates)
+        action: 'upload',
+        kind: kind || 'products',
+        fileName: file.name,
+        mimeType: file.type,
+        base64
       });
-      return data;
+      if (data.result === 'success' && data.url) return { url: data.url };
+      return { error: data.message || 'Upload failed.' };
+    } catch (e) {
+      return { error: 'Network error.' };
     }
+  }
 
-    /* ============================================================
-       APPLY WIZARD
-       ============================================================ */
-    function renderApplyStep() {
-      $$('#secApply .wizard-step').forEach((el, i) => el.classList.toggle('active', i === currentApplyStep));
-      $('#applyStepNum').textContent = currentApplyStep + 1;
-      $('#applyProgress').style.width = ((currentApplyStep + 1) / APPLY_STEPS * 100) + '%';
-      $('#applyBackBtn').style.visibility = currentApplyStep === 0 ? 'hidden' : 'visible';
-      const isLast = currentApplyStep === APPLY_STEPS - 1;
-      $('#applyNextBtn').style.display = isLast ? 'none' : 'inline-flex';
-      $('#applySubmitBtn').style.display = isLast ? 'inline-flex' : 'none';
-      if (isLast) buildApplyReview();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+  /* ============================================================
+     LANDING BUTTONS — BIND IMMEDIATELY (no DOMContentLoaded)
+     ============================================================ */
+  function bindLandingButtons() {
+    console.log('[Zaure] Binding landing buttons…');
+    const btns = $$('.sup-path');
+    console.log('[Zaure] Found', btns.length, 'landing buttons');
 
-    function markErr(sel, on) {
-      const el = $(sel);
-      if (!el) return;
-      el.classList.toggle('has-error', !!on);
-    }
+    btns.forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+        e.preventDefault();
+        const path = btn.dataset.path;
+        console.log('[Zaure] Landing button clicked:', path);
 
-    function validateApplyStep(step) {
-      if (step === 0) {
-        let ok = true;
-        if ($('#fName').value.trim().length < 2) { markErr('#fName', true); ok = false; } else markErr('#fName', false);
-        if ($('#fBusiness').value.trim().length < 2) { markErr('#fBusiness', true); ok = false; } else markErr('#fBusiness', false);
-        if (!ddType.getValue()) { markErr('#fTypeDD', true); ok = false; } else markErr('#fTypeDD', false);
-        const sells = Array.from($$('#fSells input:checked')).map(i => i.value);
-        if (sells.length === 0) { $('#fSellsErr').style.display = 'block'; ok = false; } else $('#fSellsErr').style.display = 'none';
-        if (ok) {
-          applyData.name = $('#fName').value.trim();
-          applyData.business = $('#fBusiness').value.trim();
-          applyData.businessType = ddType.getValue();
-          applyData.sells = sells;
+        if (path === 'apply') {
+          try {
+            if (!ddType) ddType = createDropdown($('#fTypeDD'), BUSINESS_TYPES, { placeholder: 'Select business type' });
+            if (!ddState) ddState = createDropdown($('#fStateDD'), NIGERIAN_STATES, { placeholder: 'Select state' });
+          } catch (err) { logErr('init dropdowns on apply', err); }
+
+          currentApplyStep = 0;
+          try { renderApplyStep(); } catch (err) { logErr('renderApplyStep', err); }
+          showSection('secApply');
+        } else {
+          if (sessionToken) {
+            const r = await verifyTokenServer(sessionToken);
+            if (r.ok) {
+              supplier = r.supplier;
+              try { await afterLogin(r.profileComplete); return; } catch (err) { logErr('afterLogin', err); }
+            }
+            sessionStorage.removeItem('zaure_sup_token');
+            sessionToken = null;
+          }
+          showSection('secGate');
+          setTimeout(() => { const i = $('#passcodeInput'); if (i) i.focus(); }, 200);
         }
-        return ok;
+      });
+    });
+
+    console.log('[Zaure] Landing buttons bound ✓');
+  }
+
+  /* ============================================================
+     APPLY WIZARD
+     ============================================================ */
+  function renderApplyStep() {
+    $$('#secApply .wizard-step').forEach((el, i) => el.classList.toggle('active', i === currentApplyStep));
+    const stepNum = $('#applyStepNum'); if (stepNum) stepNum.textContent = currentApplyStep + 1;
+    const prog = $('#applyProgress'); if (prog) prog.style.width = ((currentApplyStep + 1) / APPLY_STEPS * 100) + '%';
+    const back = $('#applyBackBtn'); if (back) back.style.visibility = currentApplyStep === 0 ? 'hidden' : 'visible';
+    const isLast = currentApplyStep === APPLY_STEPS - 1;
+    const next = $('#applyNextBtn'); if (next) next.style.display = isLast ? 'none' : 'inline-flex';
+    const submit = $('#applySubmitBtn'); if (submit) submit.style.display = isLast ? 'inline-flex' : 'none';
+    if (isLast) buildApplyReview();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function markErr(sel, on) {
+    const el = $(sel);
+    if (!el) return;
+    el.classList.toggle('has-error', !!on);
+  }
+
+  function validateApplyStep(step) {
+    if (step === 0) {
+      let ok = true;
+      if ($('#fName').value.trim().length < 2) { markErr('#fName', true); ok = false; } else markErr('#fName', false);
+      if ($('#fBusiness').value.trim().length < 2) { markErr('#fBusiness', true); ok = false; } else markErr('#fBusiness', false);
+      if (!ddType || !ddType.getValue()) { markErr('#fTypeDD', true); ok = false; } else markErr('#fTypeDD', false);
+      const sells = Array.from($$('#fSells input:checked')).map(i => i.value);
+      if (sells.length === 0) { $('#fSellsErr').style.display = 'block'; ok = false; } else $('#fSellsErr').style.display = 'none';
+      if (ok) {
+        applyData.name = $('#fName').value.trim();
+        applyData.business = $('#fBusiness').value.trim();
+        applyData.businessType = ddType ? ddType.getValue() : '';
+        applyData.sells = sells;
       }
-      if (step === 1) {
-        let ok = true;
-        if ($('#fPhone').value.replace(/\D/g,'').length < 10) { markErr('#fPhone', true); ok = false; } else markErr('#fPhone', false);
-        if (!ddState.getValue()) { markErr('#fStateDD', true); ok = false; } else markErr('#fStateDD', false);
-        if (!$('#fArea').value.trim()) { markErr('#fArea', true); ok = false; } else markErr('#fArea', false);
-        if (ok) {
-          applyData.phone = $('#fPhone').value.trim();
-          applyData.email = $('#fEmail').value.trim();
-          applyData.state = ddState.getValue();
-          applyData.area = $('#fArea').value.trim();
-          applyData.address = $('#fAddress').value.trim();
-        }
-        return ok;
+      return ok;
+    }
+    if (step === 1) {
+      let ok = true;
+      if ($('#fPhone').value.replace(/\D/g,'').length < 10) { markErr('#fPhone', true); ok = false; } else markErr('#fPhone', false);
+      if (!ddState || !ddState.getValue()) { markErr('#fStateDD', true); ok = false; } else markErr('#fStateDD', false);
+      if (!$('#fArea').value.trim()) { markErr('#fArea', true); ok = false; } else markErr('#fArea', false);
+      if (ok) {
+        applyData.phone = $('#fPhone').value.trim();
+        applyData.email = $('#fEmail').value.trim();
+        applyData.state = ddState ? ddState.getValue() : '';
+        applyData.area = $('#fArea').value.trim();
+        applyData.address = $('#fAddress').value.trim();
       }
-      if (step === 2) {
-        const done = applyData.photos.filter(p => !p.uploading && p.url);
-        if (done.length === 0) { $('#photoErr').style.display = 'block'; return false; }
-        $('#photoErr').style.display = 'none';
-        return true;
-      }
-      if (step === 3) {
-        applyData.partnerDelivery = $('#fPartnerDelivery').checked;
-        applyData.partnerMove = $('#fPartnerMove').checked;
-        return true;
-      }
-      if (step === 4) {
-        applyData.about = $('#fAbout').value.trim();
-        return true;
-      }
+      return ok;
+    }
+    if (step === 2) {
+      const done = applyData.photos.filter(p => !p.uploading && p.url);
+      if (done.length === 0) { $('#photoErr').style.display = 'block'; return false; }
+      $('#photoErr').style.display = 'none';
       return true;
     }
+    if (step === 3) {
+      applyData.partnerDelivery = $('#fPartnerDelivery') && $('#fPartnerDelivery').checked;
+      applyData.partnerMove = $('#fPartnerMove') && $('#fPartnerMove').checked;
+      return true;
+    }
+    if (step === 4) {
+      applyData.about = $('#fAbout') ? $('#fAbout').value.trim() : '';
+      return true;
+    }
+    return true;
+  }
 
-    function applyNext() {
+  function applyNext() {
+    try {
       if (!validateApplyStep(currentApplyStep)) return;
       if (currentApplyStep < APPLY_STEPS - 1) {
         currentApplyStep++;
         renderApplyStep();
       }
-    }
-    function applyBack() {
-      if (currentApplyStep > 0) { currentApplyStep--; renderApplyStep(); }
-    }
+    } catch (err) { logErr('applyNext', err); }
+  }
+  function applyBack() {
+    if (currentApplyStep > 0) { currentApplyStep--; renderApplyStep(); }
+  }
 
-    /* ============================================================
-       PHOTO UPLOADER (application)
-       ============================================================ */
-    function initPhotoUploader() {
-      const uploader = $('#photoUploader');
-      const input = $('#photoFileInput');
-      const urlInput = $('#photoUrlInput');
-      const urlAdd = $('#photoUrlAddBtn');
+  /* ============================================================
+     PHOTO UPLOADER
+     ============================================================ */
+  function initPhotoUploader() {
+    const uploader = $('#photoUploader');
+    const input = $('#photoFileInput');
+    const urlInput = $('#photoUrlInput');
+    const urlAdd = $('#photoUrlAddBtn');
+    if (!uploader || !input || !urlInput || !urlAdd) return;
 
-      uploader.addEventListener('click', (e) => {
-        if (e.target === urlInput || e.target === urlAdd) return;
-        input.click();
-      });
-      ['dragover','dragenter'].forEach(ev => {
-        uploader.addEventListener(ev, e => { e.preventDefault(); uploader.classList.add('dragover'); });
-      });
-      ['dragleave','drop'].forEach(ev => {
-        uploader.addEventListener(ev, e => { e.preventDefault(); uploader.classList.remove('dragover'); });
-      });
-      uploader.addEventListener('drop', e => {
-        if (e.dataTransfer.files.length) handleApplyFiles(e.dataTransfer.files);
-      });
-      input.addEventListener('change', e => {
-        if (e.target.files.length) handleApplyFiles(e.target.files);
-        input.value = '';
-      });
-      urlAdd.addEventListener('click', addApplyUrlPhoto);
-      urlInput.addEventListener('keydown', e => {
-        if (e.key === 'Enter') { e.preventDefault(); addApplyUrlPhoto(); }
-      });
-    }
-
-    function addApplyUrlPhoto() {
-      const input = $('#photoUrlInput');
-      const url = input.value.trim();
-      if (!url) return;
-      try { new URL(url); } catch (e) { return; }
-      applyData.photos.push({ url });
+    uploader.addEventListener('click', (e) => {
+      if (e.target === urlInput || e.target === urlAdd) return;
+      input.click();
+    });
+    ['dragover','dragenter'].forEach(ev => {
+      uploader.addEventListener(ev, e => { e.preventDefault(); uploader.classList.add('dragover'); });
+    });
+    ['dragleave','drop'].forEach(ev => {
+      uploader.addEventListener(ev, e => { e.preventDefault(); uploader.classList.remove('dragover'); });
+    });
+    uploader.addEventListener('drop', e => {
+      if (e.dataTransfer.files.length) handleApplyFiles(e.dataTransfer.files);
+    });
+    input.addEventListener('change', e => {
+      if (e.target.files.length) handleApplyFiles(e.target.files);
       input.value = '';
+    });
+    urlAdd.addEventListener('click', addApplyUrlPhoto);
+    urlInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); addApplyUrlPhoto(); }
+    });
+  }
+
+  function addApplyUrlPhoto() {
+    const input = $('#photoUrlInput');
+    const url = input.value.trim();
+    if (!url) return;
+    try { new URL(url); } catch (e) { return; }
+    applyData.photos.push({ url });
+    input.value = '';
+    renderApplyPhotos();
+  }
+
+  function handleApplyFiles(files) {
+    Array.from(files).forEach(file => {
+      if (!file.type.startsWith('image/')) return;
+      if (file.size > 3 * 1024 * 1024) { alert(file.name + ' is over 3MB.'); return; }
+      if (applyData.photos.length >= 6) { alert('Up to 6 photos.'); return; }
+
+      const photo = { url: '', uploading: true, name: file.name };
+      applyData.photos.push(photo);
       renderApplyPhotos();
+
+      uploadToDrive(file, 'verification').then(result => {
+        if (result && result.url) {
+          photo.url = result.url;
+          photo.uploading = false;
+          const idx = applyData.photos.indexOf(photo);
+          if (idx > -1) applyData.photos[idx] = { url: result.url };
+        } else {
+          const idx = applyData.photos.indexOf(photo);
+          if (idx > -1) applyData.photos.splice(idx, 1);
+          const err = $('#photoErr');
+          if (err) {
+            err.textContent = 'Could not upload ' + file.name + '. ' + (result && result.error ? result.error : 'Please paste a URL instead.');
+            err.style.display = 'block';
+          }
+        }
+        renderApplyPhotos();
+      });
+    });
+  }
+
+  function renderApplyPhotos() {
+    const grid = $('#photoGrid');
+    if (!grid) return;
+    grid.innerHTML = applyData.photos.map((p, i) => `
+      <div class="photo-thumb">
+        ${p.uploading
+          ? `<div class="uploading"><i class="fas fa-spinner fa-spin"></i></div>`
+          : `<img src="${p.url}" onerror="this.src='https://placehold.co/100x100?text=Err'">`}
+        ${!p.uploading ? `<button type="button" class="rm" data-rm="${i}"><i class="fas fa-times"></i></button>` : ''}
+      </div>
+    `).join('');
+    grid.querySelectorAll('.rm').forEach(b => {
+      b.addEventListener('click', () => {
+        applyData.photos.splice(Number(b.dataset.rm), 1);
+        renderApplyPhotos();
+      });
+    });
+  }
+
+  /* ============================================================
+     SELLS TILES / PARTNER LINES / ABOUT COUNTER
+     ============================================================ */
+  function initSellsTiles() {
+    $$('#fSells .opt-tile').forEach(tile => {
+      tile.addEventListener('click', () => {
+        const input = tile.querySelector('input');
+        input.checked = !input.checked;
+        tile.classList.toggle('selected', input.checked);
+        const other = $('#fSells input[value="other"]');
+        const hint = $('#fSellsOtherHint');
+        if (hint) hint.style.display = other && other.checked ? 'block' : 'none';
+      });
+    });
+  }
+
+  function initPartnerLines() {
+    ['#partnerDeliveryLine', '#partnerMoveLine'].forEach(sel => {
+      const el = $(sel);
+      if (!el) return;
+      const cb = el.querySelector('input');
+      if (!cb) return;
+      el.addEventListener('click', (e) => {
+        if (e.target === cb) return;
+        setTimeout(() => el.classList.toggle('checked', cb.checked), 0);
+      });
+      cb.addEventListener('change', () => el.classList.toggle('checked', cb.checked));
+    });
+  }
+
+  function initAboutCounter() {
+    const el = $('#fAbout');
+    if (!el) return;
+    el.addEventListener('input', function () {
+      const c = $('#aboutCount');
+      if (c) c.textContent = this.value.length;
+    });
+  }
+
+  /* ============================================================
+     REVIEW + SUBMIT
+     ============================================================ */
+  function buildApplyReview() {
+    const photos = applyData.photos.filter(p => !p.uploading && p.url);
+    const partnerList = [];
+    if (applyData.partnerDelivery) partnerList.push('Zaure Delivery');
+    if (applyData.partnerMove) partnerList.push('Zaure Move');
+    const btLabel = (BUSINESS_TYPES.find(b => b.v === applyData.businessType) || {}).l || applyData.businessType;
+
+    const el = $('#applyReview');
+    if (!el) return;
+    el.innerHTML = `
+      <div class="review-block">
+        <h4>Business</h4>
+        <div class="review-row"><span class="rk">Full name</span><span class="rv">${escapeHtml(applyData.name)}</span></div>
+        <div class="review-row"><span class="rk">Business</span><span class="rv">${escapeHtml(applyData.business)}</span></div>
+        <div class="review-row"><span class="rk">Type</span><span class="rv">${escapeHtml(btLabel)}</span></div>
+        <div class="review-row"><span class="rk">Sells</span><span class="rv">${applyData.sells.map(escapeHtml).join(', ')}</span></div>
+      </div>
+      <div class="review-block">
+        <h4>Contact</h4>
+        <div class="review-row"><span class="rk">WhatsApp</span><span class="rv">${escapeHtml(applyData.phone)}</span></div>
+        ${applyData.email ? `<div class="review-row"><span class="rk">Email</span><span class="rv">${escapeHtml(applyData.email)}</span></div>` : ''}
+        <div class="review-row"><span class="rk">Location</span><span class="rv">${escapeHtml(applyData.area)}, ${escapeHtml(applyData.state)}</span></div>
+      </div>
+      <div class="review-block">
+        <h4>Verification photos (${photos.length})</h4>
+        <div class="review-photos">${photos.map(p => `<img src="${p.url}" alt="">`).join('')}</div>
+      </div>
+      ${partnerList.length ? `
+        <div class="review-block">
+          <h4>Partnerships</h4>
+          <div class="review-row"><span class="rk">Interested in</span><span class="rv">${partnerList.join(', ')}</span></div>
+        </div>
+      ` : ''}
+    `;
+  }
+
+  function generateRef(prefix) {
+    const n = Math.floor(100000 + Math.random() * 900000);
+    return `${prefix}-${new Date().getFullYear()}-${n}`;
+  }
+
+  async function applySubmit() {
+    const btn = $('#applySubmitBtn');
+    if (!btn) return;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spin"></span> Sending...';
+
+    const ref = generateRef('SUP');
+    const photoUrls = applyData.photos.filter(p => !p.uploading && p.url).map(p => p.url);
+    const payload = {
+      action: 'supplier_application',
+      reference: ref,
+      name: applyData.name,
+      business: applyData.business,
+      businessType: applyData.businessType,
+      sells: applyData.sells.join(', '),
+      phone: applyData.phone,
+      email: applyData.email,
+      state: applyData.state,
+      area: applyData.area,
+      address: applyData.address,
+      photos: photoUrls.join(', '),
+      partnerDelivery: applyData.partnerDelivery ? 'Yes' : 'No',
+      partnerMove: applyData.partnerMove ? 'Yes' : 'No',
+      about: applyData.about,
+      submittedAt: new Date().toISOString()
+    };
+
+    let ok = false;
+    try {
+      const data = await apiPost(payload);
+      ok = data.result === 'success';
+    } catch (e) { logErr('applySubmit', e); }
+
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit application';
+
+    if (!ok) {
+      const banner = $('#applyErrBanner');
+      if (banner) banner.classList.add('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
     }
 
-    function handleApplyFiles(files) {
-      Array.from(files).forEach(file => {
-        if (!file.type.startsWith('image/')) return;
-        if (file.size > 3 * 1024 * 1024) { alert(file.name + ' is over 3MB.'); return; }
-        if (applyData.photos.length >= 6) { alert('Up to 6 photos.'); return; }
+    const refEl = $('#applyRef');
+    if (refEl) refEl.textContent = ref;
+    showSection('secApplySuccess');
+  }
 
-        const photo = { url: '', uploading: true, name: file.name };
-        applyData.photos.push(photo);
-        renderApplyPhotos();
+  /* ============================================================
+     GATE
+     ============================================================ */
+  async function unlockDashboard() {
+    const input = $('#passcodeInput');
+    const err = $('#gateErr');
+    if (!input || !err) return;
+    err.classList.remove('show');
 
-        uploadToDrive(file, 'verification').then(result => {
-          if (result && result.url) {
-            photo.url = result.url;
-            photo.uploading = false;
-            const idx = applyData.photos.indexOf(photo);
-            if (idx > -1) applyData.photos[idx] = { url: result.url };
-          } else {
-            const idx = applyData.photos.indexOf(photo);
-            if (idx > -1) applyData.photos.splice(idx, 1);
-            $('#photoErr').textContent = 'Could not upload ' + file.name + '. ' + (result && result.error ? result.error : 'Please paste a URL instead.');
-            $('#photoErr').style.display = 'block';
-          }
-          renderApplyPhotos();
+    const code = input.value.trim().toUpperCase();
+    if (!code) { err.textContent = 'Enter your passcode.'; err.classList.add('show'); return; }
+
+    const btn = $('#unlockBtn');
+    if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spin"></span>'; }
+
+    const result = await verifyPasscodeServer(code);
+
+    if (btn) { btn.disabled = false; btn.innerHTML = 'Unlock'; }
+
+    if (!result.ok) {
+      err.textContent = result.message;
+      err.classList.add('show');
+      return;
+    }
+
+    sessionToken = result.token;
+    sessionStorage.setItem('zaure_sup_token', sessionToken);
+    supplier = result.supplier;
+
+    await afterLogin(result.profileComplete);
+  }
+
+  async function afterLogin(profileComplete) {
+    if (!profileComplete) {
+      openStorefrontForm(false);
+    } else {
+      openDashboard();
+    }
+  }
+
+  /* ============================================================
+     STOREFRONT FORM
+     ============================================================ */
+  function showLogoPreview(url) {
+    const wrap = $('#sfLogoPreviewWrap');
+    const img = $('#sfLogoPreview');
+    if (!wrap || !img) return;
+    if (!url) { wrap.style.display = 'none'; return; }
+    img.src = url;
+    wrap.style.display = 'block';
+  }
+
+  function updateStorefrontPreview() {
+    const slug = ($('#sfSlug') && $('#sfSlug').value.trim()) || 'your-slug';
+    const urlEl = $('#sfPreviewUrl');
+    if (urlEl) urlEl.textContent = 'zaure.tech/store/' + slug;
+
+    const nameEl = $('#sfPreviewName');
+    if (nameEl) nameEl.textContent = ($('#sfBusiness') && $('#sfBusiness').value.trim()) || 'Your business name';
+
+    const area = $('#sfArea') ? $('#sfArea').value.trim() : '';
+    const state = $('#sfState') ? $('#sfState').value.trim() : '';
+    const locEl = $('#sfPreviewLocation');
+    if (locEl) locEl.textContent = [area, state].filter(Boolean).join(', ') || 'Location';
+
+    const respEl = $('#sfPreviewResponse');
+    if (respEl) respEl.textContent = ($('#sfResponse') && $('#sfResponse').value) || 'Response time';
+  }
+
+  function openStorefrontForm(isEdit) {
+    editingStorefront = isEdit;
+    const pill = $('#sfTitlePill'); if (pill) pill.textContent = isEdit ? 'Edit storefront' : 'Storefront setup';
+    const title = $('#sfHeadTitle'); if (title) title.textContent = isEdit ? 'Edit your storefront' : 'Complete your storefront';
+    const sub = $('#sfHeadSub'); if (sub) sub.textContent = isEdit ? 'Changes go live immediately.' : 'This is what buyers will see. You can edit it any time.';
+    const banner = $('#sfErrBanner'); if (banner) banner.classList.remove('show');
+
+    const s = supplier || {};
+    if ($('#sfBusiness')) $('#sfBusiness').value = s.business || '';
+    if ($('#sfTagline')) $('#sfTagline').value = s.tagline || '';
+    if ($('#sfBio')) $('#sfBio').value = s.bio || '';
+    if ($('#sfBioCount')) $('#sfBioCount').textContent = (s.bio || '').length + '/500';
+    if ($('#sfResponse')) $('#sfResponse').value = s.response_time || '';
+    if ($('#sfSlug')) $('#sfSlug').value = s.slug || '';
+    if ($('#sfPhoneWa')) $('#sfPhoneWa').value = s.phone_whatsapp || '';
+    if ($('#sfPhoneCall')) $('#sfPhoneCall').value = s.phone_call || '';
+    if ($('#sfState')) $('#sfState').value = s.state || '';
+    if ($('#sfArea')) $('#sfArea').value = s.area || '';
+    if ($('#sfStoreHours')) $('#sfStoreHours').value = s.store_hours || '';
+    if ($('#sfBankName')) $('#sfBankName').value = s.bank_name || '';
+    if ($('#sfBankNumber')) $('#sfBankNumber').value = s.bank_account_number || '';
+    if ($('#sfBankName2')) $('#sfBankName2').value = s.bank_account_name || '';
+    if ($('#sfDeliveryAreas')) $('#sfDeliveryAreas').value = s.delivery_areas || '';
+    if ($('#sfMinOrder')) $('#sfMinOrder').value = s.min_order || '';
+
+    const pm = (s.payment_methods || '').toLowerCase();
+    $$('#sfPayments .opt-tile').forEach(tile => {
+      const input = tile.querySelector('input');
+      const v = input.value.toLowerCase();
+      input.checked = pm.split(',').map(x => x.trim()).indexOf(v) >= 0;
+      tile.classList.toggle('selected', input.checked);
+    });
+    const hasTransfer = pm.indexOf('transfer') >= 0;
+    const bankBlock = $('#sfBankBlock');
+    if (bankBlock) bankBlock.style.display = hasTransfer ? 'block' : 'none';
+
+    const del = s.delivery_available === true || String(s.delivery_available).toUpperCase() === 'TRUE';
+    if ($('#sfDeliveryAvailable')) $('#sfDeliveryAvailable').checked = del;
+    if ($('#sfDeliveryFields')) $('#sfDeliveryFields').style.display = del ? 'block' : 'none';
+    if ($('#sfDeliveryLine')) $('#sfDeliveryLine').classList.toggle('checked', del);
+
+    storefrontDraft.logo_url = s.logo_url || '';
+    showLogoPreview(s.logo_url || '');
+
+    if ($('#sfReturnPolicy')) $('#sfReturnPolicy').value = s.return_policy || '';
+    if ($('#sfReturnCustomWrap')) $('#sfReturnCustomWrap').style.display = 'none';
+
+    updateStorefrontPreview();
+    showSection('secStorefront');
+  }
+
+  async function saveStorefrontProfile() {
+    let ok = true;
+    if (!$('#sfBusiness') || $('#sfBusiness').value.trim().length < 2) { markErr('#sfBusiness', true); ok = false; } else markErr('#sfBusiness', false);
+    if (!$('#sfBio') || $('#sfBio').value.trim().length < 20) { markErr('#sfBio', true); ok = false; } else markErr('#sfBio', false);
+    if (!$('#sfResponse') || !$('#sfResponse').value) { markErr('#sfResponse', true); ok = false; } else markErr('#sfResponse', false);
+    const slug = $('#sfSlug') ? $('#sfSlug').value.trim() : '';
+    if (!slug || slug.length < 2) { markErr('#sfSlug', true); ok = false; }
+    else if (RESERVED_SLUGS.indexOf(slug) >= 0) {
+      const e = $('#sfSlugErr'); if (e) e.textContent = 'That slug is reserved. Pick another.';
+      markErr('#sfSlug', true); ok = false;
+    } else markErr('#sfSlug', false);
+    if (!$('#sfPhoneWa') || $('#sfPhoneWa').value.replace(/\D/g,'').length < 10) { markErr('#sfPhoneWa', true); ok = false; } else markErr('#sfPhoneWa', false);
+    if (!$('#sfState') || !$('#sfState').value.trim()) { markErr('#sfState', true); ok = false; } else markErr('#sfState', false);
+    if (!$('#sfArea') || !$('#sfArea').value.trim()) { markErr('#sfArea', true); ok = false; } else markErr('#sfArea', false);
+
+    const transfer = $('#sfPayments input[value="Transfer"]') && $('#sfPayments input[value="Transfer"]').checked;
+    if (transfer) {
+      if (!$('#sfBankName').value.trim() || !$('#sfBankNumber').value.trim() || !$('#sfBankName2').value.trim()) {
+        ok = false;
+        alert('Bank details are required when Transfer is enabled.');
+      }
+    }
+
+    if (!ok) {
+      const banner = $('#sfErrBanner'); if (banner) banner.classList.remove('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    const payments = Array.from($$('#sfPayments input:checked')).map(i => i.value).join(', ');
+    let returnPolicy = $('#sfReturnPolicy') ? $('#sfReturnPolicy').value : '';
+    if (returnPolicy === 'Custom') returnPolicy = $('#sfReturnCustom') ? $('#sfReturnCustom').value.trim() : '';
+
+    const updates = {
+      business:             $('#sfBusiness').value.trim(),
+      tagline:              $('#sfTagline') ? $('#sfTagline').value.trim() : '',
+      bio:                  $('#sfBio').value.trim(),
+      response_time:        $('#sfResponse').value,
+      slug:                 slug,
+      phone_whatsapp:       $('#sfPhoneWa').value.trim(),
+      phone_call:           $('#sfPhoneCall') ? $('#sfPhoneCall').value.trim() : '',
+      state:                $('#sfState').value.trim(),
+      area:                 $('#sfArea').value.trim(),
+      store_hours:          $('#sfStoreHours') ? $('#sfStoreHours').value.trim() : '',
+      logo_url:             storefrontDraft.logo_url || '',
+      payment_methods:      payments,
+      bank_name:            transfer ? $('#sfBankName').value.trim() : '',
+      bank_account_number:  transfer ? $('#sfBankNumber').value.trim() : '',
+      bank_account_name:    transfer ? $('#sfBankName2').value.trim() : '',
+      delivery_available:   $('#sfDeliveryAvailable') && $('#sfDeliveryAvailable').checked ? 'TRUE' : 'FALSE',
+      delivery_areas:       $('#sfDeliveryAreas') ? $('#sfDeliveryAreas').value.trim() : '',
+      min_order:            $('#sfMinOrder') ? $('#sfMinOrder').value.trim() : '',
+      return_policy:        returnPolicy
+    };
+
+    const btn = $('#sfSaveBtn');
+    if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Saving...'; }
+
+    let data;
+    try {
+      data = await apiPost({
+        action: 'my_storefront_update',
+        token: sessionToken,
+        updates: JSON.stringify(updates)
+      });
+    } catch (e) { data = { result: 'error', message: 'Connection error' }; }
+
+    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-save"></i> Save storefront'; }
+
+    if (data.result !== 'success') {
+      const banner = $('#sfErrBanner');
+      if (banner) {
+        banner.classList.add('show');
+        banner.innerHTML = '<strong>Save failed.</strong> ' + escapeHtml(data.message || 'Please try again.');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    supplier = data.supplier || supplier;
+    openDashboard();
+  }
+
+  /* ============================================================
+     DASHBOARD
+     ============================================================ */
+  function openDashboard() {
+    const s = supplier || {};
+    const avatar = $('#wbAvatar');
+    if (avatar) {
+      if (s.logo_url) {
+        avatar.innerHTML = `<img src="${escapeAttr(s.logo_url)}" onerror="this.parentElement.textContent='${(s.business||'Z').charAt(0).toUpperCase()}'">`;
+      } else {
+        avatar.textContent = (s.business || 'Z').charAt(0).toUpperCase();
+      }
+    }
+    if ($('#wbName')) $('#wbName').textContent = s.business || '—';
+    if ($('#wbMeta')) $('#wbMeta').textContent = [s.owner_name, s.area, s.state].filter(Boolean).join(' · ');
+
+    if (products.length === 0) addProductCard();
+    updateProductCount();
+
+    showSection('secDashboard');
+  }
+
+  /* ============================================================
+     PRODUCTS
+     ============================================================ */
+  function addProductCard() {
+    productCounter++;
+    const id = 'p' + Date.now() + '_' + productCounter;
+    const card = document.createElement('div');
+    card.className = 'product-card';
+    card.dataset.id = id;
+    card.innerHTML = `
+      <button type="button" class="remove-product" data-remove="${id}"><i class="fas fa-times"></i></button>
+      <div class="product-num"><i class="fas fa-box"></i> Product ${products.length + 1}</div>
+
+      <div class="field"><label>Title <span class="req">*</span></label><input type="text" class="p-title" placeholder="e.g. iPhone 15 Pro Max 256GB"></div>
+      <div class="field"><label>Description <span class="req">*</span></label><textarea class="p-desc" placeholder="Condition, features, what's included…" style="min-height:80px;"></textarea></div>
+
+      <div class="field-row two">
+        <div class="field">
+          <label>Category <span class="req">*</span></label>
+          <div class="cdd p-cat-dd">
+            <button type="button" class="cdd-trigger"><span class="cdd-label">Select category</span><i class="fas fa-chevron-down cdd-arrow"></i></button>
+            <div class="cdd-menu"></div>
+          </div>
+        </div>
+        <div class="field"><label>Location override (optional)</label><input type="text" class="p-location" placeholder="Defaults to your store location"></div>
+      </div>
+
+      <div class="field"><label>Tags (optional)</label><input type="text" class="p-tags" placeholder="e.g. iphone, apple, flagship"></div>
+
+      <div class="field" style="margin-top:6px;"><label style="color:#B49450;letter-spacing:1.2px;"><i class="fas fa-shopping-bag"></i> Retail pricing</label></div>
+      <div class="field-row two">
+        <div class="field"><label>Price per unit (₦)</label><input type="number" class="p-price" placeholder="850000" min="0"></div>
+        <div class="field"><label>Quantity available</label><input type="number" class="p-stock" placeholder="5" min="0"></div>
+      </div>
+
+      <div class="field" style="margin-top:6px;"><label style="color:#B49450;letter-spacing:1.2px;"><i class="fas fa-cubes"></i> Wholesale pricing (optional)</label></div>
+      <div class="field-row two">
+        <div class="field"><label>Minimum order quantity</label><input type="number" class="p-min-qty" placeholder="10" min="1"></div>
+        <div class="field"><label>Wholesale stock</label><input type="number" class="p-ws-stock" placeholder="50" min="0"></div>
+      </div>
+      <div class="field">
+        <label>Price tiers</label>
+        <div class="p-tiers"></div>
+        <button type="button" class="add-tier-btn p-add-tier" style="margin-top:6px;"><i class="fas fa-plus"></i> Add tier</button>
+      </div>
+
+      <div class="field">
+        <label>Product photos</label>
+        <div class="uploader" data-p-uploader="${id}" style="padding:16px;">
+          <div class="up-icon" style="font-size:1.2rem;"><i class="fas fa-cloud-arrow-up"></i></div>
+          <h4 style="font-size:0.8rem;">Upload photos</h4>
+          <p style="font-size:0.7rem;">Or paste a URL below</p>
+          <input type="file" class="p-file-input" accept="image/*" multiple style="display:none;">
+          <div class="url-add-row" style="margin-top:6px;">
+            <input type="url" class="p-url-input" placeholder="https://…" style="padding:8px 10px;font-size:0.8rem;">
+            <button type="button" class="p-url-add" style="padding:8px 12px;font-size:0.76rem;">Add</button>
+          </div>
+        </div>
+        <div class="photo-grid p-photo-grid" style="margin-top:10px;"></div>
+      </div>
+    `;
+    const container = $('#productsContainer');
+    if (container) container.appendChild(card);
+
+    const pData = { _id: id, photos: [], category: '', tiers: [] };
+    products.push(pData);
+
+    createDropdown(card.querySelector('.p-cat-dd'), CATEGORIES, {
+      placeholder: 'Select category',
+      onChange: v => { pData.category = v; }
+    });
+
+    card.querySelector('[data-remove]').addEventListener('click', () => {
+      products = products.filter(p => p._id !== id);
+      card.remove();
+      updateProductCount();
+    });
+
+    const tiersEl = card.querySelector('.p-tiers');
+    const addTierBtn = card.querySelector('.p-add-tier');
+    function renderTiers() {
+      tiersEl.innerHTML = '';
+      pData.tiers.forEach((tier, idx) => {
+        const row = document.createElement('div');
+        row.className = 'tier-row';
+        row.innerHTML = `
+          <div class="field"><label>Min qty</label><input type="number" class="t-min" value="${tier.minQty || ''}" min="1"></div>
+          <div class="field"><label>Max qty</label><input type="number" class="t-max" value="${tier.maxQty == null ? '' : tier.maxQty}" min="1" placeholder="∞"></div>
+          <div class="field"><label>Price/unit (₦)</label><input type="number" class="t-price" value="${tier.price || ''}" min="0"></div>
+          <button type="button" class="remove-tier" data-tier-rm="${idx}"><i class="fas fa-times"></i></button>
+        `;
+        tiersEl.appendChild(row);
+        row.querySelector('.t-min').addEventListener('input', e => { tier.minQty = Number(e.target.value) || 0; });
+        row.querySelector('.t-max').addEventListener('input', e => { tier.maxQty = e.target.value === '' ? null : Number(e.target.value); });
+        row.querySelector('.t-price').addEventListener('input', e => { tier.price = Number(e.target.value) || 0; });
+        row.querySelector('[data-tier-rm]').addEventListener('click', () => {
+          pData.tiers.splice(idx, 1);
+          renderTiers();
         });
       });
     }
+    addTierBtn.addEventListener('click', () => {
+      pData.tiers.push({ minQty: 10, maxQty: null, price: 0 });
+      renderTiers();
+    });
+    renderTiers();
 
-    function renderApplyPhotos() {
-      const grid = $('#photoGrid');
-      grid.innerHTML = applyData.photos.map((p, i) => `
+    initProductUploader(card, pData);
+    updateProductCount();
+  }
+
+  function initProductUploader(card, pData) {
+    const uploader = card.querySelector('[data-p-uploader]');
+    const fileInput = card.querySelector('.p-file-input');
+    const urlInput = card.querySelector('.p-url-input');
+    const urlAdd = card.querySelector('.p-url-add');
+    const grid = card.querySelector('.p-photo-grid');
+    if (!uploader || !fileInput || !urlInput || !urlAdd || !grid) return;
+
+    function renderGrid() {
+      grid.innerHTML = pData.photos.map((p, i) => `
         <div class="photo-thumb">
           ${p.uploading
             ? `<div class="uploading"><i class="fas fa-spinner fa-spin"></i></div>`
@@ -2171,837 +2656,326 @@
       `).join('');
       grid.querySelectorAll('.rm').forEach(b => {
         b.addEventListener('click', () => {
-          applyData.photos.splice(Number(b.dataset.rm), 1);
-          renderApplyPhotos();
+          pData.photos.splice(Number(b.dataset.rm), 1);
+          renderGrid();
         });
       });
     }
 
-    async function uploadToDrive(file, kind) {
-      try {
-        const base64 = await new Promise((res, rej) => {
-          const r = new FileReader();
-          r.onload = () => res(r.result.split(',')[1]);
-          r.onerror = rej;
-          r.readAsDataURL(file);
+    uploader.addEventListener('click', e => {
+      if (e.target === urlInput || e.target === urlAdd) return;
+      fileInput.click();
+    });
+    fileInput.addEventListener('change', e => {
+      Array.from(e.target.files).forEach(file => {
+        if (!file.type.startsWith('image/')) return;
+        if (file.size > 3 * 1024 * 1024) { alert(file.name + ' too big (max 3MB).'); return; }
+        if (pData.photos.length >= 3) { alert('Up to 3 photos per product.'); return; }
+        const photo = { url: '', uploading: true };
+        pData.photos.push(photo);
+        renderGrid();
+        uploadToDrive(file, 'products').then(r => {
+          if (r && r.url) { photo.url = r.url; photo.uploading = false; }
+          else {
+            const idx = pData.photos.indexOf(photo);
+            if (idx > -1) pData.photos.splice(idx, 1);
+            alert('Upload failed: ' + (r && r.error ? r.error : 'Try pasting a URL instead.'));
+          }
+          renderGrid();
         });
-        const data = await apiPost({
-          action: 'upload',
-          kind: kind || 'products',
-          fileName: file.name,
-          mimeType: file.type,
-          base64
-        });
-        if (data.result === 'success' && data.url) return { url: data.url };
-        return { error: data.message || 'Upload failed.' };
-      } catch (e) {
-        return { error: 'Network error.' };
+      });
+      fileInput.value = '';
+    });
+    urlAdd.addEventListener('click', () => {
+      const url = urlInput.value.trim();
+      if (!url) return;
+      try { new URL(url); } catch (e) { return; }
+      if (pData.photos.length >= 3) { alert('Up to 3 photos per product.'); return; }
+      pData.photos.push({ url });
+      urlInput.value = '';
+      renderGrid();
+    });
+    urlInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); urlAdd.click(); }
+    });
+  }
+
+  function updateProductCount() {
+    const el = $('#productCount');
+    if (el) el.textContent = products.length;
+  }
+
+  async function publishProducts() {
+    if (!sessionToken) {
+      alert('Session expired. Please log in again.');
+      showSection('secLanding');
+      return;
+    }
+    if (products.length === 0) { alert('Add at least one product.'); return; }
+
+    const rows = [];
+    let valid = true;
+    for (const p of products) {
+      const card = document.querySelector(`.product-card[data-id="${p._id}"]`);
+      if (!card) continue;
+      const title = card.querySelector('.p-title').value.trim();
+      const desc = card.querySelector('.p-desc').value.trim();
+      const price = card.querySelector('.p-price').value;
+      const stock = card.querySelector('.p-stock').value;
+      const location = card.querySelector('.p-location').value.trim();
+      const tags = card.querySelector('.p-tags').value.trim();
+      const minQty = card.querySelector('.p-min-qty').value;
+      const wsStock = card.querySelector('.p-ws-stock').value;
+      const photos = (p.photos || []).filter(x => !x.uploading && x.url).map(x => x.url);
+
+      if (title.length < 3 || desc.length < 10 || !p.category) {
+        card.style.borderColor = '#e74c3c'; valid = false; continue;
       }
-    }
+      if (!price && !(p.tiers && p.tiers.length)) {
+        card.style.borderColor = '#e74c3c'; valid = false; continue;
+      }
+      card.style.borderColor = '';
 
-    function initHelp() {
-      const btn = $('#photoHelpBtn');
-      const pop = $('#photoHelp');
-      if (!btn || !pop) return;
-      btn.addEventListener('click', e => {
-        e.stopPropagation();
-        pop.classList.toggle('show');
+      const validTiers = (p.tiers || []).filter(t => t.minQty > 0 && t.price > 0);
+      rows.push({
+        title, desc,
+        price: Number(price) || 0,
+        stock: stock || '',
+        category: p.category,
+        photos,
+        location,
+        tags,
+        wholesale_tiers: validTiers.length ? validTiers : null,
+        wholesale_min_qty: minQty || '',
+        wholesale_stock: wsStock || ''
       });
     }
 
-    /* ============================================================
-       SELLS TILES
-       ============================================================ */
-    function initSellsTiles() {
-      $$('#fSells .opt-tile').forEach(tile => {
-        tile.addEventListener('click', () => {
-          const input = tile.querySelector('input');
-          input.checked = !input.checked;
-          tile.classList.toggle('selected', input.checked);
-          // Show "other" hint
-          const other = $('#fSells input[value="other"]');
-          $('#fSellsOtherHint').style.display = other && other.checked ? 'block' : 'none';
-        });
-      });
+    if (!valid || rows.length === 0) {
+      alert('Please fill title, description, category, and at least one price.');
+      return;
     }
 
-    /* ============================================================
-       PARTNER LINES
-       ============================================================ */
-    function initPartnerLines() {
-      ['#partnerDeliveryLine', '#partnerMoveLine'].forEach(sel => {
-        const el = $(sel);
-        if (!el) return;
-        const cb = el.querySelector('input');
-        el.addEventListener('click', (e) => {
-          if (e.target === cb) return;
-          setTimeout(() => el.classList.toggle('checked', cb.checked), 0);
-        });
-        cb.addEventListener('change', () => el.classList.toggle('checked', cb.checked));
-      });
-    }
+    const btn = $('#publishBtn');
+    if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Sending...'; }
 
-    function initAboutCounter() {
-      $('#fAbout')?.addEventListener('input', function () {
-        $('#aboutCount').textContent = this.value.length;
-      });
-    }
-
-    /* ============================================================
-       APPLY — review + submit
-       ============================================================ */
-    function buildApplyReview() {
-      const photos = applyData.photos.filter(p => !p.uploading && p.url);
-      const partnerList = [];
-      if (applyData.partnerDelivery) partnerList.push('Zaure Delivery');
-      if (applyData.partnerMove) partnerList.push('Zaure Move');
-
-      const btLabel = (BUSINESS_TYPES.find(b => b.v === applyData.businessType) || {}).l || applyData.businessType;
-
-      $('#applyReview').innerHTML = `
-        <div class="review-block">
-          <h4>Business</h4>
-          <div class="review-row"><span class="rk">Full name</span><span class="rv">${escapeHtml(applyData.name)}</span></div>
-          <div class="review-row"><span class="rk">Business</span><span class="rv">${escapeHtml(applyData.business)}</span></div>
-          <div class="review-row"><span class="rk">Type</span><span class="rv">${escapeHtml(btLabel)}</span></div>
-          <div class="review-row"><span class="rk">Sells</span><span class="rv">${applyData.sells.map(escapeHtml).join(', ')}</span></div>
-        </div>
-        <div class="review-block">
-          <h4>Contact</h4>
-          <div class="review-row"><span class="rk">WhatsApp</span><span class="rv">${escapeHtml(applyData.phone)}</span></div>
-          ${applyData.email ? `<div class="review-row"><span class="rk">Email</span><span class="rv">${escapeHtml(applyData.email)}</span></div>` : ''}
-          <div class="review-row"><span class="rk">Location</span><span class="rv">${escapeHtml(applyData.area)}, ${escapeHtml(applyData.state)}</span></div>
-        </div>
-        <div class="review-block">
-          <h4>Verification photos (${photos.length})</h4>
-          <div class="review-photos">${photos.map(p => `<img src="${p.url}" alt="">`).join('')}</div>
-        </div>
-        ${partnerList.length ? `
-          <div class="review-block">
-            <h4>Partnerships</h4>
-            <div class="review-row"><span class="rk">Interested in</span><span class="rv">${partnerList.join(', ')}</span></div>
-          </div>
-        ` : ''}
-      `;
-    }
-
-    function generateRef(prefix) {
-      const n = Math.floor(100000 + Math.random() * 900000);
-      return `${prefix}-${new Date().getFullYear()}-${n}`;
-    }
-
-    async function applySubmit() {
-      const btn = $('#applySubmitBtn');
-      btn.disabled = true;
-      btn.innerHTML = '<span class="spin"></span> Sending...';
-
-      const ref = generateRef('SUP');
-      const photoUrls = applyData.photos.filter(p => !p.uploading && p.url).map(p => p.url);
-      const payload = {
-        action: 'supplier_application',
+    const ref = generateRef('PRD');
+    let ok = false;
+    try {
+      const data = await apiPost({
+        action: 'supplier_products',
+        token: sessionToken,
         reference: ref,
-        name: applyData.name,
-        business: applyData.business,
-        businessType: applyData.businessType,
-        sells: applyData.sells.join(', '),
-        phone: applyData.phone,
-        email: applyData.email,
-        state: applyData.state,
-        area: applyData.area,
-        address: applyData.address,
-        photos: photoUrls.join(', '),
-        partnerDelivery: applyData.partnerDelivery ? 'Yes' : 'No',
-        partnerMove: applyData.partnerMove ? 'Yes' : 'No',
-        about: applyData.about,
-        submittedAt: new Date().toISOString()
-      };
+        products: JSON.stringify(rows)
+      });
+      ok = data.result === 'success';
+    } catch (e) { logErr('publishProducts', e); }
 
-      let ok = false;
-      try {
-        const data = await apiPost(payload);
-        ok = data.result === 'success';
-      } catch (e) { ok = false; }
+    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send for review'; }
 
-      btn.disabled = false;
-      btn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit application';
-
-      if (!ok) {
-        $('#applyErrBanner').classList.add('show');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
-
-      $('#applyRef').textContent = ref;
-      showSection('secApplySuccess');
+    if (!ok) {
+      const banner = $('#publishErrBanner'); if (banner) banner.classList.add('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
     }
 
-    /* ============================================================
-       GATE
-       ============================================================ */
-    function initGate() {
-      $('#unlockBtn').addEventListener('click', unlockDashboard);
-      $('#passcodeInput').addEventListener('keydown', e => {
+    const refEl = $('#publishRef'); if (refEl) refEl.textContent = ref;
+    showSection('secPublishSuccess');
+  }
+
+  /* ============================================================
+     BOOT
+     ============================================================ */
+  function boot() {
+    console.log('[Zaure] Boot starting…');
+
+    // 1. Bind the landing buttons FIRST — this is the critical fix
+    bindLandingButtons();
+
+    // 2. Wire everything else with individual try/catch so one failure
+    //    doesn't kill the rest
+    try { ddType = createDropdown($('#fTypeDD'), BUSINESS_TYPES, { placeholder: 'Select business type' }); }
+    catch (e) { logErr('init fTypeDD', e); }
+    try { ddState = createDropdown($('#fStateDD'), NIGERIAN_STATES, { placeholder: 'Select state' }); }
+    catch (e) { logErr('init fStateDD', e); }
+
+    const bindings = [
+      ['#applyExitBtn', 'click', () => showSection('secLanding')],
+      ['#gateExitBtn', 'click', () => showSection('secLanding')],
+      ['#dashExitBtn', 'click', () => showSection('secLanding')],
+      ['#sfExitBtn', 'click', () => showSection('secLanding')],
+      ['#gateBackToApply', 'click', (e) => {
+        e.preventDefault();
+        currentApplyStep = 0;
+        renderApplyStep();
+        showSection('secApply');
+      }],
+      ['#applyNextBtn', 'click', applyNext],
+      ['#applyBackBtn', 'click', applyBack],
+      ['#applySubmitBtn', 'click', applySubmit],
+      ['#unlockBtn', 'click', unlockDashboard],
+      ['#addProductBtn', 'click', addProductCard],
+      ['#publishBtn', 'click', publishProducts],
+      ['#sfSaveBtn', 'click', saveStorefrontProfile],
+      ['#sfCancelBtn', 'click', () => editingStorefront ? openDashboard() : showSection('secLanding')],
+      ['#wbEditStorefront', 'click', (e) => { e.preventDefault(); openStorefrontForm(true); }],
+      ['#publishAnotherBtn', 'click', () => showSection('secDashboard')]
+    ];
+    bindings.forEach(([sel, evt, fn]) => {
+      try {
+        const el = $(sel);
+        if (el) el.addEventListener(evt, fn);
+        else console.warn('[Zaure] Binding skipped — element not found:', sel);
+      } catch (e) { logErr('bind ' + sel, e); }
+    });
+
+    // Gate input Enter key
+    try {
+      const passInput = $('#passcodeInput');
+      if (passInput) passInput.addEventListener('keydown', e => {
         if (e.key === 'Enter') { e.preventDefault(); unlockDashboard(); }
       });
-    }
+    } catch (e) { logErr('gate enter key', e); }
 
-    async function unlockDashboard() {
-      const input = $('#passcodeInput');
-      const err = $('#gateErr');
-      err.classList.remove('show');
-
-      const code = input.value.trim().toUpperCase();
-      if (!code) { err.textContent = 'Enter your passcode.'; err.classList.add('show'); return; }
-
-      const btn = $('#unlockBtn');
-      btn.disabled = true;
-      btn.innerHTML = '<span class="spin"></span>';
-
-      const result = await verifyPasscodeServer(code);
-
-      btn.disabled = false;
-      btn.innerHTML = 'Unlock';
-
-      if (!result.ok) {
-        err.textContent = result.message;
-        err.classList.add('show');
-        return;
-      }
-
-      sessionToken = result.token;
-      sessionStorage.setItem('zaure_sup_token', sessionToken);
-      supplier = result.supplier;
-
-      await afterLogin(result.profileComplete);
-    }
-
-    async function afterLogin(profileComplete) {
-      // If profile not complete → show setup. Else → dashboard.
-      if (!profileComplete) {
-        openStorefrontForm(false);
-      } else {
-        openDashboard();
-      }
-    }
-
-    /* ============================================================
-       STOREFRONT SETUP
-       ============================================================ */
-    function initStorefrontForm() {
-      // Bio counter
-      $('#sfBio').addEventListener('input', function () {
-        $('#sfBioCount').textContent = this.value.length + '/500';
-      });
-      // Slug auto-formatting
-      $('#sfSlug').addEventListener('input', function () {
-        const v = this.value.toLowerCase()
-          .replace(/[^a-z0-9]+/g, '-')
-          .replace(/^-+|-+$/g, '')
-          .replace(/-{2,}/g, '-');
-        this.value = v;
-        updateStorefrontPreview();
-      });
-      // Business name → preview
-      $('#sfBusiness').addEventListener('input', updateStorefrontPreview);
-      $('#sfResponse').addEventListener('change', updateStorefrontPreview);
-      $('#sfArea').addEventListener('input', updateStorefrontPreview);
-      $('#sfState').addEventListener('input', updateStorefrontPreview);
-
-      // Payment tiles
-      $$('#sfPayments .opt-tile').forEach(tile => {
-        tile.addEventListener('click', () => {
-          const input = tile.querySelector('input');
-          input.checked = !input.checked;
-          tile.classList.toggle('selected', input.checked);
-          const transfer = $('#sfPayments input[value="Transfer"]');
-          $('#sfBankBlock').style.display = transfer && transfer.checked ? 'block' : 'none';
-        });
-      });
-
-      // Delivery toggle
-      $('#sfDeliveryAvailable').addEventListener('change', function () {
-        $('#sfDeliveryFields').style.display = this.checked ? 'block' : 'none';
-        $('#sfDeliveryLine').classList.toggle('checked', this.checked);
-      });
-
-      // Return policy
-      $('#sfReturnPolicy').addEventListener('change', function () {
-        $('#sfReturnCustomWrap').style.display = this.value === 'Custom' ? 'block' : 'none';
-      });
-
-      // Logo upload
-      $('#sfLogoFile').addEventListener('change', async function (e) {
-        if (!e.target.files.length) return;
-        const file = e.target.files[0];
-        if (file.size > 3 * 1024 * 1024) { alert('Logo over 3MB.'); return; }
-        const result = await uploadToDrive(file, 'logos');
-        if (result && result.url) {
-          storefrontDraft.logo_url = result.url;
-          showLogoPreview(result.url);
-        } else {
-          alert('Upload failed: ' + (result.error || 'Try a URL instead.'));
-        }
-        this.value = '';
-      });
-      $('#sfLogoUrlAdd').addEventListener('click', () => {
-        const url = $('#sfLogoUrl').value.trim();
-        if (!url) return;
-        try { new URL(url); } catch (e) { return; }
-        storefrontDraft.logo_url = url;
-        showLogoPreview(url);
-        $('#sfLogoUrl').value = '';
-      });
-      $('#sfLogoRemove').addEventListener('click', () => {
-        storefrontDraft.logo_url = '';
-        $('#sfLogoPreviewWrap').style.display = 'none';
-        $('#sfLogoUrl').value = '';
-      });
-
-      // Save / Cancel
-      $('#sfSaveBtn').addEventListener('click', saveStorefrontProfile);
-      $('#sfCancelBtn').addEventListener('click', () => {
-        if (editingStorefront) openDashboard();
-        else showSection('secLanding');
-      });
-
-      // Dashboard: edit storefront link
-      $('#wbEditStorefront').addEventListener('click', (e) => {
-        e.preventDefault();
-        openStorefrontForm(true);
-      });
-    }
-
-    function showLogoPreview(url) {
-      if (!url) {
-        $('#sfLogoPreviewWrap').style.display = 'none';
-        return;
-      }
-      $('#sfLogoPreview').src = url;
-      $('#sfLogoPreviewWrap').style.display = 'block';
-    }
-
-    function openStorefrontForm(isEdit) {
-      editingStorefront = isEdit;
-      $('#sfTitlePill').textContent = isEdit ? 'Edit storefront' : 'Storefront setup';
-      $('#sfHeadTitle').textContent = isEdit ? 'Edit your storefront' : 'Complete your storefront';
-      $('#sfHeadSub').textContent = isEdit
-        ? 'Changes go live immediately.'
-        : 'This is what buyers will see. You can edit it any time.';
-      $('#sfErrBanner').classList.remove('show');
-
-      // Populate from supplier
-      const s = supplier || {};
-      $('#sfBusiness').value       = s.business || '';
-      $('#sfTagline').value        = s.tagline || '';
-      $('#sfBio').value            = s.bio || '';
-      $('#sfBioCount').textContent = (s.bio || '').length + '/500';
-      $('#sfResponse').value       = s.response_time || '';
-      $('#sfSlug').value           = s.slug || '';
-      $('#sfPhoneWa').value        = s.phone_whatsapp || '';
-      $('#sfPhoneCall').value      = s.phone_call || '';
-      $('#sfState').value          = s.state || '';
-      $('#sfArea').value           = s.area || '';
-      $('#sfStoreHours').value     = s.store_hours || '';
-      $('#sfBankName').value       = s.bank_name || '';
-      $('#sfBankNumber').value     = s.bank_account_number || '';
-      $('#sfBankName2').value      = s.bank_account_name || '';
-      $('#sfDeliveryAreas').value  = s.delivery_areas || '';
-      $('#sfMinOrder').value       = s.min_order || '';
-      $('#sfReturnPolicy').value   = s.return_policy || '';
-
-      // Payments
-      const pm = (s.payment_methods || '').toLowerCase();
-      $$('#sfPayments .opt-tile').forEach(tile => {
-        const input = tile.querySelector('input');
-        const v = input.value.toLowerCase();
-        input.checked = pm.split(',').map(x => x.trim()).indexOf(v) >= 0;
-        tile.classList.toggle('selected', input.checked);
-      });
-      const hasTransfer = pm.indexOf('transfer') >= 0;
-      $('#sfBankBlock').style.display = hasTransfer ? 'block' : 'none';
-
-      // Delivery
-      const del = s.delivery_available === true || String(s.delivery_available).toUpperCase() === 'TRUE';
-      $('#sfDeliveryAvailable').checked = del;
-      $('#sfDeliveryFields').style.display = del ? 'block' : 'none';
-      $('#sfDeliveryLine').classList.toggle('checked', del);
-
-      // Logo
-      storefrontDraft.logo_url = s.logo_url || '';
-      showLogoPreview(s.logo_url || '');
-
-      // Return policy custom
-      if (s.return_policy && ['No returns','7 days','14 days','Exchange only'].indexOf(s.return_policy) < 0) {
-        $('#sfReturnPolicy').value = 'Custom';
-        $('#sfReturnCustom').value = s.return_policy;
-        $('#sfReturnCustomWrap').style.display = 'block';
-      } else {
-        $('#sfReturnCustomWrap').style.display = 'none';
-        $('#sfReturnCustom').value = '';
-      }
-
-      updateStorefrontPreview();
-      showSection('secStorefront');
-    }
-
-    function updateStorefrontPreview() {
-      const slug = $('#sfSlug').value.trim() || 'your-slug';
-      $('#sfPreviewUrl').textContent = 'zaure.tech/store/' + slug;
-      $('#sfPreviewName').textContent = $('#sfBusiness').value.trim() || 'Your business name';
-      const area = $('#sfArea').value.trim();
-      const state = $('#sfState').value.trim();
-      $('#sfPreviewLocation').textContent = [area, state].filter(Boolean).join(', ') || 'Location';
-      $('#sfPreviewResponse').textContent = $('#sfResponse').value || 'Response time';
-    }
-
-    async function saveStorefrontProfile() {
-      // Validate
-      let ok = true;
-      if ($('#sfBusiness').value.trim().length < 2) { markErr('#sfBusiness', true); ok = false; } else markErr('#sfBusiness', false);
-      if ($('#sfBio').value.trim().length < 20) { markErr('#sfBio', true); ok = false; } else markErr('#sfBio', false);
-      if (!$('#sfResponse').value) { markErr('#sfResponse', true); ok = false; } else markErr('#sfResponse', false);
-      const slug = $('#sfSlug').value.trim();
-      if (!slug || slug.length < 2) { markErr('#sfSlug', true); ok = false; }
-      else if (RESERVED_SLUGS.indexOf(slug) >= 0) {
-        $('#sfSlugErr').textContent = 'That slug is reserved. Pick another.';
-        markErr('#sfSlug', true); ok = false;
-      } else markErr('#sfSlug', false);
-      if ($('#sfPhoneWa').value.replace(/\D/g,'').length < 10) { markErr('#sfPhoneWa', true); ok = false; } else markErr('#sfPhoneWa', false);
-      if (!$('#sfState').value.trim()) { markErr('#sfState', true); ok = false; } else markErr('#sfState', false);
-      if (!$('#sfArea').value.trim()) { markErr('#sfArea', true); ok = false; } else markErr('#sfArea', false);
-
-      // Bank check if Transfer selected
-      const transfer = $('#sfPayments input[value="Transfer"]').checked;
-      if (transfer) {
-        if (!$('#sfBankName').value.trim() || !$('#sfBankNumber').value.trim() || !$('#sfBankName2').value.trim()) {
-          ok = false;
-          alert('Bank details are required when Transfer is enabled.');
-        }
-      }
-
-      if (!ok) {
-        $('#sfErrBanner').classList.remove('show');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
-
-      // Build payload
-      const payments = Array.from($$('#sfPayments input:checked')).map(i => i.value).join(', ');
-      let returnPolicy = $('#sfReturnPolicy').value;
-      if (returnPolicy === 'Custom') returnPolicy = $('#sfReturnCustom').value.trim() || 'No returns';
-
-      const updates = {
-        business:             $('#sfBusiness').value.trim(),
-        tagline:              $('#sfTagline').value.trim(),
-        bio:                  $('#sfBio').value.trim(),
-        response_time:        $('#sfResponse').value,
-        slug:                 slug,
-        phone_whatsapp:       $('#sfPhoneWa').value.trim(),
-        phone_call:           $('#sfPhoneCall').value.trim(),
-        state:                $('#sfState').value.trim(),
-        area:                 $('#sfArea').value.trim(),
-        store_hours:          $('#sfStoreHours').value.trim(),
-        logo_url:             storefrontDraft.logo_url || '',
-        payment_methods:      payments,
-        bank_name:            transfer ? $('#sfBankName').value.trim() : '',
-        bank_account_number:  transfer ? $('#sfBankNumber').value.trim() : '',
-        bank_account_name:    transfer ? $('#sfBankName2').value.trim() : '',
-        delivery_available:   $('#sfDeliveryAvailable').checked ? 'TRUE' : 'FALSE',
-        delivery_areas:       $('#sfDeliveryAreas').value.trim(),
-        min_order:            $('#sfMinOrder').value.trim(),
-        return_policy:        returnPolicy
-      };
-
-      const btn = $('#sfSaveBtn');
-      btn.disabled = true;
-      btn.innerHTML = '<span class="spin"></span> Saving...';
-
-      let data;
-      try {
-        data = await saveStorefront(updates);
-      } catch (e) {
-        data = { result: 'error', message: 'Connection error' };
-      }
-
-      btn.disabled = false;
-      btn.innerHTML = '<i class="fas fa-save"></i> Save storefront';
-
-      if (data.result !== 'success') {
-        $('#sfErrBanner').classList.add('show');
-        if (data.message) {
-          $('#sfErrBanner').innerHTML = '<strong>Save failed.</strong> ' + escapeHtml(data.message);
-        }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
-
-      // Update supplier local
-      supplier = data.supplier || supplier;
-
-      if (editingStorefront) {
-        openDashboard();
-      } else {
-        openDashboard();
-      }
-    }
-
-    /* ============================================================
-       DASHBOARD
-       ============================================================ */
-    function initDashboard() {
-      $('#wbLogout').addEventListener('click', async () => {
-        if (sessionToken) {
-          try { await apiPost({ action: 'logout', token: sessionToken }); } catch (e) {}
-        }
+    // Logout
+    try {
+      const logoutBtn = $('#wbLogout');
+      if (logoutBtn) logoutBtn.addEventListener('click', async () => {
+        if (sessionToken) { try { await apiPost({ action: 'logout', token: sessionToken }); } catch (e) {} }
         sessionStorage.removeItem('zaure_sup_token');
         sessionToken = null;
         supplier = null;
         products = [];
-        $('#productsContainer').innerHTML = '';
+        const c = $('#productsContainer'); if (c) c.innerHTML = '';
         showSection('secLanding');
       });
+    } catch (e) { logErr('logout', e); }
 
-      $('#publishAnotherBtn').addEventListener('click', () => showSection('secDashboard'));
-      $('#fabPostAd').addEventListener('click', () => {
+    // Fab post
+    try {
+      const fab = $('#fabPostAd');
+      if (fab) fab.addEventListener('click', () => {
         if (typeof currentUser !== 'undefined' && !currentUser) {
           if (typeof openSignup === 'function') openSignup();
         } else {
           window.location.href = '/post.html';
         }
       });
-    }
+    } catch (e) { logErr('fab', e); }
 
-    function openDashboard() {
-      const s = supplier || {};
-      // Avatar
-      const avatar = $('#wbAvatar');
-      if (s.logo_url) {
-        avatar.innerHTML = `<img src="${escapeAttr(s.logo_url)}" onerror="this.parentElement.textContent='${(s.business||'Z').charAt(0).toUpperCase()}'">`;
+    // Storefront form wiring
+    try { wireStorefrontForm(); } catch (e) { logErr('wireStorefrontForm', e); }
+
+    // Photo uploader, sells, partners, counter
+    try { initPhotoUploader(); } catch (e) { logErr('initPhotoUploader', e); }
+    try { initSellsTiles(); } catch (e) { logErr('initSellsTiles', e); }
+    try { initPartnerLines(); } catch (e) { logErr('initPartnerLines', e); }
+    try { initAboutCounter(); } catch (e) { logErr('initAboutCounter', e); }
+
+    // Help button
+    try {
+      const hb = $('#photoHelpBtn');
+      const hp = $('#photoHelp');
+      if (hb && hp) hb.addEventListener('click', e => { e.stopPropagation(); hp.classList.toggle('show'); });
+    } catch (e) { logErr('photo help', e); }
+
+    // Theme/favorites from main.js
+    try { if (typeof initTheme === 'function') initTheme(); } catch (e) { logErr('initTheme', e); }
+    try { if (typeof updateFavoriteBadge === 'function') updateFavoriteBadge(); } catch (e) { logErr('updateFavoriteBadge', e); }
+
+    console.log('[Zaure] Boot complete ✓');
+  }
+
+  function wireStorefrontForm() {
+    const bioEl = $('#sfBio');
+    if (bioEl) bioEl.addEventListener('input', function () {
+      const c = $('#sfBioCount');
+      if (c) c.textContent = this.value.length + '/500';
+    });
+
+    const slugEl = $('#sfSlug');
+    if (slugEl) slugEl.addEventListener('input', function () {
+      const v = this.value.toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .replace(/-{2,}/g, '-');
+      this.value = v;
+      updateStorefrontPreview();
+    });
+
+    ['#sfBusiness','#sfResponse','#sfArea','#sfState'].forEach(sel => {
+      const el = $(sel);
+      if (el) el.addEventListener('input', updateStorefrontPreview);
+      if (el) el.addEventListener('change', updateStorefrontPreview);
+    });
+
+    $$('#sfPayments .opt-tile').forEach(tile => {
+      tile.addEventListener('click', () => {
+        const input = tile.querySelector('input');
+        input.checked = !input.checked;
+        tile.classList.toggle('selected', input.checked);
+        const transfer = $('#sfPayments input[value="Transfer"]');
+        const bb = $('#sfBankBlock');
+        if (bb) bb.style.display = transfer && transfer.checked ? 'block' : 'none';
+      });
+    });
+
+    const del = $('#sfDeliveryAvailable');
+    if (del) del.addEventListener('change', function () {
+      const f = $('#sfDeliveryFields');
+      if (f) f.style.display = this.checked ? 'block' : 'none';
+      const line = $('#sfDeliveryLine');
+      if (line) line.classList.toggle('checked', this.checked);
+    });
+
+    const rp = $('#sfReturnPolicy');
+    if (rp) rp.addEventListener('change', function () {
+      const wrap = $('#sfReturnCustomWrap');
+      if (wrap) wrap.style.display = this.value === 'Custom' ? 'block' : 'none';
+    });
+
+    const logoFile = $('#sfLogoFile');
+    if (logoFile) logoFile.addEventListener('change', async function (e) {
+      if (!e.target.files.length) return;
+      const file = e.target.files[0];
+      if (file.size > 3 * 1024 * 1024) { alert('Logo over 3MB.'); return; }
+      const r = await uploadToDrive(file, 'logos');
+      if (r && r.url) {
+        storefrontDraft.logo_url = r.url;
+        showLogoPreview(r.url);
       } else {
-        avatar.textContent = (s.business || 'Z').charAt(0).toUpperCase();
+        alert('Upload failed: ' + (r.error || 'Try a URL instead.'));
       }
-      $('#wbName').textContent = s.business || '—';
-      $('#wbMeta').textContent = [s.owner_name, s.area, s.state].filter(Boolean).join(' · ');
+      this.value = '';
+    });
 
-      if (products.length === 0) addProductCard();
-      updateProductCount();
+    const logoUrlAdd = $('#sfLogoUrlAdd');
+    if (logoUrlAdd) logoUrlAdd.addEventListener('click', () => {
+      const url = $('#sfLogoUrl').value.trim();
+      if (!url) return;
+      try { new URL(url); } catch (e) { return; }
+      storefrontDraft.logo_url = url;
+      showLogoPreview(url);
+      $('#sfLogoUrl').value = '';
+    });
 
-      showSection('secDashboard');
-    }
+    const logoRemove = $('#sfLogoRemove');
+    if (logoRemove) logoRemove.addEventListener('click', () => {
+      storefrontDraft.logo_url = '';
+      const wrap = $('#sfLogoPreviewWrap'); if (wrap) wrap.style.display = 'none';
+      const u = $('#sfLogoUrl'); if (u) u.value = '';
+    });
+  }
 
-    /* ============================================================
-       PRODUCTS
-       ============================================================ */
-    function initProductArea() {
-      $('#addProductBtn').addEventListener('click', addProductCard);
-      $('#publishBtn').addEventListener('click', publishProducts);
-    }
-
-    function addProductCard() {
-      productCounter++;
-      const id = 'p' + Date.now() + '_' + productCounter;
-      const card = document.createElement('div');
-      card.className = 'product-card';
-      card.dataset.id = id;
-      card.innerHTML = `
-        <button type="button" class="remove-product" data-remove="${id}"><i class="fas fa-times"></i></button>
-        <div class="product-num"><i class="fas fa-box"></i> Product ${products.length + 1}</div>
-
-        <div class="field">
-          <label>Title <span class="req">*</span></label>
-          <input type="text" class="p-title" placeholder="e.g. iPhone 15 Pro Max 256GB">
-        </div>
-        <div class="field">
-          <label>Description <span class="req">*</span></label>
-          <textarea class="p-desc" placeholder="Condition, features, what's included…" style="min-height:80px;"></textarea>
-        </div>
-
-        <div class="field-row two">
-          <div class="field">
-            <label>Category <span class="req">*</span></label>
-            <div class="cdd p-cat-dd">
-              <button type="button" class="cdd-trigger">
-                <span class="cdd-label">Select category</span>
-                <i class="fas fa-chevron-down cdd-arrow"></i>
-              </button>
-              <div class="cdd-menu"></div>
-            </div>
-          </div>
-          <div class="field">
-            <label>Location override (optional)</label>
-            <input type="text" class="p-location" placeholder="Defaults to your store location">
-          </div>
-        </div>
-
-        <div class="field">
-          <label>Tags (optional)</label>
-          <input type="text" class="p-tags" placeholder="e.g. iphone, apple, flagship (comma-separated)">
-        </div>
-
-        <!-- Retail -->
-        <div class="field" style="margin-top:6px;">
-          <label style="color:#B49450;letter-spacing:1.2px;"><i class="fas fa-shopping-bag"></i> Retail pricing</label>
-        </div>
-        <div class="field-row two">
-          <div class="field">
-            <label>Price per unit (₦)</label>
-            <input type="number" class="p-price" placeholder="850000" min="0">
-          </div>
-          <div class="field">
-            <label>Quantity available</label>
-            <input type="number" class="p-stock" placeholder="5" min="0">
-          </div>
-        </div>
-
-        <!-- Wholesale -->
-        <div class="field" style="margin-top:6px;">
-          <label style="color:#B49450;letter-spacing:1.2px;"><i class="fas fa-cubes"></i> Wholesale pricing (optional)</label>
-        </div>
-        <div class="field-row two">
-          <div class="field">
-            <label>Minimum order quantity</label>
-            <input type="number" class="p-min-qty" placeholder="10" min="1">
-          </div>
-          <div class="field">
-            <label>Wholesale stock</label>
-            <input type="number" class="p-ws-stock" placeholder="50" min="0">
-          </div>
-        </div>
-        <div class="field">
-          <label>Price tiers</label>
-          <div class="p-tiers"></div>
-          <button type="button" class="add-tier-btn p-add-tier" style="margin-top:6px;">
-            <i class="fas fa-plus"></i> Add tier
-          </button>
-        </div>
-
-        <div class="field">
-          <label>Product photos</label>
-          <div class="uploader" data-p-uploader="${id}" style="padding:16px;">
-            <div class="up-icon" style="font-size:1.2rem;"><i class="fas fa-cloud-arrow-up"></i></div>
-            <h4 style="font-size:0.8rem;">Upload photos</h4>
-            <p style="font-size:0.7rem;">Or paste a URL below</p>
-            <input type="file" class="p-file-input" accept="image/*" multiple style="display:none;">
-            <div class="url-add-row" style="margin-top:6px;">
-              <input type="url" class="p-url-input" placeholder="https://…" style="padding:8px 10px;font-size:0.8rem;">
-              <button type="button" class="p-url-add" style="padding:8px 12px;font-size:0.76rem;">Add</button>
-            </div>
-          </div>
-          <div class="photo-grid p-photo-grid" style="margin-top:10px;"></div>
-        </div>
-      `;
-      $('#productsContainer').appendChild(card);
-
-      const pData = { _id: id, photos: [], category: '', tiers: [] };
-      products.push(pData);
-
-      // Category dropdown
-      createDropdown(card.querySelector('.p-cat-dd'), CATEGORIES, {
-        placeholder: 'Select category',
-        onChange: v => { pData.category = v; }
-      });
-
-      // Remove
-      card.querySelector('[data-remove]').addEventListener('click', () => {
-        products = products.filter(p => p._id !== id);
-        card.remove();
-        updateProductCount();
-      });
-
-      // Tier management
-      const tiersEl = card.querySelector('.p-tiers');
-      const addTierBtn = card.querySelector('.p-add-tier');
-      function renderTiers() {
-        tiersEl.innerHTML = '';
-        pData.tiers.forEach((tier, idx) => {
-          const row = document.createElement('div');
-          row.className = 'tier-row';
-          row.innerHTML = `
-            <div class="field">
-              <label>Min qty</label>
-              <input type="number" class="t-min" value="${tier.minQty || ''}" min="1">
-            </div>
-            <div class="field">
-              <label>Max qty</label>
-              <input type="number" class="t-max" value="${tier.maxQty == null ? '' : tier.maxQty}" min="1" placeholder="∞">
-            </div>
-            <div class="field">
-              <label>Price/unit (₦)</label>
-              <input type="number" class="t-price" value="${tier.price || ''}" min="0">
-            </div>
-            <button type="button" class="remove-tier" data-tier-rm="${idx}"><i class="fas fa-times"></i></button>
-          `;
-          tiersEl.appendChild(row);
-          row.querySelector('.t-min').addEventListener('input', e => { tier.minQty = Number(e.target.value) || 0; });
-          row.querySelector('.t-max').addEventListener('input', e => { tier.maxQty = e.target.value === '' ? null : Number(e.target.value); });
-          row.querySelector('.t-price').addEventListener('input', e => { tier.price = Number(e.target.value) || 0; });
-          row.querySelector('[data-tier-rm]').addEventListener('click', () => {
-            pData.tiers.splice(idx, 1);
-            renderTiers();
-          });
-        });
-      }
-      addTierBtn.addEventListener('click', () => {
-        pData.tiers.push({ minQty: 10, maxQty: null, price: 0 });
-        renderTiers();
-      });
-      renderTiers();
-
-      initProductUploader(card, pData);
-      updateProductCount();
-    }
-
-    function initProductUploader(card, pData) {
-      const uploader = card.querySelector('[data-p-uploader]');
-      const fileInput = card.querySelector('.p-file-input');
-      const urlInput = card.querySelector('.p-url-input');
-      const urlAdd = card.querySelector('.p-url-add');
-      const grid = card.querySelector('.p-photo-grid');
-
-      function renderGrid() {
-        grid.innerHTML = pData.photos.map((p, i) => `
-          <div class="photo-thumb">
-            ${p.uploading
-              ? `<div class="uploading"><i class="fas fa-spinner fa-spin"></i></div>`
-              : `<img src="${p.url}" onerror="this.src='https://placehold.co/100x100?text=Err'">`}
-            ${!p.uploading ? `<button type="button" class="rm" data-rm="${i}"><i class="fas fa-times"></i></button>` : ''}
-          </div>
-        `).join('');
-        grid.querySelectorAll('.rm').forEach(b => {
-          b.addEventListener('click', () => {
-            pData.photos.splice(Number(b.dataset.rm), 1);
-            renderGrid();
-          });
-        });
-      }
-
-      uploader.addEventListener('click', e => {
-        if (e.target === urlInput || e.target === urlAdd) return;
-        fileInput.click();
-      });
-      fileInput.addEventListener('change', e => {
-        Array.from(e.target.files).forEach(file => {
-          if (!file.type.startsWith('image/')) return;
-          if (file.size > 3 * 1024 * 1024) { alert(file.name + ' too big (max 3MB).'); return; }
-          if (pData.photos.length >= 3) { alert('Up to 3 photos per product.'); return; }
-          const photo = { url: '', uploading: true };
-          pData.photos.push(photo);
-          renderGrid();
-          uploadToDrive(file, 'products').then(r => {
-            if (r && r.url) { photo.url = r.url; photo.uploading = false; }
-            else {
-              const idx = pData.photos.indexOf(photo);
-              if (idx > -1) pData.photos.splice(idx, 1);
-              alert('Upload failed: ' + (r && r.error ? r.error : 'Try pasting a URL instead.'));
-            }
-            renderGrid();
-          });
-        });
-        fileInput.value = '';
-      });
-      urlAdd.addEventListener('click', () => {
-        const url = urlInput.value.trim();
-        if (!url) return;
-        try { new URL(url); } catch (e) { return; }
-        if (pData.photos.length >= 3) { alert('Up to 3 photos per product.'); return; }
-        pData.photos.push({ url });
-        urlInput.value = '';
-        renderGrid();
-      });
-      urlInput.addEventListener('keydown', e => {
-        if (e.key === 'Enter') { e.preventDefault(); urlAdd.click(); }
-      });
-    }
-
-    function updateProductCount() {
-      $('#productCount').textContent = products.length;
-    }
-
-    async function publishProducts() {
-      if (!sessionToken) {
-        alert('Session expired. Please log in again.');
-        showSection('secLanding');
-        return;
-      }
-      if (products.length === 0) { alert('Add at least one product.'); return; }
-
-      const rows = [];
-      let valid = true;
-      for (const p of products) {
-        const card = document.querySelector(`.product-card[data-id="${p._id}"]`);
-        if (!card) continue;
-        const title = card.querySelector('.p-title').value.trim();
-        const desc = card.querySelector('.p-desc').value.trim();
-        const price = card.querySelector('.p-price').value;
-        const stock = card.querySelector('.p-stock').value;
-        const location = card.querySelector('.p-location').value.trim();
-        const tags = card.querySelector('.p-tags').value.trim();
-        const minQty = card.querySelector('.p-min-qty').value;
-        const wsStock = card.querySelector('.p-ws-stock').value;
-        const photos = (p.photos || []).filter(x => !x.uploading && x.url).map(x => x.url);
-
-        if (title.length < 3 || desc.length < 10 || !p.category) {
-          card.style.borderColor = '#e74c3c';
-          valid = false;
-          continue;
-        }
-        if (!price && !(p.tiers && p.tiers.length)) {
-          card.style.borderColor = '#e74c3c';
-          valid = false;
-          continue;
-        }
-        card.style.borderColor = '';
-
-        // Only include valid tiers
-        const validTiers = (p.tiers || []).filter(t => t.minQty > 0 && t.price > 0);
-
-        rows.push({
-          title, desc,
-          price: Number(price) || 0,
-          stock: stock || '',
-          category: p.category,
-          photos,
-          location,
-          tags,
-          wholesale_tiers: validTiers.length ? validTiers : null,
-          wholesale_min_qty: minQty || '',
-          wholesale_stock: wsStock || ''
-        });
-      }
-
-      if (!valid || rows.length === 0) {
-        alert('Please fill title, description, category, and at least one price.');
-        return;
-      }
-
-      const btn = $('#publishBtn');
-      btn.disabled = true;
-      btn.innerHTML = '<span class="spin"></span> Sending...';
-
-      const ref = generateRef('PRD');
-      let ok = false;
-      try {
-        const data = await apiPost({
-          action: 'supplier_products',
-          token: sessionToken,
-          reference: ref,
-          products: JSON.stringify(rows)
-        });
-        ok = data.result === 'success';
-      } catch (e) { ok = false; }
-
-      btn.disabled = false;
-      btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send for review';
-
-      if (!ok) {
-        $('#publishErrBanner').classList.add('show');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
-
-      $('#publishRef').textContent = ref;
-      showSection('secPublishSuccess');
-    }
-  </script>
+  /* ============================================================
+     START — fire as soon as possible
+     ============================================================ */
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+</script>
 </body>
 </html>
