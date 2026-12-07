@@ -3,6 +3,24 @@
 // ============================================================
 
 // ============================================================
+// FIX GOOGLE DRIVE IMAGE URLS
+// Converts drive.google.com/uc?id=… → lh3.googleusercontent.com/d/…=w1600
+// so images render properly in <img> tags.
+// ============================================================
+function fixDriveUrl(url) {
+  if (!url) return url;
+  const s = String(url);
+  const uc = s.match(/drive\.google\.com\/uc\?id=([A-Za-z0-9_-]+)/);
+  if (uc) return `https://lh3.googleusercontent.com/d/${uc[1]}=w1600`;
+  const file = s.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+  if (file) return `https://lh3.googleusercontent.com/d/${file[1]}=w1600`;
+  const thumb = s.match(/drive\.google\.com\/thumbnail\?id=([A-Za-z0-9_-]+)/);
+  if (thumb) return `https://lh3.googleusercontent.com/d/${thumb[1]}=w1600`;
+  return url;
+}
+window.fixDriveUrl = fixDriveUrl;
+
+// ============================================================
 // SITE-WIDE TRANSLATION BOOTSTRAP (torchv-translate)
 // Runs on EVERY page. The profile page wires up a custom UI.
 // ============================================================
@@ -394,7 +412,6 @@ async function loadProducts(opts) {
     }
   }
 
-  // --- Try the sheet first ---
   try {
     const body = new URLSearchParams({ action: 'public_list_products' });
     const res = await fetch(SUPPLIER_API, { method: 'POST', body });
@@ -411,7 +428,6 @@ async function loadProducts(opts) {
     console.warn('Sheet products unavailable, falling back to products.json', e);
   }
 
-  // --- Legacy fallback: /data/products.json ---
   try {
     const response = await fetch('/data/products.json', { cache: 'no-store' });
     if (response.ok) {
@@ -428,7 +444,6 @@ async function loadProducts(opts) {
   return [];
 }
 
-// Kept for backwards compatibility with the old fetchFreshProducts call site
 async function fetchFreshProducts() {
   return loadProducts({ forceRefresh: true });
 }
@@ -445,7 +460,7 @@ function getProductsSync() {
 }
 
 // ============================================================
-// DATA LOADING — STOREFRONT (new)
+// DATA LOADING — STOREFRONT
 // ============================================================
 async function loadStorefront(slugOrId) {
   if (!slugOrId) return { ok: false, error: 'Missing slug or id' };
@@ -467,7 +482,7 @@ async function loadStorefront(slugOrId) {
 }
 
 // ============================================================
-// CLICK TRACKING HELPER (detail page + storefront)
+// CLICK TRACKING HELPER
 // ============================================================
 const TRACK_WEBHOOK = SUPPLIER_API;
 
@@ -538,7 +553,7 @@ async function loadTrendingKeywords() {
 }
 
 // ============================================================
-// DATA LOADING — LAND (unchanged)
+// DATA LOADING — LAND
 // ============================================================
 async function loadLand() {
   const cached = localStorage.getItem('zaure_land_cache');
@@ -750,7 +765,7 @@ function getSellerPic(s) {
        || s.providerImage
        || '';
   }
-  return pic || '';
+  return pic ? fixDriveUrl(pic) : '';
 }
 
 function getSellerRating(s) {
@@ -1074,7 +1089,6 @@ function renderListings(products, containerId) {
     if (p.boosted) badges += `<span class="badge-boosted"><i class="fas fa-bolt"></i> Boosted</span>`;
     if (p.featured) badges += `<span class="badge-featured">Featured</span>`;
 
-    // Use retail price if available, else wholesale min
     let displayPrice = 0;
     if (p.retail && p.retail.enabled && p.retail.price) displayPrice = p.retail.price;
     else if (p.wholesale && p.wholesale.enabled && p.wholesale.tiers && p.wholesale.tiers.length) {
@@ -1086,7 +1100,8 @@ function renderListings(products, containerId) {
       ? `₦${(displayPrice/1e6).toFixed(1)}M`
       : `₦${(Number(displayPrice) || 0).toLocaleString()}`;
 
-    const firstImage = p.images && p.images.length > 0 ? p.images[0] : null;
+    const rawImage = p.images && p.images.length > 0 ? p.images[0] : null;
+    const firstImage = rawImage ? fixDriveUrl(rawImage) : null;
     const imageHtml = firstImage
       ? `<img src="${firstImage}" alt="${p.title}" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\\'fas fa-box\\' style=\\'font-size:2.5rem;color:var(--text-secondary);\\'></i>';">`
       : `<i class="fas fa-box" style="font-size:2.5rem;color:var(--text-secondary);"></i>`;
@@ -1155,7 +1170,8 @@ function renderLandListings(land, containerId) {
       ? `₦${(p.price/1e6).toFixed(1)}M`
       : `₦${(Number(p.price) || 0).toLocaleString()}`;
 
-    const firstImage = p.images && p.images.length > 0 ? p.images[0] : (p.image || null);
+    const rawImage = p.images && p.images.length > 0 ? p.images[0] : (p.image || null);
+    const firstImage = rawImage ? fixDriveUrl(rawImage) : null;
     const imageHtml = firstImage
       ? `<img src="${firstImage}" alt="${p.title}" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\\'fas fa-map-marked-alt\\' style=\\'font-size:2.5rem;color:var(--text-secondary);\\'></i>';">`
       : `<i class="fas fa-map-marked-alt" style="font-size:2.5rem;color:var(--text-secondary);"></i>`;
@@ -1221,7 +1237,7 @@ window.loadCategory = function(slug) {
 };
 
 window.viewStore = function(sellerId) {
-  // Accept either a supplier slug or supplier_id; both work on the storefront page
+  if (!sellerId) return;
   window.location.href = `/store/${encodeURIComponent(sellerId)}`;
 };
 
@@ -1276,7 +1292,8 @@ document.addEventListener('DOMContentLoaded', function() {
         acDropdown.innerHTML = `<div class="ac-item" style="justify-content:center;color:var(--text-secondary);">No results found</div>`;
       } else {
         acDropdown.innerHTML = results.map(p => {
-          const firstImage = p.images && p.images.length > 0 ? p.images[0] : null;
+          const rawImage = p.images && p.images.length > 0 ? p.images[0] : null;
+          const firstImage = rawImage ? fixDriveUrl(rawImage) : null;
           const isLand = isLandItem(p);
           const icon = isLand ? '🏞️' : '📦';
           const fallbackImg = `data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2236%22 height=%2236%22%3E%3Crect width=%2236%22 height=%2236%22 fill=%22%23d6e1ed%22/%3E%3Ctext x=%228%22 y=%2224%22 font-size=%2220%22%3E${icon}%3C/text%3E%3C/svg%3E`;
@@ -1346,10 +1363,10 @@ window.loadProducts = loadProducts;
 window.getProductsSync = getProductsSync;
 window.fetchFreshProducts = fetchFreshProducts;
 
-// Storefront (new)
+// Storefront
 window.loadStorefront = loadStorefront;
 
-// Tracking (new)
+// Tracking
 window.trackProductClick = trackProductClick;
 
 // Land
@@ -1414,5 +1431,8 @@ window.getSellerRating = getSellerRating;
 window.getSellerInitials = getSellerInitials;
 window.getTradeName = getTradeName;
 window.normalizeService = normalizeService;
+
+// Drive URL helper
+window.fixDriveUrl = fixDriveUrl;
 
 console.log('Zaure – Nigeria\'s most trusted online marketplace.');
