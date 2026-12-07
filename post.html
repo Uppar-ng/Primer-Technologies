@@ -121,9 +121,9 @@
     }
 
     /* ============================================================
-       WIZARD
+       WIZARD + LAYOUT
        ============================================================ */
-    .wizard-wrap { max-width: 720px; margin: 0 auto; padding: 24px 0 60px; }
+    .wizard-wrap { max-width: 760px; margin: 0 auto; padding: 24px 0 60px; }
     .wizard-top {
       display: flex;
       align-items: center;
@@ -198,7 +198,7 @@
       color: var(--text-secondary);
       line-height: 1.55;
       margin: 0 auto;
-      max-width: 480px;
+      max-width: 520px;
     }
 
     /* ============================================================
@@ -220,7 +220,8 @@
     .field input[type="email"],
     .field input[type="number"],
     .field input[type="url"],
-    .field textarea {
+    .field textarea,
+    .field select {
       width: 100%;
       padding: 12px 14px;
       border: 1px solid var(--border);
@@ -233,12 +234,13 @@
       transition: border-color 0.2s, box-shadow 0.2s;
       box-sizing: border-box;
     }
-    .field input:focus, .field textarea:focus {
+    .field input:focus, .field textarea:focus, .field select:focus {
       border-color: #1a3650;
       box-shadow: 0 0 0 3px rgba(26,54,80,0.08);
     }
     [data-theme="dark"] .field input:focus,
-    [data-theme="dark"] .field textarea:focus {
+    [data-theme="dark"] .field textarea:focus,
+    [data-theme="dark"] .field select:focus {
       border-color: #D4B87A;
       box-shadow: 0 0 0 3px rgba(212,184,122,0.12);
     }
@@ -256,7 +258,8 @@
       display: none;
     }
     .field.has-error input,
-    .field.has-error textarea { border-color: #e74c3c; }
+    .field.has-error textarea,
+    .field.has-error select { border-color: #e74c3c; }
     .field.has-error .err { display: block; }
 
     .field-row {
@@ -669,7 +672,7 @@
     .wiz-btn.ghost:hover { color: var(--text); }
 
     /* ============================================================
-       SUCCESS + ERROR
+       SUCCESS + ERROR BANNER
        ============================================================ */
     .success-card {
       text-align: center;
@@ -711,8 +714,6 @@
       letter-spacing: 1.5px;
       margin: 10px 0 18px;
     }
-
-    /* Error banner — when sheet not connected */
     .err-banner {
       display: none;
       padding: 14px 16px;
@@ -799,7 +800,48 @@
     }
 
     /* ============================================================
-       GATE (responsive)
+       WHOLESALE TIERS
+       ============================================================ */
+    .tier-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 8px;
+      align-items: end;
+      margin-bottom: 8px;
+    }
+    .tier-row .field { margin-bottom: 0; }
+    .tier-row .field input { font-size: 0.85rem; padding: 9px 10px; }
+    .tier-row .field label { font-size: 0.62rem; margin-bottom: 3px; }
+    .tier-row .remove-tier {
+      width: 34px; height: 38px;
+      border-radius: 8px;
+      background: rgba(231,76,60,0.1);
+      color: #e74c3c;
+      border: 1px solid rgba(231,76,60,0.25);
+      cursor: pointer;
+      font-size: 0.7rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .tier-row .remove-tier:hover { background: #e74c3c; color: #fff; }
+
+    .add-tier-btn {
+      padding: 8px 14px;
+      border-radius: 30px;
+      border: 1px dashed var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .add-tier-btn:hover { border-color: #B49450; color: #B49450; }
+
+    /* ============================================================
+       GATE
        ============================================================ */
     .gate-wrap {
       max-width: 460px;
@@ -836,7 +878,6 @@
       margin: 0 0 22px;
     }
 
-    /* Stack on mobile, row on desktop */
     .gate-input-row {
       display: flex;
       flex-direction: column;
@@ -898,7 +939,7 @@
     .gate-err.show { display: block; }
 
     /* ============================================================
-       WELCOME BAR
+       WELCOME BAR + PUBLISH BAR
        ============================================================ */
     .welcome-bar {
       display: flex;
@@ -921,7 +962,9 @@
       font-size: 1rem;
       font-weight: 800;
       flex-shrink: 0;
+      overflow: hidden;
     }
+    .welcome-bar .wb-avatar img { width: 100%; height: 100%; object-fit: cover; }
     .welcome-bar .wb-info { flex: 1; min-width: 0; }
     .welcome-bar .wb-info h3 {
       font-size: 0.94rem;
@@ -945,7 +988,8 @@
       padding: 4px 10px;
       border-radius: 20px;
     }
-    .welcome-bar .wb-logout {
+    .welcome-bar .wb-logout,
+    .welcome-bar .wb-link {
       font-size: 0.72rem;
       color: var(--text-secondary);
       background: none;
@@ -953,6 +997,8 @@
       cursor: pointer;
       text-decoration: underline;
     }
+    .welcome-bar .wb-link { color: #B49450; font-weight: 600; text-decoration: none; }
+    .welcome-bar .wb-link:hover { text-decoration: underline; }
     .welcome-bar .wb-logout:hover { color: #e74c3c; }
 
     .publish-bar {
@@ -1001,6 +1047,92 @@
     }
     .whatsapp-alt a:hover { filter: brightness(1.08); }
 
+    /* ============================================================
+       STOREFRONT PREVIEW
+       ============================================================ */
+    .sf-preview {
+      background: linear-gradient(135deg, #1a3650, #0f2940);
+      border-radius: 18px;
+      padding: 22px;
+      color: #fff;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .sf-preview::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,184,122,0.22), transparent 65%);
+    }
+    .sf-preview > * { position: relative; z-index: 2; }
+    .sf-preview-label {
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #D4B87A;
+      margin-bottom: 10px;
+    }
+    .sf-preview-url {
+      font-family: 'Inter', monospace;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 12px;
+      word-break: break-all;
+    }
+    .sf-preview-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .sf-preview-meta {
+      font-size: 0.76rem;
+      color: rgba(255,255,255,0.75);
+      display: flex; gap: 14px; flex-wrap: wrap;
+    }
+    .sf-preview-meta i { color: #D4B87A; }
+
+    /* ============================================================
+       STORE HOURS / DAY PICKER
+       ============================================================ */
+    .tag-input-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .tag-pill .rm {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 0.62rem;
+      padding: 0;
+      display: flex; align-items: center;
+    }
+    .tag-pill .rm:hover { color: #e74c3c; }
+
+    /* ============================================================
+       SPINNER
+       ============================================================ */
     .spin {
       display: inline-block;
       width: 14px; height: 14px;
@@ -1056,7 +1188,7 @@
       <div class="sup-landing">
         <span class="sup-eyebrow"><i class="fas fa-store"></i> Zaure Supplier</span>
         <h1>Sell to thousands.<br>Become a verified supplier.</h1>
-        <p class="lead">Join Zaure as a business. Get verified, list your products, and reach buyers across Nigeria.</p>
+        <p class="lead">Join Zaure as a business. Get verified, set up your storefront, list your products, and reach buyers across Nigeria.</p>
         <div class="sup-paths">
           <button type="button" class="sup-path" data-path="apply">
             <div class="path-icon"><i class="fas fa-file-signature"></i></div>
@@ -1066,7 +1198,7 @@
           <button type="button" class="sup-path" data-path="dashboard">
             <div class="path-icon"><i class="fas fa-lock"></i></div>
             <h3>I'm already approved</h3>
-            <p>Enter your passcode to unlock your dashboard.</p>
+            <p>Enter your passcode to open your storefront dashboard.</p>
           </button>
         </div>
       </div>
@@ -1087,7 +1219,7 @@
 
         <div class="err-banner" id="applyErrBanner">
           <strong>We can't submit right now.</strong>
-          The form is not connected to our backend yet. Please message us on
+          Please message us on
           <a href="https://wa.me/2349042339411" target="_blank" rel="noopener">WhatsApp</a> to apply manually.
         </div>
 
@@ -1127,7 +1259,9 @@
               <label class="opt-tile" data-value="land"><input type="checkbox" value="land"><i class="fas fa-map-marked-alt"></i><strong>Land</strong></label>
               <label class="opt-tile" data-value="food"><input type="checkbox" value="food"><i class="fas fa-bowl-food"></i><strong>Food</strong></label>
               <label class="opt-tile" data-value="services"><input type="checkbox" value="services"><i class="fas fa-briefcase"></i><strong>Services</strong></label>
+              <label class="opt-tile" data-value="other"><input type="checkbox" value="other"><i class="fas fa-ellipsis"></i><strong>Other</strong></label>
             </div>
+            <div class="hint" style="display:none;" id="fSellsOtherHint">Tell us in the About field what "Other" means for you.</div>
             <div class="err" id="fSellsErr">Please pick at least one category.</div>
           </div>
         </div>
@@ -1286,7 +1420,7 @@
         <h2>Enter your passcode</h2>
         <p>Use the passcode we sent you on WhatsApp after approval.</p>
         <div class="gate-input-row">
-          <input type="text" id="passcodeInput" placeholder="ZAURE-XXXX-XXXX" maxlength="24" autocomplete="off">
+          <input type="text" id="passcodeInput" placeholder="ZAURE-KD-XXXX-XXXX" maxlength="24" autocomplete="off">
           <button type="button" id="unlockBtn">Unlock</button>
         </div>
         <div class="gate-err" id="gateErr"></div>
@@ -1300,7 +1434,210 @@
     </div>
 
     <!-- ============================================================
-         DASHBOARD
+         STOREFRONT SETUP (first login or edit)
+         ============================================================ -->
+    <div class="sup-section" id="secStorefront">
+      <div class="wizard-wrap">
+        <div class="wizard-top">
+          <button type="button" class="wizard-back" id="sfExitBtn">
+            <i class="fas fa-arrow-left"></i> Exit
+          </button>
+          <div class="wizard-step-pill" id="sfTitlePill">Storefront setup</div>
+        </div>
+
+        <div class="err-banner" id="sfErrBanner">
+          <strong>Save failed.</strong>
+          Please check your connection and try again, or message us on
+          <a href="https://wa.me/2349042339411" target="_blank" rel="noopener">WhatsApp</a>.
+        </div>
+
+        <!-- Preview -->
+        <div class="sf-preview">
+          <div class="sf-preview-label"><i class="fas fa-eye"></i> Live preview</div>
+          <div class="sf-preview-url" id="sfPreviewUrl">zaure.tech/store/your-slug</div>
+          <div class="sf-preview-name" id="sfPreviewName">Your business name</div>
+          <div class="sf-preview-meta">
+            <span><i class="fas fa-map-pin"></i> <span id="sfPreviewLocation">Location</span></span>
+            <span><i class="fas fa-clock"></i> <span id="sfPreviewResponse">Response time</span></span>
+          </div>
+        </div>
+
+        <div class="wizard-head" style="margin-top:8px;">
+          <h2 id="sfHeadTitle">Complete your storefront</h2>
+          <p id="sfHeadSub">This is what buyers will see. You can edit it any time.</p>
+        </div>
+
+        <!-- --- Public-facing fields --- -->
+        <div class="field">
+          <label for="sfBusiness">Business name <span class="req">*</span></label>
+          <input type="text" id="sfBusiness" maxlength="80" placeholder="e.g. Ibrahim Phones &amp; Accessories">
+          <div class="err">Business name is required.</div>
+        </div>
+        <div class="field">
+          <label for="sfTagline">Tagline <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--text-secondary);">— one line, max 80 chars</span></label>
+          <input type="text" id="sfTagline" maxlength="80" placeholder="e.g. Genuine phones, honest prices">
+        </div>
+        <div class="field">
+          <label for="sfBio">Bio <span class="req">*</span> <span id="sfBioCount" style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--text-secondary);">0/500</span></label>
+          <textarea id="sfBio" maxlength="500" placeholder="Tell buyers who you are, what you sell, and why they should trust you." style="min-height:110px;"></textarea>
+          <div class="err">Bio is required (min 20 characters).</div>
+        </div>
+        <div class="field-row two">
+          <div class="field">
+            <label for="sfResponse">Response time <span class="req">*</span></label>
+            <select id="sfResponse">
+              <option value="">Select response time</option>
+              <option value="Under 1 hour">Under 1 hour</option>
+              <option value="1–3 hours">1–3 hours</option>
+              <option value="Within 24 hours">Within 24 hours</option>
+              <option value="1–2 days">1–2 days</option>
+            </select>
+            <div class="err">Please pick a response time.</div>
+          </div>
+          <div class="field">
+            <label for="sfSlug">Storefront URL slug <span class="req">*</span></label>
+            <input type="text" id="sfSlug" maxlength="40" placeholder="your-business-name">
+            <div class="hint">Lowercase letters, numbers, hyphens. This becomes your store URL.</div>
+            <div class="err" id="sfSlugErr">Please pick a valid slug.</div>
+          </div>
+        </div>
+
+        <!-- --- Contact --- -->
+        <div class="field-row two">
+          <div class="field">
+            <label for="sfPhoneWa">WhatsApp number <span class="req">*</span></label>
+            <input type="tel" id="sfPhoneWa" placeholder="0803 000 0000">
+            <div class="err">Please enter a valid WhatsApp number.</div>
+          </div>
+          <div class="field">
+            <label for="sfPhoneCall">Call number (optional)</label>
+            <input type="tel" id="sfPhoneCall" placeholder="0803 000 0000">
+          </div>
+        </div>
+
+        <!-- --- Location (pre-filled from application) --- -->
+        <div class="field-row two">
+          <div class="field">
+            <label for="sfState">State <span class="req">*</span></label>
+            <input type="text" id="sfState" placeholder="e.g. Kaduna">
+            <div class="err">State is required.</div>
+          </div>
+          <div class="field">
+            <label for="sfArea">City / area <span class="req">*</span></label>
+            <input type="text" id="sfArea" placeholder="e.g. Barnawa">
+            <div class="err">Area is required.</div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="sfStoreHours">Store hours (optional)</label>
+          <input type="text" id="sfStoreHours" placeholder="e.g. Mon–Sat, 9am–7pm">
+        </div>
+
+        <!-- --- Logo --- -->
+        <div class="field">
+          <label>Logo / profile photo (optional)</label>
+          <div class="uploader" style="padding:16px;">
+            <div class="up-icon" style="font-size:1.2rem;"><i class="fas fa-image"></i></div>
+            <h4 style="font-size:0.82rem;">Upload logo</h4>
+            <p style="font-size:0.72rem;">Square image, up to 3MB. Or paste a URL.</p>
+            <input type="file" id="sfLogoFile" accept="image/*" style="display:none;">
+            <div class="url-add-row" style="margin-top:6px;">
+              <input type="url" id="sfLogoUrl" placeholder="https://…">
+              <button type="button" id="sfLogoUrlAdd">Add</button>
+            </div>
+          </div>
+          <div id="sfLogoPreviewWrap" style="display:none;margin-top:10px;">
+            <div class="photo-thumb" style="width:80px;height:80px;border-radius:50%;">
+              <img id="sfLogoPreview" src="" alt="">
+              <button type="button" class="rm" id="sfLogoRemove"><i class="fas fa-times"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- --- Payments --- -->
+        <div class="field">
+          <label>Payment methods</label>
+          <div class="opt-tiles" id="sfPayments">
+            <label class="opt-tile" data-value="Cash"><input type="checkbox" value="Cash"><i class="fas fa-money-bill-wave"></i><strong>Cash</strong></label>
+            <label class="opt-tile" data-value="Transfer"><input type="checkbox" value="Transfer"><i class="fas fa-building-columns"></i><strong>Transfer</strong></label>
+            <label class="opt-tile" data-value="POS"><input type="checkbox" value="POS"><i class="fas fa-credit-card"></i><strong>POS</strong></label>
+            <label class="opt-tile" data-value="USSD"><input type="checkbox" value="USSD"><i class="fas fa-mobile-screen-button"></i><strong>USSD</strong></label>
+          </div>
+          <div class="hint">If you enable Transfer, you'll need to add your bank details below.</div>
+        </div>
+
+        <!-- --- Bank details (visible when Transfer selected) --- -->
+        <div id="sfBankBlock" style="display:none;">
+          <div class="review-block" style="background:var(--surface-alt);">
+            <h4><i class="fas fa-building-columns"></i> Bank details</h4>
+            <p style="font-size:0.78rem;color:var(--text-secondary);line-height:1.5;margin-bottom:12px;">
+              These are shown to buyers only when they tap "Show account details" on your storefront. If you change them later, buyers will see a 7-day "recently changed" warning.
+            </p>
+            <div class="field">
+              <label for="sfBankName">Bank name <span class="req">*</span></label>
+              <input type="text" id="sfBankName" placeholder="e.g. GTBank">
+            </div>
+            <div class="field">
+              <label for="sfBankNumber">Account number <span class="req">*</span></label>
+              <input type="text" id="sfBankNumber" inputmode="numeric" maxlength="10" placeholder="10 digits">
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="sfBankName2">Account name <span class="req">*</span></label>
+              <input type="text" id="sfBankName2" placeholder="Name on the account">
+            </div>
+          </div>
+        </div>
+
+        <!-- --- Delivery --- -->
+        <div class="field">
+          <label>Delivery</label>
+          <label class="check-line" id="sfDeliveryLine" style="margin-bottom:10px;">
+            <input type="checkbox" id="sfDeliveryAvailable">
+            <span class="check-body">
+              <strong>I offer delivery</strong>
+              <small>Buyers will see a delivery note on your storefront.</small>
+            </span>
+          </label>
+          <div id="sfDeliveryFields" style="display:none;">
+            <div class="field">
+              <label for="sfDeliveryAreas">Delivery areas</label>
+              <input type="text" id="sfDeliveryAreas" placeholder="e.g. Kaduna only, or Lagos mainland">
+            </div>
+            <div class="field">
+              <label for="sfMinOrder">Minimum order (₦) — optional</label>
+              <input type="number" id="sfMinOrder" min="0" placeholder="e.g. 5000">
+            </div>
+          </div>
+        </div>
+
+        <!-- --- Return policy --- -->
+        <div class="field">
+          <label for="sfReturnPolicy">Return policy (optional)</label>
+          <select id="sfReturnPolicy">
+            <option value="">No returns</option>
+            <option value="7 days">7 days</option>
+            <option value="14 days">14 days</option>
+            <option value="Exchange only">Exchange only</option>
+            <option value="Custom">Custom (describe below)</option>
+          </select>
+          <div id="sfReturnCustomWrap" style="display:none;margin-top:8px;">
+            <textarea id="sfReturnCustom" maxlength="200" placeholder="Describe your return policy…" style="min-height:70px;"></textarea>
+          </div>
+        </div>
+
+        <div class="wizard-nav">
+          <button type="button" class="wiz-btn ghost" id="sfCancelBtn">
+            Cancel
+          </button>
+          <button type="button" class="wiz-btn primary" id="sfSaveBtn">
+            <i class="fas fa-save"></i> Save storefront
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         DASHBOARD (product upload)
          ============================================================ -->
     <div class="sup-section" id="secDashboard">
       <div class="wizard-wrap">
@@ -1311,6 +1648,7 @@
             <p id="wbMeta">—</p>
           </div>
           <span class="wb-badge"><i class="fas fa-check-circle"></i> Verified</span>
+          <a href="#" class="wb-link" id="wbEditStorefront">Edit storefront</a>
           <button type="button" class="wb-logout" id="wbLogout">Log out</button>
         </div>
 
@@ -1323,12 +1661,12 @@
 
         <div class="wizard-head">
           <h2>Upload your products</h2>
-          <p>Add as many products as you like. Fill in each one and send for review.</p>
+          <p>Add as many products as you like. Each one goes to review before it goes live.</p>
         </div>
 
         <div class="err-banner" id="publishErrBanner">
           <strong>We can't submit right now.</strong>
-          The form is not connected to our backend yet. Please message us on
+          Please message us on
           <a href="https://wa.me/2349042339411" target="_blank" rel="noopener">WhatsApp</a> to send your products.
         </div>
 
@@ -1418,16 +1756,12 @@
     /* ============================================================
        CONFIG
        ============================================================ */
-    const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxlpppBGsBc8fCuQGp-UdaYOl_cy8Lg7U_glZOcu5-A1xXBHxDuPqSBgM-Y4BGKFGPs8w/exec';
-    const PASSCODE_URL = '/data/.vendors-2026.json';
-    const FALLBACK_PASSCODES_B64 = [
-      'WkFVUkUtS0QtMjAyNi0wMDE=',
-      'WkFVUkUtS0QtMjAyNi0wMDI='
-    ];
-    const SHEET_CONFIGURED = !!SHEET_ENDPOINT && !SHEET_ENDPOINT.includes('YOUR_DEPLOYMENT_ID');
+    const SUPPLIER_API = 'https://script.google.com/macros/s/AKfycbwgJ2gyI893liW8GyjziKDYaOXgO_Lv6trq1XK9gqdyN9ZzXzmZO3DrwranJ_y6CQWz/exec';
+    const API_CONFIGURED = !!SUPPLIER_API && SUPPLIER_API.indexOf('YOUR_DEPLOYMENT_ID') === -1;
 
     const $ = s => document.querySelector(s);
     const $$ = s => document.querySelectorAll(s);
+
     const NIGERIAN_STATES = [
       'Abia','Adamawa','Akwa Ibom','Anambra','Bauchi','Bayelsa','Benue','Borno',
       'Cross River','Delta','Ebonyi','Edo','Ekiti','Enugu','FCT','Gombe','Imo',
@@ -1451,6 +1785,11 @@
       { v: 'services', l: 'Services' },
       { v: 'other', l: 'Other' }
     ];
+    const RESERVED_SLUGS = [
+      'store','admin','api','about','search','category','categories','land',
+      'hotspots','login','signup','dashboard','zaure','product','products',
+      'detail','favorites','profile','field-report','storefront','stores'
+    ];
 
     /* ============================================================
        SECTION SWITCHING
@@ -1472,7 +1811,6 @@
       let value = '';
       let focusIdx = -1;
       let isOpen = false;
-
       const placeholder = opts.placeholder || 'Select';
 
       function renderMenu() {
@@ -1520,30 +1858,6 @@
         toggleMenu();
       });
 
-      trigger.addEventListener('keydown', e => {
-        if (e.key === 'ArrowDown') {
-          e.preventDefault();
-          if (!isOpen) openMenu();
-          focusIdx = Math.min(options.length - 1, focusIdx + 1);
-          renderMenu();
-        } else if (e.key === 'ArrowUp') {
-          e.preventDefault();
-          if (!isOpen) openMenu();
-          focusIdx = Math.max(0, focusIdx - 1);
-          renderMenu();
-        } else if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          if (!isOpen) { openMenu(); return; }
-          if (focusIdx >= 0) {
-            const o = options[focusIdx];
-            select(typeof o === 'string' ? o : o.v);
-            closeMenu();
-          }
-        } else if (e.key === 'Escape') {
-          closeMenu();
-        }
-      });
-
       document.addEventListener('click', e => {
         if (isOpen && !containerEl.contains(e.target)) closeMenu();
       });
@@ -1574,10 +1888,20 @@
       phone: '', email: '', state: '', area: '', address: '',
       photos: [], partnerDelivery: false, partnerMove: false, about: ''
     };
-    let passcodes = [];
+
+    let sessionToken = sessionStorage.getItem('zaure_sup_token') || null;
     let supplier = null;
     let products = [];
     let productCounter = 0;
+    let editingStorefront = false;
+    let storefrontDraft = {
+      business: '', tagline: '', bio: '', response_time: '', slug: '',
+      phone_whatsapp: '', phone_call: '', state: '', area: '',
+      store_hours: '', logo_url: '', payment_methods: '',
+      bank_name: '', bank_account_number: '', bank_account_name: '',
+      delivery_available: false, delivery_areas: '', min_order: '',
+      return_policy: ''
+    };
 
     let ddType, ddState;
 
@@ -1588,16 +1912,25 @@
       ddType = createDropdown($('#fTypeDD'), BUSINESS_TYPES, { placeholder: 'Select business type' });
       ddState = createDropdown($('#fStateDD'), NIGERIAN_STATES, { placeholder: 'Select state' });
 
-      await loadPasscodes();
-
       $$('.sup-path').forEach(btn => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', async () => {
           const path = btn.dataset.path;
           if (path === 'apply') {
             currentApplyStep = 0;
             renderApplyStep();
             showSection('secApply');
           } else {
+            // Try existing token first
+            if (sessionToken) {
+              const r = await verifyTokenServer(sessionToken);
+              if (r.ok) {
+                supplier = r.supplier;
+                await afterLogin();
+                return;
+              }
+              sessionStorage.removeItem('zaure_sup_token');
+              sessionToken = null;
+            }
             showSection('secGate');
             setTimeout(() => $('#passcodeInput').focus(), 200);
           }
@@ -1607,6 +1940,7 @@
       $('#applyExitBtn').addEventListener('click', () => showSection('secLanding'));
       $('#gateExitBtn').addEventListener('click', () => showSection('secLanding'));
       $('#dashExitBtn').addEventListener('click', () => showSection('secLanding'));
+      $('#sfExitBtn').addEventListener('click', () => showSection('secLanding'));
       $('#gateBackToApply').addEventListener('click', (e) => {
         e.preventDefault();
         currentApplyStep = 0;
@@ -1620,92 +1954,60 @@
 
       initPhotoUploader();
       initHelp();
-
-      $$('#fSells .opt-tile').forEach(tile => {
-        tile.addEventListener('click', () => {
-          const input = tile.querySelector('input');
-          input.checked = !input.checked;
-          tile.classList.toggle('selected', input.checked);
-        });
-      });
-
-      ['#partnerDeliveryLine', '#partnerMoveLine'].forEach(sel => {
-        const el = $(sel);
-        if (!el) return;
-        const cb = el.querySelector('input');
-        el.addEventListener('click', (e) => {
-          if (e.target === cb) return;
-          setTimeout(() => el.classList.toggle('checked', cb.checked), 0);
-        });
-        cb.addEventListener('change', () => el.classList.toggle('checked', cb.checked));
-      });
-
-      $('#fAbout')?.addEventListener('input', function () {
-        $('#aboutCount').textContent = this.value.length;
-      });
-
-      $('#unlockBtn').addEventListener('click', unlockDashboard);
-      $('#passcodeInput').addEventListener('keydown', e => {
-        if (e.key === 'Enter') { e.preventDefault(); unlockDashboard(); }
-      });
-
-      $('#addProductBtn').addEventListener('click', addProductCard);
-      $('#publishBtn').addEventListener('click', publishProducts);
-      $('#wbLogout').addEventListener('click', () => {
-        supplier = null;
-        products = [];
-        $('#productsContainer').innerHTML = '';
-        showSection('secLanding');
-      });
-      $('#publishAnotherBtn').addEventListener('click', () => showSection('secDashboard'));
-
-      $('#fabPostAd').addEventListener('click', () => {
-        if (!currentUser) { openSignup(); } else { window.location.href = '/post.html'; }
-      });
+      initSellsTiles();
+      initPartnerLines();
+      initAboutCounter();
+      initGate();
+      initStorefrontForm();
+      initDashboard();
+      initProductArea();
 
       if (typeof initTheme === 'function') initTheme();
       if (typeof updateFavoriteBadge === 'function') updateFavoriteBadge();
     });
 
     /* ============================================================
-       PASSCODES
+       API HELPERS
        ============================================================ */
-    async function loadPasscodes() {
-      try {
-        const res = await fetch(PASSCODE_URL, { cache: 'no-store' });
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data) && data.length > 0) {
-            passcodes = data;
-            return;
-          }
-        }
-      } catch (e) {}
-      passcodes = FALLBACK_PASSCODES_B64.map(b64 => {
-        try { return atob(b64); } catch (e) { return ''; }
-      }).filter(Boolean);
+    async function apiPost(payload) {
+      if (!API_CONFIGURED) throw new Error('API not configured');
+      const res = await fetch(SUPPLIER_API, {
+        method: 'POST',
+        body: new URLSearchParams(payload)
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
     }
 
-    function findSupplierByCode(code) {
-      const norm = String(code).trim().toUpperCase();
-      for (const entry of passcodes) {
-        if (typeof entry === 'string') {
-          if (entry.toUpperCase() === norm) {
-            return { code: norm, name: 'Supplier', business: 'Zaure Supplier', state: '', area: '' };
-          }
-        } else if (entry && entry.code) {
-          if (String(entry.code).toUpperCase() === norm) {
-            return {
-              code: norm,
-              name: entry.name || 'Supplier',
-              business: entry.business || 'Zaure Supplier',
-              state: entry.state || '',
-              area: entry.area || ''
-            };
-          }
+    async function verifyPasscodeServer(code) {
+      try {
+        const data = await apiPost({ action: 'verify_passcode', code });
+        if (data.result === 'success') {
+          return { ok: true, token: data.token, supplier: data.supplier, profileComplete: data.profile_complete };
         }
+        return { ok: false, message: data.message || 'Invalid passcode.' };
+      } catch (e) {
+        return { ok: false, message: 'Connection error. Please try again.' };
       }
-      return null;
+    }
+
+    async function verifyTokenServer(token) {
+      try {
+        const data = await apiPost({ action: 'verify_token', token });
+        if (data.result === 'success') {
+          return { ok: true, supplier: data.supplier, profileComplete: data.profile_complete };
+        }
+        return { ok: false };
+      } catch (e) { return { ok: false }; }
+    }
+
+    async function saveStorefront(updates) {
+      const data = await apiPost({
+        action: 'my_storefront_update',
+        token: sessionToken,
+        updates: JSON.stringify(updates)
+      });
+      return data;
     }
 
     /* ============================================================
@@ -1789,7 +2091,7 @@
     }
 
     /* ============================================================
-       PHOTO UPLOADER
+       PHOTO UPLOADER (application)
        ============================================================ */
     function initPhotoUploader() {
       const uploader = $('#photoUploader');
@@ -1808,29 +2110,29 @@
         uploader.addEventListener(ev, e => { e.preventDefault(); uploader.classList.remove('dragover'); });
       });
       uploader.addEventListener('drop', e => {
-        if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+        if (e.dataTransfer.files.length) handleApplyFiles(e.dataTransfer.files);
       });
       input.addEventListener('change', e => {
-        if (e.target.files.length) handleFiles(e.target.files);
+        if (e.target.files.length) handleApplyFiles(e.target.files);
         input.value = '';
       });
-      urlAdd.addEventListener('click', addUrlPhoto);
+      urlAdd.addEventListener('click', addApplyUrlPhoto);
       urlInput.addEventListener('keydown', e => {
-        if (e.key === 'Enter') { e.preventDefault(); addUrlPhoto(); }
+        if (e.key === 'Enter') { e.preventDefault(); addApplyUrlPhoto(); }
       });
     }
 
-    function addUrlPhoto() {
+    function addApplyUrlPhoto() {
       const input = $('#photoUrlInput');
       const url = input.value.trim();
       if (!url) return;
       try { new URL(url); } catch (e) { return; }
       applyData.photos.push({ url });
       input.value = '';
-      renderPhotos();
+      renderApplyPhotos();
     }
 
-    function handleFiles(files) {
+    function handleApplyFiles(files) {
       Array.from(files).forEach(file => {
         if (!file.type.startsWith('image/')) return;
         if (file.size > 3 * 1024 * 1024) { alert(file.name + ' is over 3MB.'); return; }
@@ -1838,9 +2140,9 @@
 
         const photo = { url: '', uploading: true, name: file.name };
         applyData.photos.push(photo);
-        renderPhotos();
+        renderApplyPhotos();
 
-        uploadToDrive(file).then(result => {
+        uploadToDrive(file, 'verification').then(result => {
           if (result && result.url) {
             photo.url = result.url;
             photo.uploading = false;
@@ -1852,42 +2154,12 @@
             $('#photoErr').textContent = 'Could not upload ' + file.name + '. ' + (result && result.error ? result.error : 'Please paste a URL instead.');
             $('#photoErr').style.display = 'block';
           }
-          renderPhotos();
+          renderApplyPhotos();
         });
       });
     }
 
-    /* ============================================================
-       UPLOAD TO DRIVE — returns { url } or { error }
-       ============================================================ */
-    async function uploadToDrive(file) {
-      if (!SHEET_CONFIGURED) {
-        return { error: 'Backend not configured. Please paste a URL instead.' };
-      }
-      try {
-        const reader = new FileReader();
-        const base64 = await new Promise((res, rej) => {
-          reader.onload = () => res(reader.result.split(',')[1]);
-          reader.onerror = rej;
-          reader.readAsDataURL(file);
-        });
-        const body = new URLSearchParams({
-          action: 'upload',
-          fileName: file.name,
-          mimeType: file.type,
-          base64
-        });
-        const r = await fetch(SHEET_ENDPOINT, { method: 'POST', body });
-        if (!r.ok) return { error: 'Server responded with ' + r.status + '. Please paste a URL instead.' };
-        const j = await r.json();
-        if (j && j.url) return { url: j.url };
-        return { error: (j && j.message) ? j.message : 'Upload failed — no URL returned. Please paste a URL instead.' };
-      } catch (e) {
-        return { error: 'Network error. Please check your connection and paste a URL instead.' };
-      }
-    }
-
-    function renderPhotos() {
+    function renderApplyPhotos() {
       const grid = $('#photoGrid');
       grid.innerHTML = applyData.photos.map((p, i) => `
         <div class="photo-thumb">
@@ -1900,9 +2172,31 @@
       grid.querySelectorAll('.rm').forEach(b => {
         b.addEventListener('click', () => {
           applyData.photos.splice(Number(b.dataset.rm), 1);
-          renderPhotos();
+          renderApplyPhotos();
         });
       });
+    }
+
+    async function uploadToDrive(file, kind) {
+      try {
+        const base64 = await new Promise((res, rej) => {
+          const r = new FileReader();
+          r.onload = () => res(r.result.split(',')[1]);
+          r.onerror = rej;
+          r.readAsDataURL(file);
+        });
+        const data = await apiPost({
+          action: 'upload',
+          kind: kind || 'products',
+          fileName: file.name,
+          mimeType: file.type,
+          base64
+        });
+        if (data.result === 'success' && data.url) return { url: data.url };
+        return { error: data.message || 'Upload failed.' };
+      } catch (e) {
+        return { error: 'Network error.' };
+      }
     }
 
     function initHelp() {
@@ -1912,6 +2206,44 @@
       btn.addEventListener('click', e => {
         e.stopPropagation();
         pop.classList.toggle('show');
+      });
+    }
+
+    /* ============================================================
+       SELLS TILES
+       ============================================================ */
+    function initSellsTiles() {
+      $$('#fSells .opt-tile').forEach(tile => {
+        tile.addEventListener('click', () => {
+          const input = tile.querySelector('input');
+          input.checked = !input.checked;
+          tile.classList.toggle('selected', input.checked);
+          // Show "other" hint
+          const other = $('#fSells input[value="other"]');
+          $('#fSellsOtherHint').style.display = other && other.checked ? 'block' : 'none';
+        });
+      });
+    }
+
+    /* ============================================================
+       PARTNER LINES
+       ============================================================ */
+    function initPartnerLines() {
+      ['#partnerDeliveryLine', '#partnerMoveLine'].forEach(sel => {
+        const el = $(sel);
+        if (!el) return;
+        const cb = el.querySelector('input');
+        el.addEventListener('click', (e) => {
+          if (e.target === cb) return;
+          setTimeout(() => el.classList.toggle('checked', cb.checked), 0);
+        });
+        cb.addEventListener('change', () => el.classList.toggle('checked', cb.checked));
+      });
+    }
+
+    function initAboutCounter() {
+      $('#fAbout')?.addEventListener('input', function () {
+        $('#aboutCount').textContent = this.value.length;
       });
     }
 
@@ -1959,12 +2291,6 @@
     }
 
     async function applySubmit() {
-      if (!SHEET_CONFIGURED) {
-        $('#applyErrBanner').classList.add('show');
-        window.scrollTo({ top: $('#applyErrBanner').offsetTop - 20, behavior: 'smooth' });
-        return;
-      }
-
       const btn = $('#applySubmitBtn');
       btn.disabled = true;
       btn.innerHTML = '<span class="spin"></span> Sending...';
@@ -1990,13 +2316,18 @@
         submittedAt: new Date().toISOString()
       };
 
-      const ok = await sendToSheet(payload);
+      let ok = false;
+      try {
+        const data = await apiPost(payload);
+        ok = data.result === 'success';
+      } catch (e) { ok = false; }
+
       btn.disabled = false;
       btn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit application';
 
       if (!ok) {
         $('#applyErrBanner').classList.add('show');
-        window.scrollTo({ top: $('#applyErrBanner').offsetTop - 20, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
 
@@ -2007,24 +2338,350 @@
     /* ============================================================
        GATE
        ============================================================ */
-    function unlockDashboard() {
+    function initGate() {
+      $('#unlockBtn').addEventListener('click', unlockDashboard);
+      $('#passcodeInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); unlockDashboard(); }
+      });
+    }
+
+    async function unlockDashboard() {
       const input = $('#passcodeInput');
       const err = $('#gateErr');
       err.classList.remove('show');
+
       const code = input.value.trim().toUpperCase();
       if (!code) { err.textContent = 'Enter your passcode.'; err.classList.add('show'); return; }
 
-      const found = findSupplierByCode(code);
-      if (!found) {
-        err.textContent = 'Invalid passcode. Check WhatsApp, or contact us for help.';
+      const btn = $('#unlockBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spin"></span>';
+
+      const result = await verifyPasscodeServer(code);
+
+      btn.disabled = false;
+      btn.innerHTML = 'Unlock';
+
+      if (!result.ok) {
+        err.textContent = result.message;
         err.classList.add('show');
         return;
       }
 
-      supplier = found;
-      $('#wbAvatar').textContent = (found.business || 'Z').charAt(0).toUpperCase();
-      $('#wbName').textContent = found.business;
-      $('#wbMeta').textContent = [found.name, found.state, found.area].filter(Boolean).join(' · ');
+      sessionToken = result.token;
+      sessionStorage.setItem('zaure_sup_token', sessionToken);
+      supplier = result.supplier;
+
+      await afterLogin(result.profileComplete);
+    }
+
+    async function afterLogin(profileComplete) {
+      // If profile not complete → show setup. Else → dashboard.
+      if (!profileComplete) {
+        openStorefrontForm(false);
+      } else {
+        openDashboard();
+      }
+    }
+
+    /* ============================================================
+       STOREFRONT SETUP
+       ============================================================ */
+    function initStorefrontForm() {
+      // Bio counter
+      $('#sfBio').addEventListener('input', function () {
+        $('#sfBioCount').textContent = this.value.length + '/500';
+      });
+      // Slug auto-formatting
+      $('#sfSlug').addEventListener('input', function () {
+        const v = this.value.toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '')
+          .replace(/-{2,}/g, '-');
+        this.value = v;
+        updateStorefrontPreview();
+      });
+      // Business name → preview
+      $('#sfBusiness').addEventListener('input', updateStorefrontPreview);
+      $('#sfResponse').addEventListener('change', updateStorefrontPreview);
+      $('#sfArea').addEventListener('input', updateStorefrontPreview);
+      $('#sfState').addEventListener('input', updateStorefrontPreview);
+
+      // Payment tiles
+      $$('#sfPayments .opt-tile').forEach(tile => {
+        tile.addEventListener('click', () => {
+          const input = tile.querySelector('input');
+          input.checked = !input.checked;
+          tile.classList.toggle('selected', input.checked);
+          const transfer = $('#sfPayments input[value="Transfer"]');
+          $('#sfBankBlock').style.display = transfer && transfer.checked ? 'block' : 'none';
+        });
+      });
+
+      // Delivery toggle
+      $('#sfDeliveryAvailable').addEventListener('change', function () {
+        $('#sfDeliveryFields').style.display = this.checked ? 'block' : 'none';
+        $('#sfDeliveryLine').classList.toggle('checked', this.checked);
+      });
+
+      // Return policy
+      $('#sfReturnPolicy').addEventListener('change', function () {
+        $('#sfReturnCustomWrap').style.display = this.value === 'Custom' ? 'block' : 'none';
+      });
+
+      // Logo upload
+      $('#sfLogoFile').addEventListener('change', async function (e) {
+        if (!e.target.files.length) return;
+        const file = e.target.files[0];
+        if (file.size > 3 * 1024 * 1024) { alert('Logo over 3MB.'); return; }
+        const result = await uploadToDrive(file, 'logos');
+        if (result && result.url) {
+          storefrontDraft.logo_url = result.url;
+          showLogoPreview(result.url);
+        } else {
+          alert('Upload failed: ' + (result.error || 'Try a URL instead.'));
+        }
+        this.value = '';
+      });
+      $('#sfLogoUrlAdd').addEventListener('click', () => {
+        const url = $('#sfLogoUrl').value.trim();
+        if (!url) return;
+        try { new URL(url); } catch (e) { return; }
+        storefrontDraft.logo_url = url;
+        showLogoPreview(url);
+        $('#sfLogoUrl').value = '';
+      });
+      $('#sfLogoRemove').addEventListener('click', () => {
+        storefrontDraft.logo_url = '';
+        $('#sfLogoPreviewWrap').style.display = 'none';
+        $('#sfLogoUrl').value = '';
+      });
+
+      // Save / Cancel
+      $('#sfSaveBtn').addEventListener('click', saveStorefrontProfile);
+      $('#sfCancelBtn').addEventListener('click', () => {
+        if (editingStorefront) openDashboard();
+        else showSection('secLanding');
+      });
+
+      // Dashboard: edit storefront link
+      $('#wbEditStorefront').addEventListener('click', (e) => {
+        e.preventDefault();
+        openStorefrontForm(true);
+      });
+    }
+
+    function showLogoPreview(url) {
+      if (!url) {
+        $('#sfLogoPreviewWrap').style.display = 'none';
+        return;
+      }
+      $('#sfLogoPreview').src = url;
+      $('#sfLogoPreviewWrap').style.display = 'block';
+    }
+
+    function openStorefrontForm(isEdit) {
+      editingStorefront = isEdit;
+      $('#sfTitlePill').textContent = isEdit ? 'Edit storefront' : 'Storefront setup';
+      $('#sfHeadTitle').textContent = isEdit ? 'Edit your storefront' : 'Complete your storefront';
+      $('#sfHeadSub').textContent = isEdit
+        ? 'Changes go live immediately.'
+        : 'This is what buyers will see. You can edit it any time.';
+      $('#sfErrBanner').classList.remove('show');
+
+      // Populate from supplier
+      const s = supplier || {};
+      $('#sfBusiness').value       = s.business || '';
+      $('#sfTagline').value        = s.tagline || '';
+      $('#sfBio').value            = s.bio || '';
+      $('#sfBioCount').textContent = (s.bio || '').length + '/500';
+      $('#sfResponse').value       = s.response_time || '';
+      $('#sfSlug').value           = s.slug || '';
+      $('#sfPhoneWa').value        = s.phone_whatsapp || '';
+      $('#sfPhoneCall').value      = s.phone_call || '';
+      $('#sfState').value          = s.state || '';
+      $('#sfArea').value           = s.area || '';
+      $('#sfStoreHours').value     = s.store_hours || '';
+      $('#sfBankName').value       = s.bank_name || '';
+      $('#sfBankNumber').value     = s.bank_account_number || '';
+      $('#sfBankName2').value      = s.bank_account_name || '';
+      $('#sfDeliveryAreas').value  = s.delivery_areas || '';
+      $('#sfMinOrder').value       = s.min_order || '';
+      $('#sfReturnPolicy').value   = s.return_policy || '';
+
+      // Payments
+      const pm = (s.payment_methods || '').toLowerCase();
+      $$('#sfPayments .opt-tile').forEach(tile => {
+        const input = tile.querySelector('input');
+        const v = input.value.toLowerCase();
+        input.checked = pm.split(',').map(x => x.trim()).indexOf(v) >= 0;
+        tile.classList.toggle('selected', input.checked);
+      });
+      const hasTransfer = pm.indexOf('transfer') >= 0;
+      $('#sfBankBlock').style.display = hasTransfer ? 'block' : 'none';
+
+      // Delivery
+      const del = s.delivery_available === true || String(s.delivery_available).toUpperCase() === 'TRUE';
+      $('#sfDeliveryAvailable').checked = del;
+      $('#sfDeliveryFields').style.display = del ? 'block' : 'none';
+      $('#sfDeliveryLine').classList.toggle('checked', del);
+
+      // Logo
+      storefrontDraft.logo_url = s.logo_url || '';
+      showLogoPreview(s.logo_url || '');
+
+      // Return policy custom
+      if (s.return_policy && ['No returns','7 days','14 days','Exchange only'].indexOf(s.return_policy) < 0) {
+        $('#sfReturnPolicy').value = 'Custom';
+        $('#sfReturnCustom').value = s.return_policy;
+        $('#sfReturnCustomWrap').style.display = 'block';
+      } else {
+        $('#sfReturnCustomWrap').style.display = 'none';
+        $('#sfReturnCustom').value = '';
+      }
+
+      updateStorefrontPreview();
+      showSection('secStorefront');
+    }
+
+    function updateStorefrontPreview() {
+      const slug = $('#sfSlug').value.trim() || 'your-slug';
+      $('#sfPreviewUrl').textContent = 'zaure.tech/store/' + slug;
+      $('#sfPreviewName').textContent = $('#sfBusiness').value.trim() || 'Your business name';
+      const area = $('#sfArea').value.trim();
+      const state = $('#sfState').value.trim();
+      $('#sfPreviewLocation').textContent = [area, state].filter(Boolean).join(', ') || 'Location';
+      $('#sfPreviewResponse').textContent = $('#sfResponse').value || 'Response time';
+    }
+
+    async function saveStorefrontProfile() {
+      // Validate
+      let ok = true;
+      if ($('#sfBusiness').value.trim().length < 2) { markErr('#sfBusiness', true); ok = false; } else markErr('#sfBusiness', false);
+      if ($('#sfBio').value.trim().length < 20) { markErr('#sfBio', true); ok = false; } else markErr('#sfBio', false);
+      if (!$('#sfResponse').value) { markErr('#sfResponse', true); ok = false; } else markErr('#sfResponse', false);
+      const slug = $('#sfSlug').value.trim();
+      if (!slug || slug.length < 2) { markErr('#sfSlug', true); ok = false; }
+      else if (RESERVED_SLUGS.indexOf(slug) >= 0) {
+        $('#sfSlugErr').textContent = 'That slug is reserved. Pick another.';
+        markErr('#sfSlug', true); ok = false;
+      } else markErr('#sfSlug', false);
+      if ($('#sfPhoneWa').value.replace(/\D/g,'').length < 10) { markErr('#sfPhoneWa', true); ok = false; } else markErr('#sfPhoneWa', false);
+      if (!$('#sfState').value.trim()) { markErr('#sfState', true); ok = false; } else markErr('#sfState', false);
+      if (!$('#sfArea').value.trim()) { markErr('#sfArea', true); ok = false; } else markErr('#sfArea', false);
+
+      // Bank check if Transfer selected
+      const transfer = $('#sfPayments input[value="Transfer"]').checked;
+      if (transfer) {
+        if (!$('#sfBankName').value.trim() || !$('#sfBankNumber').value.trim() || !$('#sfBankName2').value.trim()) {
+          ok = false;
+          alert('Bank details are required when Transfer is enabled.');
+        }
+      }
+
+      if (!ok) {
+        $('#sfErrBanner').classList.remove('show');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      // Build payload
+      const payments = Array.from($$('#sfPayments input:checked')).map(i => i.value).join(', ');
+      let returnPolicy = $('#sfReturnPolicy').value;
+      if (returnPolicy === 'Custom') returnPolicy = $('#sfReturnCustom').value.trim() || 'No returns';
+
+      const updates = {
+        business:             $('#sfBusiness').value.trim(),
+        tagline:              $('#sfTagline').value.trim(),
+        bio:                  $('#sfBio').value.trim(),
+        response_time:        $('#sfResponse').value,
+        slug:                 slug,
+        phone_whatsapp:       $('#sfPhoneWa').value.trim(),
+        phone_call:           $('#sfPhoneCall').value.trim(),
+        state:                $('#sfState').value.trim(),
+        area:                 $('#sfArea').value.trim(),
+        store_hours:          $('#sfStoreHours').value.trim(),
+        logo_url:             storefrontDraft.logo_url || '',
+        payment_methods:      payments,
+        bank_name:            transfer ? $('#sfBankName').value.trim() : '',
+        bank_account_number:  transfer ? $('#sfBankNumber').value.trim() : '',
+        bank_account_name:    transfer ? $('#sfBankName2').value.trim() : '',
+        delivery_available:   $('#sfDeliveryAvailable').checked ? 'TRUE' : 'FALSE',
+        delivery_areas:       $('#sfDeliveryAreas').value.trim(),
+        min_order:            $('#sfMinOrder').value.trim(),
+        return_policy:        returnPolicy
+      };
+
+      const btn = $('#sfSaveBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spin"></span> Saving...';
+
+      let data;
+      try {
+        data = await saveStorefront(updates);
+      } catch (e) {
+        data = { result: 'error', message: 'Connection error' };
+      }
+
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-save"></i> Save storefront';
+
+      if (data.result !== 'success') {
+        $('#sfErrBanner').classList.add('show');
+        if (data.message) {
+          $('#sfErrBanner').innerHTML = '<strong>Save failed.</strong> ' + escapeHtml(data.message);
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      // Update supplier local
+      supplier = data.supplier || supplier;
+
+      if (editingStorefront) {
+        openDashboard();
+      } else {
+        openDashboard();
+      }
+    }
+
+    /* ============================================================
+       DASHBOARD
+       ============================================================ */
+    function initDashboard() {
+      $('#wbLogout').addEventListener('click', async () => {
+        if (sessionToken) {
+          try { await apiPost({ action: 'logout', token: sessionToken }); } catch (e) {}
+        }
+        sessionStorage.removeItem('zaure_sup_token');
+        sessionToken = null;
+        supplier = null;
+        products = [];
+        $('#productsContainer').innerHTML = '';
+        showSection('secLanding');
+      });
+
+      $('#publishAnotherBtn').addEventListener('click', () => showSection('secDashboard'));
+      $('#fabPostAd').addEventListener('click', () => {
+        if (typeof currentUser !== 'undefined' && !currentUser) {
+          if (typeof openSignup === 'function') openSignup();
+        } else {
+          window.location.href = '/post.html';
+        }
+      });
+    }
+
+    function openDashboard() {
+      const s = supplier || {};
+      // Avatar
+      const avatar = $('#wbAvatar');
+      if (s.logo_url) {
+        avatar.innerHTML = `<img src="${escapeAttr(s.logo_url)}" onerror="this.parentElement.textContent='${(s.business||'Z').charAt(0).toUpperCase()}'">`;
+      } else {
+        avatar.textContent = (s.business || 'Z').charAt(0).toUpperCase();
+      }
+      $('#wbName').textContent = s.business || '—';
+      $('#wbMeta').textContent = [s.owner_name, s.area, s.state].filter(Boolean).join(' · ');
 
       if (products.length === 0) addProductCard();
       updateProductCount();
@@ -2035,6 +2692,11 @@
     /* ============================================================
        PRODUCTS
        ============================================================ */
+    function initProductArea() {
+      $('#addProductBtn').addEventListener('click', addProductCard);
+      $('#publishBtn').addEventListener('click', publishProducts);
+    }
+
     function addProductCard() {
       productCounter++;
       const id = 'p' + Date.now() + '_' + productCounter;
@@ -2049,32 +2711,68 @@
           <label>Title <span class="req">*</span></label>
           <input type="text" class="p-title" placeholder="e.g. iPhone 15 Pro Max 256GB">
         </div>
-
         <div class="field">
           <label>Description <span class="req">*</span></label>
-          <textarea class="p-desc" placeholder="Condition, features, what's included…" style="min-height:70px;"></textarea>
+          <textarea class="p-desc" placeholder="Condition, features, what's included…" style="min-height:80px;"></textarea>
         </div>
 
         <div class="field-row two">
           <div class="field">
-            <label>Price (₦) <span class="req">*</span></label>
-            <input type="number" class="p-price" placeholder="850000" min="0">
+            <label>Category <span class="req">*</span></label>
+            <div class="cdd p-cat-dd">
+              <button type="button" class="cdd-trigger">
+                <span class="cdd-label">Select category</span>
+                <i class="fas fa-chevron-down cdd-arrow"></i>
+              </button>
+              <div class="cdd-menu"></div>
+            </div>
           </div>
           <div class="field">
-            <label>Stock (optional)</label>
-            <input type="number" class="p-stock" placeholder="5" min="0">
+            <label>Location override (optional)</label>
+            <input type="text" class="p-location" placeholder="Defaults to your store location">
           </div>
         </div>
 
         <div class="field">
-          <label>Category <span class="req">*</span></label>
-          <div class="cdd p-cat-dd">
-            <button type="button" class="cdd-trigger">
-              <span class="cdd-label">Select category</span>
-              <i class="fas fa-chevron-down cdd-arrow"></i>
-            </button>
-            <div class="cdd-menu"></div>
+          <label>Tags (optional)</label>
+          <input type="text" class="p-tags" placeholder="e.g. iphone, apple, flagship (comma-separated)">
+        </div>
+
+        <!-- Retail -->
+        <div class="field" style="margin-top:6px;">
+          <label style="color:#B49450;letter-spacing:1.2px;"><i class="fas fa-shopping-bag"></i> Retail pricing</label>
+        </div>
+        <div class="field-row two">
+          <div class="field">
+            <label>Price per unit (₦)</label>
+            <input type="number" class="p-price" placeholder="850000" min="0">
           </div>
+          <div class="field">
+            <label>Quantity available</label>
+            <input type="number" class="p-stock" placeholder="5" min="0">
+          </div>
+        </div>
+
+        <!-- Wholesale -->
+        <div class="field" style="margin-top:6px;">
+          <label style="color:#B49450;letter-spacing:1.2px;"><i class="fas fa-cubes"></i> Wholesale pricing (optional)</label>
+        </div>
+        <div class="field-row two">
+          <div class="field">
+            <label>Minimum order quantity</label>
+            <input type="number" class="p-min-qty" placeholder="10" min="1">
+          </div>
+          <div class="field">
+            <label>Wholesale stock</label>
+            <input type="number" class="p-ws-stock" placeholder="50" min="0">
+          </div>
+        </div>
+        <div class="field">
+          <label>Price tiers</label>
+          <div class="p-tiers"></div>
+          <button type="button" class="add-tier-btn p-add-tier" style="margin-top:6px;">
+            <i class="fas fa-plus"></i> Add tier
+          </button>
         </div>
 
         <div class="field">
@@ -2094,19 +2792,60 @@
       `;
       $('#productsContainer').appendChild(card);
 
-      const pData = { _id: id, photos: [], category: '' };
+      const pData = { _id: id, photos: [], category: '', tiers: [] };
       products.push(pData);
 
-      const catDd = createDropdown(card.querySelector('.p-cat-dd'), CATEGORIES, {
+      // Category dropdown
+      createDropdown(card.querySelector('.p-cat-dd'), CATEGORIES, {
         placeholder: 'Select category',
         onChange: v => { pData.category = v; }
       });
 
+      // Remove
       card.querySelector('[data-remove]').addEventListener('click', () => {
         products = products.filter(p => p._id !== id);
         card.remove();
         updateProductCount();
       });
+
+      // Tier management
+      const tiersEl = card.querySelector('.p-tiers');
+      const addTierBtn = card.querySelector('.p-add-tier');
+      function renderTiers() {
+        tiersEl.innerHTML = '';
+        pData.tiers.forEach((tier, idx) => {
+          const row = document.createElement('div');
+          row.className = 'tier-row';
+          row.innerHTML = `
+            <div class="field">
+              <label>Min qty</label>
+              <input type="number" class="t-min" value="${tier.minQty || ''}" min="1">
+            </div>
+            <div class="field">
+              <label>Max qty</label>
+              <input type="number" class="t-max" value="${tier.maxQty == null ? '' : tier.maxQty}" min="1" placeholder="∞">
+            </div>
+            <div class="field">
+              <label>Price/unit (₦)</label>
+              <input type="number" class="t-price" value="${tier.price || ''}" min="0">
+            </div>
+            <button type="button" class="remove-tier" data-tier-rm="${idx}"><i class="fas fa-times"></i></button>
+          `;
+          tiersEl.appendChild(row);
+          row.querySelector('.t-min').addEventListener('input', e => { tier.minQty = Number(e.target.value) || 0; });
+          row.querySelector('.t-max').addEventListener('input', e => { tier.maxQty = e.target.value === '' ? null : Number(e.target.value); });
+          row.querySelector('.t-price').addEventListener('input', e => { tier.price = Number(e.target.value) || 0; });
+          row.querySelector('[data-tier-rm]').addEventListener('click', () => {
+            pData.tiers.splice(idx, 1);
+            renderTiers();
+          });
+        });
+      }
+      addTierBtn.addEventListener('click', () => {
+        pData.tiers.push({ minQty: 10, maxQty: null, price: 0 });
+        renderTiers();
+      });
+      renderTiers();
 
       initProductUploader(card, pData);
       updateProductCount();
@@ -2148,7 +2887,7 @@
           const photo = { url: '', uploading: true };
           pData.photos.push(photo);
           renderGrid();
-          uploadToDrive(file).then(r => {
+          uploadToDrive(file, 'products').then(r => {
             if (r && r.url) { photo.url = r.url; photo.uploading = false; }
             else {
               const idx = pData.photos.indexOf(photo);
@@ -2179,12 +2918,11 @@
     }
 
     async function publishProducts() {
-      if (!SHEET_CONFIGURED) {
-        $('#publishErrBanner').classList.add('show');
-        window.scrollTo({ top: $('#publishErrBanner').offsetTop - 20, behavior: 'smooth' });
+      if (!sessionToken) {
+        alert('Session expired. Please log in again.');
+        showSection('secLanding');
         return;
       }
-
       if (products.length === 0) { alert('Add at least one product.'); return; }
 
       const rows = [];
@@ -2196,19 +2934,43 @@
         const desc = card.querySelector('.p-desc').value.trim();
         const price = card.querySelector('.p-price').value;
         const stock = card.querySelector('.p-stock').value;
+        const location = card.querySelector('.p-location').value.trim();
+        const tags = card.querySelector('.p-tags').value.trim();
+        const minQty = card.querySelector('.p-min-qty').value;
+        const wsStock = card.querySelector('.p-ws-stock').value;
         const photos = (p.photos || []).filter(x => !x.uploading && x.url).map(x => x.url);
 
-        if (title.length < 3 || desc.length < 10 || !price || Number(price) < 0 || !p.category) {
+        if (title.length < 3 || desc.length < 10 || !p.category) {
+          card.style.borderColor = '#e74c3c';
+          valid = false;
+          continue;
+        }
+        if (!price && !(p.tiers && p.tiers.length)) {
           card.style.borderColor = '#e74c3c';
           valid = false;
           continue;
         }
         card.style.borderColor = '';
-        rows.push({ title, desc, price: Number(price), stock: stock || '', category: p.category, photos });
+
+        // Only include valid tiers
+        const validTiers = (p.tiers || []).filter(t => t.minQty > 0 && t.price > 0);
+
+        rows.push({
+          title, desc,
+          price: Number(price) || 0,
+          stock: stock || '',
+          category: p.category,
+          photos,
+          location,
+          tags,
+          wholesale_tiers: validTiers.length ? validTiers : null,
+          wholesale_min_qty: minQty || '',
+          wholesale_stock: wsStock || ''
+        });
       }
 
       if (!valid || rows.length === 0) {
-        alert('Please fill title, description, price and category for each product.');
+        alert('Please fill title, description, category, and at least one price.');
         return;
       }
 
@@ -2217,52 +2979,28 @@
       btn.innerHTML = '<span class="spin"></span> Sending...';
 
       const ref = generateRef('PRD');
-      const payload = {
-        action: 'supplier_products',
-        reference: ref,
-        supplierCode: supplier.code,
-        supplierBusiness: supplier.business,
-        supplierName: supplier.name,
-        supplierState: supplier.state,
-        supplierArea: supplier.area,
-        productCount: rows.length,
-        products: rows.map((r, i) =>
-          `[${i+1}] ${r.title} | ₦${r.price.toLocaleString()} | ${r.category} | Stock: ${r.stock || '—'} | ${r.desc} | Photos: ${r.photos.join(', ') || '—'}`
-        ).join(' || '),
-        submittedAt: new Date().toISOString()
-      };
+      let ok = false;
+      try {
+        const data = await apiPost({
+          action: 'supplier_products',
+          token: sessionToken,
+          reference: ref,
+          products: JSON.stringify(rows)
+        });
+        ok = data.result === 'success';
+      } catch (e) { ok = false; }
 
-      const ok = await sendToSheet(payload);
       btn.disabled = false;
       btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send for review';
 
       if (!ok) {
         $('#publishErrBanner').classList.add('show');
-        window.scrollTo({ top: $('#publishErrBanner').offsetTop - 20, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
 
       $('#publishRef').textContent = ref;
       showSection('secPublishSuccess');
-    }
-
-    /* ============================================================
-       SEND TO SHEET — verifies JSON response
-       ============================================================ */
-    async function sendToSheet(payload) {
-      if (!SHEET_CONFIGURED) return false;
-      try {
-        const res = await fetch(SHEET_ENDPOINT, {
-          method: 'POST',
-          body: new URLSearchParams(payload)
-        });
-        if (!res.ok) return false;
-        const data = await res.json();
-        return data && data.result === 'success';
-      } catch (e) {
-        console.error('Sheet send failed:', e);
-        return false;
-      }
     }
   </script>
 </body>
