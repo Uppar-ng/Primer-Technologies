@@ -16,6 +16,7 @@
       --gold: #D4B87A;
       --gold-deep: #B49450;
       --open-green: #16a34a;
+      --warn-amber: #f59e0b;
     }
 
     /* ============================================================
@@ -91,7 +92,6 @@
       margin-bottom: 16px;
     }
 
-    /* ===== COVER with floating name + animated orbs ===== */
     .store-cover {
       position: relative;
       height: clamp(200px, 26vw, 280px);
@@ -174,6 +174,14 @@
       text-shadow:
         0 4px 20px rgba(0,0,0,0.4),
         0 0 40px rgba(212,184,122,0.25);
+    }
+
+    .cover-tagline {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.85);
+      max-width: 520px;
+      margin: 0 auto 12px;
+      line-height: 1.5;
     }
 
     .cover-badges {
@@ -302,6 +310,11 @@
       color: var(--open-green);
       border-color: rgba(22,163,74,0.2);
     }
+    .meta-chip.warn {
+      background: rgba(245,158,11,0.1);
+      color: #b45309;
+      border-color: rgba(245,158,11,0.25);
+    }
 
     /* ===== ACTIONS ===== */
     .store-actions {
@@ -351,11 +364,10 @@
       border-color: #e74c3c;
       color: #e74c3c;
     }
-    .action-pill.saved i { color: #e74c3c; }
     [data-theme="dark"] .action-pill.saved { background: rgba(231,76,60,0.15); }
 
     /* ============================================================
-       STATS BAR (Products + Response + Since)
+       STATS BAR
        ============================================================ */
     .store-stats {
       display: grid;
@@ -448,7 +460,7 @@
     .contact-btn.whatsapp-btn:hover { background: #1DA851; }
 
     /* ============================================================
-       LAYOUT (main + sidebar)
+       LAYOUT
        ============================================================ */
     .store-layout {
       display: grid;
@@ -532,9 +544,7 @@
     }
     @media (min-width: 768px) { .about-text { font-size: 0.92rem; line-height: 1.7; } }
 
-    .about-text.collapsed {
-      max-height: 4.2em;
-    }
+    .about-text.collapsed { max-height: 4.2em; }
     .about-text.collapsed::after {
       content: '';
       position: absolute;
@@ -699,7 +709,7 @@
     }
 
     /* ============================================================
-       PRODUCT FILTERS + CONTROLS
+       PRODUCT FILTERS
        ============================================================ */
     .product-filters {
       display: flex;
@@ -812,7 +822,6 @@
       }
     }
 
-    /* Hover polish */
     .store-products-grid .listing-card {
       transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
     }
@@ -823,7 +832,7 @@
     }
 
     /* ============================================================
-       VIEW ALL BUTTON
+       VIEW ALL
        ============================================================ */
     .view-all-btn {
       display: inline-flex;
@@ -849,7 +858,7 @@
     [data-theme="dark"] .view-all-btn:hover { background: var(--gold); color: var(--navy); }
 
     /* ============================================================
-       EMPTY STATE
+       EMPTY
        ============================================================ */
     .store-empty {
       grid-column: 1/-1;
@@ -895,6 +904,71 @@
     }
 
     /* ============================================================
+       BANK DETAILS
+       ============================================================ */
+    .bank-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .bank-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      background: var(--navy-2);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: filter 0.2s;
+    }
+    .bank-toggle:hover { filter: brightness(1.1); }
+    .bank-toggle i { font-size: 0.8rem; }
+    .bank-warning {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      background: rgba(245,158,11,0.08);
+      border-left: 3px solid var(--warn-amber);
+      border-radius: 6px;
+      margin-bottom: 12px;
+      font-size: 0.76rem;
+      color: #92400e;
+      line-height: 1.5;
+    }
+    [data-theme="dark"] .bank-warning {
+      background: rgba(245,158,11,0.12);
+      color: #fbbf24;
+    }
+    .bank-warning i { color: var(--warn-amber); flex-shrink: 0; margin-top: 1px; }
+    .bank-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.84rem;
+    }
+    .bank-row:last-child { border-bottom: none; }
+    .bank-row .label { color: var(--text-secondary); }
+    .bank-row .value { color: var(--text); font-weight: 700; text-align: right; word-break: break-word; }
+    .bank-copy {
+      margin-left: auto;
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 2px 4px;
+      font-size: 0.72rem;
+    }
+    .bank-copy:hover { color: var(--navy-2); }
+
+    /* ============================================================
        VERIFICATION
        ============================================================ */
     .verification-list {
@@ -920,88 +994,11 @@
     .verification-item i {
       font-size: 0.85rem;
       flex-shrink: 0;
+      color: var(--open-green);
     }
-    .verification-item i.verified { color: var(--open-green); }
-    .verification-item i.pending { color: var(--text-secondary); opacity: 0.5; }
-    .verification-item.pending-item { opacity: 0.7; }
 
     /* ============================================================
-       RELATED STORES
-       ============================================================ */
-    .related-stores-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-    @media (min-width: 640px) {
-      .related-stores-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    }
-    @media (min-width: 1024px) {
-      .related-stores-grid { grid-template-columns: repeat(4, 1fr); }
-    }
-
-    .related-store-card {
-      padding: 16px 12px;
-      border-radius: 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-    }
-    .related-store-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 26px rgba(15,41,64,0.1);
-      border-color: rgba(212,184,122,0.4);
-    }
-
-    .related-store-avatar {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #1a3650, #2a4a6a);
-      color: white;
-      font-size: 1.3rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 10px;
-      overflow: hidden;
-      font-family: 'Inter', system-ui, sans-serif;
-    }
-    @media (min-width: 640px) {
-      .related-store-avatar { width: 64px; height: 64px; font-size: 1.5rem; }
-    }
-
-    .related-store-avatar img {
-      width: 100%; height: 100%; object-fit: cover;
-    }
-
-    .related-store-name {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 3px;
-      line-height: 1.25;
-      display: -webkit-box;
-      -webkit-line-clamp: 1;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    @media (min-width: 640px) { .related-store-name { font-size: 0.85rem; } }
-
-    .related-store-category {
-      font-size: 0.65rem;
-      color: var(--text-secondary);
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-    }
-    .related-store-category i { font-size: 0.6rem; }
-
-    /* ============================================================
-       SIDEBAR CARD
+       SIDEBAR
        ============================================================ */
     .sidebar-card {
       background: var(--surface);
@@ -1045,6 +1042,30 @@
       font-size: 0.5rem;
     }
 
+    .store-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .store-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .store-info-item i {
+      color: var(--gold-deep);
+      font-size: 0.8rem;
+      margin-top: 3px;
+      flex-shrink: 0;
+      width: 14px;
+      text-align: center;
+    }
+    .store-info-item strong { color: var(--text); }
+
     /* ============================================================
        TOAST
        ============================================================ */
@@ -1074,9 +1095,6 @@
       .toast { bottom: 30px; }
     }
 
-    /* ============================================================
-       MOTION PREFERENCE
-       ============================================================ */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation: none !important;
@@ -1089,7 +1107,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <!-- ===== NAVBAR ===== -->
   <nav class="navbar">
     <div class="container nav-container">
       <a href="/" class="logo-wrapper">
@@ -1101,7 +1118,6 @@
       <div class="nav-links">
         <a href="/">Home</a>
         <a href="/categories.html">Categories</a>
-        <a href="/stores.html">Stores</a>
         <a href="/about.html">About</a>
         <a href="/contact.html">Contact</a>
       </div>
@@ -1120,7 +1136,6 @@
 
   <div class="container">
 
-    <!-- Breadcrumb -->
     <div class="store-breadcrumb" id="breadcrumb" style="display:none;">
       <a href="/">Home</a>
       <i class="fas fa-chevron-right"></i>
@@ -1129,7 +1144,6 @@
       <span class="current" id="crumbStoreName">Store</span>
     </div>
 
-    <!-- LOADING SKELETON -->
     <div id="storeLoading">
       <div class="store-hero" style="margin-bottom:16px;">
         <div style="height:200px;background:linear-gradient(135deg,#0f2940,#1a3650);"></div>
@@ -1148,18 +1162,15 @@
       </div>
     </div>
 
-    <!-- ERROR -->
     <div id="storeError" class="store-error" style="display:none;">
       <i class="fas fa-store-slash"></i>
       <h2>Store not found</h2>
       <p>The store you're looking for doesn't exist or may have been removed.</p>
-      <a href="/stores.html"><i class="fas fa-arrow-left"></i> Browse all stores</a>
+      <a href="/"><i class="fas fa-arrow-left"></i> Back to home</a>
     </div>
 
-    <!-- STORE CONTENT -->
     <div id="storeContent" style="display:none;">
 
-      <!-- ===== HERO ===== -->
       <div class="store-hero">
         <div class="store-cover">
           <div class="cover-orb cover-orb-1"></div>
@@ -1167,6 +1178,7 @@
           <div class="cover-orb cover-orb-3"></div>
           <div class="cover-content">
             <h1 class="cover-store-name" id="coverStoreName">Store</h1>
+            <p class="cover-tagline" id="coverTagline" style="display:none;"></p>
             <div class="cover-badges" id="coverBadges"></div>
           </div>
         </div>
@@ -1189,40 +1201,38 @@
         </div>
       </div>
 
-      <!-- ===== STATS ===== -->
       <div class="store-stats" id="storeStats"></div>
 
-      <!-- ===== MOBILE CONTACT STRIP ===== -->
       <div class="mobile-contact-strip">
         <a href="#" class="contact-btn call-btn" id="callBtnMobile"><i class="fas fa-phone"></i> Call</a>
         <a href="#" class="contact-btn whatsapp-btn" id="waBtnMobile" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
       </div>
 
-      <!-- ===== LAYOUT ===== -->
       <div class="store-layout">
 
         <div class="store-main">
 
-          <!-- ABOUT -->
           <div class="store-section" id="aboutSection" style="display:none;">
             <h2>About this store</h2>
             <p class="about-text collapsed" id="storeBio"></p>
             <button type="button" class="about-toggle" id="aboutToggle">Read more</button>
           </div>
 
-          <!-- POLICIES -->
           <div class="store-section">
-            <h2>Store policies</h2>
+            <h2>Store info</h2>
             <div class="policies-grid" id="policiesGrid"></div>
           </div>
 
-          <!-- FEATURED -->
+          <div class="store-section" id="bankSection" style="display:none;">
+            <h2><i class="fas fa-building-columns" style="color:var(--gold-deep);margin-right:6px;"></i> Payment details</h2>
+            <div class="bank-card" id="bankCard"></div>
+          </div>
+
           <div class="store-section" id="featuredSection" style="display:none;">
             <h2>Featured products</h2>
             <div class="featured-row" id="featuredRow"></div>
           </div>
 
-          <!-- ALL PRODUCTS -->
           <div class="store-section">
             <h2>
               Products
@@ -1244,21 +1254,13 @@
             <button type="button" class="view-all-btn" id="viewAllBtn" style="display:none;"></button>
           </div>
 
-          <!-- VERIFICATION -->
           <div class="store-section" id="verificationSection" style="display:none;">
             <h2>Verification</h2>
             <div class="verification-list" id="verificationList"></div>
           </div>
 
-          <!-- RELATED -->
-          <div class="store-section" id="relatedStoresSection" style="display:none;">
-            <h2>Similar stores</h2>
-            <div class="related-stores-grid" id="relatedStoresGrid"></div>
-          </div>
-
         </div>
 
-        <!-- SIDEBAR (desktop only) -->
         <aside class="store-sidebar">
           <div class="sidebar-card">
             <h3>Contact seller</h3>
@@ -1268,6 +1270,21 @@
             </div>
             <div class="response-info" id="responseInfo" style="display:none;"></div>
           </div>
+
+          <div class="sidebar-card" id="storeHoursCard" style="display:none;">
+            <h3>Store hours</h3>
+            <div class="store-info-list" id="storeHoursList"></div>
+          </div>
+
+          <div class="sidebar-card" id="locationCard" style="display:none;">
+            <h3>Location</h3>
+            <div class="store-info-list" id="locationList"></div>
+          </div>
+
+          <div class="sidebar-card" id="deliveryCard" style="display:none;">
+            <h3>Delivery</h3>
+            <div class="store-info-list" id="deliveryList"></div>
+          </div>
         </aside>
 
       </div>
@@ -1276,7 +1293,6 @@
 
   </div>
 
-  <!-- ===== BOTTOM NAV ===== -->
   <div class="bottom-nav">
     <a href="/" class="nav-item"><i class="fas fa-home"></i><span>Home</span></a>
     <a href="/categories.html" class="nav-item"><i class="fas fa-th-large"></i><span>Categories</span></a>
@@ -1285,7 +1301,6 @@
     <a href="/profile.html" class="nav-item"><i class="fas fa-user"></i><span>Profile</span></a>
   </div>
 
-  <!-- ===== FOOTER ===== -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
@@ -1295,47 +1310,27 @@
             <span style="font-size:0.7rem;color:#94A3B8;">Buy with Confidence</span>
           </div>
           <p>Nigeria's most trusted online marketplace. Buy, sell, or trade locally. No commission, no middlemen.</p>
-          <div class="social">
-            <a href="https://twitter.com/zauretech" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-            <a href="https://instagram.com/zauretech" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            <a href="https://linkedin.com/company/zauretech" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-            <a href="https://facebook.com/zauretech" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-          </div>
         </div>
         <div class="footer-col">
           <h4>Browse</h4>
           <a href="/category.html?slug=all">All Items</a>
-          <a href="/category.html?slug=vehicles">Vehicles</a>
           <a href="/category.html?slug=electronics">Electronics</a>
-          <a href="/category.html?slug=furniture">Furniture</a>
           <a href="/category.html?slug=fashion">Fashion</a>
-          <a href="/category.html?slug=real-estate">Real Estate</a>
+          <a href="/category.html?slug=furniture">Furniture</a>
+          <a href="/category.html?slug=food">Food</a>
+          <a href="/category.html?slug=services">Services</a>
         </div>
         <div class="footer-col">
           <h4>Support</h4>
           <a href="/help.html">Help Center</a>
           <a href="/safety.html">Safety Tips</a>
           <a href="/contact.html">Contact Us</a>
-          <a href="/support.html">Support</a>
         </div>
         <div class="footer-col">
           <h4>Company</h4>
           <a href="/about.html">About Us</a>
-          <a href="/careers.html">Careers</a>
           <a href="/privacy.html">Privacy Policy</a>
           <a href="/terms.html">Terms of Service</a>
-        </div>
-        <div class="trust-badges">
-          <div class="badges-row">
-            <span class="badge-item"><i class="fas fa-shield-alt"></i> Verified Users</span>
-            <span class="badge-item"><i class="fas fa-handshake"></i> No Commission</span>
-            <span class="badge-item"><i class="fas fa-user-check"></i> Identity Verified</span>
-            <span class="badge-item"><i class="fas fa-lock"></i> Secure Platform</span>
-            <span class="badge-item"><i class="fas fa-clock"></i> 24/7 Support</span>
-            <span class="badge-item"><i class="fas fa-star"></i> Trusted by Thousands</span>
-            <span class="badge-item"><i class="fas fa-phone"></i> Direct Contact</span>
-            <span class="badge-item"><i class="fas fa-credit-card"></i> Secure Payments</span>
-          </div>
         </div>
         <div class="footer-bottom">
           <span>&copy; 2026 <strong>Zaure Technologies</strong>. All rights reserved.</span>
@@ -1345,7 +1340,6 @@
     </div>
   </footer>
 
-  <!-- ===== SIGNUP MODAL ===== -->
   <div class="modal-overlay" id="signupModal">
     <div class="modal">
       <div class="modal-header">
@@ -1383,21 +1377,29 @@
   (function () {
     'use strict';
 
+    /* ============================================================
+       CONFIG
+       ============================================================ */
+    const SUPPLIER_API = 'https://script.google.com/macros/s/AKfycbwgJ2gyI893liW8GyjziKDYaOXgO_Lv6trq1XK9gqdyN9ZzXzmZO3DrwranJ_y6CQWz/exec';
     const SAVED_KEY = 'zaure_saved_stores';
 
+    /* ============================================================
+       STATE
+       ============================================================ */
     const state = {
-      seller: null,
+      supplier: null,
       allProducts: [],
       filteredProducts: [],
       activeCategory: 'All',
       searchQuery: '',
       sort: 'newest',
       showAll: false,
-      initialLimit: 8
+      initialLimit: 8,
+      bankRevealed: false
     };
 
     /* ============================================================
-       UTILITIES
+       HELPERS
        ============================================================ */
     function escapeHtml(s) {
       if (s == null) return '';
@@ -1414,33 +1416,33 @@
       showToast._t = setTimeout(() => t.classList.remove('show'), 2600);
     }
 
-    function getInitials(seller) {
-      const raw = (seller.initials || '').trim();
-      if (raw) return raw;
-      const name = (seller.name || 'Z').trim();
-      const parts = name.split(/\s+/);
+    function getInitials(name) {
+      const parts = String(name || 'Z').trim().split(/\s+/);
       if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
       return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
     }
 
-    function getAvatarSrc(seller) {
-      return seller.profilePic || seller.avatar || seller.image || '';
+    function normalizePhone(raw) {
+      const d = String(raw || '').replace(/[^0-9]/g, '');
+      if (d.length === 11 && d.startsWith('0')) return '234' + d.slice(1);
+      if (d.length === 10 && !d.startsWith('0')) return '234' + d;
+      return d;
     }
 
-    function getPhoneRaw(seller) {
-      return seller.phone || seller.phoneNumber || '';
+    function formatPhone(num) {
+      const d = String(num || '').replace(/[^0-9]/g, '');
+      if (d.length === 13 && d.startsWith('234')) return `+234 ${d.slice(3,6)} ${d.slice(6,9)} ${d.slice(9)}`;
+      if (d.length === 11 && d.startsWith('0')) return `+234 ${d.slice(1,4)} ${d.slice(4,7)} ${d.slice(7)}`;
+      return String(num || '');
     }
 
-    function getWhatsappRaw(seller) {
-      return seller.whatsapp || seller.whatsApp || seller.phone || '';
-    }
-
-    function normalizePhone(phone) {
-      const digits = String(phone || '').replace(/[^0-9]/g, '');
-      if (digits.length === 11 && digits.startsWith('0')) {
-        return '234' + digits.slice(1);
+    function effectivePrice(p) {
+      if (!p) return 0;
+      if (p.retail && p.retail.enabled && p.retail.price) return Number(p.retail.price) || 0;
+      if (p.wholesale && p.wholesale.enabled && Array.isArray(p.wholesale.tiers) && p.wholesale.tiers.length) {
+        return Math.min(...p.wholesale.tiers.map(t => Number(t.price) || 0).filter(x => x > 0));
       }
-      return digits;
+      return Number(p.price) || 0;
     }
 
     /* ============================================================
@@ -1482,93 +1484,88 @@
     }
 
     /* ============================================================
-       STORE PRODUCTS
+       FETCH STOREFRONT
        ============================================================ */
-    function getStoreProducts(allProducts, seller) {
-      if (Array.isArray(seller.productIds) && seller.productIds.length) {
-        const idSet = new Set(seller.productIds.map(String));
-        return allProducts.filter(p => idSet.has(String(p.id)));
-      }
-      const byId = allProducts.filter(p =>
-        (p.sellerId && String(p.sellerId) === String(seller.id)) ||
-        (p.seller && p.seller.id && String(p.seller.id) === String(seller.id))
-      );
-      if (byId.length) return byId;
-      return allProducts.filter(p =>
-        p.seller && p.seller.name &&
-        p.seller.name.toLowerCase() === seller.name.toLowerCase()
-      );
+    async function fetchStorefront(key) {
+      const body = new URLSearchParams({
+        action: 'public_storefront',
+        slug: key
+      });
+      const res = await fetch(SUPPLIER_API, { method: 'POST', body });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      if (data.result !== 'success') throw new Error(data.message || 'Not found');
+      return { storefront: data.storefront, products: data.products || [] };
     }
 
     /* ============================================================
        PAGE META
        ============================================================ */
-    function updatePageMeta(seller) {
-      document.title = `${seller.name} – Zaure`;
+    function updatePageMeta(s) {
+      document.title = `${s.business} – Zaure`;
       const metaDesc = document.querySelector('meta[name="description"]');
       if (metaDesc) {
         metaDesc.setAttribute('content',
-          seller.bio || `Browse products from ${seller.name} on Zaure, Nigeria's most trusted online marketplace.`
+          s.bio || s.tagline || `Browse products from ${s.business} on Zaure, Nigeria's most trusted online marketplace.`
         );
       }
-      document.getElementById('crumbStoreName').textContent = seller.name;
+      document.getElementById('crumbStoreName').textContent = s.business;
     }
 
     /* ============================================================
        HERO
        ============================================================ */
-    function renderHero(seller) {
-      // Floating name in cover
-      document.getElementById('coverStoreName').textContent = seller.name || 'Store';
+    function renderHero(s) {
+      document.getElementById('coverStoreName').textContent = s.business || 'Store';
 
-      // Cover badges
-      const badgeChips = [];
-      if (seller.badge) {
-        badgeChips.push(`<span class="cover-badge gold"><i class="fas fa-check-circle"></i> ${escapeHtml(seller.badge)}</span>`);
+      if (s.tagline) {
+        const t = document.getElementById('coverTagline');
+        t.textContent = s.tagline;
+        t.style.display = 'block';
       }
-      if (seller.category) {
-        badgeChips.push(`<span class="cover-badge"><i class="fas fa-tag"></i> ${escapeHtml(seller.category)}</span>`);
+
+      // Badges
+      const badges = [];
+      badges.push(`<span class="cover-badge gold"><i class="fas fa-check-circle"></i> Verified</span>`);
+      if (s.response_time) {
+        badges.push(`<span class="cover-badge"><i class="fas fa-clock"></i> ${escapeHtml(s.response_time)}</span>`);
       }
-      if (seller.location) {
-        badgeChips.push(`<span class="cover-badge"><i class="fas fa-map-pin"></i> ${escapeHtml(seller.location)}</span>`);
+      if (s.area || s.state) {
+        const loc = [s.area, s.state].filter(Boolean).join(', ');
+        badges.push(`<span class="cover-badge"><i class="fas fa-map-pin"></i> ${escapeHtml(loc)}</span>`);
       }
-      document.getElementById('coverBadges').innerHTML = badgeChips.join('');
+      document.getElementById('coverBadges').innerHTML = badges.join('');
 
       // Avatar
-      const avatarEl = document.getElementById('storeAvatar');
-      const avatarSrc = getAvatarSrc(seller);
-      if (avatarSrc) {
-        avatarEl.innerHTML = `<img src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(seller.name)}"
-          onerror="this.style.display='none';this.parentElement.textContent='${escapeHtml(getInitials(seller))}';this.parentElement.style.fontSize='1.8rem';this.parentElement.style.fontWeight='700';">`;
+      const avatar = document.getElementById('storeAvatar');
+      if (s.logo_url) {
+        avatar.innerHTML = `<img src="${escapeHtml(s.logo_url)}" alt="${escapeHtml(s.business)}"
+          onerror="this.style.display='none';this.parentElement.textContent='${escapeHtml(getInitials(s.business))}';this.parentElement.style.fontSize='1.8rem';this.parentElement.style.fontWeight='700';">`;
       } else {
-        avatarEl.textContent = getInitials(seller);
+        avatar.textContent = getInitials(s.business);
       }
 
-      // Meta chips in hero body
+      // Meta chips
       const meta = document.getElementById('storeMetaRow');
       const items = [];
-      if (seller.joined) {
-        const yearMatch = String(seller.joined).match(/\d{4}/);
-        const joinedText = yearMatch ? yearMatch[0] : seller.joined;
-        items.push(`<span class="meta-chip"><i class="fas fa-calendar"></i> Joined ${escapeHtml(joinedText)}</span>`);
+      if (s.created_at) {
+        const year = String(s.created_at).slice(0, 4);
+        items.push(`<span class="meta-chip"><i class="fas fa-calendar"></i> Joined ${escapeHtml(year)}</span>`);
       }
-      if (seller.verification) {
-        const v = seller.verification;
-        const verifiedCount = ['phone','email','id','address'].filter(k => v[k] === true).length;
-        if (verifiedCount > 0) {
-          items.push(`<span class="meta-chip verified"><i class="fas fa-shield-halved"></i> ${verifiedCount}/4 verified</span>`);
-        }
+      items.push(`<span class="meta-chip verified"><i class="fas fa-shield-halved"></i> Verified</span>`);
+      if (s.bank_recently_changed) {
+        items.push(`<span class="meta-chip warn"><i class="fas fa-exclamation-triangle"></i> Bank updated recently</span>`);
       }
       meta.innerHTML = items.join('');
 
-      // Save button state
       updateSaveButton();
     }
 
     function updateSaveButton() {
-      if (!state.seller) return;
+      if (!state.supplier) return;
+      const id = state.supplier.supplier_id;
       const btn = document.getElementById('saveStoreBtn');
-      const saved = isSaved(state.seller.id);
+      const saved = isSaved(id);
       btn.classList.toggle('saved', saved);
       btn.setAttribute('aria-pressed', String(saved));
       btn.querySelector('i').className = saved ? 'fas fa-bookmark' : 'far fa-bookmark';
@@ -1576,40 +1573,19 @@
     }
 
     /* ============================================================
-       STATS (Products / Response / Since)
+       STATS
        ============================================================ */
-    function renderStats(seller, productCount) {
-      const stats = [];
+    function renderStats(s, productCount) {
+      const stats = [
+        { label: 'Products', value: productCount, icon: 'fa-box' },
+        { label: 'Response', value: s.response_time || '24h', icon: 'fa-comment-dots' },
+        { label: 'Since', value: (s.created_at || '').slice(0, 4) || '2026', icon: 'fa-calendar' }
+      ];
 
-      stats.push({
-        label: 'Products',
-        value: productCount,
-        icon: 'fa-box'
-      });
-
-      if (seller.response) {
-        stats.push({
-          label: 'Response',
-          value: seller.response,
-          icon: 'fa-comment-dots'
-        });
-      }
-
-      if (seller.joined) {
-        const yearMatch = String(seller.joined).match(/\d{4}/);
-        stats.push({
-          label: 'Since',
-          value: yearMatch ? yearMatch[0] : seller.joined,
-          icon: 'fa-calendar'
-        });
-      }
-
-      document.getElementById('storeStats').innerHTML = stats.map(s => `
+      document.getElementById('storeStats').innerHTML = stats.map(st => `
         <div class="stat-item">
-          <div class="stat-value">
-            <i class="fas ${s.icon} stat-icon"></i>${escapeHtml(String(s.value))}
-          </div>
-          <div class="stat-label">${escapeHtml(s.label)}</div>
+          <div class="stat-value"><i class="fas ${st.icon} stat-icon"></i>${escapeHtml(String(st.value))}</div>
+          <div class="stat-label">${escapeHtml(st.label)}</div>
         </div>
       `).join('');
     }
@@ -1617,8 +1593,8 @@
     /* ============================================================
        ABOUT
        ============================================================ */
-    function renderAbout(seller) {
-      const bio = (seller.bio || '').trim();
+    function renderAbout(s) {
+      const bio = (s.bio || '').trim();
       if (!bio) {
         document.getElementById('aboutSection').style.display = 'none';
         return;
@@ -1628,7 +1604,6 @@
       const toggle = document.getElementById('aboutToggle');
       bioEl.textContent = bio;
 
-      // Rough check: if bio would overflow ~3 lines at typical viewport
       if (bio.length > 160) {
         bioEl.classList.add('collapsed');
         toggle.style.display = 'inline-block';
@@ -1646,20 +1621,75 @@
     /* ============================================================
        POLICIES
        ============================================================ */
-    function renderPolicies(seller) {
-      const p = seller.policies || {};
-      const policies = [
-        { icon: 'fa-rotate-left', title: 'Returns',  text: p.returns  || 'Contact seller for return policy' },
-        { icon: 'fa-truck-fast',  title: 'Shipping', text: p.shipping || 'Delivery arranged with seller' },
-        { icon: 'fa-shield-halved', title: 'Warranty', text: p.warranty || 'Ask seller for warranty info' }
+    function renderPolicies(s) {
+      const payments = s.payment_methods || 'Contact for info';
+      const returns = s.return_policy || 'Contact for info';
+      const delivery = s.delivery_available ? (s.delivery_areas || 'Available') : 'Pickup only';
+
+      const items = [
+        { icon: 'fa-credit-card', title: 'Payment', text: payments },
+        { icon: 'fa-rotate-left', title: 'Returns', text: returns },
+        { icon: 'fa-truck-fast', title: 'Delivery', text: delivery }
       ];
-      document.getElementById('policiesGrid').innerHTML = policies.map(pol => `
+
+      document.getElementById('policiesGrid').innerHTML = items.map(p => `
         <div class="policy-item">
-          <div class="policy-icon"><i class="fas ${pol.icon}"></i></div>
-          <h4>${escapeHtml(pol.title)}</h4>
-          <p>${escapeHtml(pol.text)}</p>
+          <div class="policy-icon"><i class="fas ${p.icon}"></i></div>
+          <h4>${escapeHtml(p.title)}</h4>
+          <p>${escapeHtml(p.text)}</p>
         </div>
       `).join('');
+    }
+
+    /* ============================================================
+       BANK DETAILS
+       ============================================================ */
+    function renderBank(s) {
+      if (!s.has_bank_details) {
+        document.getElementById('bankSection').style.display = 'none';
+        return;
+      }
+      document.getElementById('bankSection').style.display = 'block';
+
+      const warning = s.bank_recently_changed ? `
+        <div class="bank-warning">
+          <i class="fas fa-exclamation-triangle"></i>
+          <span>This supplier recently changed their bank details. If you've paid them before, verify the new account with them directly on WhatsApp before sending money.</span>
+        </div>
+      ` : '';
+
+      const body = state.bankRevealed ? `
+        <div class="bank-row">
+          <span class="label">Bank</span>
+          <span class="value">${escapeHtml(s.bank_name || '—')}</span>
+        </div>
+        <div class="bank-row">
+          <span class="label">Account number</span>
+          <span class="value">
+            ${escapeHtml(s.bank_account_number || '—')}
+            <button class="bank-copy" type="button" onclick="navigator.clipboard.writeText('${escapeHtml(s.bank_account_number || '')}').then(()=>alert('Copied'))" title="Copy">
+              <i class="fas fa-copy"></i>
+            </button>
+          </span>
+        </div>
+        <div class="bank-row">
+          <span class="label">Account name</span>
+          <span class="value">${escapeHtml(s.bank_account_name || '—')}</span>
+        </div>
+      ` : `
+        <button type="button" class="bank-toggle" id="bankRevealBtn">
+          <i class="fas fa-eye"></i> Show account details
+        </button>
+      `;
+
+      document.getElementById('bankCard').innerHTML = warning + body;
+
+      if (!state.bankRevealed) {
+        document.getElementById('bankRevealBtn').addEventListener('click', () => {
+          state.bankRevealed = true;
+          renderBank(s);
+        });
+      }
     }
 
     /* ============================================================
@@ -1667,46 +1697,37 @@
        ============================================================ */
     function renderFeatured(products) {
       const section = document.getElementById('featuredSection');
+      if (products.length < 4) { section.style.display = 'none'; return; }
 
-      if (products.length < 4) {
-        section.style.display = 'none';
-        return;
-      }
-
-      const featured = products.filter(p => p.featured === true || p.boosted === true);
+      const featured = products.filter(p => p.featured || p.boosted);
       let pool = featured.slice(0, 5);
       if (pool.length < 3) {
         const used = new Set(pool.map(p => String(p.id)));
-        const extras = products.filter(p => !used.has(String(p.id))).slice(0, 5 - pool.length);
-        pool = pool.concat(extras);
+        pool = pool.concat(products.filter(p => !used.has(String(p.id))).slice(0, 5 - pool.length));
       }
 
       section.style.display = 'block';
 
-      const row = document.getElementById('featuredRow');
-      row.innerHTML = pool.map(p => {
-        const img = Array.isArray(p.images) && p.images[0] ? p.images[0] : null;
-        const price = p.price
-          ? (p.price >= 1e6 ? `₦${(p.price / 1e6).toFixed(1)}M` : `₦${Number(p.price).toLocaleString()}`)
-          : '';
+      document.getElementById('featuredRow').innerHTML = pool.map(p => {
+        const img = (p.images && p.images[0]) || '';
+        const price = effectivePrice(p);
+        const priceText = price ? (price >= 1e6 ? `₦${(price / 1e6).toFixed(1)}M` : `₦${price.toLocaleString()}`) : '';
         const imgHtml = img
-          ? `<img src="${escapeHtml(img)}" alt="${escapeHtml(p.title || '')}" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\\'fas fa-box\\'></i>';">
-             `
+          ? `<img src="${escapeHtml(img)}" alt="${escapeHtml(p.title || '')}" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\\'fas fa-box\\'></i>';">`
           : `<i class="fas fa-box"></i>`;
-        const isFeatured = p.featured || p.boosted;
         return `
           <div class="featured-card" data-id="${escapeHtml(String(p.id))}">
-            ${isFeatured ? '<span class="featured-badge">Featured</span>' : ''}
+            ${(p.featured || p.boosted) ? '<span class="featured-badge">Featured</span>' : ''}
             <div class="fc-img">${imgHtml}</div>
             <div class="fc-body">
-              ${price ? `<div class="fc-price">${price}</div>` : ''}
+              ${priceText ? `<div class="fc-price">${priceText}</div>` : ''}
               <div class="fc-title">${escapeHtml(p.title || '')}</div>
             </div>
           </div>
         `;
       }).join('');
 
-      row.querySelectorAll('.featured-card').forEach(card => {
+      document.querySelectorAll('#featuredRow .featured-card').forEach(card => {
         card.addEventListener('click', () => {
           const id = card.dataset.id;
           if (typeof viewProduct === 'function') viewProduct(id);
@@ -1764,18 +1785,14 @@
 
       switch (state.sort) {
         case 'price-low':
-          list.sort((a, b) => (Number(a.price) || 0) - (Number(b.price) || 0));
+          list.sort((a, b) => effectivePrice(a) - effectivePrice(b));
           break;
         case 'price-high':
-          list.sort((a, b) => (Number(b.price) || 0) - (Number(a.price) || 0));
+          list.sort((a, b) => effectivePrice(b) - effectivePrice(a));
           break;
         case 'newest':
         default:
-          list.sort((a, b) => {
-            const da = a.addedAt || a.date || '';
-            const db = b.addedAt || b.date || '';
-            return String(db).localeCompare(String(da));
-          });
+          list.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
       }
 
       state.filteredProducts = list;
@@ -1793,13 +1810,10 @@
       const controlsEl = document.getElementById('productsControls');
       const viewAllBtn = document.getElementById('viewAllBtn');
 
-      if (state.allProducts.length === total) {
-        badge.textContent = String(total);
-      } else {
-        badge.textContent = `${total} of ${state.allProducts.length}`;
-      }
+      badge.textContent = state.allProducts.length === total
+        ? String(total)
+        : `${total} of ${state.allProducts.length}`;
 
-      // Store has zero products
       if (state.allProducts.length === 0) {
         filtersEl.style.display = 'none';
         controlsEl.style.display = 'none';
@@ -1809,14 +1823,10 @@
             <i class="fas fa-box-open"></i>
             <h3>No products listed yet</h3>
             <p>This store hasn't listed any products. Contact them directly to ask about available items.</p>
-            <button type="button" class="contact-cta" onclick="document.getElementById('waBtnMobile')?.click() || document.getElementById('callBtnMobile')?.click()">
-              <i class="fas fa-comment"></i> Contact seller
-            </button>
           </div>`;
         return;
       }
 
-      // No matches for filter/search
       if (total === 0) {
         filtersEl.style.display = 'flex';
         controlsEl.style.display = 'flex';
@@ -1839,7 +1849,23 @@
       if (typeof renderListings === 'function') {
         renderListings(items, 'storeProductsGrid');
       } else {
-        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:2rem;">Products could not be displayed.</div>`;
+        // Fallback card renderer
+        grid.innerHTML = items.map(p => {
+          const img = (p.images && p.images[0]) || '';
+          const price = effectivePrice(p);
+          const priceText = price ? (price >= 1e6 ? `₦${(price / 1e6).toFixed(1)}M` : `₦${price.toLocaleString()}`) : '';
+          return `
+            <div class="listing-card" style="cursor:pointer;border-radius:16px;overflow:hidden;background:var(--surface);border:1px solid var(--border);" onclick="location.href='/detail.html?id=${encodeURIComponent(p.id)}'">
+              <div style="height:160px;background:var(--surface-alt);display:flex;align-items:center;justify-content:center;">
+                ${img ? `<img src="${escapeHtml(img)}" style="width:100%;height:100%;object-fit:cover;">` : '<i class="fas fa-box" style="font-size:2rem;color:var(--text-secondary);"></i>'}
+              </div>
+              <div style="padding:12px;">
+                <div style="font-weight:800;font-size:1rem;">${priceText}</div>
+                <div style="font-size:0.85rem;margin-top:4px;">${escapeHtml(p.title)}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
       }
 
       if (total > state.initialLimit && !state.showAll) {
@@ -1853,103 +1879,38 @@
     /* ============================================================
        VERIFICATION
        ============================================================ */
-    function renderVerification(seller) {
-      const v = seller.verification;
+    function renderVerification(s) {
       const items = [
-        { key: 'phone',   label: 'Phone number' },
-        { key: 'email',   label: 'Email address' },
-        { key: 'id',      label: 'Government ID' },
-        { key: 'address', label: 'Address' }
+        { label: 'Business verified', done: true },
+        { label: 'WhatsApp verified', done: !!s.phone_whatsapp },
+        { label: 'Location confirmed', done: !!(s.state && s.area) },
+        { label: 'Bank details on file', done: !!s.has_bank_details }
       ];
 
-      const hasAny = v && items.some(i => typeof v[i.key] === 'boolean');
-      if (!hasAny) {
-        document.getElementById('verificationSection').style.display = 'none';
-        return;
-      }
-
       document.getElementById('verificationSection').style.display = 'block';
-      document.getElementById('verificationList').innerHTML = items.map(i => {
-        const verified = v[i.key] === true;
-        return `
-          <div class="verification-item ${verified ? '' : 'pending-item'}">
-            <i class="fas ${verified ? 'fa-circle-check verified' : 'fa-circle-minus pending'}"></i>
-            <span>${escapeHtml(i.label)}${verified ? ' verified' : ' — not verified'}</span>
+      document.getElementById('verificationList').innerHTML = items
+        .filter(i => i.done)
+        .map(i => `
+          <div class="verification-item">
+            <i class="fas fa-circle-check"></i>
+            <span>${escapeHtml(i.label)}</span>
           </div>
-        `;
-      }).join('');
-    }
-
-    /* ============================================================
-       RELATED STORES
-       ============================================================ */
-    function renderRelatedStores(seller, allSellers) {
-      let similar = allSellers.filter(s =>
-        String(s.id) !== String(seller.id) &&
-        s.category && seller.category &&
-        s.category.toLowerCase() === seller.category.toLowerCase()
-      );
-
-      if (similar.length < 2) {
-        const others = allSellers.filter(s =>
-          String(s.id) !== String(seller.id) &&
-          !similar.find(x => String(x.id) === String(s.id))
-        );
-        similar = similar.concat(others);
-      }
-
-      similar = similar.slice(0, 4);
-
-      if (similar.length === 0) {
-        document.getElementById('relatedStoresSection').style.display = 'none';
-        return;
-      }
-
-      document.getElementById('relatedStoresSection').style.display = 'block';
-      const grid = document.getElementById('relatedStoresGrid');
-      grid.innerHTML = similar.map(s => {
-        const avatarSrc = getAvatarSrc(s);
-        const initials = getInitials(s);
-        const avatarInner = avatarSrc
-          ? `<img src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(s.name || '')}" onerror="this.style.display='none';this.parentElement.textContent='${escapeHtml(initials)}';">`
-          : escapeHtml(initials);
-        return `
-          <div class="related-store-card" data-id="${escapeHtml(String(s.id))}" role="button" tabindex="0">
-            <div class="related-store-avatar">${avatarInner}</div>
-            <div class="related-store-name">${escapeHtml(s.name || 'Store')}</div>
-            <div class="related-store-category"><i class="fas fa-tag"></i> ${escapeHtml(s.category || 'Store')}</div>
-          </div>
-        `;
-      }).join('');
-
-      grid.querySelectorAll('.related-store-card').forEach(card => {
-        const go = () => { location.href = `/store.html?id=${encodeURIComponent(card.dataset.id)}`; };
-        card.addEventListener('click', go);
-        card.addEventListener('keydown', e => {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
-        });
-      });
+        `).join('');
     }
 
     /* ============================================================
        CONTACT BUTTONS
        ============================================================ */
-    function renderContactButtons(seller) {
-      const phoneDigits = normalizePhone(getPhoneRaw(seller));
-      const waDigits = normalizePhone(getWhatsappRaw(seller));
+    function renderContactButtons(s) {
+      const waDigits = s.phone_whatsapp ? normalizePhone(s.phone_whatsapp) : '';
+      const callDigits = s.phone_call ? s.phone_call : s.phone_whatsapp;
 
-      const callBtns = [
-        document.getElementById('callBtnMobile'),
-        document.getElementById('callBtnDesktop')
-      ];
-      const waBtns = [
-        document.getElementById('waBtnMobile'),
-        document.getElementById('waBtnDesktop')
-      ];
+      const callBtns = [document.getElementById('callBtnMobile'), document.getElementById('callBtnDesktop')];
+      const waBtns = [document.getElementById('waBtnMobile'), document.getElementById('waBtnDesktop')];
 
       callBtns.forEach(btn => {
-        if (phoneDigits) {
-          btn.href = `tel:${getPhoneRaw(seller)}`;
+        if (callDigits) {
+          btn.href = `tel:${callDigits}`;
           btn.style.display = '';
         } else {
           btn.style.display = 'none';
@@ -1958,25 +1919,85 @@
 
       waBtns.forEach(btn => {
         if (waDigits) {
-          btn.href = `https://wa.me/${waDigits}?text=${encodeURIComponent(`Hello ${seller.name}, I found your store on Zaure.`)}`;
+          const msg = `Hello ${s.business}, I found your store on Zaure.`;
+          btn.href = `https://wa.me/${waDigits}?text=${encodeURIComponent(msg)}`;
           btn.style.display = '';
+          btn.onclick = () => {
+            if (typeof trackProductClick === 'function') {
+              trackProductClick('whatsapp_storefront_click', { seller: { name: s.business, whatsapp: waDigits }, category: '' }, { page: 'storefront' });
+            }
+          };
         } else {
           btn.style.display = 'none';
         }
       });
 
-      const strip = document.querySelector('.mobile-contact-strip');
-      if (strip) {
-        if (!phoneDigits && !waDigits) strip.style.display = 'none';
-        else strip.style.display = '';
-      }
+      // Track call clicks
+      callBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (typeof trackProductClick === 'function') {
+            trackProductClick('call_storefront_click', { seller: { name: s.business } }, { page: 'storefront' });
+          }
+        });
+      });
 
+      // Hide mobile strip if both unavailable
+      const strip = document.querySelector('.mobile-contact-strip');
+      if (strip && !callDigits && !waDigits) strip.style.display = 'none';
+
+      // Response info
       const respInfo = document.getElementById('responseInfo');
-      if (seller.responseTime) {
+      if (s.response_time) {
         respInfo.style.display = 'flex';
-        respInfo.innerHTML = `<i class="fas fa-circle"></i> Usually responds in ${escapeHtml(seller.responseTime)}`;
+        respInfo.innerHTML = `<i class="fas fa-circle"></i> Usually responds in ${escapeHtml(s.response_time)}`;
       } else {
         respInfo.style.display = 'none';
+      }
+    }
+
+    /* ============================================================
+       SIDEBAR CARDS
+       ============================================================ */
+    function renderSidebarCards(s) {
+      // Store hours
+      if (s.store_hours) {
+        document.getElementById('storeHoursCard').style.display = 'block';
+        document.getElementById('storeHoursList').innerHTML = `
+          <div class="store-info-item">
+            <i class="fas fa-clock"></i>
+            <span>${escapeHtml(s.store_hours)}</span>
+          </div>
+        `;
+      }
+
+      // Location
+      if (s.state || s.area) {
+        document.getElementById('locationCard').style.display = 'block';
+        const loc = [s.area, s.state].filter(Boolean).join(', ');
+        document.getElementById('locationList').innerHTML = `
+          <div class="store-info-item">
+            <i class="fas fa-map-pin"></i>
+            <span>${escapeHtml(loc)}</span>
+          </div>
+        `;
+      }
+
+      // Delivery
+      if (s.delivery_available) {
+        document.getElementById('deliveryCard').style.display = 'block';
+        const areas = s.delivery_areas || 'Contact seller for delivery info';
+        document.getElementById('deliveryList').innerHTML = `
+          <div class="store-info-item">
+            <i class="fas fa-truck-fast"></i>
+            <span>${escapeHtml(areas)}</span>
+          </div>
+          ${s.min_order ? `
+            <div class="store-info-item">
+              <i class="fas fa-tag"></i>
+              <span>Min. order: ₦${Number(s.min_order).toLocaleString()}</span>
+            </div>
+          ` : ''}
+        `;
       }
     }
 
@@ -1985,31 +2006,31 @@
        ============================================================ */
     function bindActions() {
       document.getElementById('saveStoreBtn').addEventListener('click', () => {
-        if (!state.seller) return;
-        const saved = toggleSaved(state.seller.id);
+        if (!state.supplier) return;
+        const saved = toggleSaved(state.supplier.supplier_id);
         updateSaveButton();
         showToast(saved ? 'Store saved' : 'Removed from saved', 'fa-bookmark');
       });
 
       document.getElementById('shareStoreBtn').addEventListener('click', async () => {
-        if (!state.seller) return;
+        if (!state.supplier) return;
         const shareData = {
-          title: `${state.seller.name} on Zaure`,
-          text: `Check out ${state.seller.name} on Zaure — Nigeria's most trusted online marketplace.`,
+          title: `${state.supplier.business} on Zaure`,
+          text: `Check out ${state.supplier.business} on Zaure.`,
           url: location.href
         };
         try {
           if (navigator.share) await navigator.share(shareData);
           else {
             await navigator.clipboard.writeText(location.href);
-            showToast('Link copied to clipboard', 'fa-link');
+            showToast('Link copied', 'fa-link');
           }
-        } catch (e) { /* cancelled */ }
+        } catch (e) {}
       });
 
       document.getElementById('reportStoreBtn').addEventListener('click', () => {
-        if (!state.seller) return;
-        if (confirm(`Report "${state.seller.name}" to Zaure support?\n\nOur team will review this store.`)) {
+        if (!state.supplier) return;
+        if (confirm(`Report "${state.supplier.business}" to Zaure support?`)) {
           showToast('Report submitted. Thank you!', 'fa-check-circle');
         }
       });
@@ -2036,9 +2057,6 @@
       });
     }
 
-    /* ============================================================
-       FAB
-       ============================================================ */
     function bindFab() {
       document.getElementById('fabPostAd')?.addEventListener('click', () => {
         const user = (typeof getCurrentUser === 'function') ? getCurrentUser() : null;
@@ -2056,43 +2074,47 @@
       if (typeof updateFavoriteBadge === 'function') updateFavoriteBadge();
       bindFab();
 
-      const storeId = new URLSearchParams(location.search).get('id');
-      if (!storeId) { showError(); return; }
+      const params = new URLSearchParams(location.search);
+      const slug = params.get('slug') || params.get('id');
+
+      if (!slug) { showError(); return; }
 
       showLoading();
 
-      let seller, allSellers, allProducts;
+      let data;
       try {
-        allSellers = (typeof loadTopSellers === 'function') ? await loadTopSellers() : [];
-        seller = allSellers.find(s => String(s.id) === String(storeId));
-        if (!seller) { showError(); return; }
-        allProducts = (typeof loadProducts === 'function') ? await loadProducts() : [];
+        data = await fetchStorefront(slug);
       } catch (e) {
-        console.error('Store load error:', e);
+        console.error('Storefront load error:', e);
         showError();
         return;
       }
 
-      state.seller = seller;
-      state.allProducts = getStoreProducts(allProducts, seller);
+      state.supplier = data.storefront;
+      state.allProducts = data.products || [];
 
-      updatePageMeta(seller);
-      renderHero(seller);
-      renderStats(seller, state.allProducts.length);
-      renderAbout(seller);
-      renderPolicies(seller);
+      updatePageMeta(state.supplier);
+      renderHero(state.supplier);
+      renderStats(state.supplier, state.allProducts.length);
+      renderAbout(state.supplier);
+      renderPolicies(state.supplier);
+      renderBank(state.supplier);
       renderFeatured(state.allProducts);
       buildProductFilters();
       applyProductFilters();
-      renderContactButtons(seller);
-      renderVerification(seller);
-      renderRelatedStores(seller, allSellers);
+      renderContactButtons(state.supplier);
+      renderVerification(state.supplier);
+      renderSidebarCards(state.supplier);
 
       bindActions();
       showContent();
     }
 
-    document.addEventListener('DOMContentLoaded', init);
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
   })();
   </script>
 </body>
