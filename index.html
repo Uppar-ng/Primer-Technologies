@@ -55,7 +55,6 @@
       position: absolute; inset: 0; background-size: cover; background-position: center;
       opacity: 0; animation: slideFade 24s infinite;
     }
-    /* Premium imagery — architecture, interiors, professional market */
     .hero-slider .slide:nth-child(1) {
       background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&h=800&fit=crop&q=85');
       animation-delay: 0s;
@@ -493,7 +492,7 @@
     }
 
     /* ============================================================
-       CTA BANNER — properly aligned
+       CTA BANNER
        ============================================================ */
     .cta-banner {
       margin: 40px 0 20px;
@@ -551,7 +550,7 @@
     .cta-banner .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
 
     /* ============================================================
-       Rest of page
+       Rest of page (hover preview, recently viewed, kbd, etc.)
        ============================================================ */
     .hover-preview {
       display: none; position: fixed; z-index: 500; width: 320px; background: var(--surface);
@@ -1094,7 +1093,7 @@
     })();
 
     /* ============================================================
-       SHELF ARROWS — correctly track position + scroll
+       SHELF ARROWS
        ============================================================ */
     function shelfArrowInit() {
       document.querySelectorAll('.shelf-arrow').forEach(btn => {
@@ -1108,7 +1107,6 @@
           track.scrollBy({ left: dir * step * 2, behavior: 'smooth' });
         });
       });
-      // Show/hide arrows based on scroll position
       document.querySelectorAll('.shelf-track').forEach(track => {
         const shell = track.closest('.shelf-scroller');
         if (!shell) return;
@@ -1124,7 +1122,6 @@
         }
         track.addEventListener('scroll', updateArrows, { passive: true });
         window.addEventListener('resize', updateArrows);
-        // Re-check after cards are rendered
         const mo = new MutationObserver(updateArrows);
         mo.observe(track, { childList: true });
         setTimeout(updateArrows, 100);
@@ -1132,12 +1129,29 @@
     }
 
     /* ============================================================
+       PRICE HELPER — reads retail → wholesale → legacy
+       ============================================================ */
+    function effectivePrice(p) {
+      if (!p) return 0;
+      if (p.retail && p.retail.enabled && p.retail.price) {
+        return Number(p.retail.price) || 0;
+      }
+      if (p.wholesale && p.wholesale.enabled && Array.isArray(p.wholesale.tiers) && p.wholesale.tiers.length) {
+        const prices = p.wholesale.tiers.map(t => Number(t.price) || 0).filter(x => x > 0);
+        if (prices.length) return Math.min(...prices);
+      }
+      return Number(p.price) || 0;
+    }
+
+    /* ============================================================
        RENDER: product card
        ============================================================ */
     function renderPCard(p) {
-      const price = p.price >= 1e6
-        ? `₦${(p.price / 1e6).toFixed(1)}M`
-        : `₦${(Number(p.price) || 0).toLocaleString()}`;
+      const priceValue = effectivePrice(p);
+      const price = priceValue >= 1e6
+        ? `₦${(priceValue / 1e6).toFixed(1)}M`
+        : `₦${priceValue.toLocaleString()}`;
+
       const firstImage = (p.images && p.images[0]) || p.image || null;
       const imgHtml = firstImage
         ? `<img src="${firstImage}" alt="${(p.title || 'Listing').replace(/"/g,'&quot;')}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="no-img" style="display:none"><i class="fas fa-box"></i></div>`
@@ -1163,6 +1177,10 @@
                      /land|plot|farm|property/i.test((p.category || '') + ' ' + (p.subcategory || ''));
       const viewFn = isLand ? 'viewLand' : 'viewProduct';
 
+      const locationText = p.location ||
+        (p.seller && (p.seller.state || p.seller.area)) ||
+        'Nigeria';
+
       return `
         <article class="pcard" data-id="${p.id}" data-type="${isLand ? 'land' : 'product'}"
                  onclick="window.${viewFn}('${idSafe}')"
@@ -1180,7 +1198,7 @@
             <div class="pcard-price">${price}</div>
             <div class="pcard-title">${p.title || 'Untitled listing'}</div>
             <div class="pcard-meta">
-              <span><i class="fas fa-map-pin"></i> ${p.location || 'Nigeria'}</span>
+              <span><i class="fas fa-map-pin"></i> ${locationText}</span>
             </div>
           </div>
         </article>
@@ -1199,7 +1217,7 @@
     };
 
     /* ============================================================
-       RENDER: fill a shelf
+       FILL A SHELF
        ============================================================ */
     function fillShelf(trackId, items) {
       const track = document.getElementById(trackId);
@@ -1213,7 +1231,6 @@
         return;
       }
       track.innerHTML = items.map(renderPCard).join('');
-      // Trigger arrow update
       setTimeout(() => {
         const shell = track.closest('.shelf-scroller');
         const next = shell?.querySelector('.shelf-arrow.next');
@@ -1317,7 +1334,8 @@
             const img = (product.images && product.images[0]) || 'https://placehold.co/300x200?text=Zaure';
             document.getElementById('hpImage').src = img;
             document.getElementById('hpTitle').textContent = product.title;
-            const price = product.price >= 1e6 ? `₦${(product.price/1e6).toFixed(1)}M` : `₦${product.price.toLocaleString()}`;
+            const v = effectivePrice(product);
+            const price = v >= 1e6 ? `₦${(v/1e6).toFixed(1)}M` : `₦${v.toLocaleString()}`;
             document.getElementById('hpPrice').textContent = price;
             document.getElementById('hpLocation').innerHTML = `<i class="fas fa-map-pin"></i> ${product.location || 'Nigeria'}`;
             document.getElementById('hpSeller').innerHTML = `<i class="fas fa-store"></i> ${product.seller?.name || 'Zaure'}`;
@@ -1353,7 +1371,8 @@
       const items = ids.map(id => products.find(p => String(p.id) === String(id))).filter(Boolean).slice(0, 5);
       if (items.length === 0) return;
       list.innerHTML = items.map(p => {
-        const price = p.price >= 1e6 ? `₦${(p.price/1e6).toFixed(1)}M` : `₦${p.price.toLocaleString()}`;
+        const v = effectivePrice(p);
+        const price = v >= 1e6 ? `₦${(v/1e6).toFixed(1)}M` : `₦${v.toLocaleString()}`;
         const img = (p.images && p.images[0]) || 'https://placehold.co/60x60?text=Z';
         return `<div class="rv-item" onclick="window.viewProduct('${String(p.id).replace(/'/g, "\\'")}')">
           <img src="${img}" alt="${(p.title || '').replace(/"/g,'&quot;')}">
@@ -1458,7 +1477,22 @@
     }
 
     /* ============================================================
-       BOOT — uses main.js helpers for location-aware, dynamic feed
+       DIAGNOSTIC — run in console: debugProducts()
+       ============================================================ */
+    window.debugProducts = async function () {
+      const products = await loadProducts({ forceRefresh: true });
+      console.log('%c[Zaure] loadProducts() result:', 'color:#B49450;font-weight:bold;');
+      console.log('Count:', products.length);
+      console.log('Sample:', products.slice(0, 3));
+      if (products.length === 0) {
+        console.warn('Sheet returned 0 products. Either the products tab is empty or nothing is approved.');
+        console.info('To see raw response, run:');
+        console.info('  fetch(SUPPLIER_API, {method:"POST", body:new URLSearchParams({action:"public_list_products"})}).then(r=>r.json()).then(console.log)');
+      }
+    };
+
+    /* ============================================================
+       BOOT — populate every shelf from the sheet
        ============================================================ */
     document.addEventListener('DOMContentLoaded', async function () {
       shelfArrowInit();
@@ -1467,10 +1501,13 @@
       setupKeyboard();
       initPullToRefresh();
 
-      const products = await loadProducts();
-      const land = await getLandData();
+      // Fetch everything in parallel
+      const [products, land] = await Promise.all([
+        loadProducts(),
+        getLandData()
+      ]);
 
-      // Get user location via main.js (state → geolocation → null)
+      // Get user location via main.js helper
       let userState = null;
       try {
         if (typeof getUserState === 'function') {
@@ -1479,7 +1516,7 @@
         }
       } catch (e) { userState = null; }
 
-      // 1. New near you — location priority + newest first, shuffled within
+      // ---- Shelf 1: New near you ----
       let newPool = products;
       if (userState) {
         const stateMatches = products.filter(p => (p.location || '').includes(userState));
@@ -1490,7 +1527,7 @@
         : newPool.slice().sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0)).slice(0, 16);
       fillShelf('shelfNew', newItems);
 
-      // 3. Verified land — location-aware shuffle
+      // ---- Shelf 3: Verified land ----
       const verifiedLand = land.filter(l =>
         l.verificationTier === 'verified' || l.verificationTier === 'guaranteed'
       );
@@ -1500,34 +1537,39 @@
         : landPool.slice(0, 16);
       fillShelf('shelfLand', landItems);
 
-      // 4. Trending near you — location-aware shuffle (dynamic on refresh)
+      // ---- Shelf 4: Trending near you ----
       const trendingItems = (typeof recommendProducts === 'function')
         ? recommendProducts(products, userState, 16)
         : products.slice().sort(() => Math.random() - 0.5).slice(0, 16);
       fillShelf('shelfTrending', trendingItems);
 
-      // 5. Farms — location-aware
+      // ---- Shelf 5: Farms ----
       const farmPool = land.filter(i => classifyLandItem(i) === 'farm');
       const farmItems = (typeof recommendLand === 'function')
         ? recommendLand(farmPool, userState, 16)
         : farmPool.slice(0, 16);
       fillShelf('shelfFarms', farmItems);
 
-      // 6. Budget picks — location-aware + shuffled
-      const budgetPool = products.filter(p => Number(p.price) > 0 && Number(p.price) < 100000);
+      // ---- Shelf 6: Budget picks (using effectivePrice) ----
+      const budgetPool = products.filter(p => {
+        const v = effectivePrice(p);
+        return v > 0 && v < 100000;
+      });
       const budgetItems = (typeof recommendProducts === 'function')
         ? recommendProducts(budgetPool, userState, 16)
         : budgetPool.slice(0, 16);
       fillShelf('shelfBudget', budgetItems);
 
       // Trending strip
-      const keywords = await loadTrendingKeywords();
-      const bar = document.getElementById('desktopTrendingItems');
-      if (bar && keywords && keywords.length) {
-        bar.innerHTML = keywords.slice(0, 8).map(k =>
-          `<a href="javascript:void(0)" onclick="window.performSearch('${String(k).replace(/'/g, "\\'")}')">${k}</a>`
-        ).join('');
-      }
+      try {
+        const keywords = await loadTrendingKeywords();
+        const bar = document.getElementById('desktopTrendingItems');
+        if (bar && keywords && keywords.length) {
+          bar.innerHTML = keywords.slice(0, 8).map(k =>
+            `<a href="javascript:void(0)" onclick="window.performSearch('${String(k).replace(/'/g, "\\'")}')">${k}</a>`
+          ).join('');
+        }
+      } catch (e) {}
 
       // User state, theme, favorites
       if (typeof loadUser === 'function') loadUser();
