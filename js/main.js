@@ -15,9 +15,8 @@
     translate.language.setLocal('english');
     translate.service.use('client.edge');
     translate.listener.start();
-    translate.selectLanguageTag.show = false; // we use our own dropdown
+    translate.selectLanguageTag.show = false;
 
-    // Restore the user's previously chosen language (if any)
     const savedLang = localStorage.getItem('zaure_lang');
     if (savedLang && savedLang !== 'english') {
       translate.changeLanguage(savedLang);
@@ -30,18 +29,16 @@
 
 // ============================================================
 // PROFILE LANGUAGE SWITCHER
-// Only activates when #languageSelect exists (profile.html)
 // ============================================================
 (function initLanguageSwitcher() {
   document.addEventListener('DOMContentLoaded', function () {
     const container = document.getElementById('languageSelect');
-    if (!container) return; // not on profile page
+    if (!container) return;
 
     const trigger = document.getElementById('languageTrigger');
     const optionsList = document.getElementById('languageOptions');
     if (!trigger || !optionsList) return;
 
-    // Map display name → torchv-translate language code
     const languageMap = {
       'English': 'english',
       'Arabic':  'arabic',
@@ -60,10 +57,8 @@
         li.addEventListener('click', function () {
           const code = this.dataset.lang;
           const name = this.dataset.name;
-
           trigger.querySelector('span').textContent = name;
           container.classList.remove('active');
-
           localStorage.setItem('zaure_lang', code);
 
           if (window.translate && typeof translate.changeLanguage === 'function') {
@@ -348,33 +343,159 @@ function initStateDropdown() {
 }
 
 // ============================================================
-// DATA LOADING — PRODUCTS
+// CONFIG — SUPPLIER API
 // ============================================================
-async function loadProducts() {
-  const cached = localStorage.getItem('zaure_products_cache');
-  if (cached) {
-    try {
-      const parsed = JSON.parse(cached);
-      if (parsed && parsed.length > 0) {
-        fetchFreshProducts();
-        return parsed;
-      }
-    } catch (e) {}
-  }
-  return fetchFreshProducts();
+const SUPPLIER_API = 'https://script.google.com/macros/s/AKfycbwgJ2gyI893liW8GyjziKDYaOXgO_Lv6trq1XK9gqdyN9ZzXzmZO3DrwranJ_y6CQWz/exec';
+const PRODUCTS_CACHE_KEY = 'zaure_products_cache_v2';
+const PRODUCTS_CACHE_TTL = 5 * 60 * 1000; // 5 minutes
+const PRODUCTS_CACHE_VERSION = 2;
+
+let _productsMemory = null;
+let _productsMemoryAt = 0;
+
+// ============================================================
+// DATA LOADING — PRODUCTS (sheet-backed, falls back to JSON)
+// ============================================================
+function _readProductsCache() {
+  try {
+    const raw = localStorage.getItem(PRODUCTS_CACHE_KEY);
+    if (!raw) return null;
+    const c = JSON.parse(raw);
+    if (!c || c.v !== PRODUCTS_CACHE_VERSION) return null;
+    if (Date.now() - c.at > PRODUCTS_CACHE_TTL) return null;
+    return c.products;
+  } catch { return null; }
 }
 
-async function fetchFreshProducts() {
+function _writeProductsCache(products) {
   try {
-    const response = await fetch('/data/products.json');
-    if (!response.ok) throw new Error('Products not found');
-    const products = await response.json();
-    localStorage.setItem('zaure_products_cache', JSON.stringify(products));
-    return products;
-  } catch (error) {
-    console.error('Error loading products:', error);
-    return [];
+    localStorage.setItem(PRODUCTS_CACHE_KEY, JSON.stringify({
+      v: PRODUCTS_CACHE_VERSION,
+      at: Date.now(),
+      products
+    }));
+  } catch {}
+}
+
+async function loadProducts(opts) {
+  opts = opts || {};
+  const forceRefresh = !!opts.forceRefresh;
+
+  if (_productsMemory && !forceRefresh && (Date.now() - _productsMemoryAt < PRODUCTS_CACHE_TTL)) {
+    return _productsMemory;
   }
+
+  if (!forceRefresh) {
+    const cached = _readProductsCache();
+    if (cached) {
+      _productsMemory = cached;
+      _productsMemoryAt = Date.now();
+      return cached;
+    }
+  }
+
+  // --- Try the sheet first ---
+  try {
+    const body = new URLSearchParams({ action: 'public_list_products' });
+    const res = await fetch(SUPPLIER_API, { method: 'POST', body });
+    if (res.ok) {
+      const data = await res.json();
+      if (data.result === 'success' && Array.isArray(data.products)) {
+        _productsMemory = data.products;
+        _productsMemoryAt = Date.now();
+        _writeProductsCache(data.products);
+        return data.products;
+      }
+    }
+  } catch (e) {
+    console.warn('Sheet products unavailable, falling back to products.json', e);
+  }
+
+  // --- Legacy fallback: /data/products.json ---
+  try {
+    const response = await fetch('/data/products.json', { cache: 'no-store' });
+    if (response.ok) {
+      const products = await response.json();
+      _productsMemory = products;
+      _productsMemoryAt = Date.now();
+      _writeProductsCache(products);
+      return products;
+    }
+  } catch (e) {
+    console.warn('products.json fallback also failed', e);
+  }
+
+  return [];
+}
+
+// Kept for backwards compatibility with the old fetchFreshProducts call site
+async function fetchFreshProducts() {
+  return loadProducts({ forceRefresh: true });
+}
+
+function getProductsSync() {
+  if (_productsMemory) return _productsMemory;
+  const cached = _readProductsCache();
+  if (cached) {
+    _productsMemory = cached;
+    _productsMemoryAt = Date.now();
+    return cached;
+  }
+  return [];
+}
+
+// ============================================================
+// DATA LOADING — STOREFRONT (new)
+// ============================================================
+async function loadStorefront(slugOrId) {
+  if (!slugOrId) return { ok: false, error: 'Missing slug or id' };
+  try {
+    const body = new URLSearchParams({
+      action: 'public_storefront',
+      slug: slugOrId
+    });
+    const res = await fetch(SUPPLIER_API, { method: 'POST', body });
+    if (!res.ok) return { ok: false, error: 'HTTP ' + res.status };
+    const data = await res.json();
+    if (data.result !== 'success') {
+      return { ok: false, error: data.message || 'Storefront not found' };
+    }
+    return { ok: true, storefront: data.storefront, products: data.products || [] };
+  } catch (e) {
+    return { ok: false, error: e.message || 'Network error' };
+  }
+}
+
+// ============================================================
+// CLICK TRACKING HELPER (detail page + storefront)
+// ============================================================
+const TRACK_WEBHOOK = SUPPLIER_API;
+
+function trackProductClick(action, product, extra) {
+  try {
+    const user = getCurrentUser();
+    const seller = (product && product.seller) || {};
+    const payload = {
+      Timestamp: new Date().toISOString(),
+      Action: action,
+      'User Name': (user && user.name) ? user.name : 'Guest',
+      'User Phone': (user && user.phone) ? user.phone : '',
+      'User City': (user && user.state) ? user.state : '',
+      'Provider Name': seller.name || '',
+      'Provider Phone': seller.whatsapp || seller.phone || '',
+      'Provider ID': seller.slug || '',
+      'Product ID': (product && product.id) || '',
+      'Service': (product && product.category) || '',
+      Page: (extra && extra.page) || 'detail'
+    };
+    Object.assign(payload, extra || {});
+    fetch(TRACK_WEBHOOK, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).catch(() => {});
+  } catch (e) { /* silent */ }
 }
 
 async function loadCategories() {
@@ -416,20 +537,8 @@ async function loadTrendingKeywords() {
   }
 }
 
-function getProductsSync() {
-  const cached = localStorage.getItem('zaure_products_cache');
-  if (cached) {
-    try {
-      return JSON.parse(cached);
-    } catch (e) {
-      return [];
-    }
-  }
-  return [];
-}
-
 // ============================================================
-// DATA LOADING — LAND (mirrors products exactly)
+// DATA LOADING — LAND (unchanged)
 // ============================================================
 async function loadLand() {
   const cached = localStorage.getItem('zaure_land_cache');
@@ -454,7 +563,6 @@ async function fetchFreshLand() {
     return land;
   } catch (error) {
     console.warn('Land.json not found — falling back to products.json filter.');
-    // Fallback: extract land-like items from products.json
     const products = getProductsSync();
     const landFromProducts = products.filter(p => {
       const cat = (p.category || '').toLowerCase();
@@ -480,7 +588,7 @@ function getLandSync() {
 }
 
 // ============================================================
-// COMBINED ITEMS (products + land) — used by search, etc.
+// COMBINED ITEMS
 // ============================================================
 async function loadAllItems() {
   const [products, land] = await Promise.all([loadProducts(), loadLand()]);
@@ -494,7 +602,6 @@ function getAllItemsSync() {
 function combineItems(products, land) {
   const seen = new Set();
   const result = [];
-  // Land first (preferred data for land items — richer detail)
   (land || []).forEach(item => {
     if (item && item.id != null && !seen.has(String(item.id))) {
       seen.add(String(item.id));
@@ -511,7 +618,7 @@ function combineItems(products, land) {
 }
 
 // ============================================================
-// LAND HELPERS — classify / detect
+// LAND HELPERS
 // ============================================================
 function isLandItem(item) {
   if (!item) return false;
@@ -548,7 +655,7 @@ function formatTitleStatus(s) {
 }
 
 // ============================================================
-// ITEM TYPE RESOLUTION (for view routing, hover preview, etc.)
+// ITEM TYPE RESOLUTION
 // ============================================================
 function getItemType(id) {
   const sid = String(id);
@@ -567,7 +674,7 @@ function resolveItemById(id) {
 }
 
 // ============================================================
-// SERVICES (Find a Pro) — ALWAYS FRESH FROM services.json
+// SERVICES
 // ============================================================
 async function loadServices() {
   try {
@@ -772,7 +879,6 @@ function recommendServices(services, state, count) {
   return shuffleArray(pool).slice(0, count);
 }
 
-// Same algorithm as recommendProducts — mirrors it exactly for land
 function recommendLand(land, state, count) {
   if (!land || land.length === 0) return [];
 
@@ -791,7 +897,7 @@ function recommendLand(land, state, count) {
 }
 
 // ============================================================
-// RENDER SERVICES (homepage cards)
+// RENDER SERVICES
 // ============================================================
 function renderServices(services, containerId) {
   const grid = document.getElementById(containerId);
@@ -949,7 +1055,7 @@ window.toggleFavoriteCard = function(productId, buttonElement) {
 };
 
 // ============================================================
-// RENDER LISTINGS (products) — reference card layout
+// RENDER LISTINGS (products)
 // ============================================================
 function renderListings(products, containerId) {
   const grid = document.getElementById(containerId);
@@ -967,7 +1073,18 @@ function renderListings(products, containerId) {
     let badges = '';
     if (p.boosted) badges += `<span class="badge-boosted"><i class="fas fa-bolt"></i> Boosted</span>`;
     if (p.featured) badges += `<span class="badge-featured">Featured</span>`;
-    const price = p.price >= 1e6 ? `₦${(p.price/1e6).toFixed(1)}M` : `₦${p.price.toLocaleString()}`;
+
+    // Use retail price if available, else wholesale min
+    let displayPrice = 0;
+    if (p.retail && p.retail.enabled && p.retail.price) displayPrice = p.retail.price;
+    else if (p.wholesale && p.wholesale.enabled && p.wholesale.tiers && p.wholesale.tiers.length) {
+      displayPrice = Math.min(...p.wholesale.tiers.map(t => Number(t.price) || 0));
+    } else if (p.price) {
+      displayPrice = p.price;
+    }
+    const price = displayPrice >= 1e6
+      ? `₦${(displayPrice/1e6).toFixed(1)}M`
+      : `₦${(Number(displayPrice) || 0).toLocaleString()}`;
 
     const firstImage = p.images && p.images.length > 0 ? p.images[0] : null;
     const imageHtml = firstImage
@@ -977,6 +1094,10 @@ function renderListings(products, containerId) {
     const isFav = isFavorite(p.id);
     const heartIcon = isFav ? 'fas fa-heart' : 'far fa-heart';
     const heartColor = isFav ? 'color:#e74c3c;' : '';
+
+    const sellerName = (p.seller && p.seller.name) ? p.seller.name : 'Unknown';
+    const locationText = p.location || 'Nigeria';
+    const dateText = p.date || '';
 
     return `
       <div class="listing-card" data-id="${p.id}" data-type="product" style="cursor:pointer;border-radius:16px;overflow:hidden;background:var(--surface);border:1px solid var(--border);transition:transform 0.2s,box-shadow 0.2s;position:relative;">
@@ -992,11 +1113,11 @@ function renderListings(products, containerId) {
           <div class="price" style="font-weight:700;font-size:1.1rem;color:var(--text);">${price}</div>
           <div class="title" style="font-weight:600;font-size:0.9rem;margin:4px 0;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${p.title}</div>
           <div class="meta" style="display:flex;gap:12px;font-size:0.7rem;color:var(--text-secondary);margin-top:4px;">
-            <span><i class="fas fa-map-pin"></i> ${p.location}</span>
-            <span><i class="far fa-clock"></i> ${p.date}</span>
+            <span><i class="fas fa-map-pin"></i> ${locationText}</span>
+            ${dateText ? `<span><i class="far fa-clock"></i> ${dateText}</span>` : ''}
           </div>
           <div class="listing-footer" style="display:flex;justify-content:space-between;font-size:0.7rem;color:var(--text-secondary);margin-top:8px;padding-top:8px;border-top:1px solid var(--border);">
-            <span><i class="fas fa-store"></i> ${p.seller?.name || 'Unknown'}</span>
+            <span><i class="fas fa-store"></i> ${sellerName}</span>
             <span><i class="far fa-heart"></i> ${isFav ? 'Saved' : 'Save'}</span>
           </div>
         </div>
@@ -1006,7 +1127,7 @@ function renderListings(products, containerId) {
 }
 
 // ============================================================
-// RENDER LAND LISTINGS — identical card structure to products
+// RENDER LAND LISTINGS
 // ============================================================
 function renderLandListings(land, containerId) {
   const grid = document.getElementById(containerId);
@@ -1023,7 +1144,6 @@ function renderLandListings(land, containerId) {
   grid.innerHTML = land.map(p => {
     const tier = (p.verificationTier || '').toLowerCase();
 
-    // Badges mirror product pattern (boosted/featured)
     let badges = '';
     if (tier === 'guaranteed') {
       badges += `<span class="badge-featured" style="background:#D4B87A;color:#1a3650;"><i class="fas fa-shield-alt"></i> Guaranteed</span>`;
@@ -1044,11 +1164,8 @@ function renderLandListings(land, containerId) {
     const heartIcon = isFav ? 'fas fa-heart' : 'far fa-heart';
     const heartColor = isFav ? 'color:#e74c3c;' : '';
 
-    // Secondary meta mirrors product "date" — land shows plot size or category
     const secondaryMeta = p.plotSize || (classifyLandItem(p) === 'farm' ? 'Farmland' : 'Plot');
     const secondaryIcon = p.plotSize ? 'fa-ruler-combined' : 'fa-tag';
-
-    // Seller line mirrors product pattern — falls back to Zaure for land
     const sellerName = (p.seller && p.seller.name) ? p.seller.name : 'Zaure';
 
     return `
@@ -1093,7 +1210,6 @@ window.viewLand = function(landId) {
   window.location.href = `/land-detail.html?id=${landId}`;
 };
 
-// Route based on which cache contains the item — for mixed contexts
 window.viewAnyItem = function(id) {
   const type = getItemType(id);
   if (type === 'land') return window.viewLand(id);
@@ -1105,7 +1221,8 @@ window.loadCategory = function(slug) {
 };
 
 window.viewStore = function(sellerId) {
-  window.location.href = `/store.html?id=${sellerId}`;
+  // Accept either a supplier slug or supplier_id; both work on the storefront page
+  window.location.href = `/store/${encodeURIComponent(sellerId)}`;
 };
 
 // ============================================================
@@ -1131,7 +1248,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 // ============================================================
-// SEARCH HANDLER (products + land combined)
+// SEARCH HANDLER
 // ============================================================
 document.addEventListener('DOMContentLoaded', function() {
   const searchInput = document.getElementById('searchInput');
@@ -1227,8 +1344,15 @@ window.updateUserProfile = updateUserProfile;
 // Products
 window.loadProducts = loadProducts;
 window.getProductsSync = getProductsSync;
+window.fetchFreshProducts = fetchFreshProducts;
 
-// Land (mirrors products)
+// Storefront (new)
+window.loadStorefront = loadStorefront;
+
+// Tracking (new)
+window.trackProductClick = trackProductClick;
+
+// Land
 window.loadLand = loadLand;
 window.getLandSync = getLandSync;
 window.loadAllItems = loadAllItems;
