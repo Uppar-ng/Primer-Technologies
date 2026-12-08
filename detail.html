@@ -21,6 +21,7 @@
       --gold: #D4B87A;
       --gold-deep: #B49450;
       --wa-green: #25D366;
+      --warn-amber: #f59e0b;
     }
 
     /* ============================================================
@@ -36,7 +37,7 @@
     }
     .product-gallery .main-image {
       width: 100%;
-      height: 350px;
+      height: 380px;
       object-fit: contain;
       background: var(--surface-alt);
     }
@@ -76,9 +77,8 @@
       font-weight: 700;
       z-index: 2;
     }
-    .gallery-badge.featured {
-      background: linear-gradient(135deg, #B49450, #D4B87A);
-    }
+    .gallery-badge.featured { background: linear-gradient(135deg, #B49450, #D4B87A); }
+    .gallery-badge.boosted { background: #f59e0b; color: #1a1a1a; }
 
     .gallery-nav {
       position: absolute;
@@ -113,9 +113,7 @@
       border: 1px solid var(--border);
       margin-bottom: 16px;
     }
-    @media (max-width: 767px) {
-      .product-info-card { padding: 18px; }
-    }
+    @media (max-width: 767px) { .product-info-card { padding: 18px; } }
 
     .product-title {
       font-size: 1.4rem;
@@ -125,9 +123,7 @@
       line-height: 1.3;
       letter-spacing: -0.3px;
     }
-    @media (max-width: 767px) {
-      .product-title { font-size: 1.2rem; }
-    }
+    @media (max-width: 767px) { .product-title { font-size: 1.2rem; } }
 
     .product-meta {
       display: flex;
@@ -173,9 +169,7 @@
       letter-spacing: -1px;
       line-height: 1;
     }
-    @media (min-width: 640px) {
-      .price-hero-value { font-size: 2.4rem; }
-    }
+    @media (min-width: 640px) { .price-hero-value { font-size: 2.4rem; } }
     .price-hero-bulk {
       font-size: 0.8rem;
       font-weight: 600;
@@ -270,7 +264,6 @@
     .stock-pill.out-of-stock { color: #e74c3c; }
     .stock-pill i { font-size: 0.55rem; }
 
-    /* ---- Bulk tier table ---- */
     .bulk-from-row {
       display: flex;
       align-items: baseline;
@@ -326,7 +319,6 @@
     .tier-row.active .tier-qty,
     .tier-row.active .tier-price { color: var(--gold-deep); }
 
-    /* ---- Quantity controls ---- */
     .qty-label {
       display: block;
       font-size: 0.7rem;
@@ -412,7 +404,6 @@
       color: var(--gold-deep);
     }
 
-    /* ---- Calculator ---- */
     .calc-panel {
       background: linear-gradient(135deg, #0f2940, #1a3650);
       border-radius: 12px;
@@ -487,7 +478,6 @@
     }
     .calc-savings i { font-size: 0.55rem; }
 
-    /* ---- WhatsApp CTA ---- */
     .wa-cta {
       display: flex;
       align-items: center;
@@ -600,6 +590,11 @@
       color: var(--text);
       line-height: 1.2;
     }
+    .seller-name-link {
+      color: inherit;
+      text-decoration: none;
+    }
+    .seller-name-link:hover { color: var(--navy-2); }
     .seller-badge {
       display: inline-flex;
       align-items: center;
@@ -620,6 +615,7 @@
       margin-top: 6px;
       flex-wrap: wrap;
     }
+    .seller-meta span { display: inline-flex; align-items: center; gap: 5px; }
     .seller-stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -631,14 +627,15 @@
     }
     .seller-stats .stat-item { text-align: center; }
     .seller-stats .number {
-      font-size: 1.1rem;
+      font-size: 1rem;
       font-weight: 800;
       color: var(--text);
     }
     .seller-stats .label {
-      font-size: 0.66rem;
+      font-size: 0.62rem;
       color: var(--text-secondary);
       margin-top: 2px;
+      letter-spacing: 0.3px;
     }
     .seller-bio {
       font-size: 0.86rem;
@@ -646,19 +643,43 @@
       line-height: 1.6;
       margin: 10px 0;
     }
-    .seller-actions {
+    .seller-info-block {
       display: flex;
-      gap: 10px;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 0;
+      border-top: 1px dashed var(--border);
+    }
+    .seller-info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .seller-info-row i {
+      color: var(--gold-deep);
+      font-size: 0.75rem;
+      margin-top: 3px;
+      flex-shrink: 0;
+      width: 14px;
+      text-align: center;
+    }
+    .seller-info-row strong { color: var(--text); }
+    .seller-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
       margin-top: 12px;
     }
     .btn-seller {
-      flex: 1;
       background: var(--surface-alt);
       border: none;
-      padding: 10px 16px;
+      padding: 11px 12px;
       border-radius: 40px;
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       color: var(--text);
       cursor: pointer;
       transition: 0.2s;
@@ -667,27 +688,101 @@
       justify-content: center;
       gap: 6px;
       font-family: inherit;
+      text-decoration: none;
     }
     .btn-seller:hover { background: var(--border); }
+    .btn-seller i { font-size: 0.78rem; }
+    .btn-call-seller {
+      background: var(--navy-2);
+      color: white;
+    }
+    .btn-call-seller:hover { background: var(--navy); }
     .btn-whatsapp-seller {
       background: var(--wa-green);
       color: white;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 40px;
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-      transition: 0.2s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      text-decoration: none;
-      flex: 1;
-      font-family: inherit;
     }
     .btn-whatsapp-seller:hover { background: #1DA851; }
+
+    /* ============================================================
+       BANK DETAILS
+       ============================================================ */
+    .bank-card {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .bank-card h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .bank-card h4 i { color: var(--gold-deep); }
+    .bank-warning {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      background: rgba(245,158,11,0.08);
+      border-left: 3px solid var(--warn-amber);
+      border-radius: 6px;
+      margin-bottom: 12px;
+      font-size: 0.76rem;
+      color: #92400e;
+      line-height: 1.5;
+    }
+    [data-theme="dark"] .bank-warning {
+      background: rgba(245,158,11,0.12);
+      color: #fbbf24;
+    }
+    .bank-warning i { color: var(--warn-amber); flex-shrink: 0; margin-top: 1px; }
+    .bank-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      background: var(--navy-2);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: filter 0.2s;
+    }
+    .bank-toggle:hover { filter: brightness(1.1); }
+    .bank-toggle i { font-size: 0.8rem; }
+    .bank-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.84rem;
+    }
+    .bank-row:last-child { border-bottom: none; }
+    .bank-row .label { color: var(--text-secondary); }
+    .bank-row .value {
+      color: var(--text);
+      font-weight: 700;
+      text-align: right;
+      word-break: break-word;
+    }
+    .bank-copy {
+      margin-left: 6px;
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 2px 4px;
+      font-size: 0.72rem;
+    }
+    .bank-copy:hover { color: var(--navy-2); }
 
     /* ============================================================
        LOCATION + SAFETY
@@ -718,8 +813,19 @@
       gap: 8px;
       color: var(--text-secondary);
       font-size: 0.86rem;
+      margin-bottom: 8px;
     }
     .location-address i { color: var(--navy-2); }
+    .location-hours {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .location-hours i { color: var(--gold-deep); }
     .safety-tips ul { list-style: none; padding: 0; }
     .safety-tips ul li {
       padding: 4px 0;
@@ -754,7 +860,7 @@
     .rec-title i { color: var(--navy-2); }
 
     /* ============================================================
-       BACK BUTTON
+       BACK
        ============================================================ */
     .detail-back {
       display: flex;
@@ -804,6 +910,81 @@
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     /* ============================================================
+       REPORT MODAL
+       ============================================================ */
+    .report-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,41,64,0.6);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .report-overlay.show { display: flex; }
+    .report-modal {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 440px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+    }
+    .report-modal h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .report-modal p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .report-modal select,
+    .report-modal textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      margin-bottom: 10px;
+      outline: none;
+      background: var(--surface);
+      color: var(--text);
+    }
+    .report-modal select:focus,
+    .report-modal textarea:focus { border-color: var(--navy-2); }
+    .report-modal textarea { min-height: 80px; resize: vertical; }
+    .report-modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .report-modal-actions button {
+      flex: 1;
+      padding: 11px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+    }
+    .report-modal-actions button.primary {
+      background: var(--navy-2);
+      color: white;
+      border-color: var(--navy-2);
+    }
+    .report-modal-actions button.primary:hover { filter: brightness(1.1); }
+
+    /* ============================================================
        DESKTOP GRID
        ============================================================ */
     @media (min-width: 1024px) {
@@ -815,6 +996,7 @@
       .detail-grid .product-gallery { grid-column: 1 / -1; }
       .detail-grid .product-info-card { grid-column: 1 / 2; }
       .detail-grid .seller-card { grid-column: 2 / 3; }
+      .detail-grid .bank-card { grid-column: 2 / 3; }
       .detail-grid .location-card { grid-column: 2 / 3; }
       .detail-grid .safety-tips { grid-column: 1 / 2; }
     }
@@ -831,7 +1013,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <!-- ===== NAV ===== -->
   <nav class="navbar">
     <div class="container nav-container">
       <a href="/" class="logo-wrapper">
@@ -890,7 +1071,6 @@
             <span><i class="fas fa-tag"></i> <span id="productCategory">Category</span></span>
           </div>
 
-          <!-- PRICE HERO -->
           <div class="price-hero">
             <div class="price-hero-label">Starting price</div>
             <div class="price-hero-row">
@@ -901,16 +1081,12 @@
             </div>
           </div>
 
-          <!-- TAGS -->
           <div class="product-tags" id="productTags"></div>
 
-          <!-- DESCRIPTION -->
           <div class="product-description" id="productDescription"></div>
 
-          <!-- PURCHASE MODES -->
           <div class="purchase-modes" id="purchaseModes">
 
-            <!-- RETAIL MODE -->
             <div class="mode-card" id="retailMode" style="display:none;">
               <div class="mode-head">
                 <span class="mode-badge retail"><i class="fas fa-shopping-bag"></i> Buy Single</span>
@@ -923,7 +1099,6 @@
               </a>
             </div>
 
-            <!-- BULK MODE -->
             <div class="mode-card" id="bulkMode" style="display:none;">
               <div class="mode-head">
                 <span class="mode-badge bulk"><i class="fas fa-cubes"></i> Buy in Bulk</span>
@@ -975,7 +1150,6 @@
 
           </div>
 
-          <!-- SECONDARY ACTIONS -->
           <div class="secondary-actions">
             <button id="favoriteBtn"><i class="far fa-heart"></i> <span>Save</span></button>
             <button id="shareBtn"><i class="fas fa-share-alt"></i> <span>Share</span></button>
@@ -988,7 +1162,9 @@
           <div class="seller-header">
             <div class="seller-avatar-large" id="sellerAvatar">ZA</div>
             <div class="seller-info">
-              <div class="seller-name" id="sellerName">Seller</div>
+              <a class="seller-name-link" id="sellerNameLink" href="#">
+                <div class="seller-name" id="sellerName">Seller</div>
+              </a>
               <div class="seller-badge"><i class="fas fa-check-circle"></i> Verified</div>
               <div class="seller-meta">
                 <span><i class="fas fa-calendar-alt"></i> Since <span id="sellerJoined">2026</span></span>
@@ -996,27 +1172,43 @@
               </div>
             </div>
           </div>
+
           <div class="seller-stats">
             <div class="stat-item">
-              <div class="number" id="sellerRating">5.0</div>
-              <div class="label"><i class="fas fa-star" style="color:#f5b342;"></i> Rating</div>
+              <div class="number" id="sellerResponseTime">—</div>
+              <div class="label">Response time</div>
             </div>
             <div class="stat-item">
-              <div class="number" id="sellerSales">0</div>
-              <div class="label">Items Sold</div>
+              <div class="number" id="sellerReturnPolicy">—</div>
+              <div class="label">Returns</div>
             </div>
             <div class="stat-item">
-              <div class="number" id="sellerResponse">100%</div>
-              <div class="label">Response</div>
+              <div class="number" id="sellerDelivery">—</div>
+              <div class="label">Delivery</div>
             </div>
           </div>
+
           <div class="seller-bio" id="sellerBio">Trusted seller on Zaure.</div>
+
+          <div class="seller-info-block" id="sellerInfoBlock"></div>
+
           <div class="seller-actions">
-            <button class="btn-seller" id="visitStoreBtn"><i class="fas fa-store"></i> Visit Store</button>
-            <a class="btn-whatsapp-seller" id="sidebarWhatsappBtn" target="_blank" rel="noopener">
+            <a class="btn-seller" id="visitStoreBtn" href="#">
+              <i class="fas fa-store"></i> Visit store
+            </a>
+            <a class="btn-seller btn-whatsapp-seller" id="sidebarWhatsappBtn" target="_blank" rel="noopener" href="#">
               <i class="fab fa-whatsapp"></i> WhatsApp
             </a>
+            <a class="btn-seller btn-call-seller" id="sidebarCallBtn" href="#" style="grid-column:1/-1;">
+              <i class="fas fa-phone"></i> Call seller
+            </a>
           </div>
+        </div>
+
+        <!-- ===== BANK DETAILS ===== -->
+        <div class="bank-card" id="bankCard" style="display:none;">
+          <h4><i class="fas fa-building-columns"></i> Account details</h4>
+          <div id="bankBody"></div>
         </div>
 
         <!-- ===== LOCATION ===== -->
@@ -1024,6 +1216,9 @@
           <div class="location-title"><i class="fas fa-map-pin"></i> Location</div>
           <div class="location-address">
             <i class="fas fa-location-dot"></i> <span id="locationFull">Loading...</span>
+          </div>
+          <div class="location-hours" id="locationHours" style="display:none;">
+            <i class="fas fa-clock"></i> <span id="locationHoursText"></span>
           </div>
         </div>
 
@@ -1033,8 +1228,8 @@
           <ul>
             <li><i class="fas fa-check-circle"></i> Meet in a public place</li>
             <li><i class="fas fa-check-circle"></i> Inspect the item before purchase</li>
-            <li><i class="fas fa-check-circle"></i> Avoid advance payments</li>
-            <li><i class="fas fa-check-circle"></i> Trust your instincts</li>
+            <li><i class="fas fa-check-circle"></i> Avoid advance payments unless you trust the seller</li>
+            <li><i class="fas fa-check-circle"></i> Verify bank details match the seller's business name</li>
           </ul>
         </div>
 
@@ -1047,7 +1242,6 @@
     </div>
   </div>
 
-  <!-- ===== BOTTOM NAV ===== -->
   <div class="bottom-nav">
     <a href="/" class="nav-item"><i class="fas fa-home"></i><span>Home</span></a>
     <a href="/categories.html" class="nav-item"><i class="fas fa-th-large"></i><span>Categories</span></a>
@@ -1056,7 +1250,6 @@
     <a href="/profile.html" class="nav-item"><i class="fas fa-user"></i><span>Profile</span></a>
   </div>
 
-  <!-- ===== SIGNUP MODAL ===== -->
   <div class="modal-overlay" id="signupModal">
     <div class="modal">
       <div class="modal-header">
@@ -1089,34 +1282,45 @@
     </div>
   </div>
 
+  <div class="report-overlay" id="reportOverlay">
+    <div class="report-modal">
+      <h3>Report this listing</h3>
+      <p>Help us keep Zaure safe. Why are you reporting this?</p>
+      <select id="reportReason">
+        <option value="Counterfeit or fake product">Counterfeit or fake product</option>
+        <option value="Wrong price or misleading description">Wrong price or misleading description</option>
+        <option value="Suspected scam">Suspected scam</option>
+        <option value="Seller not responding">Seller not responding</option>
+        <option value="Offensive content">Offensive content</option>
+        <option value="Other">Other</option>
+      </select>
+      <textarea id="reportNote" placeholder="Add more details (optional)"></textarea>
+      <div class="report-modal-actions">
+        <button type="button" id="reportCancelBtn">Cancel</button>
+        <button type="button" class="primary" id="reportSubmitBtn">Submit report</button>
+      </div>
+    </div>
+  </div>
+
   <script src="/js/main.js"></script>
   <script>
   (function () {
     'use strict';
 
-    /* ============================================================
-       CONFIG
-       ============================================================ */
     const CONFIG = {
       WHATSAPP_NUMBER: '2349042339411',
-      SHEET_WEBHOOK_URL: 'https://script.google.com/macros/s/AKfycbyopnxgVhZo80kdR1Rrdr_SbivRJZXrE6cAkwOB9bWB1OklMmp3jWoe9c8W6SGM4XNhHA/exec'
+      SUPPLIER_API: 'https://script.google.com/macros/s/AKfycbwgJ2gyI893liW8GyjziKDYaOXgO_Lv6trq1XK9gqdyN9ZzXzmZO3DrwranJ_y6CQWz/exec'
     };
 
-    /* ============================================================
-       STATE
-       ============================================================ */
     const STATE = {
       product: null,
       qty: 10,
       galleryIndex: 0,
       galleryImages: [],
-      userIP: 'Fetching IP...',
-      guestGPS: { lat: null, lng: null, maps: null }
+      supplier: null,
+      bankRevealed: false
     };
 
-    /* ============================================================
-       HELPERS
-       ============================================================ */
     function escapeHtml(s) {
       if (s == null) return '';
       return String(s)
@@ -1136,25 +1340,37 @@
       return digits;
     }
 
+    function fixDriveUrl(url) {
+      if (!url) return url;
+      if (typeof window.fixDriveUrl === 'function') return window.fixDriveUrl(url);
+      const s = String(url);
+      const uc = s.match(/drive\.google\.com\/uc\?id=([A-Za-z0-9_-]+)/);
+      if (uc) return `https://lh3.googleusercontent.com/d/${uc[1]}=w1600`;
+      const file = s.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+      if (file) return `https://lh3.googleusercontent.com/d/${file[1]}=w1600`;
+      const thumb = s.match(/drive\.google\.com\/thumbnail\?id=([A-Za-z0-9_-]+)/);
+      if (thumb) return `https://lh3.googleusercontent.com/d/${thumb[1]}=w1600`;
+      return url;
+    }
+
     function getSellerName(product) {
       const s = product.seller || {};
-      return s.name || product.sellerName || 'Seller';
+      return s.name || 'Seller';
     }
 
     function getSellerWhatsApp(product) {
       const s = product.seller || {};
-      const raw = s.whatsapp || s.whatsApp || s.phone || product.sellerPhone || '';
-      return normalizePhone(raw);
+      return normalizePhone(s.whatsapp || s.phone || '');
     }
 
     function getSellerPhone(product) {
       const s = product.seller || {};
-      return s.phone || s.phoneNumber || product.sellerPhone || '';
+      return s.phone || s.whatsapp || '';
     }
 
     function getFirstImage(product) {
-      if (Array.isArray(product.images) && product.images.length) return product.images[0];
-      if (product.image) return product.image;
+      if (Array.isArray(product.images) && product.images.length) return fixDriveUrl(product.images[0]);
+      if (product.image) return fixDriveUrl(product.image);
       return 'https://placehold.co/800x800?text=Zaure';
     }
 
@@ -1179,11 +1395,6 @@
       document.body.removeChild(temp);
     }
 
-    /* ============================================================
-       NORMALIZE PRODUCT
-       Handles both new JSON (retail + wholesale blocks) and legacy
-       (single price) format.
-       ============================================================ */
     function normalizeProduct(p) {
       const n = { ...p };
       if (p.retail || p.wholesale) {
@@ -1191,7 +1402,6 @@
         n.wholesale = p.wholesale || { enabled: false };
         return n;
       }
-      // Legacy fallback
       if (p.price) {
         n.retail = { enabled: true, price: Number(p.price), stock: null };
         n.wholesale = { enabled: false };
@@ -1202,84 +1412,19 @@
       return n;
     }
 
-    /* ============================================================
-       TRACKING
-       ============================================================ */
-    (async function fetchUserIP() {
-      try {
-        const res = await fetch('https://api.ipify.org?format=json');
-        const data = await res.json();
-        STATE.userIP = data.ip;
-      } catch (e) { STATE.userIP = 'IP Unavailable'; }
-    })();
-
-    (function collectGuestGPS() {
-      if (!navigator.geolocation) return;
-      navigator.geolocation.getCurrentPosition(
-        pos => {
-          STATE.guestGPS = {
-            lat: pos.coords.latitude.toFixed(6),
-            lng: pos.coords.longitude.toFixed(6),
-            maps: `https://www.google.com/maps?q=${pos.coords.latitude},${pos.coords.longitude}`
-          };
-        },
-        () => {},
-        { timeout: 5000 }
-      );
-    })();
-
-    function getDeviceType() {
-      const ua = navigator.userAgent;
-      if (/(tablet|ipad|playbook|silk)|(android(?!.*mobi))/i.test(ua)) return 'Tablet User';
-      if (/Mobile|Android|iP(hone|od)|IEMobile|BlackBerry|Kindle|Silk-Accelerated|(hpw|web)OS|Opera M(obi|ini)/.test(ua)) return 'Mobile User';
-      return 'Desktop User';
-    }
-
-    function getFallbackCity() {
-      if (STATE.guestGPS.maps) return `GPS: ${STATE.guestGPS.lat}, ${STATE.guestGPS.lng}`;
-      try {
-        return `Zone: ${Intl.DateTimeFormat().resolvedOptions().timeZone}`;
-      } catch (e) { return 'Unknown'; }
-    }
-
-    async function sendTracking(data) {
-      try {
-        await fetch(CONFIG.SHEET_WEBHOOK_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data)
-        });
-      } catch (e) { console.warn('Tracking failed:', e); }
-    }
-
     function trackAction(action, extra) {
-      const user = (typeof getCurrentUser === 'function') ? getCurrentUser() : null;
-      const p = STATE.product;
-      const seller = p.seller || {};
-
-      sendTracking({
-        Timestamp: new Date().toISOString(),
-        Action: action,
-        'User Name': (user && user.name) ? user.name : getDeviceType(),
-        'User Phone': (user && user.phone) ? user.phone : STATE.userIP,
-        'User City': (user && user.state) ? user.state : getFallbackCity(),
-        'Provider Name': getSellerName(p),
-        'Provider Phone': normalizePhone(getSellerWhatsApp(p)),
-        'Provider ID': p.id,
-        'Service': p.category || 'General',
-        'Is Primer Owned': (seller.name === 'Zaure Official Store' || seller.name === 'El') ? 'TRUE' : 'FALSE',
-        Page: 'detail',
-        ...extra
-      });
+      try {
+        if (typeof trackProductClick === 'function') {
+          const p = STATE.product || {};
+          trackProductClick(action, p, extra || {});
+        }
+      } catch (e) {}
     }
 
-    /* ============================================================
-       GALLERY
-       ============================================================ */
+    /* ============ GALLERY ============ */
     function renderGallery(product) {
       STATE.galleryImages = Array.isArray(product.images) && product.images.length
-        ? product.images
+        ? product.images.map(fixDriveUrl)
         : [getFirstImage(product)];
       STATE.galleryIndex = 0;
 
@@ -1327,9 +1472,7 @@
       }
     }
 
-    /* ============================================================
-       RENDER: RETAIL MODE
-       ============================================================ */
+    /* ============ RETAIL ============ */
     function renderRetailMode(product) {
       const card = document.getElementById('retailMode');
       const r = product.retail;
@@ -1341,7 +1484,6 @@
 
       card.style.display = 'block';
 
-      // Stock display — null = "In stock"
       const stockEl = document.getElementById('retailStock');
       const waBtn = document.getElementById('retailWhatsappBtn');
 
@@ -1362,7 +1504,6 @@
         stockEl.innerHTML = '<i class="fas fa-circle"></i> In stock';
       }
 
-      // WhatsApp link
       const waNum = getSellerWhatsApp(product);
       if (!waNum) {
         waBtn.href = '#';
@@ -1376,16 +1517,11 @@
 
       waBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
       waBtn.addEventListener('click', () => {
-        trackAction('whatsapp_retail_click', {
-          'Price': r.price,
-          'Quantity': 1
-        });
+        trackAction('whatsapp_retail_click', { 'Price': r.price, 'Quantity': 1 });
       });
     }
 
-    /* ============================================================
-       RENDER: BULK MODE + CALCULATOR
-       ============================================================ */
+    /* ============ BULK ============ */
     function renderBulkMode(product) {
       const card = document.getElementById('bulkMode');
       const ws = product.wholesale;
@@ -1403,7 +1539,6 @@
       document.getElementById('bulkFromPrice').textContent = formatNaira(lowestPrice);
       document.getElementById('bulkMoqNote').textContent = `Min. ${moq} units`;
 
-      // Tier table
       const tierTable = document.getElementById('tierTable');
       tierTable.innerHTML = ws.tiers.map(tier => `
         <div class="tier-row" data-min="${tier.minQty}" data-max="${tier.maxQty ?? ''}">
@@ -1412,7 +1547,6 @@
         </div>
       `).join('');
 
-      // Quick buttons
       const quick = document.getElementById('qtyQuick');
       quick.innerHTML = ws.tiers.map(t => `
         <button type="button" data-qty="${t.minQty}">${t.minQty}${t.maxQty ? '–' + t.maxQty : '+'}</button>
@@ -1421,7 +1555,6 @@
         btn.addEventListener('click', () => setQty(parseInt(btn.dataset.qty, 10)));
       });
 
-      // Quantity input
       const qtyInput = document.getElementById('qtyInput');
       qtyInput.min = moq;
       qtyInput.value = moq;
@@ -1438,7 +1571,6 @@
         else setQty(v);
       };
 
-      // Bulk WhatsApp click tracking
       document.getElementById('bulkWhatsappBtn').addEventListener('click', () => {
         const calc = calculateBulk(STATE.qty);
         if (calc) {
@@ -1460,7 +1592,6 @@
       qty = Math.max(moq, Math.floor(qty));
       if (qty > 999999) qty = 999999;
       STATE.qty = qty;
-
       if (syncInput) {
         const input = document.getElementById('qtyInput');
         if (input) input.value = qty;
@@ -1487,9 +1618,7 @@
       const total = unitPrice * qty;
       let savings = 0;
       const r = STATE.product.retail;
-      if (r && r.enabled && r.price) {
-        savings = (Number(r.price) - unitPrice) * qty;
-      }
+      if (r && r.enabled && r.price) savings = (Number(r.price) - unitPrice) * qty;
       return { tier, unitPrice, total, savings, qty };
     }
 
@@ -1510,7 +1639,6 @@
         savingsEl.style.display = 'none';
       }
 
-      // Highlight active tier
       document.querySelectorAll('#tierTable .tier-row').forEach(row => {
         const min = parseInt(row.dataset.min, 10);
         const maxRaw = row.dataset.max;
@@ -1518,7 +1646,6 @@
         row.classList.toggle('active', STATE.qty >= min && STATE.qty <= max);
       });
 
-      // Highlight active quick button
       document.querySelectorAll('#qtyQuick button').forEach(btn => {
         btn.classList.toggle('active', parseInt(btn.dataset.qty, 10) === STATE.qty);
       });
@@ -1556,16 +1683,10 @@
       btn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
     }
 
-    /* ============================================================
-       RENDER: MAIN PRODUCT
-       ============================================================ */
+    /* ============ MAIN PRODUCT RENDER ============ */
     function renderProduct(product) {
       document.title = `${product.title} – Zaure`;
-
-      // Title
       document.getElementById('productTitle').textContent = product.title || 'Product';
-
-      // Meta — location + category + date (only if present)
       document.getElementById('productLocation').textContent = product.location || 'Nigeria';
       document.getElementById('productCategory').textContent = product.category || 'General';
 
@@ -1576,14 +1697,12 @@
         document.getElementById('productDateWrap').style.display = 'none';
       }
 
-      // Price hero — shows retail price + bulk "from" chip
       const r = product.retail;
       const ws = product.wholesale;
       const heroVal = document.getElementById('priceHeroValue');
       const heroBulk = document.getElementById('priceHeroBulk');
       const heroBulkText = document.getElementById('priceHeroBulkText');
 
-      // Determine main price
       let mainPrice = 0;
       let mainLabel = 'Starting price';
       if (r && r.enabled && r.price) {
@@ -1597,7 +1716,6 @@
       document.querySelector('.price-hero-label').textContent = mainLabel;
       heroVal.textContent = formatNaira(mainPrice);
 
-      // Bulk chip
       if (ws && ws.enabled && ws.tiers && ws.tiers.length) {
         const lowest = Math.min(...ws.tiers.map(t => Number(t.price)));
         const moq = ws.minQty || ws.tiers[0].minQty || 1;
@@ -1607,39 +1725,34 @@
         heroBulk.style.display = 'none';
       }
 
-      // Tags
       const tagsContainer = document.getElementById('productTags');
       const tags = Array.isArray(product.tags) ? product.tags : [];
       tagsContainer.innerHTML = tags.map(t => `<span class="tag">#${escapeHtml(t)}</span>`).join('');
 
-      // Description
       document.getElementById('productDescription').textContent =
         product.description || 'No description available.';
 
-      // Gallery
       renderGallery(product);
 
-      // Badge
       const badge = document.getElementById('galleryBadge');
       if (product.featured) {
         badge.textContent = 'Featured';
         badge.classList.add('featured');
+        badge.classList.remove('boosted');
       } else if (product.boosted) {
         badge.textContent = 'Boosted';
+        badge.classList.add('boosted');
         badge.classList.remove('featured');
       } else {
         badge.textContent = 'Available';
-        badge.classList.remove('featured');
+        badge.classList.remove('featured', 'boosted');
       }
 
-      // Location
       document.getElementById('locationFull').textContent = product.location || 'Nigeria';
 
-      // Purchase modes
       renderRetailMode(product);
       renderBulkMode(product);
 
-      // Neither mode enabled
       if (!product.retail?.enabled && !product.wholesale?.enabled) {
         document.getElementById('purchaseModes').innerHTML = `
           <div style="text-align:center;padding:24px 12px;color:var(--text-secondary);font-size:0.85rem;">
@@ -1648,7 +1761,6 @@
           </div>`;
       }
 
-      // Recommendations
       const all = (typeof getProductsSync === 'function') ? getProductsSync() : [];
       const recs = all.filter(p => String(p.id) !== String(product.id) && p.category === product.category).slice(0, 6);
       const fallback = all.filter(p => String(p.id) !== String(product.id)).slice(0, 6);
@@ -1656,7 +1768,6 @@
         renderListings(recs.length ? recs : fallback, 'recommendationsGrid');
       }
 
-      // Favorite button
       const favBtn = document.getElementById('favoriteBtn');
       if (typeof isFavorite === 'function' && isFavorite(product.id)) {
         favBtn.classList.add('liked');
@@ -1678,7 +1789,6 @@
         if (typeof updateFavoriteBadge === 'function') updateFavoriteBadge();
       });
 
-      // Share
       document.getElementById('shareBtn').addEventListener('click', function() {
         const url = location.href;
         if (navigator.share) {
@@ -1688,13 +1798,10 @@
         }
       });
 
-      // Report
       document.getElementById('reportBtn').addEventListener('click', function() {
-        const msg = `I want to report this listing on Zaure:\n\n"${product.title}"\n${location.href}`;
-        window.open(`https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+        document.getElementById('reportOverlay').classList.add('show');
       });
 
-      // FAB
       document.getElementById('fabPostAd').addEventListener('click', function() {
         if (typeof currentUser !== 'undefined' && !currentUser) {
           if (typeof openSignup === 'function') openSignup();
@@ -1704,79 +1811,247 @@
       });
     }
 
-    /* ============================================================
-       RENDER: SELLER
-       ============================================================ */
-    async function renderSeller(product) {
-      const seller = product.seller || {
-        name: 'Zaure Official Store', initials: 'ZA', joined: '2026',
-        phone: '09042339411', whatsapp: '09042339411'
-      };
+    /* ============ REPORT MODAL ============ */
+    function wireReportModal() {
+      const overlay = document.getElementById('reportOverlay');
+      const cancelBtn = document.getElementById('reportCancelBtn');
+      const submitBtn = document.getElementById('reportSubmitBtn');
+      const reasonEl = document.getElementById('reportReason');
+      const noteEl = document.getElementById('reportNote');
 
-      const sellersData = (typeof loadTopSellers === 'function') ? await loadTopSellers() : [];
-      const matched = Array.isArray(sellersData)
-        ? sellersData.find(s => s.name.toLowerCase() === seller.name.toLowerCase())
-        : null;
+      cancelBtn.addEventListener('click', () => overlay.classList.remove('show'));
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) overlay.classList.remove('show');
+      });
+
+      submitBtn.addEventListener('click', async () => {
+        if (!STATE.product) return;
+        const reason = reasonEl.value;
+        const note = noteEl.value.trim();
+        const payload = {
+          action: 'public_report',
+          product_id: STATE.product.id,
+          reason,
+          note,
+          reporter_user: (typeof getCurrentUser === 'function' && getCurrentUser()?.name) || 'Guest'
+        };
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting...';
+
+        try {
+          const res = await fetch(CONFIG.SUPPLIER_API, {
+            method: 'POST',
+            body: new URLSearchParams(payload)
+          });
+          const data = await res.json();
+          if (data.result === 'success') {
+            overlay.classList.remove('show');
+            showToast('Report submitted. Thank you!');
+            noteEl.value = '';
+          } else {
+            showToast('Could not submit. Please try again.');
+          }
+        } catch (e) {
+          showToast('Network error. Please try again.');
+        }
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit report';
+      });
+    }
+
+    /* ============ SELLER ============ */
+    async function loadSupplier(slugOrId) {
+      if (!slugOrId) return null;
+      try {
+        const res = await fetch(CONFIG.SUPPLIER_API, {
+          method: 'POST',
+          body: new URLSearchParams({ action: 'public_storefront', slug: slugOrId })
+        });
+        const data = await res.json();
+        if (data.result === 'success') return data.storefront;
+      } catch (e) {}
+      return null;
+    }
+
+    async function renderSeller(product) {
+      const seller = product.seller || {};
+      const supplierSlug = seller.slug || seller.name;
+
+      // Fetch live supplier info from sheet
+      const supplier = await loadSupplier(supplierSlug);
+      STATE.supplier = supplier;
+
+      const displayName = supplier?.business || seller.name || 'Zaure Seller';
+      const displayBio = supplier?.bio || seller.bio || 'Trusted seller on Zaure.';
+      const joinedYear = (supplier?.created_at || '').slice(0, 4) || seller.joined || '2026';
+      const responseTime = supplier?.response_time || seller.response_time || '—';
+      const returnPolicy = supplier?.return_policy || '—';
+      const deliveryAvailable = supplier?.delivery_available;
+      const deliveryAreas = supplier?.delivery_areas || '';
+      const payments = supplier?.payment_methods || '';
+      const storeHours = supplier?.store_hours || '';
+      const logoUrl = supplier?.logo_url || seller.logo_url || '';
 
       // Avatar
       const avatarEl = document.getElementById('sellerAvatar');
-      if (matched && matched.profilePic) {
-        avatarEl.innerHTML = `<img src="${escapeHtml(matched.profilePic)}" alt="${escapeHtml(seller.name)}"
-          onerror="this.style.display='none';this.parentElement.textContent='${escapeHtml(seller.initials || 'ZA')}';">`;
+      if (logoUrl) {
+        const fixedLogo = fixDriveUrl(logoUrl);
+        avatarEl.innerHTML = `<img src="${escapeHtml(fixedLogo)}" alt="${escapeHtml(displayName)}"
+          onerror="this.style.display='none';this.parentElement.textContent='${escapeHtml(getInitials(displayName))}';">`;
       } else {
-        avatarEl.textContent = seller.initials || 'ZA';
+        avatarEl.textContent = getInitials(displayName);
       }
 
-      // Info
-      document.getElementById('sellerName').textContent = seller.name;
-      document.getElementById('sellerJoined').textContent = matched?.joined || seller.joined || '2026';
+      // Name + link
+      document.getElementById('sellerName').textContent = displayName;
+      const nameLink = document.getElementById('sellerNameLink');
+      if (supplier?.slug) {
+        nameLink.href = `/store/${encodeURIComponent(supplier.slug)}`;
+      } else {
+        nameLink.href = '#';
+      }
 
-      // Listing count
+      document.getElementById('sellerJoined').textContent = joinedYear;
+
+      // Listings count
       const all = (typeof getProductsSync === 'function') ? getProductsSync() : [];
       const sellerProducts = all.filter(p =>
         p.seller && p.seller.name &&
-        p.seller.name.toLowerCase() === seller.name.toLowerCase()
+        p.seller.name.toLowerCase() === displayName.toLowerCase()
       );
       document.getElementById('sellerListings').textContent = sellerProducts.length || 0;
 
       // Stats
-      document.getElementById('sellerRating').textContent = seller.rating || '5.0';
-      document.getElementById('sellerSales').textContent = seller.sales || 0;
-      document.getElementById('sellerResponse').textContent = seller.response || '100%';
-      document.getElementById('sellerBio').textContent = matched?.bio || seller.bio || 'Trusted seller on Zaure.';
+      document.getElementById('sellerResponseTime').textContent = responseTime;
+      document.getElementById('sellerReturnPolicy').textContent = returnPolicy;
+      document.getElementById('sellerDelivery').textContent =
+        deliveryAvailable ? 'Yes' : (supplier ? 'Pickup' : '—');
 
-      // WhatsApp
-      const waNum = getSellerWhatsApp(product);
-      const sidebarWa = document.getElementById('sidebarWhatsappBtn');
+      document.getElementById('sellerBio').textContent = displayBio;
+
+      // Info block (delivery, payments, hours)
+      const infoBlock = document.getElementById('sellerInfoBlock');
+      const infoItems = [];
+      if (deliveryAvailable && deliveryAreas) {
+        infoItems.push(`<div class="seller-info-row"><i class="fas fa-truck-fast"></i><span>Delivers to <strong>${escapeHtml(deliveryAreas)}</strong></span></div>`);
+      }
+      if (payments) {
+        infoItems.push(`<div class="seller-info-row"><i class="fas fa-credit-card"></i><span>Accepts <strong>${escapeHtml(payments)}</strong></span></div>`);
+      }
+      if (supplier?.min_order) {
+        infoItems.push(`<div class="seller-info-row"><i class="fas fa-tag"></i><span>Min. order <strong>₦${Number(supplier.min_order).toLocaleString()}</strong></span></div>`);
+      }
+      infoBlock.innerHTML = infoItems.join('');
+
+      // Location hours
+      if (storeHours) {
+        document.getElementById('locationHours').style.display = 'flex';
+        document.getElementById('locationHoursText').textContent = storeHours;
+      }
+
+      // WhatsApp + Call
+      const waNum = normalizePhone(supplier?.phone_whatsapp || seller.whatsapp || seller.phone || '');
+      const callNum = supplier?.phone_call || supplier?.phone_whatsapp || seller.phone || '';
+
+      const waBtn = document.getElementById('sidebarWhatsappBtn');
       if (waNum) {
-        const msg = `Hello ${seller.name}, I'm interested in "${product.title}" on Zaure.`;
-        sidebarWa.href = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
-        sidebarWa.addEventListener('click', () => trackAction('whatsapp_seller_click'));
+        const msg = `Hello ${displayName}, I'm interested in "${product.title}" on Zaure.`;
+        waBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
+        waBtn.addEventListener('click', () => trackAction('whatsapp_seller_click'));
       } else {
-        sidebarWa.style.display = 'none';
+        waBtn.style.display = 'none';
+      }
+
+      const callBtn = document.getElementById('sidebarCallBtn');
+      if (callNum) {
+        callBtn.href = `tel:${callNum}`;
+        callBtn.addEventListener('click', () => trackAction('call_product_click'));
+      } else {
+        callBtn.style.display = 'none';
       }
 
       // Visit store
       const storeBtn = document.getElementById('visitStoreBtn');
-      if (matched && matched.id) {
-        storeBtn.onclick = () => {
-          location.href = `/store.html?id=${encodeURIComponent(matched.id)}`;
-        };
+      if (supplier?.slug) {
+        storeBtn.href = `/store/${encodeURIComponent(supplier.slug)}`;
       } else {
-        storeBtn.onclick = () => {
-          location.href = `/stores.html?search=${encodeURIComponent(seller.name)}`;
-        };
+        storeBtn.href = `/store.html?slug=${encodeURIComponent(supplierSlug)}`;
+      }
+
+      // Bank details
+      if (supplier && supplier.has_bank_details) {
+        renderBank(supplier);
       }
     }
 
-    /* ============================================================
-       INIT
-       ============================================================ */
+    function getInitials(name) {
+      const parts = String(name || 'Z').trim().split(/\s+/);
+      if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
+      return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+    }
+
+    function renderBank(supplier) {
+      const card = document.getElementById('bankCard');
+      card.style.display = 'block';
+
+      const warning = supplier.bank_recently_changed ? `
+        <div class="bank-warning">
+          <i class="fas fa-exclamation-triangle"></i>
+          <span>This supplier recently changed their bank details. Verify the account with them directly on WhatsApp before sending money.</span>
+        </div>
+      ` : '';
+
+      const body = STATE.bankRevealed ? `
+        <div class="bank-row">
+          <span class="label">Bank</span>
+          <span class="value">${escapeHtml(supplier.bank_name || '—')}</span>
+        </div>
+        <div class="bank-row">
+          <span class="label">Account number</span>
+          <span class="value">
+            ${escapeHtml(supplier.bank_account_number || '—')}
+            <button class="bank-copy" type="button" onclick="navigator.clipboard.writeText('${escapeHtml(supplier.bank_account_number || '')}').then(()=>alert('Copied'))" title="Copy">
+              <i class="fas fa-copy"></i>
+            </button>
+          </span>
+        </div>
+        <div class="bank-row">
+          <span class="label">Account name</span>
+          <span class="value">${escapeHtml(supplier.bank_account_name || '—')}</span>
+        </div>
+      ` : `
+        <button type="button" class="bank-toggle" id="bankRevealBtn">
+          <i class="fas fa-eye"></i> Show account details
+        </button>
+      `;
+
+      document.getElementById('bankBody').innerHTML = warning + body;
+
+      if (!STATE.bankRevealed) {
+        const revealBtn = document.getElementById('bankRevealBtn');
+        if (revealBtn) {
+          revealBtn.addEventListener('click', () => {
+            STATE.bankRevealed = true;
+            renderBank(supplier);
+          });
+        }
+      }
+    }
+
+    /* ============ INIT ============ */
     document.addEventListener('DOMContentLoaded', async function() {
       if (typeof initStateDropdown === 'function') initStateDropdown();
+      wireReportModal();
 
       const params = new URLSearchParams(location.search);
-      const productId = params.get('id');
+      let productId = params.get('id');
+
+      if (!productId) {
+        const m = location.pathname.match(/^\/product\/([^\/]+)/);
+        if (m) productId = decodeURIComponent(m[1]);
+      }
 
       if (!productId) { showNotFound(); return; }
 
@@ -1808,7 +2083,7 @@
         <div style="text-align:center;padding:40px;">
           <i class="fas fa-exclamation-circle" style="font-size:2rem;color:#e74c3c;"></i>
           <p style="margin-top:12px;">Product not found.</p>
-          <a href="/" class="btn-primary" style="margin-top:16px;width:auto;padding:28px;display:inline-flex;">Go Home</a>
+          <a href="/" class="btn-primary" style="margin-top:16px;width:auto;padding:20px 28px;display:inline-flex;">Go Home</a>
         </div>`;
     }
   })();
