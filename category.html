@@ -10,212 +10,121 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
   <style>
-    .category-header {
-      margin: 30px 0 20px;
-      text-align: center;
-    }
+    .category-header { margin: 30px 0 20px; text-align: center; }
     .category-header h1 {
-      font-size: 2rem;
-      font-weight: 800;
+      font-size: 2rem; font-weight: 800;
       background: linear-gradient(135deg, #1a3650, #B49450);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
-    .category-header p {
-      color: var(--text-secondary);
-      font-size: 1rem;
-      margin-top: 6px;
-    }
-    .search-section {
-      margin: 20px auto 30px;
-      max-width: 600px;
-    }
+    .category-header p { color: var(--text-secondary); font-size: 1rem; margin-top: 6px; }
+
+    .search-section { margin: 20px auto 20px; max-width: 600px; }
     .search-section .search-box {
-      background: var(--surface);
-      border-radius: 60px;
-      padding: 4px 4px 4px 18px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
+      background: var(--surface); border-radius: 60px; padding: 4px 4px 4px 18px;
+      display: flex; align-items: center; gap: 6px; box-shadow: var(--shadow); border: 1px solid var(--border);
     }
-    .search-section .search-box i {
-      color: var(--text-secondary);
-    }
+    .search-section .search-box i { color: var(--text-secondary); }
     .search-section .search-box input {
-      border: none;
-      padding: 10px 0;
-      flex: 1;
-      font-size: 0.9rem;
-      background: transparent;
-      outline: none;
-      min-width: 100px;
-      color: var(--text);
+      border: none; padding: 10px 0; flex: 1; font-size: 0.9rem; background: transparent;
+      outline: none; min-width: 100px; color: var(--text);
     }
-    .search-section .search-box input::placeholder {
-      color: var(--text-secondary);
+    .search-section .search-box input::placeholder { color: var(--text-secondary); }
+
+    /* Category pills — hop between categories without going back */
+    .cat-pills {
+      display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 10px; margin-bottom: 8px;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
     }
+    .cat-pills::-webkit-scrollbar { display: none; }
+    .cat-pills a {
+      flex: 0 0 auto; padding: 6px 16px; border-radius: 30px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); text-decoration: none;
+      font-size: 0.8rem; font-weight: 600; white-space: nowrap; transition: 0.2s;
+    }
+    .cat-pills a small { color: var(--text-secondary); font-weight: 500; margin-left: 4px; }
+    .cat-pills a:hover { border-color: var(--text); }
+    .cat-pills a.active { background: #1a3650; color: #fff; border-color: #1a3650; }
+    .cat-pills a.active small { color: rgba(255,255,255,0.7); }
+    [data-theme="dark"] .cat-pills a.active { background: #D4B87A; color: #0f2940; border-color: #D4B87A; }
+
     .toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 20px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 14px;
     }
-    .toolbar .custom-select {
-      min-width: 150px;
-      width: auto;
-    }
+    .toolbar .tool-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .toolbar .custom-select { min-width: 150px; width: auto; position: relative; }
     .toolbar .custom-select-trigger {
-      padding: 6px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.85rem;
-      background: var(--input-bg);
-      color: var(--text);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      padding: 6px 12px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 0.85rem; background: var(--input-bg); color: var(--text);
+      cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
     .toolbar .custom-select-dropdown {
-      position: absolute;
-      top: calc(100% + 4px);
-      left: 0;
-      right: 0;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      box-shadow: var(--shadow-hover);
-      z-index: 10;
-      max-height: 200px;
-      overflow-y: auto;
-      display: none;
+      position: absolute; top: calc(100% + 4px); left: 0; right: 0; min-width: 170px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      box-shadow: var(--shadow-hover); z-index: 10; max-height: 240px; overflow-y: auto; display: none;
     }
-    .toolbar .custom-select.active .custom-select-dropdown {
-      display: block;
-    }
-    .toolbar .custom-select-options {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
+    .toolbar .custom-select.active .custom-select-dropdown { display: block; }
+    .toolbar .custom-select-options { list-style: none; padding: 0; margin: 0; }
     .toolbar .custom-select-options li {
-      padding: 8px 12px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      color: var(--text);
-      transition: background 0.2s;
+      padding: 8px 12px; cursor: pointer; font-size: 0.85rem; color: var(--text); transition: background 0.2s;
     }
-    .toolbar .custom-select-options li:hover {
-      background: var(--surface-alt);
+    .toolbar .custom-select-options li:hover { background: var(--surface-alt); }
+    .toolbar .custom-select-options li.selected { font-weight: 700; }
+    .price-input {
+      width: 96px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px;
+      background: var(--input-bg, var(--surface-alt)); color: var(--text);
+      font-size: 16px; font-family: inherit; outline: none;
     }
-    .toolbar .result-count {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
+    @media (min-width: 1024px) { .price-input { font-size: 0.85rem; } }
+    .price-input:focus { border-color: #1a3650; }
+    .toolbar .result-count { font-size: 0.85rem; color: var(--text-secondary); }
+    .toolbar .result-count strong { color: var(--text); }
+    .clear-btn {
+      padding: 6px 14px; border: 1px solid var(--border); border-radius: 20px; background: transparent;
+      color: var(--text); font-size: 0.78rem; font-weight: 600; cursor: pointer; font-family: inherit;
     }
-    .toolbar .result-count strong {
-      color: var(--text);
-    }
-    .filter-chips {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin: 12px 0;
-    }
+    .clear-btn:hover { background: var(--surface-alt); }
+
+    .filter-chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
     .filter-chips .chip {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 4px 14px;
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      cursor: pointer;
-      transition: 0.2s;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 4px 14px; font-size: 0.75rem; font-weight: 500; color: var(--text-secondary);
+      cursor: pointer; transition: 0.2s;
     }
-    .filter-chips .chip:hover {
-      border-color: var(--text);
-      color: var(--text);
+    .filter-chips .chip:hover { border-color: var(--text); color: var(--text); }
+    .filter-chips .chip.active { background: #1a3650; color: white; border-color: #1a3650; }
+    [data-theme="dark"] .filter-chips .chip.active { background: #2A3550; border-color: #2A3550; }
+    .filter-chips .chip i { margin-right: 4px; }
+
+    /* Loading skeleton */
+    .skel-card { border-radius: 16px; overflow: hidden; background: var(--surface); border: 1px solid var(--border); }
+    .skel-img, .skel-line {
+      background: linear-gradient(90deg, var(--surface-alt) 25%, var(--border) 50%, var(--surface-alt) 75%);
+      background-size: 200% 100%; animation: skelShimmer 1.3s infinite linear;
     }
-    .filter-chips .chip.active {
-      background: #1a3650;
-      color: white;
-      border-color: #1a3650;
-    }
-    [data-theme="dark"] .filter-chips .chip.active {
-      background: #2A3550;
-      border-color: #2A3550;
-    }
-    .filter-chips .chip i {
-      margin-right: 4px;
-    }
-    .pagination {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 30px;
-      padding: 20px 0;
-    }
+    .skel-img { height: 180px; }
+    .skel-line { height: 12px; margin: 12px 14px; border-radius: 6px; }
+    .skel-line.short { width: 40%; }
+    @keyframes skelShimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+    .pagination { display: flex; justify-content: center; gap: 6px; margin-top: 30px; padding: 20px 0; align-items: center; }
+    .pagination > div { display: flex; gap: 6px; align-items: center; }
     .pagination button {
-      padding: 8px 14px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      font-size: 0.85rem;
-      transition: 0.2s;
-      min-width: 40px;
+      padding: 8px 14px; border: 1px solid var(--border); border-radius: 8px;
+      background: var(--surface); color: var(--text); cursor: pointer; font-size: 0.85rem;
+      transition: 0.2s; min-width: 40px;
     }
-    .pagination button:hover {
-      background: var(--surface-alt);
-      border-color: var(--text);
-    }
-    .pagination button.active {
-      background: #1a3650;
-      color: white;
-      border-color: #1a3650;
-    }
-    [data-theme="dark"] .pagination button.active {
-      background: #2A3550;
-      border-color: #2A3550;
-    }
-    .pagination button:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-    .pagination .ellipsis {
-      display: flex;
-      align-items: center;
-      padding: 0 4px;
-      color: var(--text-secondary);
-    }
-    .empty-state {
-      text-align: center;
-      padding: 60px 20px;
-      background: var(--surface);
-      border-radius: 20px;
-      border: 1px solid var(--border);
-    }
-    .empty-state i {
-      font-size: 3rem;
-      color: var(--text-secondary);
-      margin-bottom: 16px;
-    }
-    .empty-state h3 {
-      font-size: 1.2rem;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-    .empty-state p {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-    }
+    .pagination button:hover:not(:disabled) { background: var(--surface-alt); border-color: var(--text); }
+    .pagination button.active { background: #1a3650; color: white; border-color: #1a3650; }
+    [data-theme="dark"] .pagination button.active { background: #2A3550; border-color: #2A3550; }
+    .pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .pagination .ellipsis { display: flex; align-items: center; padding: 0 4px; color: var(--text-secondary); }
+
+    .empty-state { text-align: center; padding: 60px 20px; background: var(--surface); border-radius: 20px; border: 1px solid var(--border); }
+    .empty-state i.big { font-size: 3rem; color: var(--text-secondary); margin-bottom: 16px; display: block; }
+    .empty-state h3 { font-size: 1.2rem; color: var(--text); margin-bottom: 8px; }
+    .empty-state p { color: var(--text-secondary); font-size: 0.95rem; }
+    .empty-state .btn-primary { width: auto; padding: 10px 28px; margin: 14px 6px 0; display: inline-flex; }
   </style>
 </head>
 <body>
@@ -268,43 +177,46 @@
       </div>
     </div>
 
+    <div class="cat-pills" id="catPills"></div>
+
     <div class="toolbar">
-      <div class="custom-select" id="sortSelect">
-        <div class="custom-select-trigger" id="sortTrigger">
-          <span>Newest First</span>
-          <i class="fas fa-chevron-down"></i>
+      <div class="tool-group">
+        <div class="custom-select" id="sortSelect">
+          <div class="custom-select-trigger" id="sortTrigger"><span>Newest First</span><i class="fas fa-chevron-down"></i></div>
+          <div class="custom-select-dropdown"><ul class="custom-select-options" id="sortOptions"></ul></div>
         </div>
-        <div class="custom-select-dropdown">
-          <ul class="custom-select-options" id="sortOptions">
-            <li data-value="newest">Newest First</li>
-            <li data-value="price-low">Price: Low to High</li>
-            <li data-value="price-high">Price: High to Low</li>
-            <li data-value="popular">Most Popular</li>
-          </ul>
+
+        <div class="custom-select" id="fStateSelect">
+          <div class="custom-select-trigger" id="fStateTrigger"><span>All Nigeria</span><i class="fas fa-chevron-down"></i></div>
+          <div class="custom-select-dropdown"><ul class="custom-select-options" id="fStateOptions"></ul></div>
         </div>
+
+        <input type="number" inputmode="numeric" min="0" class="price-input" id="minPrice" placeholder="Min ₦" aria-label="Minimum price">
+        <span style="color:var(--text-secondary);">–</span>
+        <input type="number" inputmode="numeric" min="0" class="price-input" id="maxPrice" placeholder="Max ₦" aria-label="Maximum price">
       </div>
-      <span class="result-count">Showing <strong id="showingCount">0</strong> items</span>
+      <div class="tool-group">
+        <button type="button" class="clear-btn" id="clearFilters" style="display:none;"><i class="fas fa-times"></i> Clear filters</button>
+        <span class="result-count">Showing <strong id="showingCount">0</strong> items</span>
+      </div>
     </div>
 
     <div class="filter-chips" id="filterChips">
       <span class="chip active" data-filter="all" onclick="applyChipFilter('all')"><i class="fas fa-th-list"></i> All</span>
+      <span class="chip" data-filter="near" id="nearChip" style="display:none;" onclick="toggleNear()"><i class="fas fa-map-pin"></i> <span id="nearChipText">Near me</span></span>
       <span class="chip" data-filter="featured" onclick="applyChipFilter('featured')"><i class="fas fa-star"></i> Featured</span>
       <span class="chip" data-filter="boosted" onclick="applyChipFilter('boosted')"><i class="fas fa-bolt"></i> Boosted</span>
+      <span class="chip" data-filter="verified" onclick="applyChipFilter('verified')"><i class="fas fa-check-circle"></i> Verified</span>
       <span class="chip" data-filter="low-price" onclick="applyChipFilter('low-price')"><i class="fas fa-arrow-down"></i> Under ₦500K</span>
       <span class="chip" data-filter="high-price" onclick="applyChipFilter('high-price')"><i class="fas fa-arrow-up"></i> Over ₦1M</span>
     </div>
 
-    <div class="grid-2col-listings" id="categoryProductsGrid">
-      <div class="listing-card">
-        <div class="listing-img"><i class="fas fa-spinner fa-spin"></i></div>
-        <div class="listing-body"><div class="price">Loading...</div></div>
-      </div>
-    </div>
+    <div class="grid-2col-listings" id="categoryProductsGrid"></div>
 
     <div class="pagination" id="pagination">
-      <button id="prevPage" disabled><i class="fas fa-chevron-left"></i></button>
+      <button id="prevPage" disabled aria-label="Previous page"><i class="fas fa-chevron-left"></i></button>
       <div id="pageNumbers"></div>
-      <button id="nextPage"><i class="fas fa-chevron-right"></i></button>
+      <button id="nextPage" aria-label="Next page"><i class="fas fa-chevron-right"></i></button>
     </div>
   </div>
 
@@ -412,146 +324,285 @@
 
   <script src="/js/main.js"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', async function() {
-      initStateDropdown();
+    /* main.js already handles: signup state dropdown, post buttons, theme, user,
+       favourites. This page only adds the category logic. */
+    document.addEventListener('DOMContentLoaded', async function () {
+      const $ = id => document.getElementById(id);
+      const grid = $('categoryProductsGrid');
+      const PER_PAGE = 12;
 
-      const urlParams = new URLSearchParams(window.location.search);
-      const categorySlug = urlParams.get('slug') || 'all';
+      const SORTS = [
+        { value: 'newest',     label: 'Newest First' },
+        { value: 'price-low',  label: 'Price: Low to High' },
+        { value: 'price-high', label: 'Price: High to Low' },
+        { value: 'popular',    label: 'Most Popular' }
+      ];
 
-      let allProducts = [];
-      let filteredProducts = [];
-      let currentPage = 1;
-      const itemsPerPage = 12;
-      let currentSort = 'newest';
-      let currentChipFilter = 'all';
+      const slugify = s => String(s || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const titleCase = s => String(s || '').replace(/\b\w/g, c => c.toUpperCase());
+      const toNum = v => {
+        const s = String(v == null ? '' : v).replace(/[^\d.]/g, '');
+        if (!s) return null;
+        const n = Number(s);
+        return isFinite(n) ? n : null;
+      };
+      const tsOf = it => Date.parse(it.date || it.approvedAt || '') || Number(it.addedAt) || 0;
+      const popOf = it => Number(it.clicks || it.views || 0);
 
-      const grid = document.getElementById('categoryProductsGrid');
-      const prevPageBtn = document.getElementById('prevPage');
-      const nextPageBtn = document.getElementById('nextPage');
-      const pageNumbers = document.getElementById('pageNumbers');
-      const showingCount = document.getElementById('showingCount');
+      grid.innerHTML = Array.from({ length: 6 }).map(() =>
+        `<div class="skel-card"><div class="skel-img"></div><div class="skel-line"></div><div class="skel-line"></div><div class="skel-line short"></div></div>`
+      ).join('');
 
-      // Load categories
-      const categories = await loadCategories();
-      const categoryName = categorySlug === 'all' ? 'All Items' : (categories.find(c => c.slug === categorySlug)?.name || 'All Items');
+      // ---------- Filter state (URL is the source of truth) ----------
+      const params = new URLSearchParams(location.search);
+      const F = {
+        slug: params.get('slug') || 'all',
+        q: (params.get('q') || '').trim(),
+        sort: params.get('sort') || 'newest',
+        state: params.get('state') || '',
+        min: params.get('min') || '',
+        max: params.get('max') || '',
+        chip: 'all',
+        page: parseInt(params.get('page'), 10) || 1
+      };
+      if (!SORTS.some(s => s.value === F.sort)) F.sort = 'newest';
 
-      document.getElementById('categoryTitle').textContent = categoryName;
-      document.getElementById('breadcrumbCategory').textContent = categoryName;
-      document.getElementById('categorySubtitle').textContent = `Browse ${categoryName.toLowerCase()} on Zaure`;
+      // ---------- Load data ----------
+      let all = [], cats = [], userState = null;
+      await Promise.all([
+        (async () => { try { all = await loadAllItems(); } catch (e) { all = getAllItemsSync(); } })(),
+        (async () => { try { cats = await loadCategories(); } catch (e) { cats = []; } })(),
+        (async () => { try { userState = await getUserState(); } catch (e) { userState = null; } })()
+      ]);
 
-      // Load products
-      const products = await loadProducts();
-      allProducts = categorySlug === 'all' ? products : products.filter(p => p.category === categorySlug);
+      // ---------- Category name + pills ----------
+      const nameMap = {};
+      cats.forEach(c => { nameMap[slugify(c.slug)] = c.name; });
+      const counts = {};
+      all.forEach(it => { const s = slugify(it.category); if (s) counts[s] = (counts[s] || 0) + 1; });
+      const nameOf = slug => nameMap[slugify(slug)] || titleCase(String(slug).replace(/[-_]+/g, ' '));
 
-      // Custom sort dropdown
-      const sortContainer = document.getElementById('sortSelect');
-      const sortTrigger = document.getElementById('sortTrigger');
-      const sortOptions = document.getElementById('sortOptions');
+      const isAll = slugify(F.slug) === 'all';
+      const categoryName = isAll ? 'All Items' : nameOf(F.slug);
+      $('categoryTitle').textContent = categoryName;
+      $('breadcrumbCategory').textContent = categoryName;
+      $('categorySubtitle').textContent = `Browse ${categoryName.toLowerCase()} on Zaure`;
+      document.title = `${categoryName} – Zaure`;
 
-      sortTrigger.addEventListener('click', function(e) {
-        e.stopPropagation();
-        sortContainer.classList.toggle('active');
+      const pillSlugs = Array.from(new Set([...cats.map(c => slugify(c.slug)), ...Object.keys(counts)]))
+        .filter(s => counts[s]).sort((a, b) => counts[b] - counts[a]);
+      $('catPills').innerHTML =
+        `<a href="/category.html?slug=all" class="${isAll ? 'active' : ''}">All<small>${all.length}</small></a>` +
+        pillSlugs.map(s =>
+          `<a href="/category.html?slug=${encodeURIComponent(s)}" class="${slugify(F.slug) === s ? 'active' : ''}">${escapeHtml(nameOf(s))}<small>${counts[s]}</small></a>`
+        ).join('');
+      const activePill = $('catPills').querySelector('a.active');
+      if (activePill) activePill.scrollIntoView({ inline: 'center', block: 'nearest' });
+
+      // Items that belong to this category (before filters)
+      const pool = isAll ? all : all.filter(it => slugify(it.category) === slugify(F.slug));
+
+      if (userState) {
+        $('nearChip').style.display = '';
+        $('nearChipText').textContent = `Near ${userState}`;
+      }
+
+      // ---------- Custom dropdowns ----------
+      const selects = {};
+      function makeSelect(boxId, triggerId, listId, options, getValue, onChange) {
+        const list = $(listId);
+        const render = () => {
+          const cur = getValue();
+          list.innerHTML = options.map(o =>
+            `<li data-value="${escapeHtml(o.value)}" class="${o.value === cur ? 'selected' : ''}">${escapeHtml(o.label)}</li>`
+          ).join('');
+          const hit = options.find(o => o.value === cur);
+          $(triggerId).querySelector('span').textContent = hit ? hit.label : cur;
+        };
+        $(triggerId).addEventListener('click', e => {
+          e.stopPropagation();
+          document.querySelectorAll('.toolbar .custom-select.active').forEach(el => { if (el.id !== boxId) el.classList.remove('active'); });
+          $(boxId).classList.toggle('active');
+        });
+        list.addEventListener('click', e => {
+          const li = e.target.closest('li[data-value]');
+          if (!li) return;
+          $(boxId).classList.remove('active');
+          onChange(li.dataset.value);
+        });
+        selects[boxId] = render;
+        render();
+      }
+      document.addEventListener('click', e => {
+        document.querySelectorAll('.toolbar .custom-select.active').forEach(el => { if (!el.contains(e.target)) el.classList.remove('active'); });
       });
 
-      sortOptions.querySelectorAll('li').forEach(li => {
-        li.addEventListener('click', function() {
-          sortTrigger.querySelector('span').textContent = this.textContent;
-          currentSort = this.dataset.value;
-          sortContainer.classList.remove('active');
-          applyFilters();
+      makeSelect('sortSelect', 'sortTrigger', 'sortOptions', SORTS, () => F.sort, v => { F.sort = v; run(); });
+      makeSelect('fStateSelect', 'fStateTrigger', 'fStateOptions',
+        [{ value: '', label: 'All Nigeria' }, ...nigerianStates.map(s => ({ value: s, label: s }))],
+        () => F.state, v => { F.state = v; run(); });
+
+      // ---------- Search within category + price inputs ----------
+      let qTimer = null;
+      $('categorySearchInput').addEventListener('input', () => {
+        clearTimeout(qTimer);
+        qTimer = setTimeout(() => { F.q = $('categorySearchInput').value.trim(); run(); }, 200);
+      });
+      let priceTimer = null;
+      ['minPrice', 'maxPrice'].forEach(id => {
+        $(id).addEventListener('input', () => {
+          clearTimeout(priceTimer);
+          priceTimer = setTimeout(() => { F.min = $('minPrice').value; F.max = $('maxPrice').value; run(); }, 450);
         });
       });
 
-      document.addEventListener('click', function(e) {
-        if (!sortContainer.contains(e.target)) sortContainer.classList.remove('active');
-      });
-
-      // Search within category
-      const searchInput = document.getElementById('categorySearchInput');
-      searchInput.addEventListener('input', function() {
-        applyFilters();
-      });
-
+      // ---------- Filtering + sorting ----------
+      let filtered = [];
+      function haystack(it) {
+        return [it.title, it.description, it.subcategory, it.location,
+          Array.isArray(it.tags) ? it.tags.join(' ') : it.tags,
+          it.seller && it.seller.name].filter(Boolean).join(' ').toLowerCase();
+      }
       function applyFilters() {
-        let filtered = [...allProducts];
-        const query = searchInput.value.trim().toLowerCase();
-        if (query) {
-          filtered = filtered.filter(p => p.title.toLowerCase().includes(query));
+        let r = pool.slice();
+
+        const tokens = F.q.toLowerCase().split(/\s+/).filter(Boolean);
+        if (tokens.length) r = r.filter(it => { const h = haystack(it); return tokens.every(t => h.includes(t)); });
+
+        if (F.state) r = r.filter(it => locationMatches(it.location, F.state));
+
+        const minV = toNum(F.min), maxV = toNum(F.max);
+        if (minV != null) r = r.filter(it => effectivePrice(it) >= minV);
+        if (maxV != null) r = r.filter(it => { const v = effectivePrice(it); return v > 0 && v <= maxV; });
+
+        switch (F.chip) {
+          case 'featured':   r = r.filter(it => it.featured); break;
+          case 'boosted':    r = r.filter(it => it.boosted); break;
+          case 'verified':   r = r.filter(it => ['verified', 'guaranteed'].includes(String(it.verificationTier || '').toLowerCase())); break;
+          case 'low-price':  r = r.filter(it => { const v = effectivePrice(it); return v > 0 && v < 500000; }); break;
+          case 'high-price': r = r.filter(it => effectivePrice(it) > 1000000); break;
         }
-        switch(currentChipFilter) {
-          case 'featured': filtered = filtered.filter(p => p.featured); break;
-          case 'boosted': filtered = filtered.filter(p => p.boosted); break;
-          case 'low-price': filtered = filtered.filter(p => p.price < 500000); break;
-          case 'high-price': filtered = filtered.filter(p => p.price > 1000000); break;
-          default: break;
+
+        switch (F.sort) {
+          case 'price-low':  r.sort((a, b) => (effectivePrice(a) || Infinity) - (effectivePrice(b) || Infinity)); break;
+          case 'price-high': r.sort((a, b) => effectivePrice(b) - effectivePrice(a)); break;
+          case 'popular':    r.sort((a, b) => popOf(b) - popOf(a) || tsOf(b) - tsOf(a)); break;
+          default:           r.sort((a, b) => tsOf(b) - tsOf(a));
         }
-        switch(currentSort) {
-          case 'newest': filtered.sort((a, b) => new Date(b.date || '') - new Date(a.date || '')); break;
-          case 'price-low': filtered.sort((a, b) => a.price - b.price); break;
-          case 'price-high': filtered.sort((a, b) => b.price - a.price); break;
-          case 'popular': filtered.sort((a, b) => (b.views || 0) - (a.views || 0)); break;
-          default: break;
-        }
-        filteredProducts = filtered;
-        currentPage = 1;
-        renderPage();
+        filtered = r;
       }
 
+      // ---------- Render ----------
       function renderPage() {
-        const start = (currentPage - 1) * itemsPerPage;
-        const end = Math.min(start + itemsPerPage, filteredProducts.length);
-        const pageItems = filteredProducts.slice(start, end);
-        showingCount.textContent = filteredProducts.length;
-        if (filteredProducts.length === 0) {
-          grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><i class="fas fa-box"></i><h3>No items found</h3><p>Try adjusting your search or filters.</p></div>`;
+        const total = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(total / PER_PAGE));
+        F.page = Math.min(Math.max(1, F.page), totalPages);
+        const start = (F.page - 1) * PER_PAGE;
+        const pageItems = filtered.slice(start, start + PER_PAGE);
+
+        $('showingCount').textContent = total;
+
+        if (total === 0) {
+          const on = hasActiveFilters();
+          grid.innerHTML = `
+            <div class="empty-state" style="grid-column:1/-1;">
+              <i class="fas fa-box-open big"></i>
+              <h3>No items found</h3>
+              <p>${on ? 'Your filters may be too narrow. Try clearing them.' : 'Nothing is listed here yet. Check back soon.'}</p>
+              ${on ? `<button class="btn-primary" id="emptyClear"><i class="fas fa-times"></i> Clear filters</button>` : ''}
+              ${!isAll ? `<button class="btn-primary" onclick="window.location.href='/category.html?slug=all'">Browse all items</button>` : `<button class="btn-primary" onclick="window.location.href='/post.html'">List something</button>`}
+            </div>`;
+          $('emptyClear')?.addEventListener('click', () => { resetFilters(); run(); });
         } else {
-          renderListings(pageItems, 'categoryProductsGrid');
+          grid.innerHTML = pageItems.map(it => createListingCard(it)).join('');
         }
-        updatePagination();
+        updatePagination(totalPages);
+        updateFavoriteBadge();
       }
 
-      function updatePagination() {
-        const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
-        prevPageBtn.disabled = currentPage <= 1;
-        nextPageBtn.disabled = currentPage >= totalPages || totalPages === 0;
-        let pagesHtml = '';
+      function updatePagination(totalPages) {
+        $('pagination').style.display = totalPages <= 1 ? 'none' : 'flex';
+        $('prevPage').disabled = F.page <= 1;
+        $('nextPage').disabled = F.page >= totalPages;
+
+        let html = '';
         const maxVisible = 5;
-        let startPage = Math.max(1, currentPage - Math.floor(maxVisible / 2));
+        let startPage = Math.max(1, F.page - Math.floor(maxVisible / 2));
         let endPage = Math.min(totalPages, startPage + maxVisible - 1);
         if (endPage - startPage < maxVisible - 1) startPage = Math.max(1, endPage - maxVisible + 1);
-        if (totalPages > 0) {
-          if (startPage > 1) { pagesHtml += `<button onclick="goToPage(1)">1</button>`; if (startPage > 2) pagesHtml += `<span class="ellipsis">…</span>`; }
-          for (let i = startPage; i <= endPage; i++) pagesHtml += `<button class="${i === currentPage ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`;
-          if (endPage < totalPages) { if (endPage < totalPages - 1) pagesHtml += `<span class="ellipsis">…</span>`; pagesHtml += `<button onclick="goToPage(${totalPages})">${totalPages}</button>`; }
+        if (startPage > 1) {
+          html += `<button onclick="goToPage(1)">1</button>`;
+          if (startPage > 2) html += `<span class="ellipsis">…</span>`;
         }
-        pageNumbers.innerHTML = pagesHtml;
+        for (let i = startPage; i <= endPage; i++) {
+          html += `<button class="${i === F.page ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`;
+        }
+        if (endPage < totalPages) {
+          if (endPage < totalPages - 1) html += `<span class="ellipsis">…</span>`;
+          html += `<button onclick="goToPage(${totalPages})">${totalPages}</button>`;
+        }
+        $('pageNumbers').innerHTML = html;
       }
 
-      window.goToPage = function(page) {
-        const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
-        if (page < 1 || page > totalPages) return;
-        currentPage = page;
+      // ---------- Sync controls + URL ----------
+      function hasActiveFilters() {
+        return !!F.q || !!F.state || !!F.min || !!F.max || F.chip !== 'all';
+      }
+      function resetFilters() {
+        F.q = ''; F.state = ''; F.min = ''; F.max = ''; F.chip = 'all'; F.page = 1;
+      }
+      function syncControls() {
+        Object.values(selects).forEach(fn => fn());
+        document.querySelectorAll('.filter-chips .chip').forEach(el => {
+          if (el.dataset.filter === 'near') el.classList.toggle('active', !!userState && F.state === userState);
+          else el.classList.toggle('active', el.dataset.filter === F.chip);
+        });
+        if (document.activeElement !== $('minPrice')) $('minPrice').value = F.min;
+        if (document.activeElement !== $('maxPrice')) $('maxPrice').value = F.max;
+        if (document.activeElement !== $('categorySearchInput')) $('categorySearchInput').value = F.q;
+        $('clearFilters').style.display = hasActiveFilters() ? 'inline-flex' : 'none';
+      }
+      function syncUrl() {
+        const p = new URLSearchParams();
+        p.set('slug', F.slug);
+        if (F.q) p.set('q', F.q);
+        if (F.sort !== 'newest') p.set('sort', F.sort);
+        if (F.state) p.set('state', F.state);
+        if (toNum(F.min) != null) p.set('min', toNum(F.min));
+        if (toNum(F.max) != null) p.set('max', toNum(F.max));
+        if (F.page > 1) p.set('page', F.page);
+        history.replaceState(null, '', location.pathname + '?' + p.toString());
+      }
+
+      function run(keepPage) {
+        if (!keepPage) F.page = 1;
+        applyFilters();
         renderPage();
+        syncControls();
+        syncUrl();
+      }
+
+      // ---------- Public handlers ----------
+      window.goToPage = function (page) {
+        const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+        if (page < 1 || page > totalPages) return;
+        F.page = page;
+        run(true);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       };
-
-      window.applyChipFilter = function(filter) {
-        currentChipFilter = filter;
-        document.querySelectorAll('.filter-chips .chip').forEach(el => { el.classList.toggle('active', el.dataset.filter === filter); });
-        applyFilters();
+      window.applyChipFilter = function (filter) { F.chip = filter; run(); };
+      window.toggleNear = function () {
+        if (!userState) return;
+        F.state = (F.state === userState) ? '' : userState;
+        run();
       };
 
-      prevPageBtn.addEventListener('click', () => goToPage(currentPage - 1));
-      nextPageBtn.addEventListener('click', () => goToPage(currentPage + 1));
+      $('prevPage').addEventListener('click', () => goToPage(F.page - 1));
+      $('nextPage').addEventListener('click', () => goToPage(F.page + 1));
+      $('clearFilters').addEventListener('click', () => { resetFilters(); run(); });
 
-      document.getElementById('fabPostAd').addEventListener('click', function() {
-        if (!currentUser) { openSignup(); } else { window.location.href = '/post.html'; }
-      });
-
-      loadUser();
-      initTheme();
-      updateFavoriteBadge();
-      applyFilters();
+      // ---------- Boot ----------
+      run(true);
     });
   </script>
 </body>
