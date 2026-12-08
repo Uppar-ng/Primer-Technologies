@@ -24,9 +24,6 @@
       --warn-amber: #f59e0b;
     }
 
-    /* ============================================================
-       GALLERY
-       ============================================================ */
     .product-gallery {
       position: relative;
       background: var(--surface);
@@ -103,9 +100,6 @@
     .gallery-nav.next { right: 12px; }
     .gallery-nav.hidden { display: none; }
 
-    /* ============================================================
-       PRODUCT INFO CARD
-       ============================================================ */
     .product-info-card {
       background: var(--surface);
       border-radius: 20px;
@@ -137,9 +131,6 @@
     .product-meta span i { color: var(--navy-2); font-size: 0.75rem; }
     [data-theme="dark"] .product-meta span i { color: var(--gold); }
 
-    /* ============================================================
-       PRICE HERO
-       ============================================================ */
     .price-hero {
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -185,9 +176,6 @@
     }
     .price-hero-bulk i { font-size: 0.7rem; }
 
-    /* ============================================================
-       TAGS + DESCRIPTION
-       ============================================================ */
     .product-tags {
       display: flex;
       flex-wrap: wrap;
@@ -211,9 +199,6 @@
       margin-bottom: 20px;
     }
 
-    /* ============================================================
-       MODE CARDS
-       ============================================================ */
     .mode-card {
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -511,9 +496,6 @@
     }
     .wa-cta i { font-size: 1rem; }
 
-    /* ============================================================
-       SECONDARY ACTIONS
-       ============================================================ */
     .secondary-actions {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -547,9 +529,6 @@
     }
     [data-theme="dark"] .secondary-actions button.liked { background: rgba(231,76,60,0.15); }
 
-    /* ============================================================
-       SELLER CARD
-       ============================================================ */
     .seller-card {
       background: var(--surface);
       border-radius: 20px;
@@ -703,9 +682,6 @@
     }
     .btn-whatsapp-seller:hover { background: #1DA851; }
 
-    /* ============================================================
-       BANK DETAILS
-       ============================================================ */
     .bank-card {
       background: var(--surface);
       border-radius: 20px;
@@ -784,9 +760,6 @@
     }
     .bank-copy:hover { color: var(--navy-2); }
 
-    /* ============================================================
-       LOCATION + SAFETY
-       ============================================================ */
     .location-card,
     .safety-tips {
       background: var(--surface);
@@ -841,9 +814,6 @@
       flex-shrink: 0;
     }
 
-    /* ============================================================
-       RECOMMENDATIONS
-       ============================================================ */
     .recommendations-section {
       margin: 24px 0;
       grid-column: 1 / -1;
@@ -859,9 +829,6 @@
     }
     .rec-title i { color: var(--navy-2); }
 
-    /* ============================================================
-       BACK
-       ============================================================ */
     .detail-back {
       display: flex;
       align-items: center;
@@ -884,9 +851,6 @@
       color: var(--text);
     }
 
-    /* ============================================================
-       TOAST
-       ============================================================ */
     .toast {
       position: fixed;
       top: 20px;
@@ -909,9 +873,6 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* ============================================================
-       REPORT MODAL
-       ============================================================ */
     .report-overlay {
       position: fixed;
       inset: 0;
@@ -984,9 +945,6 @@
     }
     .report-modal-actions button.primary:hover { filter: brightness(1.1); }
 
-    /* ============================================================
-       DESKTOP GRID
-       ============================================================ */
     @media (min-width: 1024px) {
       .detail-grid {
         display: grid;
@@ -1061,7 +1019,6 @@
       </div>
 
       <div class="detail-grid">
-        <!-- ===== PRODUCT INFO ===== -->
         <div class="product-info-card">
           <h1 class="product-title" id="productTitle">Product Title</h1>
 
@@ -1157,7 +1114,6 @@
           </div>
         </div>
 
-        <!-- ===== SELLER CARD ===== -->
         <div class="seller-card">
           <div class="seller-header">
             <div class="seller-avatar-large" id="sellerAvatar">ZA</div>
@@ -1205,13 +1161,11 @@
           </div>
         </div>
 
-        <!-- ===== BANK DETAILS ===== -->
         <div class="bank-card" id="bankCard" style="display:none;">
           <h4><i class="fas fa-building-columns"></i> Account details</h4>
           <div id="bankBody"></div>
         </div>
 
-        <!-- ===== LOCATION ===== -->
         <div class="location-card">
           <div class="location-title"><i class="fas fa-map-pin"></i> Location</div>
           <div class="location-address">
@@ -1222,7 +1176,6 @@
           </div>
         </div>
 
-        <!-- ===== SAFETY ===== -->
         <div class="safety-tips">
           <h4><i class="fas fa-shield-alt"></i> Safety Tips</h4>
           <ul>
@@ -1233,7 +1186,6 @@
           </ul>
         </div>
 
-        <!-- ===== RECOMMENDATIONS ===== -->
         <div class="recommendations-section">
           <div class="rec-title"><i class="fas fa-lightbulb"></i> You Might Also Like</div>
           <div class="grid-2col-listings" id="recommendationsGrid"></div>
@@ -1683,6 +1635,69 @@
       btn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
     }
 
+    /* ============ RECOMMENDATIONS (UPGRADED) ============ */
+    async function renderRecommendations(product) {
+      const gridId = 'recommendationsGrid';
+      const grid = document.getElementById(gridId);
+      if (!grid) return;
+
+      // Prefer the new helper from upgraded main.js
+      let recs = [];
+      if (typeof getRelatedProducts === 'function') {
+        try {
+          recs = getRelatedProducts(product, 6) || [];
+        } catch (e) {
+          recs = [];
+        }
+      }
+
+      // If helper missing OR returned nothing AND sync cache is cold,
+      // wait for products to load, then retry.
+      if ((!recs || recs.length === 0)) {
+        const syncAll = (typeof getProductsSync === 'function') ? getProductsSync() : [];
+        let all = syncAll;
+        if ((!all || all.length === 0) && typeof loadProducts === 'function') {
+          try { all = await loadProducts(); } catch (e) { all = []; }
+        }
+
+        if (all && all.length) {
+          if (typeof getRelatedProducts === 'function') {
+            try { recs = getRelatedProducts(product, 6) || []; } catch (e) {}
+          }
+          // Fallback: same category
+          if (!recs || recs.length === 0) {
+            const sameCat = all.filter(p =>
+              String(p.id) !== String(product.id) && p.category === product.category
+            );
+            recs = (sameCat.length ? sameCat : all.filter(p => String(p.id) !== String(product.id)))
+              .slice(0, 6);
+          }
+        }
+      }
+
+      // If we still have nothing, hide the section rather than render a broken empty state
+      if (!recs || recs.length === 0) {
+        const section = grid.closest('.recommendations-section');
+        if (section) section.style.display = 'none';
+        return;
+      }
+
+      if (typeof renderListings === 'function') {
+        renderListings(recs, gridId);
+      } else {
+        // Minimal fallback if main.js didn't load renderListings
+        grid.innerHTML = recs.map(p => `
+          <div class="listing-card" onclick="window.viewProduct && window.viewProduct('${String(p.id).replace(/'/g, "\\'")}')"
+               style="cursor:pointer;border-radius:16px;overflow:hidden;background:var(--surface);border:1px solid var(--border);">
+            <div style="padding:12px;">
+              <div style="font-weight:700;">${escapeHtml(p.title || '')}</div>
+              <div style="font-size:0.8rem;color:var(--text-secondary);">${escapeHtml(p.location || '')}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
     /* ============ MAIN PRODUCT RENDER ============ */
     function renderProduct(product) {
       document.title = `${product.title} – Zaure`;
@@ -1761,12 +1776,8 @@
           </div>`;
       }
 
-      const all = (typeof getProductsSync === 'function') ? getProductsSync() : [];
-      const recs = all.filter(p => String(p.id) !== String(product.id) && p.category === product.category).slice(0, 6);
-      const fallback = all.filter(p => String(p.id) !== String(product.id)).slice(0, 6);
-      if (typeof renderListings === 'function') {
-        renderListings(recs.length ? recs : fallback, 'recommendationsGrid');
-      }
+      // Kick off async recommendations (upgraded)
+      renderRecommendations(product);
 
       const favBtn = document.getElementById('favoriteBtn');
       if (typeof isFavorite === 'function' && isFavorite(product.id)) {
@@ -1879,7 +1890,6 @@
       const seller = product.seller || {};
       const supplierSlug = seller.slug || seller.name;
 
-      // Fetch live supplier info from sheet
       const supplier = await loadSupplier(supplierSlug);
       STATE.supplier = supplier;
 
@@ -1894,7 +1904,6 @@
       const storeHours = supplier?.store_hours || '';
       const logoUrl = supplier?.logo_url || seller.logo_url || '';
 
-      // Avatar
       const avatarEl = document.getElementById('sellerAvatar');
       if (logoUrl) {
         const fixedLogo = fixDriveUrl(logoUrl);
@@ -1904,7 +1913,6 @@
         avatarEl.textContent = getInitials(displayName);
       }
 
-      // Name + link
       document.getElementById('sellerName').textContent = displayName;
       const nameLink = document.getElementById('sellerNameLink');
       if (supplier?.slug) {
@@ -1915,7 +1923,6 @@
 
       document.getElementById('sellerJoined').textContent = joinedYear;
 
-      // Listings count
       const all = (typeof getProductsSync === 'function') ? getProductsSync() : [];
       const sellerProducts = all.filter(p =>
         p.seller && p.seller.name &&
@@ -1923,7 +1930,6 @@
       );
       document.getElementById('sellerListings').textContent = sellerProducts.length || 0;
 
-      // Stats
       document.getElementById('sellerResponseTime').textContent = responseTime;
       document.getElementById('sellerReturnPolicy').textContent = returnPolicy;
       document.getElementById('sellerDelivery').textContent =
@@ -1931,7 +1937,6 @@
 
       document.getElementById('sellerBio').textContent = displayBio;
 
-      // Info block (delivery, payments, hours)
       const infoBlock = document.getElementById('sellerInfoBlock');
       const infoItems = [];
       if (deliveryAvailable && deliveryAreas) {
@@ -1945,13 +1950,11 @@
       }
       infoBlock.innerHTML = infoItems.join('');
 
-      // Location hours
       if (storeHours) {
         document.getElementById('locationHours').style.display = 'flex';
         document.getElementById('locationHoursText').textContent = storeHours;
       }
 
-      // WhatsApp + Call
       const waNum = normalizePhone(supplier?.phone_whatsapp || seller.whatsapp || seller.phone || '');
       const callNum = supplier?.phone_call || supplier?.phone_whatsapp || seller.phone || '';
 
@@ -1972,7 +1975,6 @@
         callBtn.style.display = 'none';
       }
 
-      // Visit store
       const storeBtn = document.getElementById('visitStoreBtn');
       if (supplier?.slug) {
         storeBtn.href = `/store/${encodeURIComponent(supplier.slug)}`;
@@ -1980,7 +1982,6 @@
         storeBtn.href = `/store.html?slug=${encodeURIComponent(supplierSlug)}`;
       }
 
-      // Bank details
       if (supplier && supplier.has_bank_details) {
         renderBank(supplier);
       }
