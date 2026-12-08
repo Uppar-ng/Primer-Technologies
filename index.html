@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <title>Zaure – Buy &amp; Sell Locally in Nigeria | Online Marketplace</title>
-  <meta name="description" content="Zaure is Nigeria's most trusted online marketplace. Buy, sell, or trade items locally in Lagos, Abuja, Kano &amp; across Nigeria. Post free ads, no commission, connect with verified buyers &amp; sellers instantly.">
+  <meta name="description" content="Zaure is Nigeria's most trusted online marketplace. Buy, sell, or trade items locally in Kaduna, Abuja, Kano &amp; across Nigeria. Post free ads, no commission, connect with verified buyers &amp; sellers instantly.">
   <meta name="keywords" content="online marketplace Nigeria, buy and sell Nigeria, free ads Nigeria, marketplace Nigeria, property for sale Nigeria, cars for sale Nigeria, electronics Nigeria, furniture Nigeria, fashion Nigeria, real estate Nigeria, land for sale Nigeria">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://zauretech.xyz/">
@@ -168,13 +168,21 @@
     [data-theme="dark"] .hero .search-box button {
       background: #D4B87A; color: #0f2940;
     }
+
+    /* Search dropdown — portaled to <body>, so the hero's overflow never clips it */
     .autocomplete-dropdown {
-      position: absolute; top: calc(100% + 6px); left: 0; right: 0;
+      position: fixed; display: none; z-index: 9999;
+      max-height: 400px; overflow-y: auto;
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 14px; box-shadow: 0 12px 32px rgba(0,0,0,0.18);
-      overflow: hidden; display: none; z-index: 100;
+      -webkit-overflow-scrolling: touch;
     }
-    .hero-search-wrapper.show-autocomplete .autocomplete-dropdown { display: block; }
+    .autocomplete-dropdown.open { display: block; }
+    .ac-group {
+      padding: 8px 14px 4px; font-size: 0.62rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 1.5px;
+      color: #B49450; background: var(--surface-alt);
+    }
     .ac-item {
       display: flex; align-items: center; gap: 10px;
       padding: 10px 14px; cursor: pointer;
@@ -182,13 +190,14 @@
       font-size: 0.86rem;
     }
     .ac-item:last-child { border-bottom: none; }
-    .ac-item:hover { background: var(--surface-alt); }
+    .ac-item:hover, .ac-item.active { background: var(--surface-alt); }
     .ac-item img {
       width: 36px; height: 36px; border-radius: 8px; object-fit: cover;
       background: var(--surface-alt); flex-shrink: 0;
     }
     .ac-item span { flex: 1; font-weight: 600; color: var(--text); }
     .ac-item small { font-size: 0.72rem; color: var(--text-secondary); }
+    .ac-all { justify-content: center; color: #B49450; font-weight: 700; }
 
     /* ============================================================
        SHELVES
@@ -235,6 +244,16 @@
     .shelf-seeall:hover { border-color: #1a3650; background: #1a3650; color: #fff; }
     [data-theme="dark"] .shelf-seeall:hover { border-color: #D4B87A; background: #D4B87A; color: #0f2940; }
     .shelf-seeall:hover i { transform: translateX(3px); }
+    .shelf-refresh {
+      width: 30px; height: 30px; border-radius: 50%;
+      border: 1.5px solid var(--border); background: transparent;
+      color: var(--text); cursor: pointer; font-size: 0.7rem;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: all 0.18s;
+    }
+    .shelf-refresh:hover { border-color: #1a3650; background: #1a3650; color: #fff; }
+    [data-theme="dark"] .shelf-refresh:hover { border-color: #D4B87A; background: #D4B87A; color: #0f2940; }
+    .shelf-refresh.spin i { animation: fa-spin 1s linear infinite; }
 
     .shelf-scroller { position: relative; }
     .shelf-track {
@@ -277,7 +296,7 @@
     }
 
     /* ============================================================
-       PRODUCT CARD
+       PRODUCT CARD (fallback styles — createListingCard in main.js uses the same classes)
        ============================================================ */
     .pcard {
       width: 220px;
@@ -710,10 +729,12 @@
               Search <i class="fas fa-arrow-right" aria-hidden="true"></i>
             </button>
           </div>
-          <div class="autocomplete-dropdown" id="acDropdown" role="listbox"></div>
         </div>
       </div>
     </section>
+
+    <!-- Dropdown lives outside the hero (moved to <body> by JS) so overflow:hidden can't clip it -->
+    <div class="autocomplete-dropdown" id="acDropdown" role="listbox"></div>
 
     <a href="https://wa.me/2349042339411?text=Hello%20Zaure%2C%20I%20want%20to%20order%20or%20report%20something." target="_blank" class="mobile-wa-strip">
       <span class="wa-icon"><i class="fab fa-whatsapp"></i></span>
@@ -721,30 +742,10 @@
       <span class="wa-arrow"><i class="fas fa-chevron-right"></i></span>
     </a>
 
-    <!-- ============ SHELF 1: New near you ============ -->
-    <section class="shelf-section" aria-labelledby="shelfNewTitle">
-      <div class="shelf-head">
-        <div class="shelf-head-left">
-          <div class="shelf-eyebrow"><i class="fas fa-bolt"></i> Just listed</div>
-          <h2 class="shelf-title" id="shelfNewTitle">New near you</h2>
-          <p class="shelf-sub">Fresh listings in your state — updated live.</p>
-        </div>
-        <div class="shelf-actions">
-          <a href="/category.html?slug=all&sort=newest" class="shelf-seeall">See all <i class="fas fa-arrow-right"></i></a>
-        </div>
-      </div>
-      <div class="shelf-scroller">
-        <button type="button" class="shelf-arrow prev" aria-label="Scroll left" data-shelf="shelfNew">
-          <i class="fas fa-chevron-left"></i>
-        </button>
-        <div class="shelf-track" id="shelfNew" data-shelf-track></div>
-        <button type="button" class="shelf-arrow next" aria-label="Scroll right" data-shelf="shelfNew">
-          <i class="fas fa-chevron-right"></i>
-        </button>
-      </div>
-    </section>
+    <!-- Shelves above Services: New near you, From your state, Trending (built by JS) -->
+    <div id="shelvesTop"></div>
 
-    <!-- ============ SHELF 2: Zaure Services ============ -->
+    <!-- ============ Zaure Services ============ -->
     <section class="shelf-section" aria-labelledby="shelfServicesTitle">
       <div class="shelf-head">
         <div class="shelf-head-left">
@@ -792,97 +793,8 @@
       </div>
     </section>
 
-    <!-- ============ SHELF 3: Verified Land ============ -->
-    <section class="shelf-section" aria-labelledby="shelfLandTitle">
-      <div class="shelf-head">
-        <div class="shelf-head-left">
-          <div class="shelf-eyebrow"><i class="fas fa-shield-halved"></i> Verified &amp; safe</div>
-          <h2 class="shelf-title" id="shelfLandTitle">Verified land</h2>
-          <p class="shelf-sub">Plots with titles confirmed by our team.</p>
-        </div>
-        <div class="shelf-actions">
-          <a href="/land.html" class="shelf-seeall">See all <i class="fas fa-arrow-right"></i></a>
-        </div>
-      </div>
-      <div class="shelf-scroller">
-        <button type="button" class="shelf-arrow prev" aria-label="Scroll left" data-shelf="shelfLand">
-          <i class="fas fa-chevron-left"></i>
-        </button>
-        <div class="shelf-track" id="shelfLand" data-shelf-track></div>
-        <button type="button" class="shelf-arrow next" aria-label="Scroll right" data-shelf="shelfLand">
-          <i class="fas fa-chevron-right"></i>
-        </button>
-      </div>
-    </section>
-
-    <!-- ============ SHELF 4: Trending near you ============ -->
-    <section class="shelf-section" aria-labelledby="shelfTrendingTitle">
-      <div class="shelf-head">
-        <div class="shelf-head-left">
-          <div class="shelf-eyebrow"><i class="fas fa-fire"></i> Trending</div>
-          <h2 class="shelf-title" id="shelfTrendingTitle">Most viewed this week</h2>
-          <p class="shelf-sub">What everyone in your state is looking at.</p>
-        </div>
-        <div class="shelf-actions">
-          <a href="/category.html?slug=all" class="shelf-seeall">See all <i class="fas fa-arrow-right"></i></a>
-        </div>
-      </div>
-      <div class="shelf-scroller">
-        <button type="button" class="shelf-arrow prev" aria-label="Scroll left" data-shelf="shelfTrending">
-          <i class="fas fa-chevron-left"></i>
-        </button>
-        <div class="shelf-track" id="shelfTrending" data-shelf-track></div>
-        <button type="button" class="shelf-arrow next" aria-label="Scroll right" data-shelf="shelfTrending">
-          <i class="fas fa-chevron-right"></i>
-        </button>
-      </div>
-    </section>
-
-    <!-- ============ SHELF 5: Farms ============ -->
-    <section class="shelf-section" aria-labelledby="shelfFarmsTitle">
-      <div class="shelf-head">
-        <div class="shelf-head-left">
-          <div class="shelf-eyebrow"><i class="fas fa-seedling"></i> Farms</div>
-          <h2 class="shelf-title" id="shelfFarmsTitle">Farms for sale</h2>
-          <p class="shelf-sub">Land to grow, invest, or build on.</p>
-        </div>
-        <div class="shelf-actions">
-          <a href="/land.html?type=farm" class="shelf-seeall">See all <i class="fas fa-arrow-right"></i></a>
-        </div>
-      </div>
-      <div class="shelf-scroller">
-        <button type="button" class="shelf-arrow prev" aria-label="Scroll left" data-shelf="shelfFarms">
-          <i class="fas fa-chevron-left"></i>
-        </button>
-        <div class="shelf-track" id="shelfFarms" data-shelf-track></div>
-        <button type="button" class="shelf-arrow next" aria-label="Scroll right" data-shelf="shelfFarms">
-          <i class="fas fa-chevron-right"></i>
-        </button>
-      </div>
-    </section>
-
-    <!-- ============ SHELF 6: Budget picks ============ -->
-    <section class="shelf-section" aria-labelledby="shelfBudgetTitle">
-      <div class="shelf-head">
-        <div class="shelf-head-left">
-          <div class="shelf-eyebrow"><i class="fas fa-tag"></i> Great value</div>
-          <h2 class="shelf-title" id="shelfBudgetTitle">Under ₦100,000</h2>
-          <p class="shelf-sub">Good deals that don't break the bank.</p>
-        </div>
-        <div class="shelf-actions">
-          <a href="/category.html?slug=all" class="shelf-seeall">See all <i class="fas fa-arrow-right"></i></a>
-        </div>
-      </div>
-      <div class="shelf-scroller">
-        <button type="button" class="shelf-arrow prev" aria-label="Scroll left" data-shelf="shelfBudget">
-          <i class="fas fa-chevron-left"></i>
-        </button>
-        <div class="shelf-track" id="shelfBudget" data-shelf-track></div>
-        <button type="button" class="shelf-arrow next" aria-label="Scroll right" data-shelf="shelfBudget">
-          <i class="fas fa-chevron-right"></i>
-        </button>
-      </div>
-    </section>
+    <!-- Shelves below Services: Budget, Premium, Verified land, Farms, Top seller (built by JS) -->
+    <div id="shelvesBottom"></div>
 
     <!-- ============ CTA ============ -->
     <section class="cta-banner">
@@ -1065,7 +977,7 @@
         optionsList.innerHTML = filtered.length
           ? filtered.map(s => `<li data-value="${s}">${s}</li>`).join('')
           : '<li style="text-align:center;color:#94A3B8;">No state found</li>';
-        optionsList.querySelectorAll('li').forEach(li => {
+        optionsList.querySelectorAll('li[data-value]').forEach(li => {
           li.addEventListener('click', function(e) {
             e.stopPropagation();
             hiddenInput.value = this.dataset.value;
@@ -1082,7 +994,8 @@
         selectContainer.classList.toggle('active');
         if (selectContainer.classList.contains('active')) setTimeout(() => searchInput.focus(), 50);
       });
-      searchInput.addEventListener('input', e => { e.stopPropagation(); renderOptions(this.value); });
+      // FIX: was an arrow fn using `this`, which never held the input
+      searchInput.addEventListener('input', e => { e.stopPropagation(); renderOptions(e.target.value); });
       searchInput.addEventListener('click', e => e.stopPropagation());
       document.addEventListener('click', e => {
         if (!selectContainer.contains(e.target)) selectContainer.classList.remove('active');
@@ -1093,40 +1006,35 @@
     })();
 
     /* ============================================================
-       SHELF ARROWS
+       SMALL HELPERS
        ============================================================ */
-    function shelfArrowInit() {
-      document.querySelectorAll('.shelf-arrow').forEach(btn => {
-        const targetId = btn.dataset.shelf;
-        const track = document.getElementById(targetId);
-        if (!track) return;
-        btn.addEventListener('click', () => {
-          const card = track.querySelector('.pcard, .scard');
-          const step = card ? card.getBoundingClientRect().width + 14 : 240;
-          const dir = btn.classList.contains('prev') ? -1 : 1;
-          track.scrollBy({ left: dir * step * 2, behavior: 'smooth' });
-        });
-      });
-      document.querySelectorAll('.shelf-track').forEach(track => {
-        const shell = track.closest('.shelf-scroller');
-        if (!shell) return;
-        const prev = shell.querySelector('.shelf-arrow.prev');
-        const next = shell.querySelector('.shelf-arrow.next');
-        function updateArrows() {
-          if (!prev || !next) return;
-          const max = track.scrollWidth - track.clientWidth;
-          const atStart = track.scrollLeft < 8;
-          const atEnd = max <= 0 || track.scrollLeft >= max - 8;
-          prev.classList.toggle('is-hidden', atStart);
-          next.classList.toggle('is-hidden', atEnd);
-        }
-        track.addEventListener('scroll', updateArrows, { passive: true });
-        window.addEventListener('resize', updateArrows);
-        const mo = new MutationObserver(updateArrows);
-        mo.observe(track, { childList: true });
-        setTimeout(updateArrows, 100);
-      });
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+    const norm = s => String(s || '').toLowerCase().replace(/[\s\-_,.]/g, '');
+
+    // Fuzzy state match: "Brk, Kaduna" vs "Kaduna"
+    function inState(p, st) {
+      if (!st) return false;
+      const loc = norm(p.location || (p.seller && (p.seller.state || p.seller.area)));
+      const s = norm(st);
+      return !!(loc && s && (loc.includes(s) || s.includes(loc)));
     }
+    const ts = p => {
+      const v = p.approvedAt || p.approved_at || p.addedAt || p.createdAt || 0;
+      return Number(v) || Date.parse(v) || 0;
+    };
+    const byNew = (a, b) => ts(b) - ts(a);
+    const hot = p => (p.featured || p.boosted) ? 1 : 0;
+    const clicks = p => Number(p.clicks || p.views || 0);
+    const tierRank = p => p.verificationTier === 'guaranteed' ? 0 : p.verificationTier === 'verified' ? 1 : 2;
+    const isLandP = p => /land|plot|farm|property/i.test((p.category || '') + ' ' + (p.subcategory || ''));
+    const shuffle = a => {
+      a = a.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    };
 
     /* ============================================================
        PRICE HELPER — reads retail → wholesale → legacy
@@ -1142,68 +1050,45 @@
       }
       return Number(p.price) || 0;
     }
+    const fmtPrice = v => v >= 1e6 ? `₦${(v / 1e6).toFixed(1)}M` : `₦${Number(v).toLocaleString()}`;
 
     /* ============================================================
-       RENDER: product card
+       CARD — uses the shared createListingCard() from main.js.
+       The local renderPCard below is only a fallback if main.js
+       doesn't define it, so the page never breaks.
        ============================================================ */
     function renderPCard(p) {
-      const priceValue = effectivePrice(p);
-      const price = priceValue >= 1e6
-        ? `₦${(priceValue / 1e6).toFixed(1)}M`
-        : `₦${priceValue.toLocaleString()}`;
-
+      const price = fmtPrice(effectivePrice(p));
       const firstImage = (p.images && p.images[0]) || p.image || null;
       const imgHtml = firstImage
-        ? `<img src="${firstImage}" alt="${(p.title || 'Listing').replace(/"/g,'&quot;')}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="no-img" style="display:none"><i class="fas fa-box"></i></div>`
+        ? `<img src="${firstImage}" alt="${esc(p.title || 'Listing')}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="no-img" style="display:none"><i class="fas fa-box"></i></div>`
         : `<div class="no-img"><i class="fas fa-box"></i></div>`;
-
       let badge = '';
-      if (p.verificationTier === 'guaranteed') {
-        badge = `<span class="pcard-badge guaranteed"><i class="fas fa-shield-alt"></i> Guaranteed</span>`;
-      } else if (p.verificationTier === 'verified') {
-        badge = `<span class="pcard-badge verified"><i class="fas fa-check-circle"></i> Verified</span>`;
-      } else if (p.boosted) {
-        badge = `<span class="pcard-badge boosted"><i class="fas fa-bolt"></i> Boosted</span>`;
-      } else if (p.featured) {
-        badge = `<span class="pcard-badge featured">Featured</span>`;
-      }
-
+      if (p.verificationTier === 'guaranteed') badge = `<span class="pcard-badge guaranteed"><i class="fas fa-shield-alt"></i> Guaranteed</span>`;
+      else if (p.verificationTier === 'verified') badge = `<span class="pcard-badge verified"><i class="fas fa-check-circle"></i> Verified</span>`;
+      else if (p.boosted) badge = `<span class="pcard-badge boosted"><i class="fas fa-bolt"></i> Boosted</span>`;
+      else if (p.featured) badge = `<span class="pcard-badge featured">Featured</span>`;
       const isFav = (typeof isFavorite === 'function') && isFavorite(p.id);
-      const heartIcon = isFav ? 'fas fa-heart' : 'far fa-heart';
-      const favClass = isFav ? 'pcard-fav is-fav' : 'pcard-fav';
-
       const idSafe = String(p.id).replace(/'/g, "\\'");
-      const isLand = (typeof isLandItem === 'function' && isLandItem(p)) ||
-                     /land|plot|farm|property/i.test((p.category || '') + ' ' + (p.subcategory || ''));
-      const viewFn = isLand ? 'viewLand' : 'viewProduct';
-
-      const locationText = p.location ||
-        (p.seller && (p.seller.state || p.seller.area)) ||
-        'Nigeria';
-
+      const land = isLandP(p) || (typeof isLandItem === 'function' && isLandItem(p));
+      const viewFn = land ? 'viewLand' : 'viewProduct';
+      const loc = p.location || (p.seller && (p.seller.state || p.seller.area)) || 'Nigeria';
       return `
-        <article class="pcard" data-id="${p.id}" data-type="${isLand ? 'land' : 'product'}"
-                 onclick="window.${viewFn}('${idSafe}')"
-                 tabindex="0" role="button" aria-label="View ${(p.title || 'Listing').replace(/"/g,'&quot;')}">
-          <div class="pcard-img">
-            ${imgHtml}
-            ${badge}
-            <button type="button" class="${favClass}"
+        <article class="pcard" data-id="${esc(p.id)}" data-type="${land ? 'land' : 'product'}"
+                 onclick="window.${viewFn}('${idSafe}')" tabindex="0" role="button" aria-label="View ${esc(p.title || 'Listing')}">
+          <div class="pcard-img">${imgHtml}${badge}
+            <button type="button" class="pcard-fav${isFav ? ' is-fav' : ''}"
                     onclick="event.stopPropagation(); window.toggleFavFromShelf && window.toggleFavFromShelf('${idSafe}', this)"
-                    aria-label="Save to favorites">
-              <i class="${heartIcon}"></i>
-            </button>
+                    aria-label="Save to favorites"><i class="${isFav ? 'fas' : 'far'} fa-heart"></i></button>
           </div>
           <div class="pcard-body">
             <div class="pcard-price">${price}</div>
-            <div class="pcard-title">${p.title || 'Untitled listing'}</div>
-            <div class="pcard-meta">
-              <span><i class="fas fa-map-pin"></i> ${locationText}</span>
-            </div>
+            <div class="pcard-title">${esc(p.title || 'Untitled listing')}</div>
+            <div class="pcard-meta"><span><i class="fas fa-map-pin"></i> ${esc(loc)}</span></div>
           </div>
-        </article>
-      `;
+        </article>`;
     }
+    const card = p => (typeof createListingCard === 'function') ? createListingCard(p) : renderPCard(p);
 
     window.toggleFavFromShelf = function (id, buttonEl) {
       if (typeof toggleFavorite !== 'function') return;
@@ -1217,12 +1102,83 @@
     };
 
     /* ============================================================
-       FILL A SHELF
+       SHELF ARROWS
        ============================================================ */
+    function shelfArrowInit() {
+      document.querySelectorAll('.shelf-arrow').forEach(btn => {
+        const track = document.getElementById(btn.dataset.shelf);
+        if (!track) return;
+        btn.addEventListener('click', () => {
+          const c = track.querySelector('.pcard, .scard');
+          const step = c ? c.getBoundingClientRect().width + 14 : 240;
+          const dir = btn.classList.contains('prev') ? -1 : 1;
+          track.scrollBy({ left: dir * step * 2, behavior: 'smooth' });
+        });
+      });
+      document.querySelectorAll('.shelf-track').forEach(track => {
+        const shell = track.closest('.shelf-scroller');
+        if (!shell) return;
+        const prev = shell.querySelector('.shelf-arrow.prev');
+        const next = shell.querySelector('.shelf-arrow.next');
+        function updateArrows() {
+          if (!prev || !next) return;
+          const max = track.scrollWidth - track.clientWidth;
+          prev.classList.toggle('is-hidden', track.scrollLeft < 8);
+          next.classList.toggle('is-hidden', max <= 0 || track.scrollLeft >= max - 8);
+        }
+        track.addEventListener('scroll', updateArrows, { passive: true });
+        window.addEventListener('resize', updateArrows);
+        new MutationObserver(updateArrows).observe(track, { childList: true });
+        setTimeout(updateArrows, 100);
+      });
+    }
+
+    /* ============================================================
+       SHELF CONFIG — 8 distinct shelves, built from one list
+       ============================================================ */
+    const SHELVES = [
+      { id: 'shelfNew',      slot: 'Top',    icon: 'bolt',          eyebrow: 'Just listed',   title: 'New near you',        href: '/category.html?slug=all&sort=newest', refresh: true },
+      { id: 'shelfState',    slot: 'Top',    icon: 'map-pin',       eyebrow: 'Your state',    title: 'From your state',     href: '/category.html?slug=all', optional: true },
+      { id: 'shelfTrending', slot: 'Top',    icon: 'fire',          eyebrow: 'Trending',      title: 'Trending this week',  href: '/category.html?slug=all' },
+      { id: 'shelfBudget',   slot: 'Bottom', icon: 'tag',           eyebrow: 'Great value',   title: 'Under ₦50,000',       sub: 'Good deals that don’t break the bank.', href: '/category.html?slug=all&max=50000&sort=price-low' },
+      { id: 'shelfPremium',  slot: 'Bottom', icon: 'gem',           eyebrow: 'Premium',       title: 'Premium picks',       sub: 'Top-end items over ₦500,000.', href: '/category.html?slug=all&min=500000&sort=price-high' },
+      { id: 'shelfLand',     slot: 'Bottom', icon: 'shield-halved', eyebrow: 'Verified & safe', title: 'Verified land',     sub: 'Plots with titles confirmed by our team.', href: '/land.html' },
+      { id: 'shelfFarms',    slot: 'Bottom', icon: 'seedling',      eyebrow: 'Farms',         title: 'Farms for sale',      sub: 'Land to grow, invest, or build on.', href: '/land.html?type=farm' },
+      { id: 'shelfSeller',   slot: 'Bottom', icon: 'store',         eyebrow: 'Top seller',    title: 'More from a top seller', href: '/category.html?slug=all', optional: true }
+    ];
+
+    function shelfShell(s) {
+      return `
+      <section class="shelf-section" id="${s.id}Sec" aria-labelledby="${s.id}Title"${s.optional ? ' style="display:none" data-optional="1"' : ''}>
+        <div class="shelf-head">
+          <div class="shelf-head-left">
+            <div class="shelf-eyebrow"><i class="fas fa-${s.icon}"></i> ${s.eyebrow}</div>
+            <h2 class="shelf-title" id="${s.id}Title">${s.title}</h2>
+            <p class="shelf-sub" id="${s.id}Sub">${s.sub || ''}</p>
+          </div>
+          <div class="shelf-actions">
+            ${s.refresh ? '<button type="button" class="shelf-refresh" id="refreshNew" aria-label="Refresh listings" title="Refresh listings"><i class="fas fa-sync"></i></button>' : ''}
+            <a href="${s.href}" class="shelf-seeall">See all <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="shelf-scroller">
+          <button type="button" class="shelf-arrow prev" aria-label="Scroll left" data-shelf="${s.id}"><i class="fas fa-chevron-left"></i></button>
+          <div class="shelf-track" id="${s.id}" data-shelf-track></div>
+          <button type="button" class="shelf-arrow next" aria-label="Scroll right" data-shelf="${s.id}"><i class="fas fa-chevron-right"></i></button>
+        </div>
+      </section>`;
+    }
+    function buildShelves() {
+      ['Top', 'Bottom'].forEach(slot => {
+        const el = document.getElementById('shelves' + slot);
+        if (el) el.innerHTML = SHELVES.filter(s => s.slot === slot).map(shelfShell).join('');
+      });
+    }
+
     function fillShelf(trackId, items) {
       const track = document.getElementById(trackId);
       if (!track) return;
-      if (!items || items.length === 0) {
+      if (!items || !items.length) {
         track.innerHTML = `<div class="shelf-empty">
           <i class="fas fa-box-open"></i>
           <div>Nothing here yet. Check back soon.</div>
@@ -1230,35 +1186,213 @@
         </div>`;
         return;
       }
-      track.innerHTML = items.map(renderPCard).join('');
+      track.innerHTML = items.map(p => card(p)).join('');
       setTimeout(() => {
         const shell = track.closest('.shelf-scroller');
-        const next = shell?.querySelector('.shelf-arrow.next');
-        if (next) next.classList.remove('is-hidden');
+        shell?.querySelector('.shelf-arrow.next')?.classList.remove('is-hidden');
         if (track.scrollWidth <= track.clientWidth) {
           shell?.querySelectorAll('.shelf-arrow').forEach(a => a.classList.add('is-hidden'));
         }
       }, 50);
     }
 
+    // Fill a shelf + set its subtitle/title. Optional shelves hide themselves when empty.
+    function setShelf(id, items, meta = {}) {
+      const sec = document.getElementById(id + 'Sec');
+      if (!sec) return;
+      if (meta.title) document.getElementById(id + 'Title').textContent = meta.title;
+      if (meta.sub !== undefined) document.getElementById(id + 'Sub').textContent = meta.sub;
+      if (sec.dataset.optional && (!items || !items.length)) { sec.style.display = 'none'; return; }
+      sec.style.display = '';
+      fillShelf(id, items);
+    }
+
     /* ============================================================
-       SEARCH
+       SESSION-STABLE PICKS
+       Same ids for 5 minutes within a session → no reshuffle on every
+       scroll/back-navigation. New session or after 5 min → fresh picks.
        ============================================================ */
+    const PICK_TTL = 5 * 60 * 1000;
+    const REFETCH_AFTER = 2 * 60 * 1000;
+
+    function stable(key, pool, build, n = 16) {
+      const map = new Map(pool.map(p => [String(p.id), p]));
+      try {
+        const raw = JSON.parse(sessionStorage.getItem('zaure_pick_' + key) || 'null');
+        if (raw && Date.now() - raw.t < PICK_TTL) {
+          const hit = raw.ids.map(id => map.get(id)).filter(Boolean);
+          if (hit.length) return hit;
+        }
+      } catch (e) {}
+      const out = build().slice(0, n);
+      try {
+        sessionStorage.setItem('zaure_pick_' + key, JSON.stringify({ t: Date.now(), ids: out.map(p => String(p.id)) }));
+      } catch (e) {}
+      return out;
+    }
+    function clearPicks() {
+      try {
+        Object.keys(sessionStorage).filter(k => k.startsWith('zaure_pick_')).forEach(k => sessionStorage.removeItem(k));
+      } catch (e) {}
+    }
+
+    /* ============================================================
+       LAND HELPERS
+       ============================================================ */
+    async function getLandData(opts) {
+      try {
+        const res = await fetch('/data/land.json', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) return data;
+        }
+      } catch (e) {}
+      try {
+        const products = await loadProducts(opts);
+        return products.filter(isLandP);
+      } catch (e) { return []; }
+    }
+    function classifyLandItem(item) {
+      const hay = [item.subcategory, item.category, item.type, item.propertyType, item.title]
+        .filter(Boolean).join(' ').toLowerCase();
+      return (/farm|agro|agric|farmland|crop/.test(hay)) ? 'farm' : 'plot';
+    }
+
+    /* ============================================================
+       HOME STATE + RENDER
+       ============================================================ */
+    let userState = null;
+    let lastFetch = 0;
+    let homeData = { products: [], land: [] };
+
+    async function resolveUserState() {
+      try {
+        if (typeof getUserState === 'function') {
+          const maybe = getUserState();
+          return (maybe && typeof maybe.then === 'function') ? await maybe : maybe;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function renderHome(products, land) {
+      const st = userState;
+      const seen = new Set(products.map(p => String(p.id)));
+      const pool = products.concat(land.filter(l => !seen.has(String(l.id))));
+      const nearby = arr => st ? arr.filter(p => inState(p, st)) : [];
+
+      // 1. New near you — newest first, your state boosted to the front
+      setShelf('shelfNew', stable('new', pool, () => {
+        const local = nearby(products).sort(byNew);
+        const rest = products.filter(p => !local.includes(p)).sort(byNew);
+        return local.concat(rest);
+      }), { sub: st ? `Fresh listings in ${st}` : 'Fresh listings, updated live.' });
+
+      // 2. From your state — only your state, shuffled
+      setShelf('shelfState', stable('state', pool, () => shuffle(nearby(products))), {
+        title: st ? `From ${st}` : 'From your state',
+        sub: st ? `Only listings in ${st}` : ''
+      });
+
+      // 3. Trending — featured/boosted first, then clicks. Local if enough, else nationwide
+      const local = nearby(products);
+      const useLocal = local.length >= 4;
+      setShelf('shelfTrending', stable('trend', pool, () =>
+        (useLocal ? local : products).slice().sort((a, b) => hot(b) - hot(a) || clicks(b) - clicks(a) || byNew(a, b))
+      ), { sub: useLocal ? `Popular in ${st}` : 'Popular across Nigeria' });
+
+      // 4. Budget picks — under ₦50k, cheapest first
+      setShelf('shelfBudget', stable('budget', pool, () =>
+        products.filter(p => { const v = effectivePrice(p); return v > 0 && v < 50000; })
+                .sort((a, b) => effectivePrice(a) - effectivePrice(b))
+      ));
+
+      // 5. Premium — over ₦500k, most expensive first (land excluded)
+      setShelf('shelfPremium', stable('premium', pool, () =>
+        products.filter(p => !isLandP(p) && effectivePrice(p) > 500000)
+                .sort((a, b) => effectivePrice(b) - effectivePrice(a))
+      ));
+
+      // 6. Verified land — guaranteed first, then verified, your state, then newest
+      const verified = land.filter(l => l.verificationTier === 'verified' || l.verificationTier === 'guaranteed');
+      setShelf('shelfLand', stable('land', pool, () =>
+        (verified.length >= 3 ? verified : land).slice().sort((a, b) =>
+          tierRank(a) - tierRank(b) || (Number(inState(b, st)) - Number(inState(a, st))) || byNew(a, b))
+      ));
+
+      // 7. Farms — land classified as farm, newest first
+      setShelf('shelfFarms', stable('farms', pool, () =>
+        land.filter(i => classifyLandItem(i) === 'farm').sort(byNew)
+      ));
+
+      // 8. More from a top seller — random pick among top 5 sellers (3+ listings), their newest
+      const sellerItems = stable('seller', pool, () => {
+        const g = {};
+        products.forEach(p => {
+          const n = p.seller && p.seller.name;
+          if (n) (g[n] = g[n] || []).push(p);
+        });
+        const top = Object.values(g).filter(v => v.length >= 3).sort((a, b) => b.length - a.length).slice(0, 5);
+        if (!top.length) return [];
+        return top[Math.floor(Math.random() * top.length)].slice().sort(byNew);
+      });
+      const sellerName = sellerItems[0] && sellerItems[0].seller && sellerItems[0].seller.name;
+      setShelf('shelfSeller', sellerItems, {
+        title: sellerName ? `More from ${sellerName}` : 'More from a top seller',
+        sub: sellerName ? 'Their newest listings.' : ''
+      });
+    }
+
+    /* ============================================================
+       DATA LOAD / REFRESH
+       ============================================================ */
+    async function loadHome(opts) {
+      const [products, land] = await Promise.all([loadProducts(opts), getLandData(opts)]);
+      lastFetch = Date.now();
+      homeData = { products: products || [], land: land || [] };
+      renderHome(homeData.products, homeData.land);
+      setTimeout(attachHoverPreview, 300);
+    }
+
+    function initRefresh() {
+      const btn = document.getElementById('refreshNew');
+      if (!btn) return;
+      btn.addEventListener('click', async () => {
+        if (btn.classList.contains('spin')) return;
+        btn.classList.add('spin');
+        clearPicks();
+        try { await loadHome({ forceRefresh: true }); } catch (e) {}
+        btn.classList.remove('spin');
+      });
+    }
+
+    // Returning to the tab after 2+ min → silently refetch
+    document.addEventListener('visibilitychange', async () => {
+      if (document.visibilityState !== 'visible') return;
+      if (!lastFetch || Date.now() - lastFetch < REFETCH_AFTER) return;
+      try { clearPicks(); await loadHome({ forceRefresh: true }); } catch (e) {}
+    });
+
+    /* ============================================================
+       SEARCH — portal dropdown, grouping, keyboard nav
+       ============================================================ */
+    function matches(p, q) {
+      const hay = [p.title, p.category, p.subcategory, p.location, p.description,
+        Array.isArray(p.tags) ? p.tags.join(' ') : p.tags].filter(Boolean).join(' ').toLowerCase();
+      return hay.includes(q);
+    }
+
     function performSearch(query) {
-      if (!query) return;
-      const trimmed = query.trim();
+      const trimmed = String(query || '').trim();
       if (!trimmed) return;
       const items = (typeof getAllItemsSync === 'function') ? getAllItemsSync() : (getProductsSync() || []);
       const q = trimmed.toLowerCase();
-      const filtered = items.filter(p =>
-        (p.title && p.title.toLowerCase().includes(q)) ||
-        (p.category && p.category.toLowerCase().includes(q)) ||
-        (p.subcategory && p.subcategory.toLowerCase().includes(q)) ||
-        (p.location && p.location.toLowerCase().includes(q))
-      );
-      localStorage.setItem('zaure_search_results', JSON.stringify(filtered));
-      localStorage.setItem('zaure_search_query', trimmed);
-      window.location.href = '/search.html';
+      try {
+        // kept for backwards compatibility with the current search.html
+        localStorage.setItem('zaure_search_results', JSON.stringify(items.filter(p => matches(p, q))));
+        localStorage.setItem('zaure_search_query', trimmed);
+      } catch (e) {}
+      window.location.href = '/search.html?q=' + encodeURIComponent(trimmed);
     }
     window.performSearch = performSearch;
 
@@ -1267,40 +1401,97 @@
       const btn = document.getElementById('searchBtn');
       const wrapper = document.getElementById('searchWrapper');
       const ac = document.getElementById('acDropdown');
-      if (!input || !btn) return;
+      if (!input || !btn || !wrapper || !ac) return;
+
+      // Portal: move the dropdown out of the hero to <body>
+      document.body.appendChild(ac);
+
+      let activeIdx = -1;
+      const navItems = () => Array.from(ac.querySelectorAll('[data-nav]'));
+
+      function place() {
+        const r = wrapper.getBoundingClientRect();
+        ac.style.left = r.left + 'px';
+        ac.style.top = (r.bottom + 6) + 'px';
+        ac.style.width = r.width + 'px';
+        ac.style.maxHeight = Math.max(160, Math.min(400, window.innerHeight - r.bottom - 16)) + 'px';
+      }
+      function open() { place(); ac.classList.add('open'); }
+      function close() { ac.classList.remove('open'); activeIdx = -1; }
+      function setActive(i) {
+        const items = navItems();
+        items.forEach(el => el.classList.remove('active'));
+        activeIdx = i;
+        if (items[i]) { items[i].classList.add('active'); items[i].scrollIntoView({ block: 'nearest' }); }
+      }
+      window.addEventListener('scroll', () => { if (ac.classList.contains('open')) place(); }, { passive: true });
+      window.addEventListener('resize', () => { if (ac.classList.contains('open')) place(); });
 
       btn.addEventListener('click', e => { e.preventDefault(); performSearch(input.value); });
-      input.addEventListener('keydown', e => {
-        if (e.key === 'Enter') { e.preventDefault(); performSearch(input.value); }
-      });
-      input.addEventListener('input', async function () {
-        const query = this.value.trim();
-        if (query.length < 2) {
-          ac.innerHTML = '';
-          wrapper.classList.remove('show-autocomplete');
-          return;
-        }
-        const products = await loadProducts();
-        const results = products.filter(p =>
-          (p.title && p.title.toLowerCase().includes(query.toLowerCase())) ||
-          (p.category && p.category.toLowerCase().includes(query.toLowerCase()))
-        ).slice(0, 5);
 
-        ac.innerHTML = results.length === 0
-          ? `<div class="ac-item" style="justify-content:center;color:var(--text-secondary);">No results found</div>`
-          : results.map(p => {
+      input.addEventListener('keydown', e => {
+        const items = navItems();
+        if (e.key === 'ArrowDown' && items.length) { e.preventDefault(); setActive((activeIdx + 1) % items.length); }
+        else if (e.key === 'ArrowUp' && items.length) { e.preventDefault(); setActive((activeIdx - 1 + items.length) % items.length); }
+        else if (e.key === 'Escape') { close(); }
+        else if (e.key === 'Enter') {
+          e.preventDefault();
+          if (activeIdx >= 0 && items[activeIdx]) items[activeIdx].click();
+          else performSearch(input.value);
+        }
+      });
+
+      let debounce = null;
+      input.addEventListener('input', function () {
+        clearTimeout(debounce);
+        const query = this.value.trim();
+        if (query.length < 2) { ac.innerHTML = ''; close(); return; }
+        debounce = setTimeout(async () => {
+          const q = query.toLowerCase();
+          let products = [];
+          try { products = await loadProducts(); } catch (e) { products = getProductsSync() || []; }
+          const results = products.filter(p => matches(p, q)).slice(0, 8);
+
+          if (!results.length) {
+            ac.innerHTML = `<div class="ac-item" style="justify-content:center;color:var(--text-secondary);cursor:default;">No results found</div>`;
+            open();
+            return;
+          }
+          // group by category
+          const groups = {};
+          results.forEach(p => { const c = p.category || 'Other'; (groups[c] = groups[c] || []).push(p); });
+          let html = '';
+          Object.keys(groups).forEach(cat => {
+            html += `<div class="ac-group">${esc(cat)} (${groups[cat].length})</div>`;
+            groups[cat].forEach(p => {
               const img = (p.images && p.images[0]) || 'https://placehold.co/36x36?text=Z';
-              return `<div class="ac-item" onclick="window.viewProduct('${String(p.id).replace(/'/g, "\\'")}')">
-                <img src="${img}" alt="">
-                <span>${(p.title || '').replace(/</g,'&lt;')}</span>
-                <small>${p.category || ''}</small>
+              html += `<div class="ac-item" data-nav data-id="${esc(p.id)}" data-land="${isLandP(p) ? '1' : ''}" role="option">
+                <img src="${esc(img)}" alt="">
+                <span>${esc(p.title || '')}</span>
+                <small>${esc(fmtPrice(effectivePrice(p)))}</small>
               </div>`;
-            }).join('');
-        wrapper.classList.add('show-autocomplete');
+            });
+          });
+          html += `<div class="ac-item ac-all" data-nav data-all="1">See all results for “${esc(query)}” <i class="fas fa-arrow-right" style="font-size:.7rem;margin-left:6px;"></i></div>`;
+          ac.innerHTML = html;
+          activeIdx = -1;
+          open();
+        }, 160);
       });
+
+      // Delegated clicks on dropdown rows
+      ac.addEventListener('click', e => {
+        const row = e.target.closest('[data-nav]');
+        if (!row) return;
+        if (row.dataset.all) { performSearch(input.value); return; }
+        const fn = row.dataset.land ? window.viewLand : window.viewProduct;
+        if (typeof fn === 'function') fn(row.dataset.id);
+      });
+
       document.addEventListener('click', e => {
-        if (!wrapper.contains(e.target)) wrapper.classList.remove('show-autocomplete');
+        if (!wrapper.contains(e.target) && !ac.contains(e.target)) close();
       });
+      input.addEventListener('focus', () => { if (ac.innerHTML.trim()) open(); });
     }
 
     /* ============================================================
@@ -1320,25 +1511,23 @@
     let hoverTimer = null;
     function attachHoverPreview() {
       if (window.innerWidth < 1024) return;
-      document.querySelectorAll('.pcard').forEach(card => {
-        if (card.dataset.hoverBound) return;
-        card.dataset.hoverBound = '1';
-        card.addEventListener('mouseenter', function () {
+      document.querySelectorAll('.pcard').forEach(c => {
+        if (c.dataset.hoverBound) return;
+        c.dataset.hoverBound = '1';
+        c.addEventListener('mouseenter', function () {
           const id = this.dataset.id;
           if (!id) return;
-          const products = getProductsSync();
-          const product = products.find(p => String(p.id) === String(id));
+          const all = (getProductsSync() || []).concat(homeData.land || []);
+          const product = all.find(p => String(p.id) === String(id));
           if (!product) return;
           clearTimeout(hoverTimer);
           hoverTimer = setTimeout(() => {
             const img = (product.images && product.images[0]) || 'https://placehold.co/300x200?text=Zaure';
             document.getElementById('hpImage').src = img;
             document.getElementById('hpTitle').textContent = product.title;
-            const v = effectivePrice(product);
-            const price = v >= 1e6 ? `₦${(v/1e6).toFixed(1)}M` : `₦${v.toLocaleString()}`;
-            document.getElementById('hpPrice').textContent = price;
-            document.getElementById('hpLocation').innerHTML = `<i class="fas fa-map-pin"></i> ${product.location || 'Nigeria'}`;
-            document.getElementById('hpSeller').innerHTML = `<i class="fas fa-store"></i> ${product.seller?.name || 'Zaure'}`;
+            document.getElementById('hpPrice').textContent = fmtPrice(effectivePrice(product));
+            document.getElementById('hpLocation').innerHTML = `<i class="fas fa-map-pin"></i> ${esc(product.location || 'Nigeria')}`;
+            document.getElementById('hpSeller').innerHTML = `<i class="fas fa-store"></i> ${esc(product.seller?.name || 'Zaure')}`;
             const rect = this.getBoundingClientRect();
             const pw = 320;
             let left = rect.right + 12;
@@ -1351,7 +1540,7 @@
             hoverPreview.classList.add('show');
           }, 550);
         });
-        card.addEventListener('mouseleave', () => {
+        c.addEventListener('mouseleave', () => {
           clearTimeout(hoverTimer);
           hoverPreview.classList.remove('show');
         });
@@ -1365,20 +1554,19 @@
       const panel = document.getElementById('recentlyViewedPanel');
       const list = document.getElementById('rvList');
       if (!panel || !list) return;
-      const ids = JSON.parse(localStorage.getItem('zaure_recently_viewed') || '[]');
+      let ids = [];
+      try { ids = JSON.parse(localStorage.getItem('zaure_recently_viewed') || '[]'); } catch (e) {}
       if (ids.length === 0) return;
-      const products = getProductsSync();
+      const products = getProductsSync() || [];
       const items = ids.map(id => products.find(p => String(p.id) === String(id))).filter(Boolean).slice(0, 5);
       if (items.length === 0) return;
       list.innerHTML = items.map(p => {
-        const v = effectivePrice(p);
-        const price = v >= 1e6 ? `₦${(v/1e6).toFixed(1)}M` : `₦${v.toLocaleString()}`;
         const img = (p.images && p.images[0]) || 'https://placehold.co/60x60?text=Z';
         return `<div class="rv-item" onclick="window.viewProduct('${String(p.id).replace(/'/g, "\\'")}')">
-          <img src="${img}" alt="${(p.title || '').replace(/"/g,'&quot;')}">
+          <img src="${esc(img)}" alt="${esc(p.title || '')}">
           <div class="rv-info">
-            <div class="rv-title">${(p.title || '').replace(/</g,'&lt;')}</div>
-            <div class="rv-price">${price}</div>
+            <div class="rv-title">${esc(p.title || '')}</div>
+            <div class="rv-price">${fmtPrice(effectivePrice(p))}</div>
           </div>
         </div>`;
       }).join('');
@@ -1442,6 +1630,7 @@
         if (indicator && indicator.classList.contains('active')) {
           indicator.innerHTML = '<i class="fas fa-spinner fa-spin" style="margin-right:8px;"></i> Refreshing...';
           vibrate(20);
+          clearPicks();
           setTimeout(() => { window.location.reload(); }, 500);
         }
         pulling = false;
@@ -1454,29 +1643,6 @@
     });
 
     /* ============================================================
-       LAND DATA
-       ============================================================ */
-    async function getLandData() {
-      try {
-        const res = await fetch('/data/land.json', { cache: 'no-store' });
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data) && data.length > 0) return data;
-        }
-      } catch (e) {}
-      try {
-        const products = await loadProducts();
-        return products.filter(p => /land|plot|farm|property/i.test((p.category || '') + ' ' + (p.subcategory || '')));
-      } catch (e) { return []; }
-    }
-
-    function classifyLandItem(item) {
-      const hay = [item.subcategory, item.category, item.type, item.propertyType, item.title]
-        .filter(Boolean).join(' ').toLowerCase();
-      return (/farm|agro|agric|farmland|crop/.test(hay)) ? 'farm' : 'plot';
-    }
-
-    /* ============================================================
        DIAGNOSTIC — run in console: debugProducts()
        ============================================================ */
     window.debugProducts = async function () {
@@ -1484,102 +1650,45 @@
       console.log('%c[Zaure] loadProducts() result:', 'color:#B49450;font-weight:bold;');
       console.log('Count:', products.length);
       console.log('Sample:', products.slice(0, 3));
+      console.log('Detected state:', userState);
       if (products.length === 0) {
         console.warn('Sheet returned 0 products. Either the products tab is empty or nothing is approved.');
-        console.info('To see raw response, run:');
-        console.info('  fetch(SUPPLIER_API, {method:"POST", body:new URLSearchParams({action:"public_list_products"})}).then(r=>r.json()).then(console.log)');
       }
     };
 
     /* ============================================================
-       BOOT — populate every shelf from the sheet
+       BOOT
        ============================================================ */
     document.addEventListener('DOMContentLoaded', async function () {
+      buildShelves();          // shelves must exist before arrows/refresh bind
       shelfArrowInit();
+      initRefresh();
       initSearch();
       setupPostButtons();
       setupKeyboard();
       initPullToRefresh();
 
-      // Fetch everything in parallel
-      const [products, land] = await Promise.all([
-        loadProducts(),
-        getLandData()
-      ]);
+      userState = await resolveUserState();
+      await loadHome();
 
-      // Get user location via main.js helper
-      let userState = null;
-      try {
-        if (typeof getUserState === 'function') {
-          const maybe = getUserState();
-          userState = (maybe && typeof maybe.then === 'function') ? await maybe : maybe;
-        }
-      } catch (e) { userState = null; }
-
-      // ---- Shelf 1: New near you ----
-      let newPool = products;
-      if (userState) {
-        const stateMatches = products.filter(p => (p.location || '').includes(userState));
-        if (stateMatches.length >= 6) newPool = stateMatches;
-      }
-      const newItems = (typeof recommendProducts === 'function')
-        ? recommendProducts(newPool, userState, 16)
-        : newPool.slice().sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0)).slice(0, 16);
-      fillShelf('shelfNew', newItems);
-
-      // ---- Shelf 3: Verified land ----
-      const verifiedLand = land.filter(l =>
-        l.verificationTier === 'verified' || l.verificationTier === 'guaranteed'
-      );
-      const landPool = verifiedLand.length >= 3 ? verifiedLand : land;
-      const landItems = (typeof recommendLand === 'function')
-        ? recommendLand(landPool, userState, 16)
-        : landPool.slice(0, 16);
-      fillShelf('shelfLand', landItems);
-
-      // ---- Shelf 4: Trending near you ----
-      const trendingItems = (typeof recommendProducts === 'function')
-        ? recommendProducts(products, userState, 16)
-        : products.slice().sort(() => Math.random() - 0.5).slice(0, 16);
-      fillShelf('shelfTrending', trendingItems);
-
-      // ---- Shelf 5: Farms ----
-      const farmPool = land.filter(i => classifyLandItem(i) === 'farm');
-      const farmItems = (typeof recommendLand === 'function')
-        ? recommendLand(farmPool, userState, 16)
-        : farmPool.slice(0, 16);
-      fillShelf('shelfFarms', farmItems);
-
-      // ---- Shelf 6: Budget picks (using effectivePrice) ----
-      const budgetPool = products.filter(p => {
-        const v = effectivePrice(p);
-        return v > 0 && v < 100000;
-      });
-      const budgetItems = (typeof recommendProducts === 'function')
-        ? recommendProducts(budgetPool, userState, 16)
-        : budgetPool.slice(0, 16);
-      fillShelf('shelfBudget', budgetItems);
-
-      // Trending strip
+      // Trending keyword strip
       try {
         const keywords = await loadTrendingKeywords();
         const bar = document.getElementById('desktopTrendingItems');
         if (bar && keywords && keywords.length) {
           bar.innerHTML = keywords.slice(0, 8).map(k =>
-            `<a href="javascript:void(0)" onclick="window.performSearch('${String(k).replace(/'/g, "\\'")}')">${k}</a>`
+            `<a href="javascript:void(0)" onclick="window.performSearch('${String(k).replace(/'/g, "\\'")}')">${esc(k)}</a>`
           ).join('');
         }
       } catch (e) {}
 
-      // User state, theme, favorites
       if (typeof loadUser === 'function') loadUser();
       if (typeof initTheme === 'function') initTheme();
       if (typeof updateFavoriteBadge === 'function') updateFavoriteBadge();
 
-      setTimeout(attachHoverPreview, 300);
       loadRecentlyViewed();
 
-      // Re-attach hover preview on new cards
+      // Re-attach hover preview whenever a shelf re-renders
       const observer = new MutationObserver(() => setTimeout(attachHoverPreview, 100));
       document.querySelectorAll('[data-shelf-track]').forEach(t => observer.observe(t, { childList: true }));
     });
