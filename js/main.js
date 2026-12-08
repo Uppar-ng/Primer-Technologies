@@ -4,8 +4,6 @@
 
 // ============================================================
 // FIX GOOGLE DRIVE IMAGE URLS
-// Converts drive.google.com/uc?id=… → lh3.googleusercontent.com/d/…=w1600
-// so images render properly in <img> tags.
 // ============================================================
 function fixDriveUrl(url) {
   if (!url) return url;
@@ -21,8 +19,7 @@ function fixDriveUrl(url) {
 window.fixDriveUrl = fixDriveUrl;
 
 // ============================================================
-// SITE-WIDE TRANSLATION BOOTSTRAP (torchv-translate)
-// Runs on EVERY page. The profile page wires up a custom UI.
+// SITE-WIDE TRANSLATION BOOTSTRAP
 // ============================================================
 (function initTranslate() {
   if (window.translate) return;
@@ -295,6 +292,46 @@ const nigerianStates = [
   'Plateau', 'Rivers', 'Sokoto', 'Taraba', 'Yobe', 'Zamfara'
 ];
 
+const NEIGHBOR_STATES = {
+  'Abia': ['Imo', 'Anambra', 'Rivers', 'Akwa Ibom', 'Ebonyi'],
+  'Adamawa': ['Borno', 'Gombe', 'Taraba'],
+  'Akwa Ibom': ['Cross River', 'Abia', 'Rivers'],
+  'Anambra': ['Delta', 'Edo', 'Enugu', 'Imo', 'Kogi', 'Rivers'],
+  'Bauchi': ['Gombe', 'Plateau', 'Kaduna', 'Kano', 'Jigawa', 'Taraba'],
+  'Bayelsa': ['Delta', 'Rivers'],
+  'Benue': ['Kogi', 'Nasarawa', 'Taraba', 'Cross River', 'Enugu'],
+  'Borno': ['Adamawa', 'Gombe', 'Yobe'],
+  'Cross River': ['Benue', 'Akwa Ibom', 'Abia'],
+  'Delta': ['Edo', 'Ondo', 'Anambra', 'Bayelsa', 'Rivers'],
+  'Ebonyi': ['Abia', 'Enugu', 'Benue', 'Cross River'],
+  'Edo': ['Kogi', 'Ondo', 'Delta', 'Anambra'],
+  'Ekiti': ['Kwara', 'Kogi', 'Ondo', 'Osun'],
+  'Enugu': ['Anambra', 'Ebonyi', 'Benue', 'Kogi'],
+  'FCT': ['Niger', 'Kogi', 'Nasarawa', 'Kaduna'],
+  'Gombe': ['Bauchi', 'Borno', 'Adamawa', 'Taraba', 'Yobe'],
+  'Imo': ['Abia', 'Anambra', 'Rivers', 'Delta'],
+  'Jigawa': ['Kano', 'Bauchi', 'Yobe', 'Katsina'],
+  'Kaduna': ['Kano', 'Katsina', 'Niger', 'Plateau', 'Nasarawa', 'Zamfara', 'FCT'],
+  'Kano': ['Kaduna', 'Katsina', 'Jigawa', 'Bauchi'],
+  'Katsina': ['Kano', 'Kaduna', 'Jigawa', 'Zamfara'],
+  'Kebbi': ['Niger', 'Zamfara', 'Sokoto'],
+  'Kogi': ['Niger', 'Nasarawa', 'Benue', 'Enugu', 'Anambra', 'Edo', 'Ondo', 'Ekiti', 'Kwara', 'FCT'],
+  'Kwara': ['Niger', 'Kogi', 'Ekiti', 'Osun', 'Oyo'],
+  'Lagos': ['Ogun', 'Oyo'],
+  'Nasarawa': ['Kaduna', 'Plateau', 'Benue', 'Kogi', 'FCT'],
+  'Niger': ['Kaduna', 'Zamfara', 'Kebbi', 'Kwara', 'Kogi', 'FCT'],
+  'Ogun': ['Lagos', 'Oyo', 'Osun', 'Ondo'],
+  'Ondo': ['Ogun', 'Osun', 'Ekiti', 'Kogi', 'Edo', 'Delta'],
+  'Osun': ['Ogun', 'Oyo', 'Kwara', 'Ekiti', 'Ondo'],
+  'Oyo': ['Kwara', 'Ogun', 'Osun', 'Lagos'],
+  'Plateau': ['Kaduna', 'Nasarawa', 'Bauchi', 'Taraba'],
+  'Rivers': ['Bayelsa', 'Delta', 'Imo', 'Abia', 'Akwa Ibom'],
+  'Sokoto': ['Kebbi', 'Zamfara', 'Niger'],
+  'Taraba': ['Adamawa', 'Borno', 'Gombe', 'Bauchi', 'Plateau', 'Nasarawa', 'Benue'],
+  'Yobe': ['Borno', 'Gombe', 'Jigawa', 'Bauchi'],
+  'Zamfara': ['Sokoto', 'Kebbi', 'Niger', 'Kaduna', 'Katsina']
+};
+
 function initStateDropdown() {
   const selectContainer = document.getElementById('stateSelect');
   if (!selectContainer) return;
@@ -364,15 +401,46 @@ function initStateDropdown() {
 // CONFIG — SUPPLIER API
 // ============================================================
 const SUPPLIER_API = 'https://script.google.com/macros/s/AKfycbwgJ2gyI893liW8GyjziKDYaOXgO_Lv6trq1XK9gqdyN9ZzXzmZO3DrwranJ_y6CQWz/exec';
-const PRODUCTS_CACHE_KEY = 'zaure_products_cache_v2';
-const PRODUCTS_CACHE_TTL = 5 * 60 * 1000; // 5 minutes
-const PRODUCTS_CACHE_VERSION = 2;
+const PRODUCTS_CACHE_KEY = 'zaure_products_cache_v3';
+const PRODUCTS_CACHE_TTL = 2 * 60 * 1000; // 2 minutes (was 5)
+const PRODUCTS_CACHE_VERSION = 3;
 
 let _productsMemory = null;
 let _productsMemoryAt = 0;
 
 // ============================================================
-// DATA LOADING — PRODUCTS (sheet-backed, falls back to JSON)
+// SESSION-STABLE SHUFFLE
+// Same session = same order. New tab/session = fresh shuffle.
+// ============================================================
+let _sessionSeed = null;
+function getSessionSeed() {
+  if (_sessionSeed) return _sessionSeed;
+  let s = sessionStorage.getItem('zaure_shuffle_seed');
+  if (!s) {
+    s = String(Math.floor(Math.random() * 1e9));
+    sessionStorage.setItem('zaure_shuffle_seed', s);
+  }
+  _sessionSeed = Number(s);
+  return _sessionSeed;
+}
+
+function seededRandom(seed) {
+  let x = Math.sin(seed) * 10000;
+  return x - Math.floor(x);
+}
+
+function stableShuffle(array) {
+  const seed = getSessionSeed();
+  const arr = array.map((item, i) => ({
+    item,
+    key: seededRandom(seed + i * 9973)
+  }));
+  arr.sort((a, b) => a.key - b.key);
+  return arr.map(x => x.item);
+}
+
+// ============================================================
+// DATA LOADING — PRODUCTS (sheet-backed)
 // ============================================================
 function _readProductsCache() {
   try {
@@ -482,7 +550,64 @@ async function loadStorefront(slugOrId) {
 }
 
 // ============================================================
-// CLICK TRACKING HELPER
+// TOP STORES (replaces Farms on homepage)
+// Loads all suppliers via public_storefront, sorts by product count
+// ============================================================
+let _topStoresCache = null;
+let _topStoresCacheAt = 0;
+
+async function loadTopStores(opts) {
+  opts = opts || {};
+  const forceRefresh = !!opts.forceRefresh;
+  const ttl = 5 * 60 * 1000;
+
+  if (_topStoresCache && !forceRefresh && (Date.now() - _topStoresCacheAt < ttl)) {
+    return _topStoresCache;
+  }
+
+  try {
+    // We derive suppliers from the products list — each product has seller info
+    const products = await loadProducts({ forceRefresh });
+    const storeMap = {};
+
+    products.forEach(p => {
+      const s = p.seller || {};
+      const slug = s.slug || '';
+      if (!slug) return;
+      if (!storeMap[slug]) {
+        storeMap[slug] = {
+          slug,
+          name: s.name || 'Store',
+          initials: s.initials || (s.name || 'Z').charAt(0).toUpperCase(),
+          bio: s.bio || '',
+          response_time: s.response_time || '',
+          joined: s.joined || '',
+          products: [],
+          productCount: 0
+        };
+      }
+      storeMap[slug].products.push(p);
+      storeMap[slug].productCount++;
+    });
+
+    const stores = Object.values(storeMap)
+      .sort((a, b) => b.productCount - a.productCount);
+
+    _topStoresCache = stores;
+    _topStoresCacheAt = Date.now();
+    return stores;
+  } catch (e) {
+    console.warn('loadTopStores failed:', e);
+    return [];
+  }
+}
+
+function getTopStoresSync() {
+  return _topStoresCache || [];
+}
+
+// ============================================================
+// TRACKING
 // ============================================================
 const TRACK_WEBHOOK = SUPPLIER_API;
 
@@ -513,17 +638,19 @@ function trackProductClick(action, product, extra) {
   } catch (e) { /* silent */ }
 }
 
+// ============================================================
+// CATEGORIES / SELLERS / TRENDING (unchanged)
+// ============================================================
 async function loadCategories() {
   try {
     const response = await fetch('/data/categories.json');
     if (!response.ok) throw new Error('Categories not found');
     const categories = await response.json();
     const products = await loadProducts();
-    const updatedCategories = categories.map(cat => {
-      const count = products.filter(p => p.category === cat.slug).length;
-      return { ...cat, count: count };
-    });
-    return updatedCategories;
+    return categories.map(cat => ({
+      ...cat,
+      count: products.filter(p => p.category === cat.slug).length
+    }));
   } catch (error) {
     console.error('Error loading categories:', error);
     return [];
@@ -553,7 +680,7 @@ async function loadTrendingKeywords() {
 }
 
 // ============================================================
-// DATA LOADING — LAND
+// LAND
 // ============================================================
 async function loadLand() {
   const cached = localStorage.getItem('zaure_land_cache');
@@ -669,9 +796,6 @@ function formatTitleStatus(s) {
   return map[s] || String(s).replace(/_/g, ' ');
 }
 
-// ============================================================
-// ITEM TYPE RESOLUTION
-// ============================================================
 function getItemType(id) {
   const sid = String(id);
   if (getLandSync().some(l => String(l.id) === sid)) return 'land';
@@ -715,17 +839,13 @@ async function fetchFreshServices() {
 function getServicesSync() {
   const cached = localStorage.getItem('zaure_services_cache');
   if (cached) {
-    try {
-      return JSON.parse(cached);
-    } catch (e) {
-      return [];
-    }
+    try { return JSON.parse(cached); } catch (e) { return []; }
   }
   return [];
 }
 
 // ============================================================
-// SELLER FIELD HELPERS
+// SELLER HELPERS
 // ============================================================
 function getSellerName(s) {
   if (!s) return 'Zaure Pro';
@@ -811,9 +931,6 @@ function getTradeName(category) {
   return TRADE_MAP[category] || category || 'Professional';
 }
 
-// ============================================================
-// NORMALIZE SERVICE
-// ============================================================
 function normalizeService(s) {
   return {
     id: s.id != null ? s.id : (s.slug || ''),
@@ -831,93 +948,479 @@ function normalizeService(s) {
 }
 
 // ============================================================
-// RECOMMENDATION ALGORITHM
+// USER LOCATION — cached + geo + IP fallback
 // ============================================================
-function getUserState() {
+const USER_STATE_KEY = 'zaure_user_state';
+const USER_STATE_TTL = 24 * 60 * 60 * 1000; // 24 hours
+
+async function getUserState() {
+  // 1) Logged-in user — highest trust
   const user = getCurrentUser();
   if (user && user.state) {
     return user.state;
   }
-  return new Promise((resolve) => {
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        () => { resolve('Lagos'); },
-        () => { resolve(null); },
-        { timeout: 5000 }
-      );
-    } else {
-      resolve(null);
+
+  // 2) Cached detection
+  try {
+    const cached = JSON.parse(localStorage.getItem(USER_STATE_KEY) || 'null');
+    if (cached && cached.state && (Date.now() - cached.at < USER_STATE_TTL)) {
+      return cached.state;
     }
-  });
-}
+  } catch (e) {}
 
-function shuffleArray(array) {
-  const arr = [...array];
-  for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [arr[i], arr[j]] = [arr[j], arr[i]];
+  // 3) IP-based detection (fast, no prompt)
+  try {
+    const res = await fetch('https://ipapi.co/json/', { cache: 'no-store' });
+    const data = await res.json();
+    if (data && data.region) {
+      const matched = matchStateName(data.region);
+      if (matched) {
+        localStorage.setItem(USER_STATE_KEY, JSON.stringify({ state: matched, at: Date.now() }));
+        return matched;
+      }
+    }
+  } catch (e) {}
+
+  // 4) Geolocation with reverse geocode
+  if (navigator.geolocation) {
+    try {
+      const pos = await new Promise((resolve, reject) => {
+        navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 5000 });
+      });
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${pos.coords.latitude}&lon=${pos.coords.longitude}`);
+        const data = await res.json();
+        const stateName = data?.address?.state || data?.address?.region || '';
+        const matched = matchStateName(stateName);
+        if (matched) {
+          localStorage.setItem(USER_STATE_KEY, JSON.stringify({ state: matched, at: Date.now() }));
+          return matched;
+        }
+      } catch (e) {}
+    } catch (e) {}
   }
-  return arr;
+
+  return null;
 }
 
-function recommendProducts(products, state, count) {
+function matchStateName(raw) {
+  if (!raw) return null;
+  const clean = String(raw).toLowerCase().replace(/[^a-z]/g, '');
+  const found = nigerianStates.find(s =>
+    s.toLowerCase().replace(/[^a-z]/g, '') === clean ||
+    clean.includes(s.toLowerCase().replace(/[^a-z]/g, ''))
+  );
+  return found || null;
+}
+
+function setUserState(state) {
+  if (!state) return;
+  localStorage.setItem(USER_STATE_KEY, JSON.stringify({ state, at: Date.now() }));
+}
+
+// ============================================================
+// LOCATION MATCHING — fuzzy
+// ============================================================
+function locationMatches(itemLocation, targetState) {
+  if (!itemLocation || !targetState) return false;
+  const loc = String(itemLocation).toLowerCase().replace(/[^a-z]/g, '');
+  const state = String(targetState).toLowerCase().replace(/[^a-z]/g, '');
+  return loc.includes(state) || state.includes(loc);
+}
+
+// ============================================================
+// RECOMMENDATIONS — state priority + neighbor fallback
+// ============================================================
+function recommendProducts(products, userState, count) {
   if (!products || products.length === 0) return [];
+  const n = count || 16;
 
-  let pool = products;
-  if (state) {
-    const stateFiltered = products.filter(p => p.location && p.location.includes(state));
-    if (stateFiltered.length >= count) {
-      pool = stateFiltered;
-    } else if (stateFiltered.length > 0) {
-      const others = products.filter(p => !p.location || !p.location.includes(state));
-      pool = [...stateFiltered, ...shuffleArray(others).slice(0, count - stateFiltered.length)];
-    }
+  if (!userState) {
+    return stableShuffle(products).slice(0, n);
   }
 
-  return shuffleArray(pool).slice(0, count);
+  // 1) Same state
+  const inState = products.filter(p => locationMatches(p.location, userState));
+  if (inState.length >= n) {
+    return stableShuffle(inState).slice(0, n);
+  }
+
+  // 2) Neighbor states
+  const neighbors = NEIGHBOR_STATES[userState] || [];
+  const inNeighbors = products.filter(p =>
+    neighbors.some(ns => locationMatches(p.location, ns))
+  );
+
+  if (inState.length + inNeighbors.length >= n) {
+    return [...inState, ...stableShuffle(inNeighbors)].slice(0, n);
+  }
+
+  // 3) Rest — fill from anywhere
+  const used = new Set([...inState, ...inNeighbors].map(p => String(p.id)));
+  const rest = products.filter(p => !used.has(String(p.id)));
+  return [...inState, ...inNeighbors, ...stableShuffle(rest)].slice(0, n);
 }
 
-function recommendServices(services, state, count) {
+function recommendServices(services, userState, count) {
   if (!services || services.length === 0) return [];
+  const n = count || 16;
+  if (!userState) return stableShuffle(services).slice(0, n);
 
-  let pool = services;
-  if (state) {
-    const stateFiltered = services.filter(s => s.location && s.location.includes(state));
-    if (stateFiltered.length >= count) {
-      pool = stateFiltered;
-    } else if (stateFiltered.length > 0) {
-      const others = services.filter(s => !s.location || !s.location.includes(state));
-      pool = [...stateFiltered, ...shuffleArray(others).slice(0, count - stateFiltered.length)];
-    }
-  }
+  const inState = services.filter(s => locationMatches(s.location, userState));
+  if (inState.length >= n) return stableShuffle(inState).slice(0, n);
 
-  return shuffleArray(pool).slice(0, count);
+  const neighbors = NEIGHBOR_STATES[userState] || [];
+  const inNeighbors = services.filter(s =>
+    neighbors.some(ns => locationMatches(s.location, ns))
+  );
+
+  const used = new Set([...inState, ...inNeighbors].map(s => String(s.id)));
+  const rest = services.filter(s => !used.has(String(s.id)));
+  return [...inState, ...inNeighbors, ...stableShuffle(rest)].slice(0, n);
 }
 
-function recommendLand(land, state, count) {
+function recommendLand(land, userState, count) {
   if (!land || land.length === 0) return [];
+  const n = count || 16;
+  if (!userState) return stableShuffle(land).slice(0, n);
 
-  let pool = land;
-  if (state) {
-    const stateFiltered = land.filter(l => l.location && l.location.includes(state));
-    if (stateFiltered.length >= count) {
-      pool = stateFiltered;
-    } else if (stateFiltered.length > 0) {
-      const others = land.filter(l => !l.location || !l.location.includes(state));
-      pool = [...stateFiltered, ...shuffleArray(others).slice(0, count - stateFiltered.length)];
-    }
-  }
+  const inState = land.filter(l => locationMatches(l.location, userState));
+  if (inState.length >= n) return stableShuffle(inState).slice(0, n);
 
-  return shuffleArray(pool).slice(0, count);
+  const neighbors = NEIGHBOR_STATES[userState] || [];
+  const inNeighbors = land.filter(l =>
+    neighbors.some(ns => locationMatches(l.location, ns))
+  );
+
+  const used = new Set([...inState, ...inNeighbors].map(l => String(l.id)));
+  const rest = land.filter(l => !used.has(String(l.id)));
+  return [...inState, ...inNeighbors, ...stableShuffle(rest)].slice(0, n);
 }
 
 // ============================================================
-// RENDER SERVICES
+// HOMEPAGE HELPERS — each shelf has its own rule
 // ============================================================
+
+// Shelf 1: New near you — newest approved first, state-prioritized
+function getNewNearYou(products, userState, count) {
+  const n = count || 16;
+  const sorted = [...products].sort((a, b) => {
+    const da = new Date(a.date || 0).getTime();
+    const db = new Date(b.date || 0).getTime();
+    return db - da;
+  });
+
+  if (!userState) return sorted.slice(0, n);
+
+  const inState = sorted.filter(p => locationMatches(p.location, userState));
+  if (inState.length >= n) return inState.slice(0, n);
+
+  const neighbors = NEIGHBOR_STATES[userState] || [];
+  const inNeighbors = sorted.filter(p =>
+    !inState.includes(p) && neighbors.some(ns => locationMatches(p.location, ns))
+  );
+
+  const used = new Set([...inState, ...inNeighbors].map(p => String(p.id)));
+  const rest = sorted.filter(p => !used.has(String(p.id)));
+
+  return [...inState, ...inNeighbors, ...rest].slice(0, n);
+}
+
+// Shelf 2: Trending — featured/boosted first, then newest
+function getTrending(products, userState, count) {
+  const n = count || 16;
+  const scored = products.map(p => ({
+    product: p,
+    score: (p.featured ? 100 : 0) + (p.boosted ? 50 : 0)
+  }));
+  scored.sort((a, b) => b.score - a.score);
+
+  let list = scored.map(x => x.product);
+
+  if (userState) {
+    const inState = list.filter(p => locationMatches(p.location, userState));
+    const others = list.filter(p => !inState.includes(p));
+    list = [...inState, ...others];
+  }
+
+  return list.slice(0, n);
+}
+
+// Shelf 3: Verified land — guaranteed first, then verified, then any land
+function getVerifiedLand(land, userState, count) {
+  const n = count || 16;
+  const scored = land.map(l => {
+    const tier = String(l.verificationTier || '').toLowerCase();
+    let score = 0;
+    if (tier === 'guaranteed') score = 100;
+    else if (tier === 'verified') score = 50;
+    return { land: l, score };
+  });
+  scored.sort((a, b) => b.score - a.score);
+  let list = scored.map(x => x.land);
+
+  if (userState) {
+    const inState = list.filter(l => locationMatches(l.location, userState));
+    const others = list.filter(l => !inState.includes(l));
+    list = [...inState, ...others];
+  }
+
+  return list.slice(0, n);
+}
+
+// Shelf 4: Budget — under ₦50,000, cheapest first
+function getBudgetProducts(products, userState, count) {
+  const n = count || 16;
+  const budget = products
+    .filter(p => {
+      const price = effectivePrice(p);
+      return price > 0 && price < 50000;
+    })
+    .sort((a, b) => effectivePrice(a) - effectivePrice(b));
+
+  if (userState) {
+    const inState = budget.filter(p => locationMatches(p.location, userState));
+    const others = budget.filter(p => !inState.includes(p));
+    return [...inState, ...others].slice(0, n);
+  }
+
+  return budget.slice(0, n);
+}
+
+// Shelf 5: From your state — ONLY that state (empty if none)
+function getFromYourState(products, userState, count) {
+  const n = count || 16;
+  if (!userState) return [];
+  return products
+    .filter(p => locationMatches(p.location, userState))
+    .slice(0, n);
+}
+
+// ============================================================
+// PRICE HELPER
+// ============================================================
+function effectivePrice(p) {
+  if (!p) return 0;
+  if (p.retail && p.retail.enabled && p.retail.price) return Number(p.retail.price) || 0;
+  if (p.wholesale && p.wholesale.enabled && Array.isArray(p.wholesale.tiers) && p.wholesale.tiers.length) {
+    const prices = p.wholesale.tiers.map(t => Number(t.price) || 0).filter(x => x > 0);
+    if (prices.length) return Math.min(...prices);
+  }
+  if (p.price) return Number(p.price) || 0;
+  return 0;
+}
+
+// ============================================================
+// RELATED PRODUCTS — for detail page
+// ============================================================
+function getRelatedProducts(product, count) {
+  const n = count || 6;
+  const all = getProductsSync();
+  if (!all.length) return [];
+
+  const sellerSlug = (product.seller && product.seller.slug) || '';
+  const category = product.category || '';
+  const location = product.location || '';
+
+  const scored = all
+    .filter(p => String(p.id) !== String(product.id))
+    .map(p => {
+      let score = 0;
+      const pSeller = (p.seller && p.seller.slug) || '';
+      const pCat = p.category || '';
+      const pLoc = p.location || '';
+
+      if (pSeller === sellerSlug && pCat === category) score += 100;
+      else if (pSeller === sellerSlug) score += 60;
+      else if (pCat === category && pLoc === location) score += 50;
+      else if (pCat === category) score += 30;
+      else if (pLoc === location) score += 15;
+
+      return { product: p, score };
+    })
+    .filter(x => x.score > 0)
+    .sort((a, b) => b.score - a.score);
+
+  let list = scored.map(x => x.product);
+
+  if (list.length < n) {
+    const used = new Set(list.map(p => String(p.id)));
+    const extra = all.filter(p =>
+      String(p.id) !== String(product.id) && !used.has(String(p.id))
+    );
+    list = [...list, ...stableShuffle(extra)];
+  }
+
+  return list.slice(0, n);
+}
+
+// ============================================================
+// FILTER — universal (search + category)
+// ============================================================
+function filterProducts(items, filters) {
+  filters = filters || {};
+  let result = [...(items || [])];
+
+  if (filters.q) {
+    const q = String(filters.q).toLowerCase();
+    result = result.filter(p => {
+      const hay = [
+        p.title, p.description, p.category, p.subcategory,
+        p.location, (p.tags || []).join(' ')
+      ].filter(Boolean).join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+  }
+
+  if (filters.category) {
+    result = result.filter(p =>
+      String(p.category || '').toLowerCase() === String(filters.category).toLowerCase()
+    );
+  }
+
+  if (filters.state) {
+    result = result.filter(p => locationMatches(p.location, filters.state));
+  }
+
+  if (filters.priceMin != null) {
+    result = result.filter(p => effectivePrice(p) >= filters.priceMin);
+  }
+  if (filters.priceMax != null) {
+    result = result.filter(p => effectivePrice(p) <= filters.priceMax);
+  }
+
+  const sort = filters.sort || 'relevance';
+  switch (sort) {
+    case 'price-low':
+      result.sort((a, b) => effectivePrice(a) - effectivePrice(b));
+      break;
+    case 'price-high':
+      result.sort((a, b) => effectivePrice(b) - effectivePrice(a));
+      break;
+    case 'newest':
+      result.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+      break;
+    case 'relevance':
+    default:
+      // No-op — keep incoming order
+      break;
+  }
+
+  return result;
+}
+
+// ============================================================
+// SHARED CARD RENDERER
+// Used everywhere. Products + land both work.
+// ============================================================
+function createListingCard(p, opts) {
+  opts = opts || {};
+  const variant = opts.variant || (isLandItem(p) ? 'land' : 'product');
+  const isLand = variant === 'land';
+
+  const price = effectivePrice(p);
+  const priceText = price >= 1e6
+    ? `₦${(price/1e6).toFixed(1)}M`
+    : `₦${price.toLocaleString()}`;
+
+  const rawImage = (p.images && p.images[0]) || p.image || null;
+  const firstImage = rawImage ? fixDriveUrl(rawImage) : null;
+  const imageHtml = firstImage
+    ? `<img src="${escapeHtml(firstImage)}" alt="${escapeHtml(p.title || '')}" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\\'fas fa-box\\' style=\\'font-size:2.5rem;color:var(--text-secondary);\\'></i>';">`
+    : `<i class="fas fa-box" style="font-size:2.5rem;color:var(--text-secondary);"></i>`;
+
+  let badges = '';
+  if (isLand) {
+    const tier = String(p.verificationTier || '').toLowerCase();
+    if (tier === 'guaranteed') {
+      badges = `<span class="badge-featured" style="background:#D4B87A;color:#1a3650;"><i class="fas fa-shield-alt"></i> Guaranteed</span>`;
+    } else if (tier === 'verified') {
+      badges = `<span class="badge-featured"><i class="fas fa-check-circle"></i> Verified</span>`;
+    }
+  } else {
+    if (p.boosted) badges += `<span class="badge-boosted"><i class="fas fa-bolt"></i> Boosted</span>`;
+    if (p.featured) badges += `<span class="badge-featured">Featured</span>`;
+  }
+
+  const isFav = isFavorite(p.id);
+  const heartIcon = isFav ? 'fas fa-heart' : 'far fa-heart';
+  const heartColor = isFav ? 'color:#e74c3c;' : '';
+
+  const sellerName = (p.seller && p.seller.name) ? p.seller.name : (isLand ? 'Zaure' : 'Unknown');
+  const locationText = p.location || 'Nigeria';
+  const viewFn = isLand ? 'viewLand' : 'viewProduct';
+
+  const metaLine = isLand
+    ? `<span><i class="fas ${p.plotSize ? 'fa-ruler-combined' : 'fa-tag'}"></i> ${escapeHtml(p.plotSize || (classifyLandItem(p) === 'farm' ? 'Farmland' : 'Plot'))}</span>`
+    : (p.date ? `<span><i class="far fa-clock"></i> ${escapeHtml(p.date)}</span>` : '');
+
+  const safeId = String(p.id).replace(/'/g, "\\'");
+
+  return `
+    <div class="listing-card" data-id="${escapeHtml(String(p.id))}" data-type="${variant}" style="cursor:pointer;border-radius:16px;overflow:hidden;background:var(--surface);border:1px solid var(--border);transition:transform 0.2s,box-shadow 0.2s;position:relative;">
+      <button class="fav-btn" onclick="event.stopPropagation(); toggleFavoriteCard('${safeId}', this)"
+              style="position:absolute;top:12px;right:12px;z-index:2;background:rgba(255,255,255,0.9);border:none;border-radius:50%;width:36px;height:36px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;box-shadow:0 2px 8px rgba(0,0,0,0.1);${heartColor}">
+        <i class="${heartIcon}"></i>
+      </button>
+      <div class="listing-img" style="height:180px;background:var(--surface-alt);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;" onclick="window.${viewFn}('${safeId}')">
+        ${imageHtml}
+        ${badges}
+      </div>
+      <div class="listing-body" style="padding:12px 14px 14px;" onclick="window.${viewFn}('${safeId}')">
+        <div class="price" style="font-weight:700;font-size:1.1rem;color:var(--text);">${priceText}</div>
+        <div class="title" style="font-weight:600;font-size:0.9rem;margin:4px 0;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${escapeHtml(p.title || '')}</div>
+        <div class="meta" style="display:flex;gap:12px;font-size:0.7rem;color:var(--text-secondary);margin-top:4px;flex-wrap:wrap;">
+          <span><i class="fas fa-map-pin"></i> ${escapeHtml(locationText)}</span>
+          ${metaLine}
+        </div>
+        <div class="listing-footer" style="display:flex;justify-content:space-between;font-size:0.7rem;color:var(--text-secondary);margin-top:8px;padding-top:8px;border-top:1px solid var(--border);">
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><i class="fas fa-store"></i> ${escapeHtml(sellerName)}</span>
+          <span><i class="far fa-heart"></i> ${isFav ? 'Saved' : 'Save'}</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function escapeHtml(s) {
+  if (s == null) return '';
+  return String(s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+}
+
+// ============================================================
+// RENDER — LISTINGS / LAND / SERVICES
+// ============================================================
+function renderListings(products, containerId) {
+  const grid = document.getElementById(containerId);
+  if (!grid) return;
+  if (!products || products.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--text-secondary);">
+      <i class="fas fa-box" style="font-size:2rem;display:block;margin-bottom:12px;"></i>
+      No items found.
+    </div>`;
+    return;
+  }
+  grid.innerHTML = products.map(p => createListingCard(p, { variant: isLandItem(p) ? 'land' : 'product' })).join('');
+}
+
+function renderLandListings(land, containerId) {
+  const grid = document.getElementById(containerId);
+  if (!grid) return;
+  if (!land || land.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--text-secondary);">
+      <i class="fas fa-map-marked-alt" style="font-size:2rem;display:block;margin-bottom:12px;"></i>
+      No land listings found.
+    </div>`;
+    return;
+  }
+  grid.innerHTML = land.map(p => createListingCard(p, { variant: 'land' })).join('');
+}
+
 function renderServices(services, containerId) {
   const grid = document.getElementById(containerId);
   if (!grid) return;
-
   if (!services || services.length === 0) {
     grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--text-secondary);">
       <i class="fas fa-user-tie" style="font-size:2rem;display:block;margin-bottom:12px;"></i>
@@ -938,9 +1441,7 @@ function renderServices(services, containerId) {
     if (p.featured) badges += `<span class="badge-featured">Featured</span>`;
 
     const avatarInner = profilePic
-      ? `<img src="${profilePic}" alt="${sellerName}" loading="lazy"
-             style="width:100%;height:100%;object-fit:cover;display:block;"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      ? `<img src="${profilePic}" alt="${sellerName}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
          <span style="display:none;width:100%;height:100%;align-items:center;justify-content:center;color:#1a3650;font-weight:700;font-size:2rem;">${initials}</span>`
       : `<span style="display:flex;width:100%;height:100%;align-items:center;justify-content:center;color:#1a3650;font-weight:700;font-size:2rem;">${initials}</span>`;
 
@@ -954,7 +1455,6 @@ function renderServices(services, containerId) {
                 style="position:absolute;top:12px;right:12px;z-index:2;background:rgba(255,255,255,0.9);border:none;border-radius:50%;width:36px;height:36px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;box-shadow:0 2px 8px rgba(0,0,0,0.1);${heartColor}">
           <i class="${heartIcon}"></i>
         </button>
-
         <div class="listing-img" onclick="viewService('${p.id}')"
              style="height:180px;background:linear-gradient(135deg,#1a3650,#0f2940);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;">
           <div style="position:absolute;inset:0;background:radial-gradient(circle at 30% 25%,rgba(212,184,122,0.16) 0%,transparent 60%);"></div>
@@ -963,7 +1463,6 @@ function renderServices(services, containerId) {
           </div>
           ${badges}
         </div>
-
         <div class="listing-body" style="padding:14px 14px 14px;" onclick="viewService('${p.id}')">
           <div class="provider-name" style="font-weight:700;font-size:1rem;color:var(--text);line-height:1.25;letter-spacing:-0.2px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;">${sellerName}</div>
           <div class="provider-trade" style="display:inline-flex;align-items:center;gap:5px;font-size:0.7rem;font-weight:700;color:#B49450;text-transform:uppercase;letter-spacing:1px;margin:4px 0 8px;">
@@ -985,275 +1484,85 @@ function renderServices(services, containerId) {
 }
 
 // ============================================================
-// FAVORITES MANAGEMENT
+// FAVORITES
 // ============================================================
 function getFavorites() {
   const saved = localStorage.getItem('zaure_favorites');
-  if (saved) {
-    try {
-      return JSON.parse(saved);
-    } catch (e) {
-      return [];
-    }
-  }
+  if (saved) { try { return JSON.parse(saved); } catch (e) { return []; } }
   return [];
 }
-
 function saveFavorites(favorites) {
   localStorage.setItem('zaure_favorites', JSON.stringify(favorites));
 }
-
 function toggleFavorite(productId) {
-  if (!currentUser) {
-    openSignup();
-    return false;
-  }
-
+  if (!currentUser) { openSignup(); return false; }
   let favorites = getFavorites();
   const index = favorites.indexOf(productId);
   let isFavorite = false;
-
-  if (index > -1) {
-    favorites.splice(index, 1);
-    isFavorite = false;
-  } else {
-    favorites.push(productId);
-    isFavorite = true;
-  }
+  if (index > -1) { favorites.splice(index, 1); isFavorite = false; }
+  else { favorites.push(productId); isFavorite = true; }
   saveFavorites(favorites);
   updateFavoriteBadge();
   return isFavorite;
 }
-
 function isFavorite(productId) {
-  const favorites = getFavorites();
-  return favorites.includes(productId);
+  return getFavorites().includes(productId);
 }
-
 function getFavoriteCount() {
   return getFavorites().length;
 }
-
 function updateFavoriteBadge() {
   const count = getFavoriteCount();
-  const badges = document.querySelectorAll('#favBadge');
-  badges.forEach(badge => {
-    if (count > 0) {
-      badge.textContent = count;
-      badge.style.display = 'inline';
-    } else {
-      badge.textContent = '';
-      badge.style.display = 'none';
-    }
+  document.querySelectorAll('#favBadge').forEach(badge => {
+    if (count > 0) { badge.textContent = count; badge.style.display = 'inline'; }
+    else { badge.textContent = ''; badge.style.display = 'none'; }
   });
 }
-
 window.toggleFavoriteCard = function(productId, buttonElement) {
   event.stopPropagation();
-
-  if (!currentUser) {
-    openSignup();
-    return;
-  }
-
+  if (!currentUser) { openSignup(); return; }
   const isFav = toggleFavorite(productId);
   const icon = buttonElement.querySelector('i');
-
-  if (isFav) {
-    icon.className = 'fas fa-heart';
-    buttonElement.style.color = '#e74c3c';
-  } else {
-    icon.className = 'far fa-heart';
-    buttonElement.style.color = '';
-  }
+  if (isFav) { icon.className = 'fas fa-heart'; buttonElement.style.color = '#e74c3c'; }
+  else { icon.className = 'far fa-heart'; buttonElement.style.color = ''; }
   updateFavoriteBadge();
 };
 
 // ============================================================
-// RENDER LISTINGS (products)
-// ============================================================
-function renderListings(products, containerId) {
-  const grid = document.getElementById(containerId);
-  if (!grid) return;
-
-  if (!products || products.length === 0) {
-    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--text-secondary);">
-      <i class="fas fa-box" style="font-size:2rem;display:block;margin-bottom:12px;"></i>
-      No items found.
-    </div>`;
-    return;
-  }
-
-  grid.innerHTML = products.map(p => {
-    let badges = '';
-    if (p.boosted) badges += `<span class="badge-boosted"><i class="fas fa-bolt"></i> Boosted</span>`;
-    if (p.featured) badges += `<span class="badge-featured">Featured</span>`;
-
-    let displayPrice = 0;
-    if (p.retail && p.retail.enabled && p.retail.price) displayPrice = p.retail.price;
-    else if (p.wholesale && p.wholesale.enabled && p.wholesale.tiers && p.wholesale.tiers.length) {
-      displayPrice = Math.min(...p.wholesale.tiers.map(t => Number(t.price) || 0));
-    } else if (p.price) {
-      displayPrice = p.price;
-    }
-    const price = displayPrice >= 1e6
-      ? `₦${(displayPrice/1e6).toFixed(1)}M`
-      : `₦${(Number(displayPrice) || 0).toLocaleString()}`;
-
-    const rawImage = p.images && p.images.length > 0 ? p.images[0] : null;
-    const firstImage = rawImage ? fixDriveUrl(rawImage) : null;
-    const imageHtml = firstImage
-      ? `<img src="${firstImage}" alt="${p.title}" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\\'fas fa-box\\' style=\\'font-size:2.5rem;color:var(--text-secondary);\\'></i>';">`
-      : `<i class="fas fa-box" style="font-size:2.5rem;color:var(--text-secondary);"></i>`;
-
-    const isFav = isFavorite(p.id);
-    const heartIcon = isFav ? 'fas fa-heart' : 'far fa-heart';
-    const heartColor = isFav ? 'color:#e74c3c;' : '';
-
-    const sellerName = (p.seller && p.seller.name) ? p.seller.name : 'Unknown';
-    const locationText = p.location || 'Nigeria';
-    const dateText = p.date || '';
-
-    return `
-      <div class="listing-card" data-id="${p.id}" data-type="product" style="cursor:pointer;border-radius:16px;overflow:hidden;background:var(--surface);border:1px solid var(--border);transition:transform 0.2s,box-shadow 0.2s;position:relative;">
-        <button class="fav-btn" onclick="event.stopPropagation(); toggleFavoriteCard('${p.id}', this)"
-                style="position:absolute;top:12px;right:12px;z-index:2;background:rgba(255,255,255,0.9);border:none;border-radius:50%;width:36px;height:36px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;box-shadow:0 2px 8px rgba(0,0,0,0.1);${heartColor}">
-          <i class="${heartIcon}"></i>
-        </button>
-        <div class="listing-img" style="height:180px;background:var(--surface-alt);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;" onclick="viewProduct('${p.id}')">
-          ${imageHtml}
-          ${badges}
-        </div>
-        <div class="listing-body" style="padding:12px 14px 14px;" onclick="viewProduct('${p.id}')">
-          <div class="price" style="font-weight:700;font-size:1.1rem;color:var(--text);">${price}</div>
-          <div class="title" style="font-weight:600;font-size:0.9rem;margin:4px 0;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${p.title}</div>
-          <div class="meta" style="display:flex;gap:12px;font-size:0.7rem;color:var(--text-secondary);margin-top:4px;">
-            <span><i class="fas fa-map-pin"></i> ${locationText}</span>
-            ${dateText ? `<span><i class="far fa-clock"></i> ${dateText}</span>` : ''}
-          </div>
-          <div class="listing-footer" style="display:flex;justify-content:space-between;font-size:0.7rem;color:var(--text-secondary);margin-top:8px;padding-top:8px;border-top:1px solid var(--border);">
-            <span><i class="fas fa-store"></i> ${sellerName}</span>
-            <span><i class="far fa-heart"></i> ${isFav ? 'Saved' : 'Save'}</span>
-          </div>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-// ============================================================
-// RENDER LAND LISTINGS
-// ============================================================
-function renderLandListings(land, containerId) {
-  const grid = document.getElementById(containerId);
-  if (!grid) return;
-
-  if (!land || land.length === 0) {
-    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--text-secondary);">
-      <i class="fas fa-map-marked-alt" style="font-size:2rem;display:block;margin-bottom:12px;"></i>
-      No land listings found.
-    </div>`;
-    return;
-  }
-
-  grid.innerHTML = land.map(p => {
-    const tier = (p.verificationTier || '').toLowerCase();
-
-    let badges = '';
-    if (tier === 'guaranteed') {
-      badges += `<span class="badge-featured" style="background:#D4B87A;color:#1a3650;"><i class="fas fa-shield-alt"></i> Guaranteed</span>`;
-    } else if (tier === 'verified') {
-      badges += `<span class="badge-featured"><i class="fas fa-check-circle"></i> Verified</span>`;
-    }
-
-    const price = p.price >= 1e6
-      ? `₦${(p.price/1e6).toFixed(1)}M`
-      : `₦${(Number(p.price) || 0).toLocaleString()}`;
-
-    const rawImage = p.images && p.images.length > 0 ? p.images[0] : (p.image || null);
-    const firstImage = rawImage ? fixDriveUrl(rawImage) : null;
-    const imageHtml = firstImage
-      ? `<img src="${firstImage}" alt="${p.title}" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\\'fas fa-map-marked-alt\\' style=\\'font-size:2.5rem;color:var(--text-secondary);\\'></i>';">`
-      : `<i class="fas fa-map-marked-alt" style="font-size:2.5rem;color:var(--text-secondary);"></i>`;
-
-    const isFav = isFavorite(p.id);
-    const heartIcon = isFav ? 'fas fa-heart' : 'far fa-heart';
-    const heartColor = isFav ? 'color:#e74c3c;' : '';
-
-    const secondaryMeta = p.plotSize || (classifyLandItem(p) === 'farm' ? 'Farmland' : 'Plot');
-    const secondaryIcon = p.plotSize ? 'fa-ruler-combined' : 'fa-tag';
-    const sellerName = (p.seller && p.seller.name) ? p.seller.name : 'Zaure';
-
-    return `
-      <div class="listing-card" data-id="${p.id}" data-type="land" style="cursor:pointer;border-radius:16px;overflow:hidden;background:var(--surface);border:1px solid var(--border);transition:transform 0.2s,box-shadow 0.2s;position:relative;">
-        <button class="fav-btn" onclick="event.stopPropagation(); toggleFavoriteCard('${p.id}', this)"
-                style="position:absolute;top:12px;right:12px;z-index:2;background:rgba(255,255,255,0.9);border:none;border-radius:50%;width:36px;height:36px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;box-shadow:0 2px 8px rgba(0,0,0,0.1);${heartColor}">
-          <i class="${heartIcon}"></i>
-        </button>
-        <div class="listing-img" style="height:180px;background:var(--surface-alt);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;" onclick="viewLand('${p.id}')">
-          ${imageHtml}
-          ${badges}
-        </div>
-        <div class="listing-body" style="padding:12px 14px 14px;" onclick="viewLand('${p.id}')">
-          <div class="price" style="font-weight:700;font-size:1.1rem;color:var(--text);">${price}</div>
-          <div class="title" style="font-weight:600;font-size:0.9rem;margin:4px 0;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${p.title || 'Land Plot'}</div>
-          <div class="meta" style="display:flex;gap:12px;font-size:0.7rem;color:var(--text-secondary);margin-top:4px;">
-            <span><i class="fas fa-map-pin"></i> ${p.location || 'Nigeria'}</span>
-            <span><i class="fas ${secondaryIcon}"></i> ${secondaryMeta}</span>
-          </div>
-          <div class="listing-footer" style="display:flex;justify-content:space-between;font-size:0.7rem;color:var(--text-secondary);margin-top:8px;padding-top:8px;border-top:1px solid var(--border);">
-            <span><i class="fas fa-store"></i> ${sellerName}</span>
-            <span><i class="far fa-heart"></i> ${isFav ? 'Saved' : 'Save'}</span>
-          </div>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-// ============================================================
-// VIEW PRODUCT / SERVICE / LAND / CATEGORY / STORE
+// VIEW ROUTING
 // ============================================================
 window.viewProduct = function(productId) {
   window.location.href = `/detail.html?id=${productId}`;
 };
-
 window.viewService = function(serviceId) {
   window.location.href = `/service.html?id=${serviceId}`;
 };
-
 window.viewLand = function(landId) {
   window.location.href = `/land-detail.html?id=${landId}`;
 };
-
 window.viewAnyItem = function(id) {
   const type = getItemType(id);
   if (type === 'land') return window.viewLand(id);
   return window.viewProduct(id);
 };
-
 window.loadCategory = function(slug) {
   window.location.href = `/category.html?slug=${slug}`;
 };
-
 window.viewStore = function(sellerId) {
   if (!sellerId) return;
   window.location.href = `/store/${encodeURIComponent(sellerId)}`;
 };
 
 // ============================================================
-// POST AD BUTTONS
+// POST BUTTONS
 // ============================================================
 document.addEventListener('DOMContentLoaded', function() {
   const postAdCta = document.getElementById('postAdCta');
   const fabPostAd = document.getElementById('fabPostAd');
 
   const postAction = () => {
-    if (!currentUser) {
-      openSignup();
-    } else {
-      window.location.href = '/post.html';
-    }
+    if (!currentUser) openSignup();
+    else window.location.href = '/post.html';
   };
 
   if (postAdCta) postAdCta.addEventListener('click', postAction);
@@ -1300,8 +1609,8 @@ document.addEventListener('DOMContentLoaded', function() {
           return `
             <div class="ac-item" onclick="viewAnyItem('${p.id}')">
               <img src="${firstImage || fallbackImg}" alt="">
-              <span>${p.title}</span>
-              <small>${p.category}${p.subcategory ? ' · ' + p.subcategory : ''}</small>
+              <span>${escapeHtml(p.title)}</span>
+              <small>${escapeHtml(p.category || '')}${p.subcategory ? ' · ' + escapeHtml(p.subcategory) : ''}</small>
             </div>
           `;
         }).join('');
@@ -1320,17 +1629,7 @@ document.addEventListener('DOMContentLoaded', function() {
         e.preventDefault();
         const q = searchInput.value.trim();
         if (q) {
-          const items = await loadAllItems();
-          const query = q.toLowerCase();
-          const filtered = items.filter(p =>
-            (p.title && p.title.toLowerCase().includes(query)) ||
-            (p.category && p.category.toLowerCase().includes(query)) ||
-            (p.subcategory && p.subcategory.toLowerCase().includes(query)) ||
-            (p.location && p.location.toLowerCase().includes(query))
-          );
-          localStorage.setItem('zaure_search_results', JSON.stringify(filtered));
-          localStorage.setItem('zaure_search_query', q);
-          window.location.href = `/search.html`;
+          window.location.href = `/search.html?q=${encodeURIComponent(q)}`;
         }
       });
     }
@@ -1351,25 +1650,23 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 // ============================================================
-// EXPOSE GLOBAL FUNCTIONS
+// EXPOSE EVERYTHING
 // ============================================================
 window.getCurrentUser = getCurrentUser;
 window.loadUser = loadUser;
 window.signupUser = signupUser;
 window.updateUserProfile = updateUserProfile;
 
-// Products
 window.loadProducts = loadProducts;
 window.getProductsSync = getProductsSync;
 window.fetchFreshProducts = fetchFreshProducts;
 
-// Storefront
 window.loadStorefront = loadStorefront;
+window.loadTopStores = loadTopStores;
+window.getTopStoresSync = getTopStoresSync;
 
-// Tracking
 window.trackProductClick = trackProductClick;
 
-// Land
 window.loadLand = loadLand;
 window.getLandSync = getLandSync;
 window.loadAllItems = loadAllItems;
@@ -1381,16 +1678,13 @@ window.formatTitleStatus = formatTitleStatus;
 window.recommendLand = recommendLand;
 window.renderLandListings = renderLandListings;
 
-// Services
 window.loadServices = loadServices;
 window.getServicesSync = getServicesSync;
 
-// Categories, sellers, trending
 window.loadCategories = loadCategories;
 window.loadTopSellers = loadTopSellers;
 window.loadTrendingKeywords = loadTrendingKeywords;
 
-// Favorites
 window.getFavorites = getFavorites;
 window.saveFavorites = saveFavorites;
 window.toggleFavorite = toggleFavorite;
@@ -1399,11 +1693,10 @@ window.getFavoriteCount = getFavoriteCount;
 window.updateFavoriteBadge = updateFavoriteBadge;
 window.toggleFavoriteCard = toggleFavoriteCard;
 
-// Render
 window.renderListings = renderListings;
 window.renderServices = renderServices;
+window.createListingCard = createListingCard;
 
-// Routing
 window.viewProduct = viewProduct;
 window.viewLand = viewLand;
 window.viewAnyItem = viewAnyItem;
@@ -1413,18 +1706,27 @@ window.viewStore = viewStore;
 window.getItemType = getItemType;
 window.resolveItemById = resolveItemById;
 
-// Theme / signup / state
 window.initTheme = initTheme;
 window.toggleTheme = toggleTheme;
 window.openSignup = openSignup;
 window.initStateDropdown = initStateDropdown;
 
-// Recommendation
 window.getUserState = getUserState;
+window.setUserState = setUserState;
 window.recommendProducts = recommendProducts;
 window.recommendServices = recommendServices;
 
-// Seller helpers
+window.getNewNearYou = getNewNearYou;
+window.getTrending = getTrending;
+window.getVerifiedLand = getVerifiedLand;
+window.getBudgetProducts = getBudgetProducts;
+window.getFromYourState = getFromYourState;
+window.getRelatedProducts = getRelatedProducts;
+window.filterProducts = filterProducts;
+
+window.effectivePrice = effectivePrice;
+window.locationMatches = locationMatches;
+
 window.getSellerName = getSellerName;
 window.getSellerPic = getSellerPic;
 window.getSellerRating = getSellerRating;
@@ -1432,7 +1734,6 @@ window.getSellerInitials = getSellerInitials;
 window.getTradeName = getTradeName;
 window.normalizeService = normalizeService;
 
-// Drive URL helper
 window.fixDriveUrl = fixDriveUrl;
 
 console.log('Zaure – Nigeria\'s most trusted online marketplace.');
