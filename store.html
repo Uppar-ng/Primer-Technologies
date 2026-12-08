@@ -897,6 +897,7 @@
 
     function fixDriveUrl(url) {
       if (!url) return url;
+      if (typeof window.fixDriveUrl === 'function') return window.fixDriveUrl(url);
       const uc = String(url).match(/drive\.google\.com\/uc\?id=([A-Za-z0-9_-]+)/);
       if (uc) return `https://lh3.googleusercontent.com/d/${uc[1]}=w1600`;
       const file = String(url).match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
@@ -946,13 +947,32 @@
       return d;
     }
 
+    /**
+     * FIX 1: use shared effectivePrice from main.js when available.
+     * Keeps store page consistent with the rest of the site when pricing logic changes.
+     * Local copy remains as fallback only.
+     */
     function effectivePrice(p) {
+      if (typeof window.effectivePrice === 'function') {
+        return window.effectivePrice(p);
+      }
       if (!p) return 0;
       if (p.retail && p.retail.enabled && p.retail.price) return Number(p.retail.price) || 0;
       if (p.wholesale && p.wholesale.enabled && Array.isArray(p.wholesale.tiers) && p.wholesale.tiers.length) {
         return Math.min(...p.wholesale.tiers.map(t => Number(t.price) || 0).filter(x => x > 0));
       }
       return Number(p.price) || 0;
+    }
+
+    /**
+     * FIX 2: reliable date comparison for sorting.
+     * String.localeCompare on mixed date formats ("2026-01-15" vs "15/01/2026")
+     * sorts incorrectly. Convert to timestamps with NaN guard.
+     */
+    function dateValue(raw) {
+      if (!raw) return 0;
+      const t = new Date(raw).getTime();
+      return isNaN(t) ? 0 : t;
     }
 
     function getSaved() {
@@ -1245,11 +1265,16 @@
         list = list.filter(p => (p.title || '').toLowerCase().includes(q));
       }
       switch (state.sort) {
-        case 'price-low':  list.sort((a, b) => effectivePrice(a) - effectivePrice(b)); break;
-        case 'price-high': list.sort((a, b) => effectivePrice(b) - effectivePrice(a)); break;
+        case 'price-low':
+          list.sort((a, b) => effectivePrice(a) - effectivePrice(b));
+          break;
+        case 'price-high':
+          list.sort((a, b) => effectivePrice(b) - effectivePrice(a));
+          break;
         case 'newest':
         default:
-          list.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+          // FIX 2 (applied): reliable numeric date comparison
+          list.sort((a, b) => dateValue(b.date) - dateValue(a.date));
       }
       state.filteredProducts = list;
       renderProducts();
