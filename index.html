@@ -34,7 +34,6 @@
   <link rel="apple-touch-icon" href="/assets/logo-icon.svg">
   <link rel="manifest" href="/site.webmanifest">
 
-  <!-- Preconnect to critical origins -->
   <link rel="preconnect" href="https://script.google.com" crossorigin>
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
   <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
@@ -314,6 +313,12 @@
     .shelf-track > * { scroll-snap-align: start; flex: 0 0 auto; }
     @media (max-width: 639px) { .shelf-track { gap: 10px; } }
 
+    /* Auto-scroll shelves: no scroll-snap (JS drives the motion) */
+    .shelf-track.auto-scroll {
+      scroll-snap-type: none;
+      scroll-behavior: auto;
+    }
+
     .shelf-arrow {
       position: absolute; top: 50%; transform: translateY(-50%);
       z-index: 5;
@@ -334,9 +339,10 @@
       .shelf-arrow { display: flex; }
       .shelf-arrow.is-hidden { opacity: 0; pointer-events: none; }
     }
+    .shelf-scroller.no-arrows .shelf-arrow { display: none !important; }
 
     /* ============================================================
-       PRODUCT CARD (uniform, square image, flex body)
+       PRODUCT CARD
        ============================================================ */
     .pcard {
       width: 200px;
@@ -373,32 +379,18 @@
       width: 100%; height: 100%; object-fit: cover; display: block;
       transition: opacity 0.35s ease, transform 0.6s ease, filter 0.3s ease;
     }
-    /* Progressive loading — blur then sharpen */
-    .pcard-img img.loading {
-      filter: blur(12px);
-      transform: scale(1.05);
-    }
-    .pcard-img img.loaded {
-      filter: blur(0);
-      transform: scale(1);
-    }
-    /* Crossfade second image on hover */
+    .pcard-img img.loading { filter: blur(12px); transform: scale(1.05); }
+    .pcard-img img.loaded { filter: blur(0); transform: scale(1); }
     .pcard-img .img-alt {
       position: absolute; inset: 0;
       opacity: 0;
       transition: opacity 0.35s ease;
       pointer-events: none;
     }
-    .pcard:hover .pcard-img .img-alt {
-      opacity: 1;
-    }
-    .pcard:hover .pcard-img .img-main {
-      transform: scale(1.05);
-    }
-    .pcard-img .no-img {
-      color: var(--text-secondary); font-size: 2rem; opacity: 0.35;
-    }
-    /* Top row of badges */
+    .pcard:hover .pcard-img .img-alt { opacity: 1; }
+    .pcard:hover .pcard-img .img-main { transform: scale(1.05); }
+    .pcard-img .no-img { color: var(--text-secondary); font-size: 2rem; opacity: 0.35; }
+
     .pcard-badges {
       position: absolute; top: 8px; left: 8px;
       display: flex; flex-direction: column; gap: 4px;
@@ -417,7 +409,7 @@
     .pcard-badge.discount { background: rgba(230,57,70,0.98); color: #fff; }
     .pcard-badge.lowstock { background: rgba(245,158,11,0.98); color: #fff; }
     .pcard-badge i { font-size: 0.5rem; }
-    /* Photo count bottom-right */
+
     .pcard-photo-count {
       position: absolute; bottom: 8px; right: 8px;
       padding: 3px 8px; border-radius: 20px;
@@ -455,11 +447,6 @@
       color: var(--text); line-height: 1.1;
     }
     [data-theme="dark"] .pcard-price { color: #D4B87A; }
-    .pcard-price-old {
-      font-size: 0.72rem;
-      color: var(--text-secondary);
-      text-decoration: line-through;
-    }
     .pcard-title {
       font-size: 0.85rem; font-weight: 600;
       color: var(--text); line-height: 1.35;
@@ -520,12 +507,6 @@
     }
     .pcard-seller-name .verified-mini {
       color: #16a34a; font-size: 0.55rem;
-    }
-    .pcard-time {
-      font-size: 0.62rem;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      flex-shrink: 0;
     }
 
     /* ============================================================
@@ -618,7 +599,7 @@
     [data-theme="dark"] .store-card .sc-meta strong { color: var(--gold); }
 
     /* ============================================================
-       SERVICE CARD — compact & auto-scrollable
+       SERVICE CARD — compact
        ============================================================ */
     .scard {
       width: 190px;
@@ -665,28 +646,6 @@
     }
     .scard-cta i { font-size: 0.5rem; transition: transform 0.2s; }
     .scard:hover .scard-cta i { transform: translateX(3px); }
-
-    /* Auto-scroll marquee for services + top stores */
-    .auto-marquee {
-      overflow: hidden !important;
-      position: relative;
-    }
-    .auto-marquee .shelf-track {
-      animation: marqueeScroll 28s linear infinite;
-      scroll-snap-type: none;
-      will-change: transform;
-    }
-    .auto-marquee:hover .shelf-track,
-    .auto-marquee:focus-within .shelf-track {
-      animation-play-state: paused;
-    }
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .auto-marquee .shelf-track { animation: none !important; }
-    }
 
     /* ============================================================
        SKELETON LOADERS
@@ -802,13 +761,6 @@
     .cta-banner .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
 
     /* ============================================================
-       NUMBER TICKER
-       ============================================================ */
-    .ticker-num {
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* ============================================================
        HOVER / RECENTLY VIEWED / KBD / PTR
        ============================================================ */
     .hover-preview {
@@ -913,10 +865,7 @@
     .custom-select-options li:hover { background: #f0f5fc !important; }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-      }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
       .shelf-section.fade-in { opacity: 1; transform: none; }
     }
   </style>
@@ -987,7 +936,7 @@
       </div>
     </section>
 
-    <!-- SHELF 1: New near you (auto-refresh 30s) -->
+    <!-- SHELF 1: New near you -->
     <section class="shelf-section fade-in" id="sectionNew" aria-labelledby="shelfNewTitle">
       <div class="shelf-head">
         <div class="shelf-head-left">
@@ -1031,7 +980,7 @@
       </div>
     </section>
 
-    <!-- SHELF 3: Services — compact + auto-scroll, Delivery first -->
+    <!-- SHELF 3: Services — JS auto-scroll, Delivery first -->
     <section class="shelf-section fade-in" aria-labelledby="shelfServicesTitle">
       <div class="shelf-head">
         <div class="shelf-head-left">
@@ -1043,8 +992,8 @@
           <a href="/zaure-services.html" class="shelf-seeall">See all <i class="fas fa-arrow-right"></i></a>
         </div>
       </div>
-      <div class="shelf-scroller auto-marquee">
-        <div class="shelf-track" id="shelfServices" data-shelf-track>
+      <div class="shelf-scroller no-arrows">
+        <div class="shelf-track auto-scroll" id="shelfServices" data-shelf-track data-auto-scroll>
           <a href="/book-delivery.html" class="scard delivery">
             <div class="scard-icon"><i class="fas fa-truck-fast"></i></div>
             <div class="scard-name">Zaure Delivery</div>
@@ -1069,36 +1018,11 @@
             <p class="scard-desc">We find, verify &amp; close land deals.</p>
             <span class="scard-cta">Book now <i class="fas fa-arrow-right"></i></span>
           </a>
-          <!-- duplicate set for seamless loop -->
-          <a href="/book-delivery.html" class="scard delivery" aria-hidden="true">
-            <div class="scard-icon"><i class="fas fa-truck-fast"></i></div>
-            <div class="scard-name">Zaure Delivery</div>
-            <p class="scard-desc">Pickup &amp; drop-off for small items.</p>
-            <span class="scard-cta">Book now <i class="fas fa-arrow-right"></i></span>
-          </a>
-          <a href="/book-move.html" class="scard move" aria-hidden="true">
-            <div class="scard-icon"><i class="fas fa-truck-moving"></i></div>
-            <div class="scard-name">Zaure Move</div>
-            <p class="scard-desc">Safe, careful moving across Nigeria.</p>
-            <span class="scard-cta">Book now <i class="fas fa-arrow-right"></i></span>
-          </a>
-          <a href="/book-clean.html" class="scard clean" aria-hidden="true">
-            <div class="scard-icon"><i class="fas fa-broom"></i></div>
-            <div class="scard-name">Zaure Clean</div>
-            <p class="scard-desc">Deep cleaning for homes &amp; offices.</p>
-            <span class="scard-cta">Book now <i class="fas fa-arrow-right"></i></span>
-          </a>
-          <a href="/book-findr.html" class="scard findr" aria-hidden="true">
-            <div class="scard-icon"><i class="fas fa-search-location"></i></div>
-            <div class="scard-name">Zaure Findr</div>
-            <p class="scard-desc">We find, verify &amp; close land deals.</p>
-            <span class="scard-cta">Book now <i class="fas fa-arrow-right"></i></span>
-          </a>
         </div>
       </div>
     </section>
 
-    <!-- SHELF 4: Top stores — compact + auto-scroll -->
+    <!-- SHELF 4: Top stores — JS auto-scroll + logo fetch -->
     <section class="shelf-section fade-in" id="sectionTopStores" aria-labelledby="shelfTopStoresTitle">
       <div class="shelf-head">
         <div class="shelf-head-left">
@@ -1112,12 +1036,12 @@
           <a href="/stores.html" class="shelf-seeall">See all <i class="fas fa-arrow-right"></i></a>
         </div>
       </div>
-      <div class="shelf-scroller auto-marquee">
-        <div class="shelf-track" id="shelfTopStores" data-shelf-track></div>
+      <div class="shelf-scroller no-arrows">
+        <div class="shelf-track auto-scroll" id="shelfTopStores" data-shelf-track data-auto-scroll></div>
       </div>
     </section>
 
-    <!-- SHELF 5: Properties (was "Verified land") -->
+    <!-- SHELF 5: Properties -->
     <section class="shelf-section fade-in" aria-labelledby="shelfLandTitle">
       <div class="shelf-head">
         <div class="shelf-head-left">
@@ -1136,7 +1060,7 @@
       </div>
     </section>
 
-    <!-- SHELF 6: Trending (no See all button) -->
+    <!-- SHELF 6: Trending -->
     <section class="shelf-section fade-in" aria-labelledby="shelfTrendingTitle">
       <div class="shelf-head">
         <div class="shelf-head-left">
@@ -1155,7 +1079,7 @@
       </div>
     </section>
 
-    <!-- SHELF 7: Under 10k — See all links to filtered category page -->
+    <!-- SHELF 7: Under 10k -->
     <section class="shelf-section fade-in" aria-labelledby="shelfBudgetTitle">
       <div class="shelf-head">
         <div class="shelf-head-left">
@@ -1345,9 +1269,11 @@
     let userState = null;
     let allProducts = [];
     let allLand = [];
-    let allStores = [];
     let refreshTimer = null;
-    let lastNewRefresh = null;
+
+    /* Logo cache for storefront lookups */
+    const STORE_LOGO_CACHE_KEY = 'zaure_store_logo_cache_v1';
+    const STORE_LOGO_CACHE_TTL = 24 * 60 * 60 * 1000;
 
     /* ============ UTILS ============ */
     function escapeHtml(s) {
@@ -1357,13 +1283,18 @@
     }
     function fixImg(url) {
       if (!url) return url;
-      if (typeof window.fixDriveUrl === 'function') return window.fixDriveUrl(url);
-      const s = String(url);
-      const uc = s.match(/drive\.google\.com\/uc\?id=([A-Za-z0-9_-]+)/);
+      const raw = String(url).trim();
+      if (!raw) return '';
+      if (!/[/.]/.test(raw) && /^[A-Za-z0-9_-]{20,60}$/.test(raw)) {
+        return `https://lh3.googleusercontent.com/d/${raw}=w1600`;
+      }
+      if (typeof window.fixDriveUrl === 'function') return window.fixDriveUrl(raw);
+      const s = raw;
+      const uc = s.match(/drive\.google\.com\/uc\?.*?id=([A-Za-z0-9_-]+)/);
       if (uc) return `https://lh3.googleusercontent.com/d/${uc[1]}=w1600`;
       const file = s.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
       if (file) return `https://lh3.googleusercontent.com/d/${file[1]}=w1600`;
-      return url;
+      return raw;
     }
     function getPrice(p) {
       if (!p) return 0;
@@ -1407,10 +1338,63 @@
       const wsMin = (p.wholesale && p.wholesale.enabled && Array.isArray(p.wholesale.tiers) && p.wholesale.tiers.length)
         ? Math.min(...p.wholesale.tiers.map(t => Number(t.price) || 0).filter(x => x > 0))
         : 0;
-      if (retail > 0 && wsMin > 0 && wsMin < retail) {
-        return Math.round((1 - wsMin / retail) * 100);
-      }
+      if (retail > 0 && wsMin > 0 && wsMin < retail) return Math.round((1 - wsMin / retail) * 100);
       return 0;
+    }
+
+    /* ============ STORE LOGO CACHE ============ */
+    function readLogoCache() {
+      try { return JSON.parse(localStorage.getItem(STORE_LOGO_CACHE_KEY) || '{}') || {}; }
+      catch (e) { return {}; }
+    }
+    function writeLogoCache(c) {
+      try { localStorage.setItem(STORE_LOGO_CACHE_KEY, JSON.stringify(c)); } catch (e) {}
+    }
+    function getCachedLogo(slug) {
+      if (!slug) return '';
+      const c = readLogoCache()[slug];
+      if (!c || !c.url) return '';
+      if (Date.now() - (c.at || 0) > STORE_LOGO_CACHE_TTL) return '';
+      return c.url;
+    }
+    function setCachedLogo(slug, url) {
+      if (!slug || !url) return;
+      const c = readLogoCache();
+      c[slug] = { url, at: Date.now() };
+      writeLogoCache(c);
+    }
+
+    /* Fetch authoritative storefront logo (limited concurrency) */
+    async function runWithConcurrency(tasks, limit) {
+      const results = new Array(tasks.length);
+      let next = 0;
+      async function worker() {
+        while (true) {
+          const i = next++;
+          if (i >= tasks.length) return;
+          try { results[i] = await tasks[i](); } catch (e) { results[i] = null; }
+        }
+      }
+      const workers = [];
+      for (let i = 0; i < Math.min(limit, tasks.length); i++) workers.push(worker());
+      await Promise.all(workers);
+      return results;
+    }
+    async function fetchStorefrontLogo(slug) {
+      if (!slug) return '';
+      const cached = getCachedLogo(slug);
+      if (cached) return cached;
+      if (typeof window.loadStorefront !== 'function') return '';
+      try {
+        const res = await window.loadStorefront(slug);
+        if (!res || !res.ok) return '';
+        const sf = res.storefront || {};
+        const raw = sf.logo_url || sf.profilePic || sf.logo || sf.avatar || sf.image || '';
+        if (!raw) return '';
+        const fixed = fixImg(raw);
+        setCachedLogo(slug, fixed);
+        return fixed;
+      } catch (e) { return ''; }
     }
 
     /* ============ SKELETON ============ */
@@ -1431,7 +1415,7 @@
       return html;
     }
 
-    /* ============ EMPTY SHELF ============ */
+    /* ============ EMPTY ============ */
     function emptyShelfHTML(icon, title, text) {
       return `
         <div class="shelf-empty">
@@ -1443,7 +1427,7 @@
       `;
     }
 
-    /* ============ UNIFORM CARD (with seller avatar photo) ============ */
+    /* ============ PRODUCT CARD ============ */
     function buildCard(p, opts) {
       opts = opts || {};
       const isLand = opts.isLand || (typeof window.isLandItem === 'function' && window.isLandItem(p));
@@ -1455,7 +1439,6 @@
       const seller = p.seller || {};
       const sellerName = seller.name || (isLand ? 'Zaure' : 'Unknown');
       const sellerInitials = seller.initials || getInitials(sellerName);
-      // Seller profile photo — try every alias, then fix drive URLs
       const rawSellerPic = seller.logo_url || seller.profilePic || seller.profile_pic ||
                            seller.profileImage || seller.profile_image || seller.avatar ||
                            seller.avatarUrl || seller.avatar_url || seller.image ||
@@ -1465,7 +1448,6 @@
       const timeText = timeAgo(p.date || p.approved_at || p.submitted_at);
       const photoCount = images.length;
 
-      // Badges
       const badges = [];
       if (p.featured) badges.push(`<span class="pcard-badge featured"><i class="fas fa-star"></i> Featured</span>`);
       if (p.boosted) badges.push(`<span class="pcard-badge boosted"><i class="fas fa-bolt"></i> Boosted</span>`);
@@ -1493,7 +1475,6 @@
         `
         : `<div class="no-img"><i class="fas fa-box"></i></div>`;
 
-      // Seller avatar: real photo if available, else initials
       const avatarInner = sellerPic
         ? `<img src="${escapeHtml(sellerPic)}" alt="${escapeHtml(sellerName)}"
                 loading="lazy" referrerpolicy="no-referrer"
@@ -1547,7 +1528,8 @@
         : escapeHtml(initials);
       const safeSlug = String(store.slug || '').replace(/'/g, "\\'");
       return `
-        <article class="store-card" onclick="window.viewStore('${safeSlug}')" role="button" tabindex="0">
+        <article class="store-card" data-slug="${escapeHtml(store.slug || '')}"
+                 onclick="window.viewStore('${safeSlug}')" role="button" tabindex="0">
           <div class="sc-header">
             <div class="sc-avatar">${avatarInner}</div>
           </div>
@@ -1638,18 +1620,16 @@
       document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
     }
 
-    /* ============ LOCATION DISPLAY ============ */
+    /* ============ LOCATION ============ */
     function updateLocationDisplay(state) {
       const el = document.getElementById('heroLocationText');
       if (!el) return;
-      if (state) {
-        el.innerHTML = `Showing results near <strong>${escapeHtml(state)}</strong>`;
-      } else {
-        el.innerHTML = `Showing results across Nigeria`;
-      }
+      el.innerHTML = state
+        ? `Showing results near <strong>${escapeHtml(state)}</strong>`
+        : `Showing results across Nigeria`;
     }
 
-    /* ============ SHELF BUILDERS ============ */
+    /* ============ SHELF DATA ============ */
     function shelfNew(products, count) {
       const sorted = [...products].sort((a, b) => {
         const da = new Date(a.approved_at || a.date || a.submitted_at || 0).getTime();
@@ -1661,17 +1641,12 @@
       const rest = sorted.filter(p => !inState.includes(p));
       return [...inState, ...rest].slice(0, count);
     }
-
     function shelfYourState(products, count) {
       if (!userState) return [];
       return products.filter(p => locationMatches(p.location, userState)).slice(0, count);
     }
-
     function shelfTrending(products, count) {
-      const scored = products.map(p => ({
-        p,
-        score: (p.featured ? 100 : 0) + (p.boosted ? 50 : 0)
-      }));
+      const scored = products.map(p => ({ p, score: (p.featured ? 100 : 0) + (p.boosted ? 50 : 0) }));
       scored.sort((a, b) => b.score - a.score);
       let list = scored.map(x => x.p);
       if (userState) {
@@ -1681,7 +1656,6 @@
       }
       return list.slice(0, count);
     }
-
     function shelfVerifiedLand(land, count) {
       const scored = land.map(l => {
         const tier = String(l.verificationTier || '').toLowerCase();
@@ -1693,17 +1667,12 @@
       scored.sort((a, b) => b.score - a.score);
       return scored.map(x => x.l).slice(0, count);
     }
-
     function shelfBudget(products, count) {
       return products
-        .filter(p => {
-          const v = getPrice(p);
-          return v > 0 && v < 10000;
-        })
+        .filter(p => { const v = getPrice(p); return v > 0 && v < 10000; })
         .sort((a, b) => getPrice(a) - getPrice(b))
         .slice(0, count);
     }
-
     function shelfTopStores(products, count) {
       const map = {};
       products.forEach(p => {
@@ -1713,10 +1682,11 @@
         if (!map[slug]) {
           map[slug] = {
             slug,
-            name: s.name || 'Store',
-            initials: s.initials || getInitials(s.name || 'Z'),
-            logo_url: s.logo_url || s.profilePic || s.avatar || '',
+            name: s.business || s.name || 'Store',
+            initials: s.initials || getInitials(s.business || s.name || 'Z'),
+            logo_url: s.logo_url || s.profilePic || s.profile_pic || s.avatar || s.image || '',
             bio: s.bio || '',
+            tagline: s.tagline || '',
             response_time: s.response_time || '',
             productCount: 0
           };
@@ -1728,7 +1698,7 @@
         .slice(0, count);
     }
 
-    /* ============ SHELF SUBTEXTS ============ */
+    /* ============ SUBTEXTS / SEE-ALL ============ */
     function updateShelfSubtexts() {
       const newSub = document.getElementById('shelfNewSub');
       if (newSub) {
@@ -1736,16 +1706,12 @@
           ? `Fresh listings in <strong>${escapeHtml(userState)}</strong> — updated every 30 seconds.`
           : 'Fresh listings from across Nigeria — updated every 30 seconds.';
       }
-
       const stateSub = document.getElementById('shelfYourStateSub');
       if (stateSub && userState) {
         stateSub.innerHTML = `Verified sellers in <strong>${escapeHtml(userState)}</strong>.`;
       }
       const stateTitle = document.getElementById('shelfYourStateTitle');
-      if (stateTitle && userState) {
-        stateTitle.textContent = `From ${userState}`;
-      }
-
+      if (stateTitle && userState) stateTitle.textContent = `From ${userState}`;
       const trendSub = document.getElementById('shelfTrendingSub');
       if (trendSub) {
         trendSub.innerHTML = userState
@@ -1753,8 +1719,6 @@
           : 'What everyone is looking at.';
       }
     }
-
-    /* ============ SEE-ALL FILTER LINKS ============ */
     function updateSeeAllLinks() {
       const newSeeAll = document.getElementById('newSeeAll');
       if (newSeeAll && userState) {
@@ -1770,22 +1734,18 @@
       }
     }
 
-    /* ============ CHIP UPDATES ============ */
+    /* ============ CHIP ============ */
     function setUpdatedChip(chipId, textId) {
       const chip = document.getElementById(chipId);
       const txt = document.getElementById(textId);
       if (!chip || !txt) return;
       chip.style.display = 'inline-flex';
       txt.textContent = 'Updated just now';
-      setTimeout(() => {
-        if (txt) txt.textContent = 'Updated 30s ago';
-      }, 30000);
-      setTimeout(() => {
-        if (txt) txt.textContent = 'Updated 1m ago';
-      }, 60000);
+      setTimeout(() => { if (txt) txt.textContent = 'Updated 30s ago'; }, 30000);
+      setTimeout(() => { if (txt) txt.textContent = 'Updated 1m ago'; }, 60000);
     }
 
-    /* ============ DATA REFRESH ============ */
+    /* ============ DATA ============ */
     async function loadAllData(forceRefresh) {
       try {
         const products = (typeof window.loadProducts === 'function')
@@ -1795,19 +1755,15 @@
         allLand = allProducts.filter(p =>
           /land|plot|farm|property/i.test((p.category || '') + ' ' + (p.subcategory || ''))
         );
-      } catch (e) {
-        console.error('Load error:', e);
-      }
+      } catch (e) { console.error('Load error:', e); }
     }
 
-    /* ============ RENDER ALL SHELVES ============ */
+    /* ============ RENDER ============ */
     function renderAllShelves() {
-      // Shelf 1: New
       const newItems = shelfNew(allProducts, 16);
       fillShelf('shelfNew', newItems, p => buildCard(p));
       if (newItems.length > 0) setUpdatedChip('newChip', 'newChipText');
 
-      // Shelf 2: From your state
       if (userState) {
         const stateItems = shelfYourState(allProducts, 16);
         if (stateItems.length >= 3) {
@@ -1821,34 +1777,65 @@
         document.getElementById('sectionYourState').style.display = 'none';
       }
 
-      // Shelf 3: Top stores (auto-marquee — duplicate the list for seamless loop)
+      // Top stores
       const stores = shelfTopStores(allProducts, 12);
-      fillShelf('shelfTopStores', stores.concat(stores), s => buildStoreCard(s));
+      fillShelf('shelfTopStores', stores, s => buildStoreCard(s));
 
-      // Shelf 4: Properties (was Verified land)
+      // Land
       const land = shelfVerifiedLand(allLand, 16);
       fillShelf('shelfLand', land, p => buildCard(p, { isLand: true }));
 
-      // Shelf 5: Trending
+      // Trending
       const trending = shelfTrending(allProducts, 16);
       fillShelf('shelfTrending', trending, p => buildCard(p));
       document.getElementById('trendingChip').style.display = trending.length > 0 ? 'inline-flex' : 'none';
 
-      // Shelf 6: Budget (< ₦10,000)
+      // Budget
       const budget = shelfBudget(allProducts, 16);
       fillShelf('shelfBudget', budget, p => buildCard(p));
       if (budget.length > 0) setUpdatedChip('budgetChip', 'budgetChipText');
 
       updateShelfSubtexts();
       updateSeeAllLinks();
+
+      // Patch missing store logos (async, non-blocking)
+      patchTopStoreLogos();
     }
 
-    /* ============ SEARCH (portal) ============ */
+    /* ============ PATCH STORE LOGOS ============ */
+    async function patchTopStoreLogos() {
+      const track = document.getElementById('shelfTopStores');
+      if (!track) return;
+      const cards = Array.from(track.querySelectorAll('.store-card[data-slug]'));
+      const need = cards.filter(c => {
+        const av = c.querySelector('.sc-avatar');
+        return av && !av.querySelector('img');
+      });
+      if (need.length === 0) return;
+
+      // Batch fetch logos (6 at a time) — update each card as it arrives
+      const tasks = need.map(card => async () => {
+        const slug = card.getAttribute('data-slug');
+        const url = await fetchStorefrontLogo(slug);
+        if (!url) return;
+        const av = card.querySelector('.sc-avatar');
+        if (!av) return;
+        const initials = (av.textContent || 'Z').trim();
+        av.innerHTML = `<img src="${escapeHtml(url)}" alt="" referrerpolicy="no-referrer"
+                             onerror="this.style.display='none';this.parentElement.textContent='${escapeHtml(initials)}';">`;
+      });
+      await runWithConcurrency(tasks, 6);
+    }
+
+    /* ============ SEARCH ============ */
+    window.__goSearch = function (q) {
+      if (!q) return;
+      window.location.href = '/search.html?q=' + encodeURIComponent(q);
+    };
     function initSearch() {
       const input = document.getElementById('searchInput');
       const btn = document.getElementById('searchBtn');
       if (!input || !btn) return;
-
       let portal = document.getElementById('acPortal');
       if (!portal) {
         portal = document.createElement('div');
@@ -1856,19 +1843,16 @@
         portal.className = 'ac-dropdown-portal';
         document.body.appendChild(portal);
       }
-
       let results = [];
       let focusIdx = -1;
-
       function position() {
-        const wrapperRect = document.getElementById('searchWrapper').getBoundingClientRect();
-        portal.style.top = (wrapperRect.bottom + 6) + 'px';
-        portal.style.left = wrapperRect.left + 'px';
-        portal.style.width = wrapperRect.width + 'px';
+        const r = document.getElementById('searchWrapper').getBoundingClientRect();
+        portal.style.top = (r.bottom + 6) + 'px';
+        portal.style.left = r.left + 'px';
+        portal.style.width = r.width + 'px';
       }
       function show() { position(); portal.classList.add('show'); }
       function hide() { portal.classList.remove('show'); focusIdx = -1; }
-
       function render(query) {
         if (!results.length) {
           portal.innerHTML = `<div class="ac-empty">No results for "${escapeHtml(query)}"</div>`;
@@ -1885,43 +1869,23 @@
                 <div class="ac-title">${escapeHtml(p.title || '')}</div>
                 <div class="ac-meta">${ptxt ? ptxt + ' · ' : ''}${escapeHtml(p.category || '')} ${p.location ? '· ' + escapeHtml(p.location) : ''}</div>
               </div>
-            </div>
-          `;
+            </div>`;
         }).join('');
         portal.innerHTML = items + `
           <button type="button" class="ac-view-all" onclick="window.__goSearch('${String(query).replace(/'/g, "\\'")}')">
             <i class="fas fa-search"></i> See all results
-          </button>
-        `;
+          </button>`;
       }
-
-      btn.addEventListener('click', e => {
-        e.preventDefault();
-        const q = input.value.trim();
-        if (q) window.__goSearch(q);
-      });
-
+      btn.addEventListener('click', e => { e.preventDefault(); const q = input.value.trim(); if (q) window.__goSearch(q); });
       input.addEventListener('keydown', e => {
         if (e.key === 'Enter') {
           e.preventDefault();
           if (focusIdx >= 0 && results[focusIdx]) window.viewProduct(results[focusIdx].id);
-          else {
-            const q = input.value.trim();
-            if (q) window.__goSearch(q);
-          }
-        } else if (e.key === 'ArrowDown') {
-          e.preventDefault();
-          focusIdx = Math.min(focusIdx + 1, results.length - 1);
-          render(input.value);
-        } else if (e.key === 'ArrowUp') {
-          e.preventDefault();
-          focusIdx = Math.max(focusIdx - 1, -1);
-          render(input.value);
-        } else if (e.key === 'Escape') {
-          hide(); input.blur();
-        }
+          else { const q = input.value.trim(); if (q) window.__goSearch(q); }
+        } else if (e.key === 'ArrowDown') { e.preventDefault(); focusIdx = Math.min(focusIdx + 1, results.length - 1); render(input.value); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); focusIdx = Math.max(focusIdx - 1, -1); render(input.value); }
+        else if (e.key === 'Escape') { hide(); input.blur(); }
       });
-
       let timer;
       input.addEventListener('input', function () {
         const q = this.value.trim();
@@ -1935,31 +1899,98 @@
             (p.description && p.description.toLowerCase().includes(ql))
           ).slice(0, 6);
           focusIdx = -1;
-          render(q);
-          show();
+          render(q); show();
         }, 180);
       });
-
-      input.addEventListener('focus', () => {
-        if (results.length && input.value.trim().length >= 2) show();
-      });
-
-      document.addEventListener('click', e => {
-        if (!portal.contains(e.target) && !input.contains(e.target)) hide();
-      });
-
-      window.addEventListener('scroll', () => {
-        if (portal.classList.contains('show')) position();
-      }, { passive: true });
-      window.addEventListener('resize', () => {
-        if (portal.classList.contains('show')) position();
-      });
+      input.addEventListener('focus', () => { if (results.length && input.value.trim().length >= 2) show(); });
+      document.addEventListener('click', e => { if (!portal.contains(e.target) && !input.contains(e.target)) hide(); });
+      window.addEventListener('scroll', () => { if (portal.classList.contains('show')) position(); }, { passive: true });
+      window.addEventListener('resize', () => { if (portal.classList.contains('show')) position(); });
     }
 
-    window.__goSearch = function (q) {
-      if (!q) return;
-      window.location.href = '/search.html?q=' + encodeURIComponent(q);
-    };
+    /* ============ AUTO-SCROLL (JS driven, per card) ============
+       Smoothly scrolls .shelf-track leftward by pixel each frame.
+       When it passes the width of the first card, we jump back by that
+       exact width — the user never sees a jump because the card that
+       was off-screen is now exactly where the previous one was.
+       Content must be duplicated at least twice (renderAllShelves does this
+       for services and top stores). Pauses on hover/touch/focus.
+    ================================================================ */
+    const _autoScrollers = new WeakMap();
+
+    function enableAutoScroll(track) {
+      if (!track || track.dataset.autoInit === '1') return;
+      track.dataset.autoInit = '1';
+      track.classList.add('auto-scroll');
+
+      let paused = false;
+      let rafId = null;
+      let lastTs = 0;
+      const SPEED = 40; // px per second (adjust for speed)
+
+      // Pre-measure one "cycle" width on demand
+      function cycleWidth() {
+        const first = track.firstElementChild;
+        const last = track.lastElementChild;
+        if (!first || !last) return 0;
+        // Find the first repeated element: walk children and sum until we hit a repeated id
+        // Simpler: just measure first card and count visible copies. We rely on
+        // the renderer having duplicated the list — so cycle = half of scrollWidth.
+        return track.scrollWidth / 2;
+      }
+
+      function tick(ts) {
+        rafId = requestAnimationFrame(tick);
+        if (paused) { lastTs = ts; return; }
+        if (!lastTs) { lastTs = ts; return; }
+        const dt = (ts - lastTs) / 1000;
+        lastTs = ts;
+        const move = SPEED * dt;
+
+        // Increment scrollLeft; when we reach half of scrollWidth (the end
+        // of the first copy), jump back by exactly that half.
+        track.scrollLeft += move;
+        const half = track.scrollWidth / 2;
+        if (half > 0 && track.scrollLeft >= half) {
+          track.scrollLeft -= half;
+        }
+      }
+
+      // Pause on any user intent
+      const pause = () => { paused = true; };
+      const resume = () => { paused = false; };
+      track.addEventListener('mouseenter', pause);
+      track.addEventListener('mouseleave', resume);
+      track.addEventListener('focusin', pause);
+      track.addEventListener('focusout', resume);
+      track.addEventListener('touchstart', pause, { passive: true });
+      track.addEventListener('touchend', resume, { passive: true });
+
+      // Also pause when the section is off-screen (saves CPU)
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(en => {
+            if (en.isIntersecting) resume();
+            else pause();
+          });
+        }, { threshold: 0 });
+        io.observe(track);
+      }
+
+      // Kick off
+      rafId = requestAnimationFrame(tick);
+      _autoScrollers.set(track, { stop: () => { cancelAnimationFrame(rafId); } });
+    }
+
+    // Content must be duplicated so the loop looks seamless. This helper
+    // duplicates a shelf-track's existing children once (idempotent).
+    function duplicateForLoop(track) {
+      if (!track || track.dataset.loopDup === '1') return;
+      const html = track.innerHTML;
+      if (!html) return;
+      track.innerHTML = html + html;
+      track.dataset.loopDup = '1';
+    }
 
     /* ============ HOVER PREVIEW ============ */
     const hoverPreview = document.getElementById('hoverPreview');
@@ -1995,10 +2026,7 @@
             hoverPreview.classList.add('show');
           }, 550);
         });
-        card.addEventListener('mouseleave', () => {
-          clearTimeout(hoverTimer);
-          hoverPreview.classList.remove('show');
-        });
+        card.addEventListener('mouseleave', () => { clearTimeout(hoverTimer); hoverPreview.classList.remove('show'); });
       });
     }
 
@@ -2044,8 +2072,8 @@
         if (!shell) return;
         const prev = shell.querySelector('.shelf-arrow.prev');
         const next = shell.querySelector('.shelf-arrow.next');
+        if (!prev || !next) return;
         function updateArrows() {
-          if (!prev || !next) return;
           const max = track.scrollWidth - track.clientWidth;
           const atStart = track.scrollLeft < 8;
           const atEnd = max <= 0 || track.scrollLeft >= max - 8;
@@ -2157,17 +2185,12 @@
       });
       search.addEventListener('input', e => { e.stopPropagation(); render(search.value); });
       search.addEventListener('click', e => e.stopPropagation());
-      document.addEventListener('click', e => {
-        if (!sc.contains(e.target)) sc.classList.remove('active');
-      });
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') sc.classList.remove('active');
-      });
+      document.addEventListener('click', e => { if (!sc.contains(e.target)) sc.classList.remove('active'); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') sc.classList.remove('active'); });
     })();
 
     /* ============ BOOT ============ */
     document.addEventListener('DOMContentLoaded', async function () {
-      // Theme & user
       if (typeof initTheme === 'function') initTheme();
       if (typeof loadUser === 'function') loadUser();
       if (typeof updateFavoriteBadge === 'function') updateFavoriteBadge();
@@ -2178,7 +2201,6 @@
       shelfArrowInit();
       initScrollFade();
 
-      // Skeletons first
       fillShelfSkeleton('shelfNew', 8);
       fillShelfSkeleton('shelfYourState', 8);
       fillShelfSkeleton('shelfTopStores', 8);
@@ -2186,7 +2208,6 @@
       fillShelfSkeleton('shelfTrending', 8);
       fillShelfSkeleton('shelfBudget', 8);
 
-      // Detect location
       try {
         if (typeof window.getUserState === 'function') {
           const maybe = window.getUserState();
@@ -2195,18 +2216,35 @@
       } catch (e) {}
       updateLocationDisplay(userState);
 
-      // Load data
       await loadAllData(false);
 
-      // Fill real shelves
       renderAllShelves();
       initSearch();
       initProgressiveImages();
 
+      // Enable JS auto-scroll on the two data-shelves that opted in.
+      // Duplicate their contents for a seamless loop first.
+      ['shelfServices', 'shelfTopStores'].forEach(id => {
+        const track = document.getElementById(id);
+        if (!track) return;
+        // Remove skeleton + ensure real content, then duplicate + enable.
+        // Services are static HTML — just duplicate; top-stores already
+        // rendered with stores from renderAllShelves().
+        if (id === 'shelfTopStores') {
+          // Give the DOM a tick so cards are actually painted with real sizes.
+          setTimeout(() => {
+            duplicateForLoop(track);
+            enableAutoScroll(track);
+          }, 100);
+        } else {
+          duplicateForLoop(track);
+          enableAutoScroll(track);
+        }
+      });
+
       setTimeout(attachHoverPreview, 300);
       loadRecentlyViewed();
 
-      // Auto-refresh "New near you" every 30 seconds
       refreshTimer = setInterval(async () => {
         try {
           await loadAllData(true);
@@ -2217,7 +2255,6 @@
         } catch (e) {}
       }, 30000);
 
-      // Re-attach hover on any DOM change
       const observer = new MutationObserver(() => setTimeout(attachHoverPreview, 100));
       document.querySelectorAll('[data-shelf-track]').forEach(t => observer.observe(t, { childList: true }));
     });
