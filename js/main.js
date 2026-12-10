@@ -477,13 +477,15 @@ function getAllItemsSync() {
 // ============================================================
 function isLandItem(item) {
   if (!item) return false;
-  const type = (item.type || '').toLowerCase();
-  const cat  = (item.category || '').toLowerCase();
-  const sub  = (item.subcategory || '').toLowerCase();
-  return type === 'plot' || type === 'farm' ||
-         cat === 'land' || cat === 'farmland' || cat === 'property' ||
-         sub === 'farmland' || (sub === 'residential' && cat.includes('land')) ||
-         cat.includes('land') || cat.includes('farm');
+  const hay = [
+    item.type,
+    item.category,
+    item.categorySlug,
+    item.subcategory,
+    item.propertyType,
+    item.title
+  ].filter(Boolean).join(' ').toLowerCase();
+  return /land|plot|farm|property|real\s*estate/.test(hay);
 }
 
 function classifyLandItem(item) {
