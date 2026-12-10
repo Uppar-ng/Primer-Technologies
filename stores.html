@@ -175,7 +175,7 @@
       .stores-grid { grid-template-columns: repeat(4, 1fr); }
     }
 
-    /* ============ STORE CARD (with photo) ============ */
+    /* ============ STORE CARD ============ */
     .store-card-lg {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -617,19 +617,55 @@
       }[c]));
     }
 
-    // CRITICAL — every store image goes through fixDriveUrl to convert
-    // drive.google.com/uc?id=… → lh3.googleusercontent.com/d/…=w1600
+    // Known column/alias names a seller logo could be stored under.
+    const LOGO_KEYS = [
+      'logo_url','logoUrl','logo','profilePic','profile_pic','profileImage','profile_image',
+      'avatar','avatarUrl','avatar_url','image','img','photo','photoUrl','photo_url','picture','pic'
+    ];
+
+    // Resolve the raw logo string from a seller/product object.
+    function resolveStoreLogo(sellerOrProduct) {
+      if (!sellerOrProduct) return '';
+      const seller = (sellerOrProduct.seller && typeof sellerOrProduct.seller === 'object')
+        ? sellerOrProduct.seller
+        : null;
+      const sources = [seller, sellerOrProduct];
+      for (const src of sources) {
+        if (!src || typeof src !== 'object') continue;
+        for (const k of LOGO_KEYS) {
+          const v = src[k];
+          if (v != null && String(v).trim() !== '') return String(v).trim();
+        }
+      }
+      return '';
+    }
+
+    // Convert any Drive URL / bare Drive file ID into a working lh3 URL.
     function fixImg(url) {
-      if (!url) return url;
-      if (typeof window.fixDriveUrl === 'function') return window.fixDriveUrl(url);
-      const s = String(url);
-      const uc = s.match(/drive\.google\.com\/uc\?id=([A-Za-z0-9_-]+)/);
+      if (!url) return '';
+      const raw = String(url).trim();
+      if (!raw) return '';
+
+      // Bare Google Drive file ID (no slashes, no dots, 20–60 chars)
+      if (!/[/.]/.test(raw) && /^[A-Za-z0-9_-]{20,60}$/.test(raw)) {
+        return `https://lh3.googleusercontent.com/d/${raw}=w1600`;
+      }
+
+      // Full URL — delegate to main.js's fixDriveUrl if available
+      if (typeof window.fixDriveUrl === 'function') {
+        const fixed = window.fixDriveUrl(raw);
+        if (fixed && fixed !== raw) return fixed;
+      }
+
+      // Local regex fallbacks (in case main.js hasn't loaded yet)
+      const uc = raw.match(/drive\.google\.com\/uc\?.*?id=([A-Za-z0-9_-]+)/);
       if (uc) return `https://lh3.googleusercontent.com/d/${uc[1]}=w1600`;
-      const file = s.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+      const file = raw.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
       if (file) return `https://lh3.googleusercontent.com/d/${file[1]}=w1600`;
-      const thumb = s.match(/drive\.google\.com\/thumbnail\?id=([A-Za-z0-9_-]+)/);
+      const thumb = raw.match(/drive\.google\.com\/thumbnail\?.*?id=([A-Za-z0-9_-]+)/);
       if (thumb) return `https://lh3.googleusercontent.com/d/${thumb[1]}=w1600`;
-      return url;
+
+      return raw;
     }
 
     function getInitials(name) {
@@ -647,22 +683,28 @@
 
     /* ============ STORE CARD ============ */
     function buildStoreCard(store) {
-      // store shape: { slug, name, initials, logo_url, bio, tagline, location, state, area, response_time, productCount, joined }
-      const rawLogo = store.logo_url || store.profilePic || store.avatar || '';
-      const logo = rawLogo ? fixImg(rawLogo) : '';
-      const initials = store.initials || getInitials(store.name || 'Z');
-      const location = store.location || [store.area, store.state].filter(Boolean).join(', ') || 'Nigeria';
+      // store.logo_url already passed through resolveStoreLogo + fixImg in loadStores()
+      const logo = store.logo_url || '';
+      const safeInitials = escapeHtml(store.initials || getInitials(store.name || 'Z'));
+      const location = store.location
+        || [store.area, store.state].filter(Boolean).join(', ')
+        || 'Nigeria';
       const productCount = store.productCount || 0;
-      const joined = store.joined || (store.created_at ? new Date(store.created_at).getFullYear() : '');
       const tagline = store.tagline || store.bio || 'Verified seller on Zaure';
       const slug = store.slug || '';
       const slugSafe = String(slug).replace(/'/g, "\\'");
 
-      // Avatar inner: lh3 image with initials fallback
+      // Safe avatar: referrerpolicy avoids Drive 403s, onerror falls back to initials
+      // without injecting untrusted text into JS — initials are passed via data attribute.
       const avatarInner = logo
-        ? `<img src="${escapeHtml(logo)}" alt="${escapeHtml(store.name || '')}" loading="lazy"
-                onerror="this.style.display='none';this.parentElement.textContent='${escapeHtml(initials)}';this.parentElement.style.fontSize='1.3rem';">`
-        : escapeHtml(initials);
+        ? `<img src="${escapeHtml(logo)}"
+                alt="${escapeHtml(store.name || '')}"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+                data-initials="${safeInitials}"
+                onerror="this.onerror=null;this.replaceWith(document.createTextNode(this.dataset.initials||''));">`
+        : safeInitials;
 
       return `
         <article class="store-card-lg" onclick="window.__openStore('${slugSafe}')" tabindex="0" role="button">
@@ -694,9 +736,9 @@
     }
 
     window.__openStore = function (slug) {
-  if (!slug) return;
-  window.location.href = `/store.html?slug=${encodeURIComponent(slug)}`;
-};
+      if (!slug) return;
+      window.location.href = `/store.html?slug=${encodeURIComponent(slug)}`;
+    };
 
     /* ============ SKELETON ============ */
     function skeletonHTML(count) {
@@ -739,7 +781,6 @@
         });
       }
 
-      // Sort by product count desc
       list.sort((a, b) => (b.productCount || 0) - (a.productCount || 0));
 
       state.filtered = list;
@@ -780,7 +821,8 @@
 
       if (end < state.filtered.length) {
         loadMore.style.display = 'block';
-        document.getElementById('loadMoreBtn').textContent = `Load ${Math.min(state.perPage, state.filtered.length - end)} more`;
+        document.getElementById('loadMoreBtn').textContent =
+          `Load ${Math.min(state.perPage, state.filtered.length - end)} more`;
       } else {
         loadMore.style.display = 'none';
       }
@@ -813,11 +855,13 @@
         const grid = document.getElementById('storesGrid');
         grid.insertAdjacentHTML('beforeend', state.filtered.slice(start, end).map(buildStoreCard).join(''));
         state.shown = end;
-        document.getElementById('resultsCount').innerHTML = `Showing <strong>${end}</strong> of <strong>${state.filtered.length}</strong>`;
+        document.getElementById('resultsCount').innerHTML =
+          `Showing <strong>${end}</strong> of <strong>${state.filtered.length}</strong>`;
         if (end >= state.filtered.length) {
           document.getElementById('loadMoreWrap').style.display = 'none';
         } else {
-          document.getElementById('loadMoreBtn').textContent = `Load ${Math.min(state.perPage, state.filtered.length - end)} more`;
+          document.getElementById('loadMoreBtn').textContent =
+            `Load ${Math.min(state.perPage, state.filtered.length - end)} more`;
         }
       });
     }
@@ -835,9 +879,9 @@
 
     /* ============ LOAD STORES ============ */
     async function loadStores() {
-      // Use loadTopStores from main.js — it fetches products, dedupes by seller slug,
-      // and returns { slug, name, initials, bio, response_time, productCount }
       let stores = [];
+
+      // 1) Try main.js helper first
       try {
         if (typeof window.loadTopStores === 'function') {
           stores = await window.loadTopStores();
@@ -846,42 +890,65 @@
         console.error('loadTopStores error:', e);
       }
 
-      // If loadTopStores returns nothing, try calling public_storefront fallback
-      // (or the products directly) to derive stores
-      if (!stores || stores.length === 0) {
-        try {
-          const products = (typeof window.loadProducts === 'function')
-            ? await window.loadProducts()
-            : [];
-          const map = {};
-          products.forEach(p => {
-            const s = p.seller || {};
-            const slug = s.slug || '';
-            if (!slug) return;
-            if (!map[slug]) {
-              map[slug] = {
-                slug,
-                name: s.name || 'Store',
-                initials: s.initials || getInitials(s.name || 'Z'),
-                logo_url: s.logo_url || s.profilePic || '',
-                bio: s.bio || '',
-                tagline: s.tagline || '',
-                response_time: s.response_time || '',
-                state: s.state || '',
-                area: s.area || '',
-                location: s.location || '',
-                productCount: 0
-              };
-            }
-            map[slug].productCount++;
-          });
-          stores = Object.values(map);
-        } catch (e) {
-          console.error('Fallback derivation failed:', e);
+      // 2) Build a slug → seller map from raw products so we can re-resolve
+      //    logos even if loadTopStores() dropped the field.
+      const rawSellerBySlug = {};
+      let products = [];
+      try {
+        products = (typeof window.loadProducts === 'function')
+          ? await window.loadProducts()
+          : [];
+      } catch (e) {
+        console.error('loadProducts error:', e);
+      }
+      if (Array.isArray(products)) {
+        for (const p of products) {
+          const s = p && p.seller;
+          if (!s || !s.slug) continue;
+          if (!rawSellerBySlug[s.slug]) rawSellerBySlug[s.slug] = s;
         }
       }
 
-      state.allStores = stores || [];
+      // 3) If loadTopStores yielded nothing, derive stores from products.
+      if (!stores || stores.length === 0) {
+        const map = {};
+        for (const p of products) {
+          const s = p && p.seller;
+          const slug = s && s.slug;
+          if (!slug) continue;
+          if (!map[slug]) {
+            map[slug] = {
+              slug,
+              name: s.name || 'Store',
+              initials: s.initials || getInitials(s.name || 'Z'),
+              logo_url: '', // filled below
+              bio: s.bio || '',
+              tagline: s.tagline || '',
+              response_time: s.response_time || '',
+              state: s.state || '',
+              area: s.area || '',
+              location: s.location || '',
+              productCount: 0
+            };
+          }
+          map[slug].productCount++;
+        }
+        stores = Object.values(map);
+      }
+
+      // 4) Normalize every store's logo_url through resolveStoreLogo + fixImg.
+      //    Prefer the store's own logo; fall back to the raw seller record.
+      stores = (stores || []).map(st => {
+        const rawSeller = rawSellerBySlug[st.slug] || null;
+        const rawLogo =
+          resolveStoreLogo(st) ||
+          (rawSeller ? resolveStoreLogo(rawSeller) : '');
+        return Object.assign({}, st, {
+          logo_url: rawLogo ? fixImg(rawLogo) : ''
+        });
+      });
+
+      state.allStores = stores;
     }
 
     /* ============ INIT ============ */
@@ -893,7 +960,6 @@
       initStateSelectOptions();
       bindFilters();
 
-      // Read ?search= from URL if present (from footer/links)
       const params = new URLSearchParams(location.search);
       const searchParam = params.get('search');
       if (searchParam) {
@@ -907,14 +973,16 @@
 
       applyFilters();
 
-      // FAB
-      document.getElementById('fabPostAd')?.addEventListener('click', () => {
-        if (typeof currentUser !== 'undefined' && !currentUser) {
-          if (typeof openSignup === 'function') openSignup();
-        } else {
-          location.href = '/post.html';
-        }
-      });
+      const fab = document.getElementById('fabPostAd');
+      if (fab) {
+        fab.addEventListener('click', () => {
+          if (typeof currentUser !== 'undefined' && !currentUser) {
+            if (typeof openSignup === 'function') openSignup();
+          } else {
+            location.href = '/post.html';
+          }
+        });
+      }
     });
   })();
   </script>
