@@ -30,7 +30,6 @@
     }
     .search-section .search-box input::placeholder { color: var(--text-secondary); }
 
-    /* Category pills — hop between categories without going back */
     .cat-pills {
       display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 10px; margin-bottom: 8px;
       scrollbar-width: none; -webkit-overflow-scrolling: touch;
@@ -96,7 +95,6 @@
     [data-theme="dark"] .filter-chips .chip.active { background: #2A3550; border-color: #2A3550; }
     .filter-chips .chip i { margin-right: 4px; }
 
-    /* Loading skeleton */
     .skel-card { border-radius: 16px; overflow: hidden; background: var(--surface); border: 1px solid var(--border); }
     .skel-img, .skel-line {
       background: linear-gradient(90deg, var(--surface-alt) 25%, var(--border) 50%, var(--surface-alt) 75%);
@@ -125,6 +123,16 @@
     .empty-state h3 { font-size: 1.2rem; color: var(--text); margin-bottom: 8px; }
     .empty-state p { color: var(--text-secondary); font-size: 0.95rem; }
     .empty-state .btn-primary { width: auto; padding: 10px 28px; margin: 14px 6px 0; display: inline-flex; }
+
+    /* Guarantee a grid even if style.css doesn't define .grid-2col-listings */
+    .grid-2col-listings {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (min-width: 640px) { .grid-2col-listings { gap: 18px; } }
+    @media (min-width: 1024px) { .grid-2col-listings { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (min-width: 1280px) { .grid-2col-listings { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
   </style>
 </head>
 <body>
@@ -324,8 +332,6 @@
 
   <script src="/js/main.js"></script>
   <script>
-    /* main.js already handles: signup state dropdown, post buttons, theme, user,
-       favourites. This page only adds the category logic. */
     document.addEventListener('DOMContentLoaded', async function () {
       const $ = id => document.getElementById(id);
       const grid = $('categoryProductsGrid');
@@ -349,18 +355,48 @@
       const tsOf = it => Date.parse(it.date || it.approvedAt || '') || Number(it.addedAt) || 0;
       const popOf = it => Number(it.clicks || it.views || 0);
 
+      /* Robust price reader — mirrors the homepage card logic.
+         Walks every known alias; returns null when NO price field exists,
+         and returns the number (including 0) when a real price is set. */
+      function priceOf(it) {
+        if (!it) return null;
+        // retail
+        if (it.retail && it.retail.enabled && it.retail.price != null && it.retail.price !== '') {
+          const n = Number(it.retail.price);
+          if (isFinite(n) && n > 0) return n;
+        }
+        // wholesale tiers
+        if (it.wholesale && it.wholesale.enabled && Array.isArray(it.wholesale.tiers) && it.wholesale.tiers.length) {
+          const nums = it.wholesale.tiers
+            .map(t => Number(t.price))
+            .filter(n => isFinite(n) && n > 0);
+          if (nums.length) return Math.min(...nums);
+        }
+        // plain price aliases
+        const aliases = [
+          it.price, it.retail_price, it.retailPrice,
+          it.unit_price, it.unitPrice, it.amount
+        ];
+        for (const raw of aliases) {
+          if (raw === '' || raw == null) continue;
+          const n = Number(String(raw).replace(/[^\d.]/g, ''));
+          if (isFinite(n)) return n;
+        }
+        return null;
+      }
+
       grid.innerHTML = Array.from({ length: 6 }).map(() =>
         `<div class="skel-card"><div class="skel-img"></div><div class="skel-line"></div><div class="skel-line"></div><div class="skel-line short"></div></div>`
       ).join('');
 
       // ---------- Filter state (URL is the source of truth) ----------
-      // Accept both "min/max" (canonical) and "priceMin/priceMax" (homepage See-All).
       const params = new URLSearchParams(location.search);
       const F = {
         slug: params.get('slug') || 'all',
         q: (params.get('q') || '').trim(),
         sort: params.get('sort') || 'newest',
         state: params.get('state') || '',
+        // Accept both min/max and priceMin/priceMax
         min: params.get('min') || params.get('priceMin') || '',
         max: params.get('max') || params.get('priceMax') || '',
         chip: params.get('chip') || 'all',
@@ -400,7 +436,6 @@
       const activePill = $('catPills').querySelector('a.active');
       if (activePill) activePill.scrollIntoView({ inline: 'center', block: 'nearest' });
 
-      // Items that belong to this category (before filters)
       const pool = isAll ? all : all.filter(it => slugify(it.category) === slugify(F.slug));
 
       if (userState) {
@@ -443,7 +478,7 @@
         [{ value: '', label: 'All Nigeria' }, ...nigerianStates.map(s => ({ value: s, label: s }))],
         () => F.state, v => { F.state = v; run(); });
 
-      // ---------- Search within category + price inputs ----------
+      // ---------- Search + price inputs ----------
       let qTimer = null;
       $('categorySearchInput').addEventListener('input', () => {
         clearTimeout(qTimer);
@@ -467,27 +502,47 @@
       function applyFilters() {
         let r = pool.slice();
 
+        // text
         const tokens = F.q.toLowerCase().split(/\s+/).filter(Boolean);
         if (tokens.length) r = r.filter(it => { const h = haystack(it); return tokens.every(t => h.includes(t)); });
 
+        // state
         if (F.state) r = r.filter(it => locationMatches(it.location, F.state));
 
+        // price — only restrict when a numeric bound was actually set;
+        // items with no price at all are excluded ONLY from a max-bound view
+        // (they can't be "≤ 10000" if we don't know their price), but they
+        // stay visible in a min-bound view (min 0 → no restriction anyway).
         const minV = toNum(F.min), maxV = toNum(F.max);
-        if (minV != null) r = r.filter(it => effectivePrice(it) >= minV);
-        if (maxV != null) r = r.filter(it => { const v = effectivePrice(it); return v > 0 && v <= maxV; });
+        if (minV != null) {
+          r = r.filter(it => {
+            const v = priceOf(it);
+            if (v == null) return false;
+            return v >= minV;
+          });
+        }
+        if (maxV != null) {
+          r = r.filter(it => {
+            const v = priceOf(it);
+            if (v == null) return false;
+            // allow 0-priced items: they are ≤ maxV
+            return v >= 0 && v <= maxV;
+          });
+        }
 
+        // chips
         switch (F.chip) {
           case 'featured':   r = r.filter(it => it.featured); break;
           case 'boosted':    r = r.filter(it => it.boosted); break;
           case 'verified':   r = r.filter(it => ['verified', 'guaranteed'].includes(String(it.verificationTier || '').toLowerCase())); break;
-          case 'low-price':  r = r.filter(it => { const v = effectivePrice(it); return v > 0 && v < 500000; }); break;
-          case 'high-price': r = r.filter(it => effectivePrice(it) > 1000000); break;
-          case 'under-10k':  r = r.filter(it => { const v = effectivePrice(it); return v > 0 && v < 10000; }); break;
+          case 'low-price':  r = r.filter(it => { const v = priceOf(it); return v != null && v > 0 && v < 500000; }); break;
+          case 'high-price': r = r.filter(it => { const v = priceOf(it); return v != null && v > 1000000; }); break;
+          case 'under-10k':  r = r.filter(it => { const v = priceOf(it); return v != null && v < 10000; }); break;
         }
 
         switch (F.sort) {
-          case 'price-low':  r.sort((a, b) => (effectivePrice(a) || Infinity) - (effectivePrice(b) || Infinity)); break;
-          case 'price-high': r.sort((a, b) => effectivePrice(b) - effectivePrice(a)); break;
+          case 'price-low':  r.sort((a, b) => (priceOf(a) ?? Infinity) - (priceOf(b) ?? Infinity)); break;
+          case 'price-high': r.sort((a, b) => (priceOf(b) ?? -Infinity) - (priceOf(a) ?? -Infinity)); break;
           case 'popular':    r.sort((a, b) => popOf(b) - popOf(a) || tsOf(b) - tsOf(a)); break;
           default:           r.sort((a, b) => tsOf(b) - tsOf(a));
         }
@@ -546,7 +601,7 @@
         $('pageNumbers').innerHTML = html;
       }
 
-      // ---------- Sync controls + URL ----------
+      // ---------- Sync ----------
       function hasActiveFilters() {
         return !!F.q || !!F.state || !!F.min || !!F.max || F.chip !== 'all';
       }
@@ -585,7 +640,7 @@
         syncUrl();
       }
 
-      // ---------- Public handlers ----------
+      // ---------- Handlers ----------
       window.goToPage = function (page) {
         const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
         if (page < 1 || page > totalPages) return;
