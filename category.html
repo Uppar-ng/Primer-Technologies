@@ -354,15 +354,16 @@
       ).join('');
 
       // ---------- Filter state (URL is the source of truth) ----------
+      // Accept both "min/max" (canonical) and "priceMin/priceMax" (homepage See-All).
       const params = new URLSearchParams(location.search);
       const F = {
         slug: params.get('slug') || 'all',
         q: (params.get('q') || '').trim(),
         sort: params.get('sort') || 'newest',
         state: params.get('state') || '',
-        min: params.get('min') || '',
-        max: params.get('max') || '',
-        chip: 'all',
+        min: params.get('min') || params.get('priceMin') || '',
+        max: params.get('max') || params.get('priceMax') || '',
+        chip: params.get('chip') || 'all',
         page: parseInt(params.get('page'), 10) || 1
       };
       if (!SORTS.some(s => s.value === F.sort)) F.sort = 'newest';
@@ -481,6 +482,7 @@
           case 'verified':   r = r.filter(it => ['verified', 'guaranteed'].includes(String(it.verificationTier || '').toLowerCase())); break;
           case 'low-price':  r = r.filter(it => { const v = effectivePrice(it); return v > 0 && v < 500000; }); break;
           case 'high-price': r = r.filter(it => effectivePrice(it) > 1000000); break;
+          case 'under-10k':  r = r.filter(it => { const v = effectivePrice(it); return v > 0 && v < 10000; }); break;
         }
 
         switch (F.sort) {
@@ -570,6 +572,7 @@
         if (F.state) p.set('state', F.state);
         if (toNum(F.min) != null) p.set('min', toNum(F.min));
         if (toNum(F.max) != null) p.set('max', toNum(F.max));
+        if (F.chip !== 'all') p.set('chip', F.chip);
         if (F.page > 1) p.set('page', F.page);
         history.replaceState(null, '', location.pathname + '?' + p.toString());
       }
