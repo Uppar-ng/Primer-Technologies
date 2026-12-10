@@ -173,51 +173,6 @@
     .hero-meta-row .hm-loc i { color: #D4B87A; margin-right: 5px; }
     .hm-sep { opacity: 0.3; }
 
-    /* Category chips */
-    .hero-cats {
-      display: flex; gap: 6px; flex-wrap: wrap;
-      margin-top: 14px;
-    }
-    .hero-cat-chip {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 6px 14px; border-radius: 30px;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.18);
-      color: #fff; font-size: 0.72rem; font-weight: 600;
-      text-decoration: none; cursor: pointer;
-      transition: all 0.18s;
-      backdrop-filter: blur(6px);
-    }
-    .hero-cat-chip:hover {
-      background: rgba(212,184,122,0.25);
-      border-color: rgba(212,184,122,0.5);
-      color: #fff;
-    }
-    .hero-cat-chip i { font-size: 0.68rem; color: #D4B87A; }
-
-    /* Trending searches */
-    .hero-trending {
-      display: flex; align-items: center; gap: 8px;
-      margin-top: 12px; flex-wrap: wrap;
-      font-size: 0.72rem; color: rgba(255,255,255,0.65);
-    }
-    .hero-trending .ht-label {
-      font-weight: 700; text-transform: uppercase;
-      letter-spacing: 1px; font-size: 0.6rem;
-      display: inline-flex; align-items: center; gap: 4px;
-    }
-    .hero-trending .ht-label i { color: #f59e0b; font-size: 0.55rem; }
-    .hero-trending a {
-      color: rgba(255,255,255,0.85);
-      text-decoration: none;
-      padding: 2px 8px; border-radius: 12px;
-      transition: all 0.15s;
-    }
-    .hero-trending a:hover {
-      background: rgba(255,255,255,0.12);
-      color: #fff;
-    }
-
     /* ============================================================
        SEARCH DROPDOWN PORTAL
        ============================================================ */
@@ -663,13 +618,13 @@
     [data-theme="dark"] .store-card .sc-meta strong { color: var(--gold); }
 
     /* ============================================================
-       SERVICE CARD
+       SERVICE CARD — compact & auto-scrollable
        ============================================================ */
     .scard {
-      width: 240px;
-      min-height: 130px;
-      border-radius: 16px;
-      padding: 18px 18px 16px;
+      width: 190px;
+      min-height: 110px;
+      border-radius: 14px;
+      padding: 14px 14px 12px;
       color: #fff;
       position: relative; overflow: hidden;
       isolation: isolate; text-decoration: none;
@@ -677,38 +632,61 @@
       box-shadow: 0 8px 22px rgba(15,41,64,0.18);
       transition: transform 0.25s cubic-bezier(0.2,0.8,0.3,1), box-shadow 0.25s ease;
     }
-    @media (min-width: 1024px) { .scard { width: 270px; min-height: 150px; } }
+    @media (min-width: 640px) { .scard { width: 200px; } }
+    @media (min-width: 1024px) { .scard { width: 210px; min-height: 120px; } }
     .scard:hover { transform: translateY(-5px); box-shadow: 0 18px 34px rgba(15,41,64,0.28); }
     .scard.findr { background: radial-gradient(circle at 90% 0%, rgba(212,184,122,0.32), transparent 60%), linear-gradient(135deg, #0b1f33 0%, #142c48 50%, #1f4a75 100%); }
     .scard.clean { background: radial-gradient(circle at 90% 0%, rgba(255,255,255,0.22), transparent 60%), linear-gradient(135deg, #0a4b45 0%, #0d7a6f 55%, #14b8a6 100%); }
     .scard.move { background: radial-gradient(circle at 90% 0%, rgba(255,209,102,0.28), transparent 60%), linear-gradient(135deg, #6d2e0a 0%, #a83e0d 55%, #ea6b1c 100%); }
     .scard.delivery { background: radial-gradient(circle at 90% 0%, rgba(216,180,254,0.32), transparent 60%), linear-gradient(135deg, #3b1a6b 0%, #6b21a8 55%, #a855f7 100%); }
     .scard-icon {
-      width: 40px; height: 40px; border-radius: 10px;
+      width: 34px; height: 34px; border-radius: 9px;
       background: rgba(255,255,255,0.18);
       border: 1px solid rgba(255,255,255,0.3);
       backdrop-filter: blur(8px);
       display: flex; align-items: center; justify-content: center;
-      font-size: 0.9rem; color: #fff; margin-bottom: 14px;
+      font-size: 0.8rem; color: #fff; margin-bottom: 10px;
     }
     .scard-name {
       font-family: 'Playfair Display', serif;
-      font-size: 1.02rem; font-weight: 800;
-      color: #fff; line-height: 1.15; margin-bottom: 3px;
+      font-size: 0.92rem; font-weight: 800;
+      color: #fff; line-height: 1.15; margin-bottom: 2px;
     }
     .scard-desc {
-      font-size: 0.72rem; color: rgba(255,255,255,0.82);
-      line-height: 1.4; margin-bottom: 12px;
+      font-size: 0.68rem; color: rgba(255,255,255,0.82);
+      line-height: 1.35; margin-bottom: 10px;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
     .scard-cta {
       display: inline-flex; align-items: center; gap: 5px;
-      font-size: 0.66rem; font-weight: 800;
+      font-size: 0.62rem; font-weight: 800;
       letter-spacing: 0.5px; text-transform: uppercase;
       color: #fff; margin-top: auto; opacity: 0.9;
     }
-    .scard-cta i { font-size: 0.52rem; transition: transform 0.2s; }
+    .scard-cta i { font-size: 0.5rem; transition: transform 0.2s; }
     .scard:hover .scard-cta i { transform: translateX(3px); }
+
+    /* Auto-scroll marquee for services + top stores */
+    .auto-marquee {
+      overflow: hidden !important;
+      position: relative;
+    }
+    .auto-marquee .shelf-track {
+      animation: marqueeScroll 28s linear infinite;
+      scroll-snap-type: none;
+      will-change: transform;
+    }
+    .auto-marquee:hover .shelf-track,
+    .auto-marquee:focus-within .shelf-track {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .auto-marquee .shelf-track { animation: none !important; }
+    }
 
     /* ============================================================
        SKELETON LOADERS
@@ -786,47 +764,8 @@
     }
 
     /* ============================================================
-       TRENDING / WA / CTA (kept)
+       CTA
        ============================================================ */
-    .desktop-trending-bar { display: none; }
-    @media (min-width: 1024px) {
-      .desktop-trending-bar {
-        display: block;
-        background: linear-gradient(90deg, #1a3650, #0f2940);
-        color: #E5ECF3; font-size: 0.72rem; padding: 6px 0;
-        overflow: hidden; white-space: nowrap;
-      }
-      .desktop-trending-bar .container { display: flex; align-items: center; gap: 20px; }
-      .desktop-trending-bar .trend-label {
-        color: #D4B87A; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px;
-        font-size: 0.65rem; display: flex; align-items: center; gap: 6px; flex-shrink: 0;
-      }
-      .desktop-trending-bar .trend-items { display: flex; gap: 16px; overflow-x: auto; scrollbar-width: none; }
-      .desktop-trending-bar .trend-items::-webkit-scrollbar { display: none; }
-      .desktop-trending-bar .trend-items a { color: #E5ECF3; text-decoration: none; transition: color 0.2s; flex-shrink: 0; }
-      .desktop-trending-bar .trend-items a:hover { color: #D4B87A; }
-      .desktop-trending-bar .trend-items a:not(:last-child)::after { content: '·'; margin-left: 16px; color: #64748B; }
-    }
-    .mobile-wa-strip { display: none; }
-    @media (max-width: 1023px) {
-      .mobile-wa-strip {
-        display: flex; align-items: center; gap: 10px;
-        background: var(--surface); border: 1px solid var(--border);
-        color: var(--text); padding: 10px 14px; border-radius: 40px;
-        margin: 12px 0; text-decoration: none;
-        box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-      }
-      .mobile-wa-strip .wa-icon {
-        width: 32px; height: 32px; border-radius: 50%;
-        background: linear-gradient(135deg, #25D366, #1DA851);
-        color: white; display: flex; align-items: center; justify-content: center;
-        font-size: 1rem; flex-shrink: 0;
-      }
-      .mobile-wa-strip .wa-text { flex: 1; font-size: 0.82rem; font-weight: 600; }
-      .mobile-wa-strip .wa-text strong { color: #1a3650; font-weight: 700; }
-      [data-theme="dark"] .mobile-wa-strip .wa-text strong { color: #D4B87A; }
-      .mobile-wa-strip .wa-arrow { color: var(--text-secondary); font-size: 0.85rem; }
-    }
     .cta-banner {
       margin: 40px 0 20px;
       background: linear-gradient(135deg, #1a3650 0%, #0f2940 100%);
@@ -938,11 +877,11 @@
       .pcard { width: 175px; }
       .store-card { width: 175px; }
       .sk-card { width: 175px; }
-      .hero-cats { gap: 4px; }
-      .hero-cat-chip { padding: 5px 11px; font-size: 0.68rem; }
+      .scard { width: 170px; min-height: 100px; }
     }
     @media (max-width: 400px) {
       .pcard, .store-card, .sk-card { width: 165px; }
+      .scard { width: 160px; }
     }
 
     .custom-select { position: relative !important; width: 100% !important; user-select: none !important; z-index: 9999 !important; }
@@ -986,15 +925,6 @@
 
   <div class="ptr-indicator" id="ptrIndicator">
     <i class="fas fa-spinner fa-spin" style="margin-right:8px;"></i> Release to refresh
-  </div>
-
-  <div class="desktop-trending-bar">
-    <div class="container">
-      <span class="trend-label"><i class="fas fa-fire"></i> Trending now</span>
-      <div class="trend-items" id="desktopTrendingItems">
-        <a href="javascript:void(0)">Loading...</a>
-      </div>
-    </div>
   </div>
 
   <nav class="navbar">
@@ -1054,19 +984,8 @@
           <span class="hm-sep">·</span>
           <span id="heroTrust"><i class="fas fa-lock"></i> Every seller verified by our team</span>
         </div>
-        <div class="hero-cats" id="heroCats"></div>
-        <div class="hero-trending" id="heroTrending" style="display:none;">
-          <span class="ht-label"><i class="fas fa-fire"></i> Trending:</span>
-          <span id="heroTrendingLinks"></span>
-        </div>
       </div>
     </section>
-
-    <a href="https://wa.me/2349042339411?text=Hello%20Zaure%2C%20I%20want%20to%20order%20or%20report%20something." target="_blank" class="mobile-wa-strip">
-      <span class="wa-icon"><i class="fab fa-whatsapp"></i></span>
-      <span class="wa-text">Order or report on <strong>WhatsApp</strong></span>
-      <span class="wa-arrow"><i class="fas fa-chevron-right"></i></span>
-    </a>
 
     <!-- SHELF 1: New near you (auto-refresh 30s) -->
     <section class="shelf-section fade-in" id="sectionNew" aria-labelledby="shelfNewTitle">
@@ -1112,31 +1031,24 @@
       </div>
     </section>
 
-    <!-- SHELF 3: Services -->
+    <!-- SHELF 3: Services — compact + auto-scroll, Delivery first -->
     <section class="shelf-section fade-in" aria-labelledby="shelfServicesTitle">
       <div class="shelf-head">
         <div class="shelf-head-left">
           <div class="shelf-eyebrow"><i class="fas fa-briefcase"></i> Zaure Services</div>
           <h2 class="shelf-title" id="shelfServicesTitle">Services that come to you</h2>
-          <p class="shelf-sub">Findr · Clean · Move · Delivery — all under one roof.</p>
+          <p class="shelf-sub">Delivery · Move · Clean · Findr — all under one roof.</p>
         </div>
         <div class="shelf-actions">
           <a href="/zaure-services.html" class="shelf-seeall">See all <i class="fas fa-arrow-right"></i></a>
         </div>
       </div>
-      <div class="shelf-scroller">
-        <button type="button" class="shelf-arrow prev" aria-label="Scroll left" data-shelf="shelfServices"><i class="fas fa-chevron-left"></i></button>
+      <div class="shelf-scroller auto-marquee">
         <div class="shelf-track" id="shelfServices" data-shelf-track>
-          <a href="/book-findr.html" class="scard findr">
-            <div class="scard-icon"><i class="fas fa-search-location"></i></div>
-            <div class="scard-name">Zaure Findr</div>
-            <p class="scard-desc">We find, verify &amp; close land deals.</p>
-            <span class="scard-cta">Book now <i class="fas fa-arrow-right"></i></span>
-          </a>
-          <a href="/book-clean.html" class="scard clean">
-            <div class="scard-icon"><i class="fas fa-broom"></i></div>
-            <div class="scard-name">Zaure Clean</div>
-            <p class="scard-desc">Deep cleaning for homes &amp; offices.</p>
+          <a href="/book-delivery.html" class="scard delivery">
+            <div class="scard-icon"><i class="fas fa-truck-fast"></i></div>
+            <div class="scard-name">Zaure Delivery</div>
+            <p class="scard-desc">Pickup &amp; drop-off for small items.</p>
             <span class="scard-cta">Book now <i class="fas fa-arrow-right"></i></span>
           </a>
           <a href="/book-move.html" class="scard move">
@@ -1145,18 +1057,48 @@
             <p class="scard-desc">Safe, careful moving across Nigeria.</p>
             <span class="scard-cta">Book now <i class="fas fa-arrow-right"></i></span>
           </a>
-          <a href="/book-delivery.html" class="scard delivery">
+          <a href="/book-clean.html" class="scard clean">
+            <div class="scard-icon"><i class="fas fa-broom"></i></div>
+            <div class="scard-name">Zaure Clean</div>
+            <p class="scard-desc">Deep cleaning for homes &amp; offices.</p>
+            <span class="scard-cta">Book now <i class="fas fa-arrow-right"></i></span>
+          </a>
+          <a href="/book-findr.html" class="scard findr">
+            <div class="scard-icon"><i class="fas fa-search-location"></i></div>
+            <div class="scard-name">Zaure Findr</div>
+            <p class="scard-desc">We find, verify &amp; close land deals.</p>
+            <span class="scard-cta">Book now <i class="fas fa-arrow-right"></i></span>
+          </a>
+          <!-- duplicate set for seamless loop -->
+          <a href="/book-delivery.html" class="scard delivery" aria-hidden="true">
             <div class="scard-icon"><i class="fas fa-truck-fast"></i></div>
             <div class="scard-name">Zaure Delivery</div>
             <p class="scard-desc">Pickup &amp; drop-off for small items.</p>
             <span class="scard-cta">Book now <i class="fas fa-arrow-right"></i></span>
           </a>
+          <a href="/book-move.html" class="scard move" aria-hidden="true">
+            <div class="scard-icon"><i class="fas fa-truck-moving"></i></div>
+            <div class="scard-name">Zaure Move</div>
+            <p class="scard-desc">Safe, careful moving across Nigeria.</p>
+            <span class="scard-cta">Book now <i class="fas fa-arrow-right"></i></span>
+          </a>
+          <a href="/book-clean.html" class="scard clean" aria-hidden="true">
+            <div class="scard-icon"><i class="fas fa-broom"></i></div>
+            <div class="scard-name">Zaure Clean</div>
+            <p class="scard-desc">Deep cleaning for homes &amp; offices.</p>
+            <span class="scard-cta">Book now <i class="fas fa-arrow-right"></i></span>
+          </a>
+          <a href="/book-findr.html" class="scard findr" aria-hidden="true">
+            <div class="scard-icon"><i class="fas fa-search-location"></i></div>
+            <div class="scard-name">Zaure Findr</div>
+            <p class="scard-desc">We find, verify &amp; close land deals.</p>
+            <span class="scard-cta">Book now <i class="fas fa-arrow-right"></i></span>
+          </a>
         </div>
-        <button type="button" class="shelf-arrow next" aria-label="Scroll right" data-shelf="shelfServices"><i class="fas fa-chevron-right"></i></button>
       </div>
     </section>
 
-    <!-- SHELF 4: Top stores -->
+    <!-- SHELF 4: Top stores — compact + auto-scroll -->
     <section class="shelf-section fade-in" id="sectionTopStores" aria-labelledby="shelfTopStoresTitle">
       <div class="shelf-head">
         <div class="shelf-head-left">
@@ -1170,20 +1112,18 @@
           <a href="/stores.html" class="shelf-seeall">See all <i class="fas fa-arrow-right"></i></a>
         </div>
       </div>
-      <div class="shelf-scroller">
-        <button type="button" class="shelf-arrow prev" aria-label="Scroll left" data-shelf="shelfTopStores"><i class="fas fa-chevron-left"></i></button>
+      <div class="shelf-scroller auto-marquee">
         <div class="shelf-track" id="shelfTopStores" data-shelf-track></div>
-        <button type="button" class="shelf-arrow next" aria-label="Scroll right" data-shelf="shelfTopStores"><i class="fas fa-chevron-right"></i></button>
       </div>
     </section>
 
-    <!-- SHELF 5: Verified land -->
+    <!-- SHELF 5: Properties (was "Verified land") -->
     <section class="shelf-section fade-in" aria-labelledby="shelfLandTitle">
       <div class="shelf-head">
         <div class="shelf-head-left">
-          <div class="shelf-eyebrow"><i class="fas fa-shield-halved"></i> Verified &amp; safe</div>
-          <h2 class="shelf-title" id="shelfLandTitle">Verified land</h2>
-          <p class="shelf-sub">Plots with titles confirmed by our team.</p>
+          <div class="shelf-eyebrow"><i class="fas fa-house-chimney"></i> Real estate</div>
+          <h2 class="shelf-title" id="shelfLandTitle">Properties</h2>
+          <p class="shelf-sub">Plots, farms and homes with titles confirmed by our team.</p>
         </div>
         <div class="shelf-actions">
           <a href="/land.html" class="shelf-seeall">See all <i class="fas fa-arrow-right"></i></a>
@@ -1196,7 +1136,7 @@
       </div>
     </section>
 
-    <!-- SHELF 6: Trending -->
+    <!-- SHELF 6: Trending (no See all button) -->
     <section class="shelf-section fade-in" aria-labelledby="shelfTrendingTitle">
       <div class="shelf-head">
         <div class="shelf-head-left">
@@ -1207,9 +1147,6 @@
           </div>
           <p class="shelf-sub" id="shelfTrendingSub">What everyone is looking at.</p>
         </div>
-        <div class="shelf-actions">
-          <a href="/category.html?slug=all&sort=popular" class="shelf-seeall" id="trendingSeeAll">See all <i class="fas fa-arrow-right"></i></a>
-        </div>
       </div>
       <div class="shelf-scroller">
         <button type="button" class="shelf-arrow prev" aria-label="Scroll left" data-shelf="shelfTrending"><i class="fas fa-chevron-left"></i></button>
@@ -1218,7 +1155,7 @@
       </div>
     </section>
 
-    <!-- SHELF 7: Under 10k -->
+    <!-- SHELF 7: Under 10k — See all links to filtered category page -->
     <section class="shelf-section fade-in" aria-labelledby="shelfBudgetTitle">
       <div class="shelf-head">
         <div class="shelf-head-left">
@@ -1315,10 +1252,10 @@
         </div>
         <div class="footer-col">
           <h4>Zaure Services</h4>
-          <a href="/book-findr.html">Zaure Findr</a>
-          <a href="/book-clean.html">Zaure Clean</a>
-          <a href="/book-move.html">Zaure Move</a>
           <a href="/book-delivery.html">Zaure Delivery</a>
+          <a href="/book-move.html">Zaure Move</a>
+          <a href="/book-clean.html">Zaure Clean</a>
+          <a href="/book-findr.html">Zaure Findr</a>
         </div>
         <div class="footer-col">
           <h4>Support</h4>
@@ -1454,12 +1391,6 @@
       if (diff < 2592000) return Math.floor(diff / 604800) + 'w ago';
       return new Date(iso).toLocaleDateString('en-NG', { day: 'numeric', month: 'short' });
     }
-    function isRecent(iso, hours) {
-      if (!iso) return false;
-      const t = new Date(iso).getTime();
-      if (isNaN(t)) return false;
-      return (Date.now() - t) < (hours || 24) * 3600 * 1000;
-    }
     function locationMatches(itemLoc, state) {
       if (!itemLoc || !state) return false;
       const l = String(itemLoc).toLowerCase().replace(/[^a-z]/g, '');
@@ -1512,7 +1443,7 @@
       `;
     }
 
-    /* ============ UNIFORM CARD ============ */
+    /* ============ UNIFORM CARD (with seller avatar photo) ============ */
     function buildCard(p, opts) {
       opts = opts || {};
       const isLand = opts.isLand || (typeof window.isLandItem === 'function' && window.isLandItem(p));
@@ -1524,6 +1455,12 @@
       const seller = p.seller || {};
       const sellerName = seller.name || (isLand ? 'Zaure' : 'Unknown');
       const sellerInitials = seller.initials || getInitials(sellerName);
+      // Seller profile photo — try every alias, then fix drive URLs
+      const rawSellerPic = seller.logo_url || seller.profilePic || seller.profile_pic ||
+                           seller.profileImage || seller.profile_image || seller.avatar ||
+                           seller.avatarUrl || seller.avatar_url || seller.image ||
+                           seller.photo || seller.picture || seller.logo || '';
+      const sellerPic = rawSellerPic ? fixImg(rawSellerPic) : '';
       const category = p.category || (isLand ? 'Land' : '');
       const timeText = timeAgo(p.date || p.approved_at || p.submitted_at);
       const photoCount = images.length;
@@ -1556,6 +1493,13 @@
         `
         : `<div class="no-img"><i class="fas fa-box"></i></div>`;
 
+      // Seller avatar: real photo if available, else initials
+      const avatarInner = sellerPic
+        ? `<img src="${escapeHtml(sellerPic)}" alt="${escapeHtml(sellerName)}"
+                loading="lazy" referrerpolicy="no-referrer"
+                onerror="this.onerror=null;this.replaceWith(document.createTextNode('${escapeHtml(sellerInitials)}'));">`
+        : escapeHtml(sellerInitials);
+
       return `
         <article class="pcard" data-id="${escapeHtml(String(p.id))}"
                  onclick="window.${viewFn}('${idSafe}')"
@@ -1583,7 +1527,7 @@
             </div>
             <div class="pcard-footer">
               <div class="pcard-seller">
-                <div class="pcard-seller-avatar">${sellerInitials}</div>
+                <div class="pcard-seller-avatar">${avatarInner}</div>
                 <div class="pcard-seller-name">${escapeHtml(sellerName)} <i class="fas fa-circle-check verified-mini"></i></div>
               </div>
             </div>
@@ -1597,7 +1541,9 @@
       const logo = store.logo_url ? fixImg(store.logo_url) : '';
       const initials = store.initials || getInitials(store.name || 'Z');
       const avatarInner = logo
-        ? `<img src="${escapeHtml(logo)}" alt="${escapeHtml(store.name)}" onerror="this.style.display='none';this.parentElement.textContent='${escapeHtml(initials)}';">`
+        ? `<img src="${escapeHtml(logo)}" alt="${escapeHtml(store.name)}"
+                referrerpolicy="no-referrer"
+                onerror="this.style.display='none';this.parentElement.textContent='${escapeHtml(initials)}';">`
         : escapeHtml(initials);
       const safeSlug = String(store.slug || '').replace(/'/g, "\\'");
       return `
@@ -1675,22 +1621,6 @@
       });
     }
 
-    /* ============ NUMBER TICKER ============ */
-    function animateNumber(el, target, duration) {
-      const from = 0;
-      const to = Number(target) || 0;
-      const start = performance.now();
-      const dur = duration || 900;
-      function step(now) {
-        const p = Math.min((now - start) / dur, 1);
-        const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(from + (to - from) * eased).toLocaleString();
-        if (p < 1) requestAnimationFrame(step);
-        else el.textContent = to.toLocaleString();
-      }
-      requestAnimationFrame(step);
-    }
-
     /* ============ SCROLL FADE-IN ============ */
     function initScrollFade() {
       if (!('IntersectionObserver' in window)) {
@@ -1706,77 +1636,6 @@
         });
       }, { threshold: 0.05, rootMargin: '0px 0px -50px 0px' });
       document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
-    }
-
-    /* ============ TRENDING SEARCHES (derived from data) ============ */
-    function buildTrendingSearches(products) {
-      if (!products || products.length === 0) return [];
-
-      const catCount = {};
-      const wordCount = {};
-
-      products.forEach(p => {
-        if (p.category) {
-          const c = String(p.category).toLowerCase();
-          catCount[c] = (catCount[c] || 0) + 1;
-        }
-        if (p.title) {
-          const words = String(p.title).toLowerCase()
-            .replace(/[^a-z0-9\s]/g, ' ')
-            .split(/\s+/)
-            .filter(w => w.length > 3 && !['with', 'from', 'that', 'this', 'have', 'your', 'their', 'about'].includes(w));
-          words.forEach(w => { wordCount[w] = (wordCount[w] || 0) + 1; });
-        }
-      });
-
-      const topCats = Object.entries(catCount)
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, 3)
-        .map(([k]) => k);
-
-      const topWords = Object.entries(wordCount)
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, 4)
-        .map(([k]) => k);
-
-      const combined = [...new Set([...topCats, ...topWords])].slice(0, 6);
-      return combined;
-    }
-
-    function renderTrendingSearches(products) {
-      const list = buildTrendingSearches(products);
-      if (list.length === 0) return;
-
-      const box = document.getElementById('heroTrending');
-      const links = document.getElementById('heroTrendingLinks');
-      if (!box || !links) return;
-
-      links.innerHTML = list.map(t =>
-        `<a href="javascript:void(0)" onclick="window.__goSearch('${String(t).replace(/'/g, "\\'")}')">${escapeHtml(t)}</a>`
-      ).join(' · ');
-      box.style.display = 'flex';
-    }
-
-    window.__goSearch = function (q) {
-      if (!q) return;
-      window.location.href = '/search.html?q=' + encodeURIComponent(q);
-    };
-
-    /* ============ CATEGORY CHIPS ============ */
-    function renderCategoryChips() {
-      const box = document.getElementById('heroCats');
-      if (!box) return;
-      const cats = [
-        { slug: 'electronics', label: 'Electronics', icon: 'fa-mobile-screen' },
-        { slug: 'fashion', label: 'Fashion', icon: 'fa-shirt' },
-        { slug: 'furniture', label: 'Furniture', icon: 'fa-couch' },
-        { slug: 'land', label: 'Land', icon: 'fa-map-marked-alt' },
-        { slug: 'food', label: 'Food', icon: 'fa-bowl-food' },
-        { slug: 'services', label: 'Services', icon: 'fa-briefcase' }
-      ];
-      box.innerHTML = cats.map(c =>
-        `<a href="/category.html?slug=${c.slug}" class="hero-cat-chip"><i class="fas ${c.icon}"></i> ${c.label}</a>`
-      ).join('');
     }
 
     /* ============ LOCATION DISPLAY ============ */
@@ -1856,6 +1715,7 @@
             slug,
             name: s.name || 'Store',
             initials: s.initials || getInitials(s.name || 'Z'),
+            logo_url: s.logo_url || s.profilePic || s.avatar || '',
             bio: s.bio || '',
             response_time: s.response_time || '',
             productCount: 0
@@ -1904,9 +1764,9 @@
       if (stateSeeAll && userState) {
         stateSeeAll.href = `/category.html?slug=all&state=${encodeURIComponent(userState)}`;
       }
-      const trendSeeAll = document.getElementById('trendingSeeAll');
-      if (trendSeeAll && userState) {
-        trendSeeAll.href = `/category.html?slug=all&sort=popular&state=${encodeURIComponent(userState)}`;
+      const budgetSeeAll = document.getElementById('budgetSeeAll');
+      if (budgetSeeAll && userState) {
+        budgetSeeAll.href = `/category.html?slug=all&priceMax=10000&state=${encodeURIComponent(userState)}`;
       }
     }
 
@@ -1961,11 +1821,11 @@
         document.getElementById('sectionYourState').style.display = 'none';
       }
 
-      // Shelf 3: Top stores
+      // Shelf 3: Top stores (auto-marquee — duplicate the list for seamless loop)
       const stores = shelfTopStores(allProducts, 12);
-      fillShelf('shelfTopStores', stores, s => buildStoreCard(s));
+      fillShelf('shelfTopStores', stores.concat(stores), s => buildStoreCard(s));
 
-      // Shelf 4: Verified land
+      // Shelf 4: Properties (was Verified land)
       const land = shelfVerifiedLand(allLand, 16);
       fillShelf('shelfLand', land, p => buildCard(p, { isLand: true }));
 
@@ -2095,6 +1955,11 @@
         if (portal.classList.contains('show')) position();
       });
     }
+
+    window.__goSearch = function (q) {
+      if (!q) return;
+      window.location.href = '/search.html?q=' + encodeURIComponent(q);
+    };
 
     /* ============ HOVER PREVIEW ============ */
     const hoverPreview = document.getElementById('hoverPreview');
@@ -2311,7 +2176,6 @@
       setupKeyboard();
       initPullToRefresh();
       shelfArrowInit();
-      renderCategoryChips();
       initScrollFade();
 
       // Skeletons first
@@ -2337,27 +2201,7 @@
       // Fill real shelves
       renderAllShelves();
       initSearch();
-      renderTrendingSearches(allProducts);
       initProgressiveImages();
-
-      // Desktop trending bar
-      try {
-        const keywords = (typeof window.loadTrendingKeywords === 'function') ? await window.loadTrendingKeywords() : [];
-        const bar = document.getElementById('desktopTrendingItems');
-        if (bar && keywords && keywords.length) {
-          bar.innerHTML = keywords.slice(0, 8).map(k =>
-            `<a href="javascript:void(0)" onclick="window.__goSearch('${String(k).replace(/'/g, "\\'")}')">${escapeHtml(k)}</a>`
-          ).join('');
-        } else {
-          // Fallback: use trending searches
-          const list = buildTrendingSearches(allProducts);
-          if (bar && list.length) {
-            bar.innerHTML = list.map(k =>
-              `<a href="javascript:void(0)" onclick="window.__goSearch('${String(k).replace(/'/g, "\\'")}')">${escapeHtml(k)}</a>`
-            ).join('');
-          }
-        }
-      } catch (e) {}
 
       setTimeout(attachHoverPreview, 300);
       loadRecentlyViewed();
