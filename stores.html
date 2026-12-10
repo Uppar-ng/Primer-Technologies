@@ -2,222 +2,453 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>All Stores – Zaure | Verified Sellers</title>
-  <meta name="description" content="Browse all verified stores on Zaure, Nigeria's most trusted online marketplace.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <title>Stores – Verified Sellers on Zaure</title>
+  <meta name="description" content="Browse all verified stores on Zaure. Every seller verified by our team.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a3650">
   <link rel="icon" type="image/svg+xml" href="/assets/logo-icon.svg">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preconnect" href="https://script.google.com" crossorigin>
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+  <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
+
   <style>
-    /* Page header */
-    .stores-header {
-      margin: 30px 0 20px;
+    .container { padding-left: 16px; padding-right: 16px; }
+    @media (min-width: 1024px) { .container { padding-left: 24px; padding-right: 24px; } }
+
+    /* ============ HERO ============ */
+    .stores-hero {
+      padding: 40px 0 32px;
       text-align: center;
     }
-    .stores-header h1 {
-      font-size: 2rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, #1a3650, #B49450);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+    .stores-eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 14px; margin-bottom: 16px;
+      border-radius: 30px;
+      background: rgba(212,184,122,0.12);
+      border: 1px solid rgba(212,184,122,0.3);
+      color: #B49450;
+      font-size: 0.62rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 2.4px;
     }
-    .stores-header p {
+    .stores-eyebrow i { font-size: 0.55rem; }
+    .stores-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4.4vw, 2.6rem);
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.1;
+      letter-spacing: -0.9px;
+      margin: 0 0 12px;
+    }
+    .stores-hero h1 .accent { color: #D4B87A; }
+    .stores-hero p {
       color: var(--text-secondary);
-      font-size: 1rem;
-      margin-top: 6px;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      max-width: 520px;
+      margin: 0 auto 24px;
     }
 
-    /* Search bar */
-    .search-section {
-      margin: 20px auto 30px;
-      max-width: 600px;
+    /* ============ SEARCH ============ */
+    .stores-search-wrap {
+      display: flex;
+      gap: 8px;
+      max-width: 620px;
+      margin: 0 auto;
+      flex-wrap: wrap;
     }
-    .search-section .search-box {
-      background: var(--surface);
-      border-radius: 60px;
-      padding: 4px 4px 4px 18px;
+    .stores-search {
+      flex: 1;
+      min-width: 240px;
       display: flex;
       align-items: center;
-      gap: 6px;
-      box-shadow: var(--shadow);
+      gap: 8px;
+      padding: 4px 4px 4px 16px;
+      background: var(--surface);
       border: 1px solid var(--border);
+      border-radius: 30px;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .search-section .search-box i {
+    .stores-search:focus-within {
+      border-color: #1a3650;
+      box-shadow: 0 0 0 3px rgba(26,54,80,0.08);
+    }
+    [data-theme="dark"] .stores-search:focus-within {
+      border-color: #D4B87A;
+      box-shadow: 0 0 0 3px rgba(212,184,122,0.12);
+    }
+    .stores-search i {
       color: var(--text-secondary);
+      font-size: 0.85rem;
+      flex-shrink: 0;
     }
-    .search-section .search-box input {
-      border: none;
-      padding: 10px 0;
+    .stores-search input {
       flex: 1;
-      font-size: 0.9rem;
+      border: none;
       background: transparent;
       outline: none;
-      min-width: 100px;
       color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      padding: 10px 0;
+      min-width: 0;
     }
-    .search-section .search-box input::placeholder {
+    .stores-search button {
+      padding: 10px 18px;
+      border-radius: 30px;
+      background: #1a3650;
+      color: #fff;
+      border: none;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .stores-search button {
+      background: #D4B87A;
+      color: #0f2940;
+    }
+    .stores-filter-select {
+      padding: 12px 32px 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'/%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      flex-shrink: 0;
+    }
+    .stores-filter-select:focus { border-color: var(--navy-2); }
+
+    /* ============ RESULTS HEAD ============ */
+    .stores-results-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 32px 0 20px;
+    }
+    .stores-results-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+    }
+    .stores-results-count {
+      font-size: 0.82rem;
       color: var(--text-secondary);
     }
+    .stores-results-count strong { color: var(--text); }
 
-    /* Grid */
+    /* ============ GRID ============ */
     .stores-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
       margin-bottom: 40px;
     }
-    @media (min-width: 640px) {
-      .stores-grid { grid-template-columns: repeat(2, 1fr); }
-    }
+    @media (min-width: 640px) { .stores-grid { gap: 18px; } }
     @media (min-width: 1024px) {
       .stores-grid { grid-template-columns: repeat(3, 1fr); }
     }
+    @media (min-width: 1280px) {
+      .stores-grid { grid-template-columns: repeat(4, 1fr); }
+    }
 
-    /* Store card */
-    .store-card {
+    /* ============ STORE CARD (with photo) ============ */
+    .store-card-lg {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px 20px;
-      display: flex;
-      align-items: center;
-      gap: 18px;
+      border-radius: 18px;
+      overflow: hidden;
       cursor: pointer;
-      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
-      animation: fadeInUp 0.6s ease both;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s cubic-bezier(0.2,0.8,0.3,1), box-shadow 0.25s ease, border-color 0.25s ease;
+      height: 100%;
+      position: relative;
+    }
+    .store-card-lg:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(15,41,64,0.12);
+      border-color: rgba(212,184,122,0.45);
+    }
+    .store-card-lg .sc-header {
+      height: 90px;
+      background: linear-gradient(135deg, #0f2940 0%, #1a3650 45%, #2a4a6a 100%);
       position: relative;
       overflow: hidden;
     }
-    .store-card::before {
+    .store-card-lg .sc-header::before {
       content: '';
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 4px;
-      height: 100%;
-      background: linear-gradient(180deg, #1a3650, #B49450);
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-    .store-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.12);
-      border-color: #B49450;
-    }
-    .store-card:hover::before { opacity: 1; }
-    .store-card:nth-child(1) { animation-delay: 0.05s; }
-    .store-card:nth-child(2) { animation-delay: 0.1s; }
-    .store-card:nth-child(3) { animation-delay: 0.15s; }
-    .store-card:nth-child(4) { animation-delay: 0.2s; }
-    .store-card:nth-child(5) { animation-delay: 0.25s; }
-    .store-card:nth-child(6) { animation-delay: 0.3s; }
-    .store-card:nth-child(7) { animation-delay: 0.35s; }
-    .store-card:nth-child(8) { animation-delay: 0.4s; }
-    .store-card:nth-child(9) { animation-delay: 0.45s; }
-    .store-card:nth-child(10) { animation-delay: 0.5s; }
-
-    .store-avatar {
-      width: 70px;
-      height: 70px;
+      top: -40px; right: -30px;
+      width: 130px; height: 130px;
       border-radius: 50%;
-      overflow: hidden;
-      flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-      background: var(--surface-alt);
+      background: radial-gradient(circle, rgba(212,184,122,0.4) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .store-card-lg .sc-header::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: -30px;
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(47,111,158,0.3) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .store-card-lg .sc-avatar-lg {
+      position: absolute;
+      bottom: -32px; left: 50%;
+      transform: translateX(-50%);
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      border: 3px solid var(--surface);
+      background: linear-gradient(135deg, #1a3650, #2a4a6a);
+      color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.8rem;
-      font-weight: 700;
-      color: white;
-      background: linear-gradient(135deg, #1a3650, #2a4a6a);
-      transition: transform 0.3s;
+      font-weight: 800;
+      font-size: 1.3rem;
+      z-index: 2;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+      font-family: 'Inter', system-ui, sans-serif;
     }
-    .store-card:hover .store-avatar { transform: scale(1.05); }
-    .store-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .store-card-lg .sc-avatar-lg img {
+      width: 100%; height: 100%; object-fit: cover;
+      display: block;
     }
-
-    .store-info { flex: 1; }
-    .store-name {
+    .store-card-lg .sc-body {
+      padding: 40px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+      flex: 1;
+    }
+    .store-card-lg .sc-name {
       font-weight: 700;
-      font-size: 1.1rem;
+      font-size: 0.95rem;
       color: var(--text);
+      line-height: 1.25;
       margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
     }
-    .store-badge {
+    .store-card-lg .sc-name span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .store-card-lg .sc-name .verified-mini {
+      color: #16a34a;
+      font-size: 0.65rem;
+      flex-shrink: 0;
+    }
+    .store-card-lg .sc-tagline {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 12px;
+      min-height: 2.05em;
+    }
+    .store-card-lg .sc-stats-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-top: auto;
+    }
+    .store-card-lg .sc-stat {
+      text-align: center;
+    }
+    .store-card-lg .sc-stat-v {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--navy-2);
+      line-height: 1;
+      margin-bottom: 3px;
+    }
+    [data-theme="dark"] .store-card-lg .sc-stat-v { color: #D4B87A; }
+    .store-card-lg .sc-stat-l {
+      font-size: 0.55rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-secondary);
+    }
+    .store-card-lg .sc-location {
       display: inline-flex;
       align-items: center;
       gap: 4px;
       font-size: 0.7rem;
-      font-weight: 600;
-      color: #1f5d8a;
-      margin-bottom: 4px;
-    }
-    .store-location {
-      font-size: 0.8rem;
       color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      margin-bottom: 4px;
+      margin-top: 10px;
+      justify-content: center;
     }
-    .store-rating {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 0.75rem;
-      color: var(--text-secondary);
-      margin-top: 6px;
-    }
-    .store-rating i { color: #f5b342; }
+    .store-card-lg .sc-location i { font-size: 0.6rem; opacity: 0.7; }
 
-    .arrow-icon {
-      color: var(--text-secondary);
-      font-size: 1.2rem;
-      transition: transform 0.3s;
+    /* ============ SKELETON ============ */
+    .sk-store-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
     }
-    .store-card:hover .arrow-icon {
-      transform: translateX(4px);
-      color: #B49450;
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
     }
-
-    /* Near you badge */
-    .near-badge {
+    .sk-store-header {
+      height: 90px;
+      background: linear-gradient(90deg, #f1f5f9 0%, #e2e8f0 50%, #f1f5f9 100%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      position: relative;
+    }
+    [data-theme="dark"] .sk-store-header {
+      background: linear-gradient(90deg, #1e293b 0%, #334155 50%, #1e293b 100%);
+      background-size: 200% 100%;
+    }
+    .sk-store-avatar {
       position: absolute;
-      top: 10px;
-      right: 10px;
-      background: #B49450;
-      color: white;
-      font-size: 0.65rem;
-      font-weight: 700;
-      padding: 2px 10px;
+      bottom: -32px; left: 50%;
+      transform: translateX(-50%);
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      border: 3px solid var(--surface);
+      background: linear-gradient(90deg, #f1f5f9 0%, #e2e8f0 50%, #f1f5f9 100%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+    }
+    [data-theme="dark"] .sk-store-avatar {
+      background: linear-gradient(90deg, #1e293b 0%, #334155 50%, #1e293b 100%);
+      background-size: 200% 100%;
+    }
+    .sk-store-body {
+      padding: 44px 16px 16px;
+    }
+    .sk-line {
+      height: 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #f1f5f9 0%, #e2e8f0 50%, #f1f5f9 100%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+    }
+    [data-theme="dark"] .sk-line {
+      background: linear-gradient(90deg, #1e293b 0%, #334155 50%, #1e293b 100%);
+      background-size: 200% 100%;
+    }
+    .sk-line.center { margin-left: auto; margin-right: auto; }
+    .sk-line.w50 { width: 50%; }
+    .sk-line.w70 { width: 70%; }
+    .sk-line.w85 { width: 85%; }
+
+    /* ============ EMPTY ============ */
+    .empty-state {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 60px 24px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
       border-radius: 20px;
-      display: flex;
-      align-items: center;
-      gap: 4px;
+    }
+    .empty-icon {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: var(--surface-alt);
+      color: var(--text-secondary);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      margin: 0 auto 18px;
+      opacity: 0.7;
+    }
+    .empty-state h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 800;
+      color: var(--text); margin: 0 0 8px;
+    }
+    .empty-state p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      max-width: 400px;
+      margin: 0 auto 20px;
     }
 
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* Load more */
+    .load-more-wrap {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .load-more-btn {
+      padding: 14px 40px;
+      border-radius: 40px;
+      background: transparent;
+      border: 1.5px solid var(--navy-2);
+      color: var(--navy-2);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .load-more-btn:hover {
+      background: var(--navy-2);
+      color: #fff;
+    }
+    [data-theme="dark"] .load-more-btn {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+    [data-theme="dark"] .load-more-btn:hover {
+      background: var(--gold);
+      color: var(--navy);
     }
 
-    /* Responsive tweaks */
-    @media (max-width: 480px) {
-      .store-card { padding: 16px; gap: 12px; }
-      .store-avatar { width: 56px; height: 56px; font-size: 1.4rem; }
-      .store-name { font-size: 1rem; }
+    @media (max-width: 1023px) {
+      input, select, textarea { font-size: 16px !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- ===== TOP NAVBAR ===== -->
   <nav class="navbar">
     <div class="container nav-container">
       <a href="/" class="logo-wrapper">
@@ -228,10 +459,10 @@
       </a>
       <div class="nav-links">
         <a href="/">Home</a>
-        <a href="/categories.html">Categories</a>
-        <a href="/stores.html" class="active">Stores</a>
+        <a href="/category.html?slug=all">Browse</a>
+        <a href="/property">Property</a>
+        <a href="/stores">Stores</a>
         <a href="/about.html">About</a>
-        <a href="/contact.html">Contact</a>
       </div>
       <div class="nav-actions">
         <button class="icon-btn" id="themeToggle" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
@@ -247,30 +478,39 @@
   </nav>
 
   <div class="container">
-    <div class="stores-header">
-      <h1>Discover Trusted Stores</h1>
-      <p>Shop with confidence from verified sellers across Nigeria</p>
-    </div>
 
-    <!-- Search Bar -->
-    <div class="search-section">
-      <div class="search-box">
-        <i class="fas fa-search"></i>
-        <input type="text" id="storeSearchInput" placeholder="Search stores by name, category, or location..." autocomplete="off">
-      </div>
-    </div>
+    <!-- HERO -->
+    <section class="stores-hero">
+      <span class="stores-eyebrow"><i class="fas fa-store"></i> Verified sellers</span>
+      <h1>Every store on <span class="accent">Zaure</span>.</h1>
+      <p>Browse verified sellers from across Nigeria. Each one checked by our team before going live.</p>
 
-    <div class="stores-grid" id="storesGrid">
-      <div class="store-card">
-        <div class="store-avatar">...</div>
-        <div class="store-info">
-          <div class="store-name">Loading...</div>
+      <div class="stores-search-wrap">
+        <div class="stores-search">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Search stores by name or location…" autocomplete="off">
+          <button type="button" id="searchBtn">Search</button>
         </div>
+        <select class="stores-filter-select" id="stateSelect">
+          <option value="">All states</option>
+        </select>
       </div>
+    </section>
+
+    <!-- RESULTS -->
+    <div class="stores-results-head">
+      <h2 class="stores-results-title" id="resultsTitle">All stores</h2>
+      <span class="stores-results-count" id="resultsCount">Loading…</span>
     </div>
+
+    <div class="stores-grid" id="storesGrid"></div>
+
+    <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
+      <button type="button" class="load-more-btn" id="loadMoreBtn">Load more</button>
+    </div>
+
   </div>
 
-  <!-- ===== BOTTOM NAVIGATION ===== -->
   <div class="bottom-nav">
     <a href="/" class="nav-item"><i class="fas fa-home"></i><span>Home</span></a>
     <a href="/categories.html" class="nav-item"><i class="fas fa-th-large"></i><span>Categories</span></a>
@@ -279,7 +519,6 @@
     <a href="/profile.html" class="nav-item"><i class="fas fa-user"></i><span>Profile</span></a>
   </div>
 
-  <!-- ===== FOOTER ===== -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
@@ -289,60 +528,35 @@
             <span style="font-size:0.7rem;color:#94A3B8;">Buy with Confidence</span>
           </div>
           <p>Nigeria's most trusted online marketplace. Buy, sell, or trade locally. No commission, no middlemen.</p>
-          <div class="social">
-            <a href="https://twitter.com/zauretech" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-            <a href="https://instagram.com/zauretech" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            <a href="https://linkedin.com/company/zauretech" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-            <a href="https://facebook.com/zauretech" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-          </div>
         </div>
         <div class="footer-col">
           <h4>Browse</h4>
           <a href="/category.html?slug=all">All Items</a>
-          <a href="/category.html?slug=vehicles">Vehicles</a>
-          <a href="/category.html?slug=electronics">Electronics</a>
-          <a href="/category.html?slug=furniture">Furniture</a>
+          <a href="/property">Property for Sale</a>
           <a href="/category.html?slug=fashion">Fashion</a>
-          <a href="/category.html?slug=real-estate">Real Estate</a>
+          <a href="/category.html?slug=electronics">Electronics</a>
         </div>
         <div class="footer-col">
           <h4>Support</h4>
           <a href="/help.html">Help Center</a>
+          <a href="/faq.html">FAQ</a>
           <a href="/safety.html">Safety Tips</a>
           <a href="/contact.html">Contact Us</a>
-          <a href="/support.html">Support</a>
         </div>
         <div class="footer-col">
           <h4>Company</h4>
           <a href="/about.html">About Us</a>
-          <a href="/careers.html">Careers</a>
           <a href="/privacy.html">Privacy Policy</a>
           <a href="/terms.html">Terms of Service</a>
-        </div>
-        <div class="trust-badges">
-          <div class="badges-row">
-            <span class="badge-item"><i class="fas fa-shield-alt"></i> Verified Users</span>
-            <span class="badge-item"><i class="fas fa-handshake"></i> No Commission</span>
-            <span class="badge-item"><i class="fas fa-user-check"></i> Identity Verified</span>
-            <span class="badge-item"><i class="fas fa-lock"></i> Secure Platform</span>
-            <span class="badge-item"><i class="fas fa-clock"></i> 24/7 Support</span>
-            <span class="badge-item"><i class="fas fa-star"></i> Trusted by Thousands</span>
-            <span class="badge-item"><i class="fas fa-phone"></i> Direct Contact</span>
-            <span class="badge-item"><i class="fas fa-credit-card"></i> Secure Payments</span>
-          </div>
         </div>
         <div class="footer-bottom">
           <span>&copy; 2026 <strong>Zaure Technologies</strong>. All rights reserved.</span>
           <span class="footer-lang"><i class="fas fa-globe"></i> Nigeria · English</span>
         </div>
-        <div style="grid-column: 1/-1; text-align: center; margin-top: 8px; font-size: 0.8rem; color: #94A3B8;">
-          For info or to report an issue, contact us on WhatsApp: <a href="https://wa.me/2349042339411" target="_blank" style="color: #D4B87A; text-decoration: none; font-weight: 600;">+2349042339411</a>
-        </div>
       </div>
     </div>
   </footer>
 
-  <!-- ===== SIGNUP MODAL ===== -->
   <div class="modal-overlay" id="signupModal">
     <div class="modal">
       <div class="modal-header">
@@ -355,7 +569,7 @@
         <label for="signupPhone">Phone Number</label>
         <input type="tel" id="signupPhone" placeholder="Enter your phone number" required>
         <label>State</label>
-        <div class="custom-select" id="stateSelect">
+        <div class="custom-select" id="stateSelectSignup">
           <div class="custom-select-trigger" id="stateTrigger">
             <span>Select your state</span>
             <i class="fas fa-chevron-down"></i>
@@ -368,7 +582,7 @@
         <input type="hidden" id="signupState" value="">
         <label class="terms-checkbox">
           <input type="checkbox" id="termsCheckbox" required>
-          <span>By creating an account, you agree to Zaure's <a href="/terms.html" target="_blank">Terms</a>, <a href="/conditions.html" target="_blank">Conditions of Use</a>, and <a href="/privacy.html" target="_blank">Privacy Policy</a>.</span>
+          <span>By creating an account, you agree to Zaure's <a href="/terms.html" target="_blank">Terms</a> and <a href="/privacy.html" target="_blank">Privacy Policy</a>.</span>
         </label>
         <button type="submit" class="btn-primary">Sign Up</button>
       </form>
@@ -377,81 +591,332 @@
 
   <script src="/js/main.js"></script>
   <script>
-    let allSellers = [];
-    let userState = null;
+  (function () {
+    'use strict';
 
-    document.addEventListener('DOMContentLoaded', async function() {
-      allSellers = await loadTopSellers();
-      userState = await getUserState();
-      renderStores(allSellers);
+    const NIGERIAN_STATES = [
+      'Abia','Adamawa','Akwa Ibom','Anambra','Bauchi','Bayelsa','Benue','Borno',
+      'Cross River','Delta','Ebonyi','Edo','Ekiti','Enugu','FCT','Gombe','Imo',
+      'Jigawa','Kaduna','Kano','Katsina','Kebbi','Kogi','Kwara','Lagos','Nasarawa',
+      'Niger','Ogun','Ondo','Osun','Oyo','Plateau','Rivers','Sokoto','Taraba','Yobe','Zamfara'
+    ];
 
-      const searchInput = document.getElementById('storeSearchInput');
-      if (searchInput) {
-        searchInput.addEventListener('input', function() {
-          const query = this.value.trim().toLowerCase();
-          if (query === '') {
-            renderStores(allSellers);
-          } else {
-            const filtered = allSellers.filter(s => 
-              s.name.toLowerCase().includes(query) ||
-              s.category.toLowerCase().includes(query) ||
-              (s.location && s.location.toLowerCase().includes(query))
-            );
-            renderStores(filtered);
-          }
-        });
-      }
+    const state = {
+      allStores: [],
+      filtered: [],
+      shown: 0,
+      perPage: 24,
+      search: '',
+      stateFilter: ''
+    };
 
-      document.getElementById('fabPostAd')?.addEventListener('click', function() {
-        if (!currentUser) { openSignup(); } else { window.location.href = '/post.html'; }
-      });
+    /* ============ HELPERS ============ */
+    function escapeHtml(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
+        '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+      }[c]));
+    }
 
-      initTheme();
-      updateFavoriteBadge();
-    });
+    // CRITICAL — every store image goes through fixDriveUrl to convert
+    // drive.google.com/uc?id=… → lh3.googleusercontent.com/d/…=w1600
+    function fixImg(url) {
+      if (!url) return url;
+      if (typeof window.fixDriveUrl === 'function') return window.fixDriveUrl(url);
+      const s = String(url);
+      const uc = s.match(/drive\.google\.com\/uc\?id=([A-Za-z0-9_-]+)/);
+      if (uc) return `https://lh3.googleusercontent.com/d/${uc[1]}=w1600`;
+      const file = s.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+      if (file) return `https://lh3.googleusercontent.com/d/${file[1]}=w1600`;
+      const thumb = s.match(/drive\.google\.com\/thumbnail\?id=([A-Za-z0-9_-]+)/);
+      if (thumb) return `https://lh3.googleusercontent.com/d/${thumb[1]}=w1600`;
+      return url;
+    }
 
-    function renderStores(sellers) {
-      const storesGrid = document.getElementById('storesGrid');
-      if (!storesGrid) return;
-      
-      if (!sellers || sellers.length === 0) {
-        storesGrid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--text-secondary);">
-          <i class="fas fa-store" style="font-size:3rem;display:block;margin-bottom:16px;"></i>
-          No stores found.
-        </div>`;
-        return;
-      }
-      
-      let sortedSellers = [...sellers];
-      if (userState) {
-        sortedSellers.sort((a, b) => {
-          const aNear = a.location && a.location.toLowerCase() === userState.toLowerCase();
-          const bNear = b.location && b.location.toLowerCase() === userState.toLowerCase();
-          if (aNear && !bNear) return -1;
-          if (!aNear && bNear) return 1;
-          return 0;
-        });
-      }
-      
-      storesGrid.innerHTML = sortedSellers.map(s => {
-        const isNear = userState && s.location && s.location.toLowerCase() === userState.toLowerCase();
-        return `
-          <div class="store-card" onclick="viewStore('${s.id}')">
-            ${isNear ? '<span class="near-badge"><i class="fas fa-location-dot"></i> Near You</span>' : ''}
-            <div class="store-avatar">
-              ${s.profilePic ? `<img src="${s.profilePic}" alt="${s.name}" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='${s.initials || s.name.charAt(0)}';">` : (s.initials || s.name.charAt(0))}
+    function getInitials(name) {
+      const parts = String(name || 'Z').trim().split(/\s+/);
+      if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
+      return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+    }
+
+    function locationMatches(itemLoc, target) {
+      if (!itemLoc || !target) return false;
+      const l = String(itemLoc).toLowerCase().replace(/[^a-z]/g, '');
+      const s = String(target).toLowerCase().replace(/[^a-z]/g, '');
+      return l.includes(s) || s.includes(l);
+    }
+
+    /* ============ STORE CARD ============ */
+    function buildStoreCard(store) {
+      // store shape: { slug, name, initials, logo_url, bio, tagline, location, state, area, response_time, productCount, joined }
+      const rawLogo = store.logo_url || store.profilePic || store.avatar || '';
+      const logo = rawLogo ? fixImg(rawLogo) : '';
+      const initials = store.initials || getInitials(store.name || 'Z');
+      const location = store.location || [store.area, store.state].filter(Boolean).join(', ') || 'Nigeria';
+      const productCount = store.productCount || 0;
+      const joined = store.joined || (store.created_at ? new Date(store.created_at).getFullYear() : '');
+      const tagline = store.tagline || store.bio || 'Verified seller on Zaure';
+      const slug = store.slug || '';
+      const slugSafe = String(slug).replace(/'/g, "\\'");
+
+      // Avatar inner: lh3 image with initials fallback
+      const avatarInner = logo
+        ? `<img src="${escapeHtml(logo)}" alt="${escapeHtml(store.name || '')}" loading="lazy"
+                onerror="this.style.display='none';this.parentElement.textContent='${escapeHtml(initials)}';this.parentElement.style.fontSize='1.3rem';">`
+        : escapeHtml(initials);
+
+      return `
+        <article class="store-card-lg" onclick="window.__openStore('${slugSafe}')" tabindex="0" role="button">
+          <div class="sc-header">
+            <div class="sc-avatar-lg">${avatarInner}</div>
+          </div>
+          <div class="sc-body">
+            <div class="sc-name">
+              <span>${escapeHtml(store.name || 'Store')}</span>
+              <i class="fas fa-circle-check verified-mini"></i>
             </div>
-            <div class="store-info">
-              <div class="store-name">${s.name}</div>
-              <div class="store-badge"><i class="fas fa-check-circle"></i> ${s.badge || 'verified'}</div>
-              <div class="store-location"><i class="fas fa-map-pin"></i> ${s.location || 'Nigeria'}</div>
-              <div class="store-rating"><i class="fas fa-star"></i> ${s.rating || '5.0'} · ${s.sales || 0} sales</div>
+            <div class="sc-tagline">${escapeHtml(tagline)}</div>
+            <div class="sc-stats-row">
+              <div class="sc-stat">
+                <div class="sc-stat-v">${productCount}</div>
+                <div class="sc-stat-l">Products</div>
+              </div>
+              <div class="sc-stat">
+                <div class="sc-stat-v">${store.response_time ? escapeHtml(String(store.response_time).replace(/under |within /i, '')) : '—'}</div>
+                <div class="sc-stat-l">Response</div>
+              </div>
             </div>
-            <div class="arrow-icon"><i class="fas fa-chevron-right"></i></div>
+            <div class="sc-location">
+              <i class="fas fa-map-marker-alt"></i> ${escapeHtml(location)}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    window.__openStore = function (slug) {
+      if (!slug) return;
+      window.location.href = `/store/${encodeURIComponent(slug)}`;
+    };
+
+    /* ============ SKELETON ============ */
+    function skeletonHTML(count) {
+      let html = '';
+      for (let i = 0; i < (count || 8); i++) {
+        html += `
+          <div class="sk-store-card">
+            <div class="sk-store-header">
+              <div class="sk-store-avatar"></div>
+            </div>
+            <div class="sk-store-body">
+              <div class="sk-line w50 center"></div>
+              <div class="sk-line w70 center"></div>
+              <div class="sk-line w85"></div>
+            </div>
           </div>
         `;
-      }).join('');
+      }
+      return html;
     }
+
+    /* ============ APPLY FILTERS ============ */
+    function applyFilters() {
+      let list = [...state.allStores];
+
+      if (state.search) {
+        const q = state.search.toLowerCase();
+        list = list.filter(s => {
+          const hay = [
+            s.name, s.business, s.bio, s.tagline, s.location, s.area, s.state
+          ].filter(Boolean).join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      if (state.stateFilter) {
+        list = list.filter(s => {
+          const loc = s.location || [s.area, s.state].filter(Boolean).join(', ');
+          return locationMatches(loc, state.stateFilter);
+        });
+      }
+
+      // Sort by product count desc
+      list.sort((a, b) => (b.productCount || 0) - (a.productCount || 0));
+
+      state.filtered = list;
+      state.shown = 0;
+      render();
+    }
+
+    function render() {
+      const grid = document.getElementById('storesGrid');
+      const countEl = document.getElementById('resultsCount');
+      const titleEl = document.getElementById('resultsTitle');
+      const loadMore = document.getElementById('loadMoreWrap');
+
+      if (state.filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon"><i class="fas fa-store-slash"></i></div>
+            <h2>${state.allStores.length === 0 ? 'No stores yet' : 'No stores found'}</h2>
+            <p>${state.allStores.length === 0
+              ? 'Verified stores will appear here once approved.'
+              : 'Try a different search or filter.'}</p>
+          </div>
+        `;
+        countEl.textContent = '';
+        titleEl.textContent = 'All stores';
+        loadMore.style.display = 'none';
+        return;
+      }
+
+      titleEl.textContent = state.search || state.stateFilter
+        ? `Results${state.search ? ` for "${state.search}"` : ''}`
+        : 'All stores';
+
+      const end = Math.min(state.perPage, state.filtered.length);
+      grid.innerHTML = state.filtered.slice(0, end).map(buildStoreCard).join('');
+      state.shown = end;
+      countEl.innerHTML = `Showing <strong>${end}</strong> of <strong>${state.filtered.length}</strong>`;
+
+      if (end < state.filtered.length) {
+        loadMore.style.display = 'block';
+        document.getElementById('loadMoreBtn').textContent = `Load ${Math.min(state.perPage, state.filtered.length - end)} more`;
+      } else {
+        loadMore.style.display = 'none';
+      }
+    }
+
+    /* ============ BIND ============ */
+    function bindFilters() {
+      let searchTimer;
+      document.getElementById('searchInput').addEventListener('input', function () {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+          state.search = this.value.trim();
+          applyFilters();
+        }, 180);
+      });
+
+      document.getElementById('searchBtn').addEventListener('click', () => {
+        state.search = document.getElementById('searchInput').value.trim();
+        applyFilters();
+      });
+
+      document.getElementById('stateSelect').addEventListener('change', function () {
+        state.stateFilter = this.value;
+        applyFilters();
+      });
+
+      document.getElementById('loadMoreBtn').addEventListener('click', () => {
+        const start = state.shown;
+        const end = Math.min(state.shown + state.perPage, state.filtered.length);
+        const grid = document.getElementById('storesGrid');
+        grid.insertAdjacentHTML('beforeend', state.filtered.slice(start, end).map(buildStoreCard).join(''));
+        state.shown = end;
+        document.getElementById('resultsCount').innerHTML = `Showing <strong>${end}</strong> of <strong>${state.filtered.length}</strong>`;
+        if (end >= state.filtered.length) {
+          document.getElementById('loadMoreWrap').style.display = 'none';
+        } else {
+          document.getElementById('loadMoreBtn').textContent = `Load ${Math.min(state.perPage, state.filtered.length - end)} more`;
+        }
+      });
+    }
+
+    function initStateSelectOptions() {
+      const sel = document.getElementById('stateSelect');
+      if (!sel) return;
+      NIGERIAN_STATES.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s;
+        opt.textContent = s;
+        sel.appendChild(opt);
+      });
+    }
+
+    /* ============ LOAD STORES ============ */
+    async function loadStores() {
+      // Use loadTopStores from main.js — it fetches products, dedupes by seller slug,
+      // and returns { slug, name, initials, bio, response_time, productCount }
+      let stores = [];
+      try {
+        if (typeof window.loadTopStores === 'function') {
+          stores = await window.loadTopStores();
+        }
+      } catch (e) {
+        console.error('loadTopStores error:', e);
+      }
+
+      // If loadTopStores returns nothing, try calling public_storefront fallback
+      // (or the products directly) to derive stores
+      if (!stores || stores.length === 0) {
+        try {
+          const products = (typeof window.loadProducts === 'function')
+            ? await window.loadProducts()
+            : [];
+          const map = {};
+          products.forEach(p => {
+            const s = p.seller || {};
+            const slug = s.slug || '';
+            if (!slug) return;
+            if (!map[slug]) {
+              map[slug] = {
+                slug,
+                name: s.name || 'Store',
+                initials: s.initials || getInitials(s.name || 'Z'),
+                logo_url: s.logo_url || s.profilePic || '',
+                bio: s.bio || '',
+                tagline: s.tagline || '',
+                response_time: s.response_time || '',
+                state: s.state || '',
+                area: s.area || '',
+                location: s.location || '',
+                productCount: 0
+              };
+            }
+            map[slug].productCount++;
+          });
+          stores = Object.values(map);
+        } catch (e) {
+          console.error('Fallback derivation failed:', e);
+        }
+      }
+
+      state.allStores = stores || [];
+    }
+
+    /* ============ INIT ============ */
+    document.addEventListener('DOMContentLoaded', async function () {
+      if (typeof initTheme === 'function') initTheme();
+      if (typeof loadUser === 'function') loadUser();
+      if (typeof updateFavoriteBadge === 'function') updateFavoriteBadge();
+
+      initStateSelectOptions();
+      bindFilters();
+
+      // Read ?search= from URL if present (from footer/links)
+      const params = new URLSearchParams(location.search);
+      const searchParam = params.get('search');
+      if (searchParam) {
+        state.search = searchParam;
+        document.getElementById('searchInput').value = searchParam;
+      }
+
+      document.getElementById('storesGrid').innerHTML = skeletonHTML(8);
+
+      await loadStores();
+
+      applyFilters();
+
+      // FAB
+      document.getElementById('fabPostAd')?.addEventListener('click', () => {
+        if (typeof currentUser !== 'undefined' && !currentUser) {
+          if (typeof openSignup === 'function') openSignup();
+        } else {
+          location.href = '/post.html';
+        }
+      });
+    });
+  })();
   </script>
 </body>
 </html>
