@@ -888,15 +888,16 @@
           : [];
       } catch (e) {}
 
-      // Filter to property (category = land)
-      state.all = allProducts.filter(p => {
-        const cat = String(p.category || '').toLowerCase();
-        const sub = String(p.subcategory || '').toLowerCase();
-        const type = String(p.type || '').toLowerCase();
-        return cat === 'land' || cat === 'property' || cat === 'farmland' ||
-               sub.includes('land') || sub.includes('plot') || sub.includes('farm') ||
-               type === 'plot' || type === 'farm';
-      });
+    state.all = allProducts.filter(p => {
+  const hay = [
+    p.category,
+    p.categorySlug,
+    p.subcategory,
+    p.type,
+    p.propertyType
+  ].filter(Boolean).join(' ').toLowerCase();
+  return /land|plot|farm|property|real\s*estate/.test(hay);
+});
 
       // Update stats
       document.getElementById('statTotal').textContent = state.all.length.toLocaleString();
