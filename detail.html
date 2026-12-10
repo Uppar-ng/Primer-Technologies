@@ -1315,11 +1315,6 @@
       return normalizePhone(s.whatsapp || s.phone || '');
     }
 
-    function getSellerPhone(product) {
-      const s = product.seller || {};
-      return s.phone || s.whatsapp || '';
-    }
-
     function getFirstImage(product) {
       if (Array.isArray(product.images) && product.images.length) return fixDriveUrl(product.images[0]);
       if (product.image) return fixDriveUrl(product.image);
@@ -1635,24 +1630,17 @@
       btn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
     }
 
-    /* ============ RECOMMENDATIONS (UPGRADED) ============ */
+    /* ============ RECOMMENDATIONS ============ */
     async function renderRecommendations(product) {
       const gridId = 'recommendationsGrid';
       const grid = document.getElementById(gridId);
       if (!grid) return;
 
-      // Prefer the new helper from upgraded main.js
       let recs = [];
       if (typeof getRelatedProducts === 'function') {
-        try {
-          recs = getRelatedProducts(product, 6) || [];
-        } catch (e) {
-          recs = [];
-        }
+        try { recs = getRelatedProducts(product, 6) || []; } catch (e) { recs = []; }
       }
 
-      // If helper missing OR returned nothing AND sync cache is cold,
-      // wait for products to load, then retry.
       if ((!recs || recs.length === 0)) {
         const syncAll = (typeof getProductsSync === 'function') ? getProductsSync() : [];
         let all = syncAll;
@@ -1664,7 +1652,6 @@
           if (typeof getRelatedProducts === 'function') {
             try { recs = getRelatedProducts(product, 6) || []; } catch (e) {}
           }
-          // Fallback: same category
           if (!recs || recs.length === 0) {
             const sameCat = all.filter(p =>
               String(p.id) !== String(product.id) && p.category === product.category
@@ -1675,7 +1662,6 @@
         }
       }
 
-      // If we still have nothing, hide the section rather than render a broken empty state
       if (!recs || recs.length === 0) {
         const section = grid.closest('.recommendations-section');
         if (section) section.style.display = 'none';
@@ -1685,7 +1671,6 @@
       if (typeof renderListings === 'function') {
         renderListings(recs, gridId);
       } else {
-        // Minimal fallback if main.js didn't load renderListings
         grid.innerHTML = recs.map(p => `
           <div class="listing-card" onclick="window.viewProduct && window.viewProduct('${String(p.id).replace(/'/g, "\\'")}')"
                style="cursor:pointer;border-radius:16px;overflow:hidden;background:var(--surface);border:1px solid var(--border);">
@@ -1776,7 +1761,6 @@
           </div>`;
       }
 
-      // Kick off async recommendations (upgraded)
       renderRecommendations(product);
 
       const favBtn = document.getElementById('favoriteBtn');
@@ -1876,14 +1860,38 @@
     async function loadSupplier(slugOrId) {
       if (!slugOrId) return null;
       try {
+        // Cache-busting ts param prevents stale responses from hiding new data
+        // (e.g. bank details added after the supplier first loaded their store).
         const res = await fetch(CONFIG.SUPPLIER_API, {
           method: 'POST',
-          body: new URLSearchParams({ action: 'public_storefront', slug: slugOrId })
+          body: new URLSearchParams({
+            action: 'public_storefront',
+            slug: slugOrId,
+            ts: Date.now()
+          })
         });
         const data = await res.json();
         if (data.result === 'success') return data.storefront;
       } catch (e) {}
       return null;
+    }
+
+    /* Bank details guard — must work whether the server uses snake_case,
+       camelCase, a boolean flag, or just sends the raw field values. */
+    function hasBankDetails(supplier) {
+      if (!supplier) return false;
+      const flagged =
+        supplier.has_bank_details === true ||
+        supplier.has_bank_details === 'TRUE' ||
+        supplier.has_bank_details === 'true' ||
+        supplier.has_bank_details === 1 ||
+        supplier.hasBankDetails === true ||
+        supplier.hasBankDetails === 'TRUE' ||
+        supplier.hasBankDetails === 'true' ||
+        supplier.hasBankDetails === 1;
+      const fields =
+        !!(supplier.bank_name && supplier.bank_account_number && supplier.bank_account_name);
+      return flagged || fields;
     }
 
     async function renderSeller(product) {
@@ -1916,7 +1924,7 @@
       document.getElementById('sellerName').textContent = displayName;
       const nameLink = document.getElementById('sellerNameLink');
       if (supplier?.slug) {
-        nameLink.href = `/store/${encodeURIComponent(supplier.slug)}`;
+        nameLink.href = `/store.html?slug=${encodeURIComponent(supplier.slug)}`;
       } else {
         nameLink.href = '#';
       }
@@ -1977,12 +1985,13 @@
 
       const storeBtn = document.getElementById('visitStoreBtn');
       if (supplier?.slug) {
-        storeBtn.href = `/store/${encodeURIComponent(supplier.slug)}`;
+        storeBtn.href = `/store.html?slug=${encodeURIComponent(supplier.slug)}`;
       } else {
         storeBtn.href = `/store.html?slug=${encodeURIComponent(supplierSlug)}`;
       }
 
-      if (supplier && supplier.has_bank_details) {
+      // Show bank card whenever we actually have the data — regardless of flag.
+      if (hasBankDetails(supplier)) {
         renderBank(supplier);
       }
     }
