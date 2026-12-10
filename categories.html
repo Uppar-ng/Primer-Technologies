@@ -2,142 +2,347 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>Categories – Zaure | Browse by Category</title>
-  <meta name="description" content="Browse all categories on Zaure, Nigeria's most trusted online marketplace.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <title>Browse Categories – Zaure</title>
+  <meta name="description" content="Browse all categories on Zaure — electronics, fashion, furniture, property, food, services and more.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a3650">
   <link rel="icon" type="image/svg+xml" href="/assets/logo-icon.svg">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preconnect" href="https://script.google.com" crossorigin>
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+  <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
+
   <style>
-    /* Page header */
-    .categories-header {
-      margin: 30px 0 20px;
+    .container { padding-left: 16px; padding-right: 16px; }
+    @media (min-width: 1024px) { .container { padding-left: 24px; padding-right: 24px; } }
+
+    /* ============ HERO ============ */
+    .cat-hero {
+      padding: 40px 0 32px;
       text-align: center;
     }
-    .categories-header h1 {
-      font-size: 2rem;
+    .cat-eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 14px; margin-bottom: 16px;
+      border-radius: 30px;
+      background: rgba(212,184,122,0.12);
+      border: 1px solid rgba(212,184,122,0.3);
+      color: #B49450;
+      font-size: 0.62rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 2.4px;
+    }
+    .cat-eyebrow i { font-size: 0.55rem; }
+    .cat-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4.4vw, 2.6rem);
       font-weight: 800;
-      background: linear-gradient(135deg, #1a3650, #B49450);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .categories-header p {
-      color: var(--text-secondary);
-      font-size: 1rem;
-      margin-top: 6px;
-    }
-
-    /* Search bar */
-    .search-section {
-      margin: 20px auto 30px;
-      max-width: 600px;
-    }
-    .search-section .search-box {
-      background: var(--surface);
-      border-radius: 60px;
-      padding: 4px 4px 4px 18px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-    }
-    .search-section .search-box i {
-      color: var(--text-secondary);
-    }
-    .search-section .search-box input {
-      border: none;
-      padding: 10px 0;
-      flex: 1;
-      font-size: 0.9rem;
-      background: transparent;
-      outline: none;
-      min-width: 100px;
       color: var(--text);
+      line-height: 1.1;
+      letter-spacing: -0.9px;
+      margin: 0 0 12px;
     }
-    .search-section .search-box input::placeholder {
+    .cat-hero h1 .accent { color: #D4B87A; }
+    .cat-hero p {
       color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.55;
+      max-width: 520px;
+      margin: 0 auto;
     }
 
-    /* Circular category grid */
-    .category-grid {
+    /* ============ GRID ============ */
+    .cat-section {
+      padding-bottom: 60px;
+    }
+    .cat-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-      margin-bottom: 60px;
+      gap: 12px;
+      max-width: 1100px;
+      margin: 0 auto;
     }
     @media (min-width: 640px) {
-      .category-grid { grid-template-columns: repeat(3, 1fr); }
+      .cat-grid { gap: 16px; }
     }
-    @media (min-width: 1024px) {
-      .category-grid { grid-template-columns: repeat(4, 1fr); }
+    @media (min-width: 900px) {
+      .cat-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
-    .category-circle-card {
+    .cat-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.2,0.8,0.3,1),
+                  box-shadow 0.25s ease,
+                  border-color 0.25s ease;
+      min-height: 180px;
+      text-align: center;
+    }
+    .cat-card::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,184,122,0.12) 0%, transparent 70%);
+      pointer-events: none;
+      transition: opacity 0.3s;
+      opacity: 0;
+    }
+    .cat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 36px rgba(15,41,64,0.14);
+      border-color: rgba(212,184,122,0.5);
+    }
+    .cat-card:hover::before { opacity: 1; }
+
+    .cat-icon {
+      width: 64px; height: 64px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #1a3650 0%, #0f2940 100%);
+      color: #D4B87A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(15,41,64,0.2);
+      transition: transform 0.25s ease;
+    }
+    .cat-card:hover .cat-icon {
+      transform: scale(1.05) rotate(-3deg);
+    }
+    .cat-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.3px;
+      margin-bottom: 4px;
+      line-height: 1.2;
+    }
+    .cat-desc {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      max-width: 200px;
+    }
+
+    /* ============ FEATURED CATEGORIES (highlight cards) ============ */
+    .featured-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      max-width: 1100px;
+      margin: 0 auto 32px;
+    }
+    @media (min-width: 640px) {
+      .featured-row { grid-template-columns: 1fr 1fr; }
+    }
+    .featured-cat {
+      position: relative;
+      padding: 24px 22px;
+      border-radius: 20px;
+      overflow: hidden;
+      text-decoration: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 140px;
+      color: #fff;
+      transition: transform 0.25s cubic-bezier(0.2,0.8,0.3,1),
+                  box-shadow 0.25s ease;
+    }
+    .featured-cat:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(15,41,64,0.28);
+    }
+    .featured-cat.prop {
+      background:
+        radial-gradient(circle at 90% 0%, rgba(212,184,122,0.32) 0%, transparent 60%),
+        linear-gradient(135deg, #0b1f33 0%, #142c48 50%, #1f4a75 100%);
+    }
+    .featured-cat.elec {
+      background:
+        radial-gradient(circle at 90% 0%, rgba(255,255,255,0.22) 0%, transparent 60%),
+        linear-gradient(135deg, #0a4b45 0%, #0d7a6f 55%, #14b8a6 100%);
+    }
+    .featured-cat::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -40px;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .featured-cat-inner {
+      position: relative;
+      z-index: 2;
+    }
+    .featured-cat-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+      backdrop-filter: blur(8px);
+    }
+    .featured-cat-label {
+      font-size: 0.62rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 4px;
+    }
+    .featured-cat-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      line-height: 1.1;
+    }
+    .featured-cat-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-top: 10px;
+      opacity: 0.9;
+    }
+    .featured-cat-cta i {
+      font-size: 0.55rem;
+      transition: transform 0.2s;
+    }
+    .featured-cat:hover .featured-cat-cta i {
+      transform: translateX(3px);
+    }
+
+    /* ============ SECTION TITLE ============ */
+    .section-title-row {
+      max-width: 1100px;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.3px;
+      margin: 0;
+    }
+    .section-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    /* ============ CTA ============ */
+    .cat-cta {
+      max-width: 1100px;
+      margin: 40px auto 0;
+      padding: 32px 28px;
+      background: linear-gradient(135deg, #1a3650 0%, #0f2940 100%);
+      border-radius: 20px;
+      color: #fff;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      cursor: pointer;
-      transition: transform 0.3s ease;
-      animation: fadeInUp 0.5s ease both;
+      gap: 16px;
     }
-    .category-circle-card:hover {
-      transform: translateY(-5px);
+    @media (min-width: 640px) {
+      .cat-cta {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+        padding: 36px 40px;
+      }
     }
-    .category-circle-card .circle-icon {
-      width: 100px;
-      height: 100px;
-      border-radius: 50%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      display: flex;
+    .cat-cta-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+      font-weight: 800;
+      margin: 0 0 6px;
+      line-height: 1.15;
+      letter-spacing: -0.3px;
+    }
+    .cat-cta-text p {
+      font-size: 0.86rem;
+      color: rgba(255,255,255,0.72);
+      margin: 0;
+      line-height: 1.5;
+    }
+    .cat-cta-btn {
+      background: #D4B87A;
+      color: #0f2940;
+      padding: 13px 28px;
+      border-radius: 40px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-decoration: none;
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      font-size: 2.5rem;
-      color: #1a3650;
-      transition: box-shadow 0.3s, border-color 0.3s, transform 0.3s;
-      margin-bottom: 12px;
+      gap: 8px;
+      transition: filter 0.2s, transform 0.15s;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: none;
+      cursor: pointer;
     }
-    .category-circle-card:hover .circle-icon {
-      border-color: #B49450;
-      box-shadow: 0 8px 20px rgba(180,148,80,0.25);
-      transform: scale(1.05);
-    }
-    [data-theme="dark"] .category-circle-card .circle-icon {
-      color: #4a7a9a;
-    }
-    .category-circle-card .circle-name {
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: var(--text);
+    .cat-cta-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
     }
 
-    /* Animation */
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* ============ MOBILE ============ */
+    @media (max-width: 1023px) {
+      input, select, textarea { font-size: 16px !important; }
     }
-    .category-circle-card:nth-child(1) { animation-delay: 0.05s; }
-    .category-circle-card:nth-child(2) { animation-delay: 0.1s; }
-    .category-circle-card:nth-child(3) { animation-delay: 0.15s; }
-    .category-circle-card:nth-child(4) { animation-delay: 0.2s; }
-    .category-circle-card:nth-child(5) { animation-delay: 0.25s; }
-    .category-circle-card:nth-child(6) { animation-delay: 0.3s; }
-    .category-circle-card:nth-child(7) { animation-delay: 0.35s; }
-    .category-circle-card:nth-child(8) { animation-delay: 0.4s; }
-    .category-circle-card:nth-child(9) { animation-delay: 0.45s; }
-    .category-circle-card:nth-child(10) { animation-delay: 0.5s; }
-    .category-circle-card:nth-child(11) { animation-delay: 0.55s; }
-    .category-circle-card:nth-child(12) { animation-delay: 0.6s; }
+    @media (max-width: 400px) {
+      .cat-card { padding: 22px 14px; min-height: 160px; }
+      .cat-icon { width: 56px; height: 56px; font-size: 1.2rem; }
+      .cat-name { font-size: 1rem; }
+    }
 
-    /* Responsive */
-    @media (max-width: 480px) {
-      .category-circle-card .circle-icon { width: 80px; height: 80px; font-size: 2rem; }
-      .categories-header h1 { font-size: 1.6rem; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
     }
   </style>
 </head>
@@ -153,10 +358,10 @@
       </a>
       <div class="nav-links">
         <a href="/">Home</a>
-        <a href="/categories.html" class="active">Categories</a>
-        <a href="/stores.html">Stores</a>
+        <a href="/categories.html">Categories</a>
+        <a href="/property">Property</a>
+        <a href="/stores">Stores</a>
         <a href="/about.html">About</a>
-        <a href="/contact.html">Contact</a>
       </div>
       <div class="nav-actions">
         <button class="icon-btn" id="themeToggle" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
@@ -172,24 +377,57 @@
   </nav>
 
   <div class="container">
-    <div class="categories-header">
-      <h1>Browse Categories</h1>
-      <p>Find exactly what you need from thousands of items</p>
+
+    <!-- HERO -->
+    <section class="cat-hero">
+      <span class="cat-eyebrow"><i class="fas fa-th-large"></i> Browse by category</span>
+      <h1>Find exactly what you <span class="accent">need</span>.</h1>
+      <p>Explore every category on Zaure. From phones and fashion to property and food — all from verified sellers across Nigeria.</p>
+    </section>
+
+    <!-- FEATURED CATEGORIES -->
+    <div class="featured-row">
+      <a href="/property" class="featured-cat prop">
+        <div class="featured-cat-inner">
+          <div class="featured-cat-icon"><i class="fas fa-map-marked-alt"></i></div>
+          <div class="featured-cat-label">Verified titles</div>
+          <div class="featured-cat-name">Properties</div>
+          <span class="featured-cat-cta">Browse property <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </a>
+      <a href="/category.html?slug=electronics" class="featured-cat elec">
+        <div class="featured-cat-inner">
+          <div class="featured-cat-icon"><i class="fas fa-mobile-screen"></i></div>
+          <div class="featured-cat-label">Top sellers</div>
+          <div class="featured-cat-name">Electronics</div>
+          <span class="featured-cat-cta">Browse electronics <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </a>
     </div>
 
-    <div class="search-section">
-      <div class="search-box">
-        <i class="fas fa-search"></i>
-        <input type="text" id="categorySearchInput" placeholder="Search categories..." autocomplete="off">
+    <!-- ALL CATEGORIES -->
+    <div class="cat-section">
+      <div class="section-title-row">
+        <h2 class="section-title">All categories</h2>
+        <span class="section-sub" id="catCount">Loading…</span>
+      </div>
+
+      <div class="cat-grid" id="catGrid">
+        <!-- Filled by JS -->
       </div>
     </div>
 
-    <div class="category-grid" id="categoryGrid">
-      <div class="category-circle-card">
-        <div class="circle-icon"><i class="fas fa-spinner fa-spin"></i></div>
-        <div class="circle-name">Loading...</div>
+    <!-- CTA -->
+    <div class="cat-cta">
+      <div class="cat-cta-text">
+        <h2>Can't find what you're looking for?</h2>
+        <p>Search across all listings in one place.</p>
       </div>
+      <a href="/search.html" class="cat-cta-btn">
+        <i class="fas fa-search"></i> Search all products
+      </a>
     </div>
+
   </div>
 
   <div class="bottom-nav">
@@ -209,54 +447,30 @@
             <span style="font-size:0.7rem;color:#94A3B8;">Buy with Confidence</span>
           </div>
           <p>Nigeria's most trusted online marketplace. Buy, sell, or trade locally. No commission, no middlemen.</p>
-          <div class="social">
-            <a href="https://twitter.com/zauretech" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-            <a href="https://instagram.com/zauretech" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            <a href="https://linkedin.com/company/zauretech" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-            <a href="https://facebook.com/zauretech" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-          </div>
         </div>
         <div class="footer-col">
           <h4>Browse</h4>
           <a href="/category.html?slug=all">All Items</a>
-          <a href="/category.html?slug=vehicles">Vehicles</a>
-          <a href="/category.html?slug=electronics">Electronics</a>
-          <a href="/category.html?slug=furniture">Furniture</a>
-          <a href="/category.html?slug=fashion">Fashion</a>
-          <a href="/category.html?slug=real-estate">Real Estate</a>
+          <a href="/property">Property for Sale</a>
+          <a href="/stores">Stores</a>
+          <a href="/categories.html">Categories</a>
         </div>
         <div class="footer-col">
           <h4>Support</h4>
           <a href="/help.html">Help Center</a>
+          <a href="/faq.html">FAQ</a>
           <a href="/safety.html">Safety Tips</a>
           <a href="/contact.html">Contact Us</a>
-          <a href="/support.html">Support</a>
         </div>
         <div class="footer-col">
           <h4>Company</h4>
           <a href="/about.html">About Us</a>
-          <a href="/careers.html">Careers</a>
           <a href="/privacy.html">Privacy Policy</a>
           <a href="/terms.html">Terms of Service</a>
-        </div>
-        <div class="trust-badges">
-          <div class="badges-row">
-            <span class="badge-item"><i class="fas fa-shield-alt"></i> Verified Users</span>
-            <span class="badge-item"><i class="fas fa-handshake"></i> No Commission</span>
-            <span class="badge-item"><i class="fas fa-user-check"></i> Identity Verified</span>
-            <span class="badge-item"><i class="fas fa-lock"></i> Secure Platform</span>
-            <span class="badge-item"><i class="fas fa-clock"></i> 24/7 Support</span>
-            <span class="badge-item"><i class="fas fa-star"></i> Trusted by Thousands</span>
-            <span class="badge-item"><i class="fas fa-phone"></i> Direct Contact</span>
-            <span class="badge-item"><i class="fas fa-credit-card"></i> Secure Payments</span>
-          </div>
         </div>
         <div class="footer-bottom">
           <span>&copy; 2026 <strong>Zaure Technologies</strong>. All rights reserved.</span>
           <span class="footer-lang"><i class="fas fa-globe"></i> Nigeria · English</span>
-        </div>
-        <div style="grid-column: 1/-1; text-align: center; margin-top: 8px; font-size: 0.8rem; color: #94A3B8;">
-          For info or to report an issue, contact us on WhatsApp: <a href="https://wa.me/2349042339411" target="_blank" style="color: #D4B87A; text-decoration: none; font-weight: 600;">+2349042339411</a>
         </div>
       </div>
     </div>
@@ -287,7 +501,7 @@
         <input type="hidden" id="signupState" value="">
         <label class="terms-checkbox">
           <input type="checkbox" id="termsCheckbox" required>
-          <span>By creating an account, you agree to Zaure's <a href="/terms.html" target="_blank">Terms</a>, <a href="/conditions.html" target="_blank">Conditions of Use</a>, and <a href="/privacy.html" target="_blank">Privacy Policy</a>.</span>
+          <span>By creating an account, you agree to Zaure's <a href="/terms.html" target="_blank">Terms</a> and <a href="/privacy.html" target="_blank">Privacy Policy</a>.</span>
         </label>
         <button type="submit" class="btn-primary">Sign Up</button>
       </form>
@@ -296,41 +510,112 @@
 
   <script src="/js/main.js"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', async function() {
-      const categories = await loadCategories();
-      const grid = document.getElementById('categoryGrid');
-      if (!categories || categories.length === 0) {
-        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--text-secondary);">No categories found.</div>';
-        return;
+  (function () {
+    'use strict';
+
+    const NIGERIAN_STATES = [
+      'Abia','Adamawa','Akwa Ibom','Anambra','Bauchi','Bayelsa','Benue','Borno',
+      'Cross River','Delta','Ebonyi','Edo','Ekiti','Enugu','FCT','Gombe','Imo',
+      'Jigawa','Kaduna','Kano','Katsina','Kebbi','Kogi','Kwara','Lagos','Nasarawa',
+      'Niger','Ogun','Ondo','Osun','Oyo','Plateau','Rivers','Sokoto','Taraba','Yobe','Zamfara'
+    ];
+
+    /* ============ CATEGORY CONFIG ============
+       Renames land → Properties on the frontend.
+       Each has: slug (backend value), name (public label), icon, desc, href
+    */
+    function getCategoryConfig() {
+      return [
+        {
+          slug: 'electronics',
+          name: 'Electronics',
+          icon: 'fa-mobile-screen',
+          desc: 'Phones, laptops, gadgets',
+          href: '/category.html?slug=electronics'
+        },
+        {
+          slug: 'fashion',
+          name: 'Fashion',
+          icon: 'fa-shirt',
+          desc: 'Clothing, shoes, accessories',
+          href: '/category.html?slug=fashion'
+        },
+        {
+          slug: 'furniture',
+          name: 'Furniture',
+          icon: 'fa-couch',
+          desc: 'Home & office furniture',
+          href: '/category.html?slug=furniture'
+        },
+        {
+          slug: 'land',
+          name: 'Properties',  // ← renamed from Land
+          icon: 'fa-map-marked-alt',
+          desc: 'Plots, farms, real estate',
+          href: '/property'  // ← goes to dedicated page
+        },
+        {
+          slug: 'food',
+          name: 'Food',
+          icon: 'fa-bowl-food',
+          desc: 'Groceries, produce, staples',
+          href: '/category.html?slug=food'
+        },
+        {
+          slug: 'services',
+          name: 'Services',
+          icon: 'fa-briefcase',
+          desc: 'Professional services',
+          href: '/category.html?slug=services'
+        },
+        {
+          slug: 'other',
+          name: 'Other',
+          icon: 'fa-ellipsis',
+          desc: 'Everything else',
+          href: '/category.html?slug=other'
+        }
+      ];
+    }
+
+    function renderCategories() {
+      const cats = getCategoryConfig();
+      const grid = document.getElementById('catGrid');
+      const countEl = document.getElementById('catCount');
+
+      if (countEl) {
+        countEl.textContent = `${cats.length} categor${cats.length === 1 ? 'y' : 'ies'}`;
       }
 
-      function renderCategories(cats) {
-        grid.innerHTML = cats.map(cat => `
-          <div class="category-circle-card" onclick="loadCategory('${cat.slug}')">
-            <div class="circle-icon"><i class="${cat.icon}"></i></div>
-            <div class="circle-name">${cat.name}</div>
-          </div>
-        `).join('');
-      }
+      if (!grid) return;
 
-      renderCategories(categories);
+      grid.innerHTML = cats.map(cat => `
+        <a href="${cat.href}" class="cat-card">
+          <div class="cat-icon"><i class="fas ${cat.icon}"></i></div>
+          <div class="cat-name">${cat.name}</div>
+          <div class="cat-desc">${cat.desc}</div>
+        </a>
+      `).join('');
+    }
 
-      const searchInput = document.getElementById('categorySearchInput');
-      if (searchInput) {
-        searchInput.addEventListener('input', function() {
-          const query = this.value.trim().toLowerCase();
-          const filtered = categories.filter(c => c.name.toLowerCase().includes(query));
-          renderCategories(filtered);
-        });
-      }
+    /* ============ INIT ============ */
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof initTheme === 'function') initTheme();
+      if (typeof loadUser === 'function') loadUser();
+      if (typeof updateFavoriteBadge === 'function') updateFavoriteBadge();
 
-      document.getElementById('fabPostAd')?.addEventListener('click', function() {
-        if (!currentUser) { openSignup(); } else { window.location.href = '/post.html'; }
+      renderCategories();
+
+      // FAB
+      document.getElementById('fabPostAd')?.addEventListener('click', () => {
+        if (typeof currentUser !== 'undefined' && !currentUser) {
+          if (typeof openSignup === 'function') openSignup();
+        } else {
+          location.href = '/post.html';
+        }
       });
-
-      initTheme();
-      updateFavoriteBadge();
     });
+  })();
   </script>
 </body>
 </html>
