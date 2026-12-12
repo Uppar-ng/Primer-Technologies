@@ -313,7 +313,6 @@
     .shelf-track > * { scroll-snap-align: start; flex: 0 0 auto; }
     @media (max-width: 639px) { .shelf-track { gap: 10px; } }
 
-    /* Auto-scroll shelves: no scroll-snap (JS drives the motion) */
     .shelf-track.auto-scroll {
       scroll-snap-type: none;
       scroll-behavior: auto;
@@ -648,7 +647,130 @@
     .scard:hover .scard-cta i { transform: translateX(3px); }
 
     /* ============================================================
-       SKELETON LOADERS
+       FEATURED SHELF — special styling
+       ============================================================ */
+    .shelf-section.featured-shelf {
+      position: relative;
+      padding: 24px 0;
+      margin: 40px -16px;
+      padding-left: 16px;
+      padding-right: 16px;
+      background: linear-gradient(135deg, rgba(212,184,122,0.08) 0%, rgba(212,184,122,0.02) 100%);
+      border-top: 1px solid rgba(212,184,122,0.25);
+      border-bottom: 1px solid rgba(212,184,122,0.25);
+      overflow: hidden;
+    }
+    [data-theme="dark"] .shelf-section.featured-shelf {
+      background: linear-gradient(135deg, rgba(212,184,122,0.10) 0%, rgba(212,184,122,0.03) 100%);
+    }
+    .shelf-section.featured-shelf::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,184,122,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .shelf-section.featured-shelf .shelf-eyebrow {
+      color: #8B6F2E;
+    }
+    [data-theme="dark"] .shelf-section.featured-shelf .shelf-eyebrow {
+      color: #D4B87A;
+    }
+
+    /* ============================================================
+       DISCOVERY FLOATING BUTTON
+       ============================================================ */
+    .discovery-fab {
+      position: fixed;
+      bottom: calc(96px + env(safe-area-inset-bottom));
+      right: 20px;
+      z-index: 900;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    @media (min-width: 1024px) {
+      .discovery-fab { bottom: 32px; right: 32px; }
+    }
+    .discovery-fab-btn {
+      position: relative;
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #D4B87A, #B49450);
+      color: #0f2940;
+      border: none;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      box-shadow:
+        0 10px 30px rgba(212,184,122,0.5),
+        0 4px 12px rgba(0,0,0,0.15);
+      cursor: pointer;
+      transition: transform 0.2s;
+      animation: fabPulse 2.4s ease-in-out infinite;
+    }
+    .discovery-fab-btn:hover { transform: scale(1.06); }
+    .discovery-fab-btn:active { transform: scale(0.95); }
+    .discovery-fab-btn i {
+      animation: fabBolt 2.4s ease-in-out infinite;
+    }
+    @keyframes fabPulse {
+      0%, 100% {
+        box-shadow:
+          0 10px 30px rgba(212,184,122,0.5),
+          0 4px 12px rgba(0,0,0,0.15);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow:
+          0 14px 40px rgba(212,184,122,0.75),
+          0 4px 14px rgba(0,0,0,0.2);
+        transform: scale(1.05);
+      }
+    }
+    @keyframes fabBolt {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-8deg); }
+    }
+    /* Rotating ring around the FAB */
+    .discovery-fab-btn::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2px dashed rgba(212,184,122,0.5);
+      animation: fabRing 8s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes fabRing {
+      to { transform: rotate(360deg); }
+    }
+    .discovery-fab-label {
+      padding: 4px 10px;
+      background: rgba(15,41,64,0.92);
+      color: #fff;
+      font-size: 0.6rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-radius: 12px;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      backdrop-filter: blur(6px);
+    }
+    .discovery-fab-label i {
+      color: #D4B87A;
+      font-size: 0.55rem;
+      margin-right: 4px;
+    }
+
+    /* ============================================================
+       SKELETON / EMPTY / CTA
        ============================================================ */
     .sk-card {
       width: 200px;
@@ -691,9 +813,6 @@
     .sk-line.w70 { width: 70%; }
     .sk-line.w90 { width: 90%; }
 
-    /* ============================================================
-       EMPTY SHELF
-       ============================================================ */
     .shelf-empty {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       min-height: 220px; width: 100%;
@@ -722,9 +841,6 @@
       text-decoration: none; font-weight: 700; font-size: 0.78rem;
     }
 
-    /* ============================================================
-       CTA
-       ============================================================ */
     .cta-banner {
       margin: 40px 0 20px;
       background: linear-gradient(135deg, #1a3650 0%, #0f2940 100%);
@@ -760,9 +876,7 @@
     }
     .cta-banner .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
 
-    /* ============================================================
-       HOVER / RECENTLY VIEWED / KBD / PTR
-       ============================================================ */
+    /* Hover / recently viewed / kbd / ptr */
     .hover-preview {
       display: none; position: fixed; z-index: 500; width: 320px; background: var(--surface);
       border-radius: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.25);
@@ -836,33 +950,130 @@
       .scard { width: 160px; }
     }
 
-    .custom-select { position: relative !important; width: 100% !important; user-select: none !important; z-index: 9999 !important; }
-    .custom-select-trigger {
-      display: flex !important; justify-content: space-between !important; align-items: center !important;
-      padding: 0.8rem 1rem !important; border: 1px solid #e5ecf3 !important; border-radius: 12px !important;
-      background: #ffffff !important; cursor: pointer !important; font-size: 0.95rem !important;
-      color: #151e28 !important; transition: border-color 0.2s !important;
+    /* ============================================================
+       MODAL (native select version)
+       ============================================================ */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(15,41,64,0.6);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 9000;
+      display: none;
+      align-items: center; justify-content: center;
+      padding: 20px;
     }
-    .custom-select-trigger:hover { border-color: #1a3650 !important; }
-    .custom-select-dropdown {
-      position: absolute !important; top: calc(100% + 4px) !important;
-      left: 0 !important; right: 0 !important; background: #ffffff !important;
-      border: 1px solid #e5ecf3 !important; border-radius: 12px !important;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.15) !important; max-height: 220px !important;
-      overflow-y: auto !important; z-index: 99999 !important; display: none !important;
+    .modal-overlay.active { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 440px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+      animation: modalIn 0.25s ease both;
+      max-height: 90vh;
+      overflow-y: auto;
     }
-    .custom-select.active .custom-select-dropdown { display: block !important; }
-    .custom-select-dropdown input[type="text"] {
-      width: calc(100% - 20px) !important; margin: 10px !important; padding: 8px 10px !important;
-      border: 1px solid #e5ecf3 !important; border-radius: 8px !important; font-size: 0.85rem !important;
-      background: #ffffff !important; color: #151e28 !important; outline: none !important;
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
     }
-    .custom-select-options { list-style: none !important; padding: 0 !important; margin: 0 !important; }
-    .custom-select-options li {
-      padding: 10px 16px !important; cursor: pointer !important; font-size: 0.9rem !important;
-      color: #151e28 !important; transition: background 0.2s !important;
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 20px;
     }
-    .custom-select-options li:hover { background: #f0f5fc !important; }
+    .modal-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 800;
+      color: #0f2940; margin: 0;
+    }
+    .modal-close {
+      background: none; border: none;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      color: #64748b; font-size: 1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .modal-close:hover { background: #f1f5f9; color: #0f2940; }
+
+    .modal-form label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #64748b;
+      margin-bottom: 6px;
+      margin-top: 14px;
+    }
+    .modal-form label:first-child { margin-top: 0; }
+    .modal-form input[type="text"],
+    .modal-form input[type="tel"],
+    .modal-form select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #e5ecf3;
+      border-radius: 10px;
+      background: #fff;
+      color: #0f2940;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      box-sizing: border-box;
+    }
+    .modal-form input:focus,
+    .modal-form select:focus {
+      border-color: #1a3650;
+      box-shadow: 0 0 0 3px rgba(26,54,80,0.08);
+    }
+    .modal-form select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'/%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 40px;
+      cursor: pointer;
+    }
+    .terms-checkbox {
+      display: flex; align-items: flex-start; gap: 10px;
+      margin-top: 16px;
+      font-size: 0.78rem;
+      color: #64748b;
+      line-height: 1.5;
+      cursor: pointer;
+    }
+    .terms-checkbox input {
+      width: auto; margin-top: 2px; flex-shrink: 0;
+      accent-color: #1a3650;
+    }
+    .terms-checkbox a {
+      color: #1a3650; text-decoration: none;
+      font-weight: 700;
+    }
+    .terms-checkbox a:hover { text-decoration: underline; }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 24px;
+      border-radius: 40px;
+      background: #1a3650;
+      color: #fff;
+      border: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 18px;
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 6px;
+      transition: filter 0.2s;
+    }
+    .btn-primary:hover { filter: brightness(1.1); }
+    .btn-primary i { font-size: 0.85rem; }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -980,7 +1191,23 @@
       </div>
     </section>
 
-    <!-- SHELF 3: Services — JS auto-scroll, Delivery first -->
+    <!-- SHELF 3: FEATURED (no see all) -->
+    <section class="shelf-section fade-in featured-shelf" id="sectionFeatured" style="display:none;" aria-labelledby="shelfFeaturedTitle">
+      <div class="shelf-head">
+        <div class="shelf-head-left">
+          <div class="shelf-eyebrow"><i class="fas fa-star"></i> Handpicked</div>
+          <div class="shelf-title-row">
+            <h2 class="shelf-title" id="shelfFeaturedTitle">Featured</h2>
+          </div>
+          <p class="shelf-sub">Premium picks, curated by our team.</p>
+        </div>
+      </div>
+      <div class="shelf-scroller no-arrows">
+        <div class="shelf-track" id="shelfFeatured" data-shelf-track></div>
+      </div>
+    </section>
+
+    <!-- SHELF 4: Services -->
     <section class="shelf-section fade-in" aria-labelledby="shelfServicesTitle">
       <div class="shelf-head">
         <div class="shelf-head-left">
@@ -1022,7 +1249,7 @@
       </div>
     </section>
 
-    <!-- SHELF 4: Top stores — JS auto-scroll + logo fetch -->
+    <!-- SHELF 5: Top stores -->
     <section class="shelf-section fade-in" id="sectionTopStores" aria-labelledby="shelfTopStoresTitle">
       <div class="shelf-head">
         <div class="shelf-head-left">
@@ -1041,7 +1268,7 @@
       </div>
     </section>
 
-    <!-- SHELF 5: Properties -->
+    <!-- SHELF 6: Properties -->
     <section class="shelf-section fade-in" aria-labelledby="shelfLandTitle">
       <div class="shelf-head">
         <div class="shelf-head-left">
@@ -1060,7 +1287,7 @@
       </div>
     </section>
 
-    <!-- SHELF 6: Trending -->
+    <!-- SHELF 7: Trending -->
     <section class="shelf-section fade-in" aria-labelledby="shelfTrendingTitle">
       <div class="shelf-head">
         <div class="shelf-head-left">
@@ -1079,7 +1306,7 @@
       </div>
     </section>
 
-    <!-- SHELF 7: Under 10k -->
+    <!-- SHELF 8: Under 10k -->
     <section class="shelf-section fade-in" aria-labelledby="shelfBudgetTitle">
       <div class="shelf-head">
         <div class="shelf-head-left">
@@ -1115,6 +1342,18 @@
     </section>
 
   </div>
+
+  <!-- ============================================================
+       DISCOVERY FLOATING BUTTON — animated
+       ============================================================ -->
+  <a href="/discovery.html" class="discovery-fab" id="discoveryFab" aria-label="Open Discovery feed">
+    <button class="discovery-fab-btn" aria-hidden="true">
+      <i class="fas fa-bolt"></i>
+    </button>
+    <span class="discovery-fab-label">
+      <i class="fas fa-play"></i> Discovery
+    </span>
+  </a>
 
   <div class="hover-preview" id="hoverPreview">
     <img class="hp-img" id="hpImage" src="" alt="">
@@ -1227,34 +1466,35 @@
     <a href="/profile.html" class="nav-item"><i class="fas fa-user"></i><span>Profile</span></a>
   </div>
 
+  <!-- ============================================================
+       SIGNUP MODAL — native select for state (always works)
+       ============================================================ -->
   <div class="modal-overlay" id="signupModal">
     <div class="modal">
       <div class="modal-header">
         <h3>Create your account</h3>
-        <button class="modal-close" id="closeSignupModalBtn"><i class="fas fa-times"></i></button>
+        <button class="modal-close" id="closeSignupModalBtn" type="button" aria-label="Close"><i class="fas fa-times"></i></button>
       </div>
       <form id="signupForm" class="modal-form">
         <label for="signupName">Full Name</label>
-        <input type="text" id="signupName" placeholder="Enter your full name" required>
+        <input type="text" id="signupName" placeholder="Enter your full name" required autocomplete="name">
+
         <label for="signupPhone">Phone Number</label>
-        <input type="tel" id="signupPhone" placeholder="Enter your phone number" required>
-        <label>State</label>
-        <div class="custom-select" id="stateSelect">
-          <div class="custom-select-trigger" id="stateTrigger">
-            <span>Select your state</span>
-            <i class="fas fa-chevron-down"></i>
-          </div>
-          <div class="custom-select-dropdown" id="stateDropdown">
-            <input type="text" id="stateSearchInput" placeholder="Search state...">
-            <ul class="custom-select-options" id="stateOptionsList"></ul>
-          </div>
-        </div>
-        <input type="hidden" id="signupState" value="">
+        <input type="tel" id="signupPhone" placeholder="Enter your phone number" required autocomplete="tel">
+
+        <label for="signupState">State</label>
+        <select id="signupState" required>
+          <option value="">Select your state</option>
+        </select>
+
         <label class="terms-checkbox">
           <input type="checkbox" id="termsCheckbox" required>
-          <span>By creating an account, you agree to Zaure's <a href="/terms.html" target="_blank">Terms & Conditions</a> and <a href="/privacy.html" target="_blank">Privacy Policy</a>.</span>
+          <span>By creating an account, you agree to Zaure's <a href="/terms.html" target="_blank">Terms</a> and <a href="/privacy.html" target="_blank">Privacy Policy</a>.</span>
         </label>
-        <button type="submit" class="btn-primary">Sign Up</button>
+
+        <button type="submit" class="btn-primary" id="signupSubmitBtn">
+          Sign Up <i class="fas fa-arrow-right"></i>
+        </button>
       </form>
     </div>
   </div>
@@ -1265,15 +1505,97 @@
     'use strict';
 
     const SUPPLIER_API = 'https://script.google.com/macros/s/AKfycbwgJ2gyI893liW8GyjziKDYaOXgO_Lv6trq1XK9gqdyN9ZzXzmZO3DrwranJ_y6CQWz/exec';
+    const NIGERIAN_STATES = ['Abia','Adamawa','Akwa Ibom','Anambra','Bauchi','Bayelsa','Benue','Borno','Cross River','Delta','Ebonyi','Edo','Ekiti','Enugu','FCT','Gombe','Imo','Jigawa','Kaduna','Kano','Katsina','Kebbi','Kogi','Kwara','Lagos','Nasarawa','Niger','Ogun','Ondo','Osun','Oyo','Plateau','Rivers','Sokoto','Taraba','Yobe','Zamfara'];
 
     let userState = null;
     let allProducts = [];
     let allLand = [];
     let refreshTimer = null;
 
-    /* Logo cache for storefront lookups */
-    const STORE_LOGO_CACHE_KEY = 'zaure_store_logo_cache_v1';
-    const STORE_LOGO_CACHE_TTL = 24 * 60 * 60 * 1000;
+    /* ============================================================
+       HOMEPAGE RECOMMENDATION ALGORITHM
+       ============================================================
+       A session-level interest vector. Every card view and shelf
+       scroll feeds a small signal. Featured and boosted items get
+       a scoring bonus so they lead. The shelf sorting functions
+       below all use `rankByInterest` as a tiebreaker after their
+       own primary rule (newest / price / etc.).
+       ============================================================ */
+    const INTEREST_KEY = 'zaure_home_interest_v1';
+    const interest = {
+      categories: {},
+      sources: {
+        new: 0.2,
+        your_state: 0.2,
+        featured: 0.3,
+        trending: 0.3,
+        budget: 0.1,
+        land: 0.1,
+        store: 0.1
+      },
+      // Bonus scores that force featured/boosted to lead
+      bonus: {
+        featured: 1000,
+        boosted: 500
+      }
+    };
+
+    function loadInterest() {
+      try {
+        const raw = sessionStorage.getItem(INTEREST_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (!parsed) return;
+        if (parsed.categories) interest.categories = parsed.categories;
+        if (parsed.sources) interest.sources = Object.assign(interest.sources, parsed.sources);
+      } catch (e) {}
+    }
+    function saveInterest() {
+      try { sessionStorage.setItem(INTEREST_KEY, JSON.stringify(interest)); } catch (e) {}
+    }
+    function bumpInterest(item, source, weight) {
+      if (!item) return;
+      weight = weight || 0.05;
+      if (item.category) {
+        const c = String(item.category).toLowerCase();
+        interest.categories[c] = (interest.categories[c] || 0) + weight;
+      }
+      if (source && interest.sources[source] != null) {
+        interest.sources[source] = interest.sources[source] * 0.98 + weight * 0.5;
+      }
+      saveInterest();
+    }
+    function categoryScore(item) {
+      if (!item || !item.category) return 0;
+      return interest.categories[String(item.category).toLowerCase()] || 0;
+    }
+    function topCategory() {
+      let top = null, best = 0;
+      for (const [c, v] of Object.entries(interest.categories)) {
+        if (v > best) { best = v; top = c; }
+      }
+      return best > 0.08 ? top : null;
+    }
+    // Rank array by composite score (featured > boosted > category match > recency)
+    function rankByInterest(arr, source) {
+      if (!arr || !arr.length) return arr;
+      const top = topCategory();
+      return [...arr]
+        .map(it => {
+          let s = 0;
+          if (it.featured) s += interest.bonus.featured;
+          if (it.boosted)  s += interest.bonus.boosted;
+          if (top && it.category && String(it.category).toLowerCase() === top) s += 50;
+          s += categoryScore(it) * 20;
+          s += (interest.sources[source] || 0) * 10;
+          const t = new Date(it.approved_at || it.date || it.submitted_at || 0).getTime() || 0;
+          // recency as tiny tiebreaker
+          s += Math.max(0, (Date.now() - t) / (1000 * 60 * 60 * 24)) * -0.1;
+          return { it, s };
+        })
+        .sort((a, b) => b.s - a.s)
+        .map(x => x.it);
+    }
 
     /* ============ UTILS ============ */
     function escapeHtml(s) {
@@ -1342,61 +1664,6 @@
       return 0;
     }
 
-    /* ============ STORE LOGO CACHE ============ */
-    function readLogoCache() {
-      try { return JSON.parse(localStorage.getItem(STORE_LOGO_CACHE_KEY) || '{}') || {}; }
-      catch (e) { return {}; }
-    }
-    function writeLogoCache(c) {
-      try { localStorage.setItem(STORE_LOGO_CACHE_KEY, JSON.stringify(c)); } catch (e) {}
-    }
-    function getCachedLogo(slug) {
-      if (!slug) return '';
-      const c = readLogoCache()[slug];
-      if (!c || !c.url) return '';
-      if (Date.now() - (c.at || 0) > STORE_LOGO_CACHE_TTL) return '';
-      return c.url;
-    }
-    function setCachedLogo(slug, url) {
-      if (!slug || !url) return;
-      const c = readLogoCache();
-      c[slug] = { url, at: Date.now() };
-      writeLogoCache(c);
-    }
-
-    /* Fetch authoritative storefront logo (limited concurrency) */
-    async function runWithConcurrency(tasks, limit) {
-      const results = new Array(tasks.length);
-      let next = 0;
-      async function worker() {
-        while (true) {
-          const i = next++;
-          if (i >= tasks.length) return;
-          try { results[i] = await tasks[i](); } catch (e) { results[i] = null; }
-        }
-      }
-      const workers = [];
-      for (let i = 0; i < Math.min(limit, tasks.length); i++) workers.push(worker());
-      await Promise.all(workers);
-      return results;
-    }
-    async function fetchStorefrontLogo(slug) {
-      if (!slug) return '';
-      const cached = getCachedLogo(slug);
-      if (cached) return cached;
-      if (typeof window.loadStorefront !== 'function') return '';
-      try {
-        const res = await window.loadStorefront(slug);
-        if (!res || !res.ok) return '';
-        const sf = res.storefront || {};
-        const raw = sf.logo_url || sf.profilePic || sf.logo || sf.avatar || sf.image || '';
-        if (!raw) return '';
-        const fixed = fixImg(raw);
-        setCachedLogo(slug, fixed);
-        return fixed;
-      } catch (e) { return ''; }
-    }
-
     /* ============ SKELETON ============ */
     function skeletonHTML(count) {
       let html = '';
@@ -1415,7 +1682,6 @@
       return html;
     }
 
-    /* ============ EMPTY ============ */
     function emptyShelfHTML(icon, title, text) {
       return `
         <div class="shelf-empty">
@@ -1483,7 +1749,7 @@
 
       return `
         <article class="pcard" data-id="${escapeHtml(String(p.id))}"
-                 onclick="window.${viewFn}('${idSafe}')"
+                 onclick="window.__onCardClick('${idSafe}', '${isLand ? 'land' : 'product'}', window.${viewFn})"
                  onmouseenter="window.__prefetch('${idSafe}','${isLand ? 'land' : 'product'}')"
                  tabindex="0" role="button">
           <div class="pcard-img">
@@ -1557,6 +1823,16 @@
       if (typeof window.updateFavoriteBadge === 'function') window.updateFavoriteBadge();
     };
 
+    /* ============ CARD CLICK — feeds the algorithm ============ */
+    window.__onCardClick = function (id, type, viewFn) {
+      // Signal: user tapped this product
+      const product = allProducts.find(p => String(p.id) === String(id));
+      if (product) bumpInterest(product, null, 0.15);
+      // Navigate
+      if (typeof viewFn === 'function') viewFn(id);
+      else window.location.href = `/detail.html?id=${encodeURIComponent(id)}`;
+    };
+
     /* ============ PREFETCH ============ */
     const _prefetched = new Set();
     window.__prefetch = function (id, type) {
@@ -1568,7 +1844,7 @@
         const link = document.createElement('link');
         link.rel = 'prefetch';
         link.href = type === 'land'
-          ? `/land-detail.html?id=${encodeURIComponent(id)}`
+          ? `/detail.html?id=${encodeURIComponent(id)}`
           : `/detail.html?id=${encodeURIComponent(id)}`;
         link.as = 'document';
         document.head.appendChild(link);
@@ -1593,7 +1869,6 @@
       track.innerHTML = skeletonHTML(count || 8);
     }
 
-    /* ============ PROGRESSIVE IMAGE ============ */
     function initProgressiveImages() {
       document.querySelectorAll('img.img-main').forEach(img => {
         if (img.complete && img.naturalWidth > 0) {
@@ -1603,7 +1878,6 @@
       });
     }
 
-    /* ============ SCROLL FADE-IN ============ */
     function initScrollFade() {
       if (!('IntersectionObserver' in window)) {
         document.querySelectorAll('.fade-in').forEach(el => el.classList.add('in-view'));
@@ -1620,7 +1894,6 @@
       document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
     }
 
-    /* ============ LOCATION ============ */
     function updateLocationDisplay(state) {
       const el = document.getElementById('heroLocationText');
       if (!el) return;
@@ -1629,22 +1902,36 @@
         : `Showing results across Nigeria`;
     }
 
-    /* ============ SHELF DATA ============ */
+    /* ============ SHELF BUILDERS — algorithm-aware ============ */
     function shelfNew(products, count) {
+      // sort newest first, then apply interest re-rank
       const sorted = [...products].sort((a, b) => {
         const da = new Date(a.approved_at || a.date || a.submitted_at || 0).getTime();
         const db = new Date(b.approved_at || b.date || b.submitted_at || 0).getTime();
         return db - da;
       });
-      if (!userState) return sorted.slice(0, count);
-      const inState = sorted.filter(p => locationMatches(p.location, userState));
-      const rest = sorted.filter(p => !inState.includes(p));
-      return [...inState, ...rest].slice(0, count);
+      let list = sorted;
+      if (userState) {
+        const inState = sorted.filter(p => locationMatches(p.location, userState));
+        const rest = sorted.filter(p => !inState.includes(p));
+        list = [...inState, ...rest];
+      }
+      // Rank by interest (featured/boosted lead)
+      const ranked = rankByInterest(list, 'new');
+      return ranked.slice(0, count);
     }
+
     function shelfYourState(products, count) {
       if (!userState) return [];
-      return products.filter(p => locationMatches(p.location, userState)).slice(0, count);
+      const inState = products.filter(p => locationMatches(p.location, userState));
+      return rankByInterest(inState, 'your_state').slice(0, count);
     }
+
+    function shelfFeatured(products, count) {
+      const featured = products.filter(p => p.featured === true);
+      return rankByInterest(featured, 'featured').slice(0, count);
+    }
+
     function shelfTrending(products, count) {
       const scored = products.map(p => ({ p, score: (p.featured ? 100 : 0) + (p.boosted ? 50 : 0) }));
       scored.sort((a, b) => b.score - a.score);
@@ -1654,8 +1941,10 @@
         const rest = list.filter(p => !inState.includes(p));
         list = [...inState, ...rest];
       }
-      return list.slice(0, count);
+      const ranked = rankByInterest(list, 'trending');
+      return ranked.slice(0, count);
     }
+
     function shelfVerifiedLand(land, count) {
       const scored = land.map(l => {
         const tier = String(l.verificationTier || '').toLowerCase();
@@ -1665,14 +1954,28 @@
         return { l, score };
       });
       scored.sort((a, b) => b.score - a.score);
-      return scored.map(x => x.l).slice(0, count);
+      const ranked = rankByInterest(scored.map(x => x.l), 'land');
+      return ranked.slice(0, count);
     }
+
     function shelfBudget(products, count) {
-      return products
-        .filter(p => { const v = getPrice(p); return v > 0 && v < 10000; })
-        .sort((a, b) => getPrice(a) - getPrice(b))
+      const budget = products.filter(p => {
+        const v = getPrice(p);
+        return v > 0 && v < 10000;
+      });
+      const ranked = rankByInterest(budget, 'budget');
+      // final sort by price ascending (featured/boosted still float to top)
+      return ranked
+        .sort((a, b) => {
+          if (a.featured && !b.featured) return -1;
+          if (b.featured && !a.featured) return 1;
+          if (a.boosted && !b.boosted) return -1;
+          if (b.boosted && !a.boosted) return 1;
+          return getPrice(a) - getPrice(b);
+        })
         .slice(0, count);
     }
+
     function shelfTopStores(products, count) {
       const map = {};
       products.forEach(p => {
@@ -1698,7 +2001,6 @@
         .slice(0, count);
     }
 
-    /* ============ SUBTEXTS / SEE-ALL ============ */
     function updateShelfSubtexts() {
       const newSub = document.getElementById('shelfNewSub');
       if (newSub) {
@@ -1719,6 +2021,7 @@
           : 'What everyone is looking at.';
       }
     }
+
     function updateSeeAllLinks() {
       const newSeeAll = document.getElementById('newSeeAll');
       if (newSeeAll && userState) {
@@ -1734,7 +2037,6 @@
       }
     }
 
-    /* ============ CHIP ============ */
     function setUpdatedChip(chipId, textId) {
       const chip = document.getElementById(chipId);
       const txt = document.getElementById(textId);
@@ -1745,7 +2047,6 @@
       setTimeout(() => { if (txt) txt.textContent = 'Updated 1m ago'; }, 60000);
     }
 
-    /* ============ DATA ============ */
     async function loadAllData(forceRefresh) {
       try {
         const products = (typeof window.loadProducts === 'function')
@@ -1758,12 +2059,13 @@
       } catch (e) { console.error('Load error:', e); }
     }
 
-    /* ============ RENDER ============ */
     function renderAllShelves() {
+      // Shelf 1: New
       const newItems = shelfNew(allProducts, 16);
       fillShelf('shelfNew', newItems, p => buildCard(p));
       if (newItems.length > 0) setUpdatedChip('newChip', 'newChipText');
 
+      // Shelf 2: From your state
       if (userState) {
         const stateItems = shelfYourState(allProducts, 16);
         if (stateItems.length >= 3) {
@@ -1777,32 +2079,87 @@
         document.getElementById('sectionYourState').style.display = 'none';
       }
 
-      // Top stores
+      // Shelf 3: FEATURED (no see all)
+      const featured = shelfFeatured(allProducts, 16);
+      if (featured.length > 0) {
+        document.getElementById('sectionFeatured').style.display = 'block';
+        fillShelf('shelfFeatured', featured, p => buildCard(p));
+      } else {
+        document.getElementById('sectionFeatured').style.display = 'none';
+      }
+
+      // Shelf 4: Top stores
       const stores = shelfTopStores(allProducts, 12);
       fillShelf('shelfTopStores', stores, s => buildStoreCard(s));
 
-      // Land
+      // Shelf 5: Land
       const land = shelfVerifiedLand(allLand, 16);
       fillShelf('shelfLand', land, p => buildCard(p, { isLand: true }));
 
-      // Trending
+      // Shelf 6: Trending
       const trending = shelfTrending(allProducts, 16);
       fillShelf('shelfTrending', trending, p => buildCard(p));
       document.getElementById('trendingChip').style.display = trending.length > 0 ? 'inline-flex' : 'none';
 
-      // Budget
+      // Shelf 7: Budget
       const budget = shelfBudget(allProducts, 16);
       fillShelf('shelfBudget', budget, p => buildCard(p));
       if (budget.length > 0) setUpdatedChip('budgetChip', 'budgetChipText');
 
       updateShelfSubtexts();
       updateSeeAllLinks();
-
-      // Patch missing store logos (async, non-blocking)
       patchTopStoreLogos();
     }
 
-    /* ============ PATCH STORE LOGOS ============ */
+    /* Store logo patch */
+    const STORE_LOGO_CACHE_KEY = 'zaure_store_logo_cache_v1';
+    const STORE_LOGO_CACHE_TTL = 24 * 60 * 60 * 1000;
+    function readLogoCache() { try { return JSON.parse(localStorage.getItem(STORE_LOGO_CACHE_KEY) || '{}') || {}; } catch (e) { return {}; } }
+    function writeLogoCache(c) { try { localStorage.setItem(STORE_LOGO_CACHE_KEY, JSON.stringify(c)); } catch (e) {} }
+    function getCachedLogo(slug) {
+      if (!slug) return '';
+      const c = readLogoCache()[slug];
+      if (!c || !c.url) return '';
+      if (Date.now() - (c.at || 0) > STORE_LOGO_CACHE_TTL) return '';
+      return c.url;
+    }
+    function setCachedLogo(slug, url) {
+      if (!slug || !url) return;
+      const c = readLogoCache();
+      c[slug] = { url, at: Date.now() };
+      writeLogoCache(c);
+    }
+    async function runWithConcurrency(tasks, limit) {
+      const results = new Array(tasks.length);
+      let next = 0;
+      async function worker() {
+        while (true) {
+          const i = next++;
+          if (i >= tasks.length) return;
+          try { results[i] = await tasks[i](); } catch (e) { results[i] = null; }
+        }
+      }
+      const workers = [];
+      for (let i = 0; i < Math.min(limit, tasks.length); i++) workers.push(worker());
+      await Promise.all(workers);
+      return results;
+    }
+    async function fetchStorefrontLogo(slug) {
+      if (!slug) return '';
+      const cached = getCachedLogo(slug);
+      if (cached) return cached;
+      if (typeof window.loadStorefront !== 'function') return '';
+      try {
+        const res = await window.loadStorefront(slug);
+        if (!res || !res.ok) return '';
+        const sf = res.storefront || {};
+        const raw = sf.logo_url || sf.profilePic || sf.logo || sf.avatar || sf.image || '';
+        if (!raw) return '';
+        const fixed = fixImg(raw);
+        setCachedLogo(slug, fixed);
+        return fixed;
+      } catch (e) { return ''; }
+    }
     async function patchTopStoreLogos() {
       const track = document.getElementById('shelfTopStores');
       if (!track) return;
@@ -1812,8 +2169,6 @@
         return av && !av.querySelector('img');
       });
       if (need.length === 0) return;
-
-      // Batch fetch logos (6 at a time) — update each card as it arrives
       const tasks = need.map(card => async () => {
         const slug = card.getAttribute('data-slug');
         const url = await fetchStorefrontLogo(slug);
@@ -1863,7 +2218,7 @@
           const price = getPrice(p);
           const ptxt = price ? formatNaira(price) : '';
           return `
-            <div class="ac-item${i === focusIdx ? ' focused' : ''}" onclick="window.viewProduct('${String(p.id).replace(/'/g, "\\'")}')">
+            <div class="ac-item${i === focusIdx ? ' focused' : ''}" onclick="window.__onCardClick('${String(p.id).replace(/'/g, "\\'")}', 'product', window.viewProduct)">
               <img src="${escapeHtml(img)}" alt="">
               <div class="ac-text">
                 <div class="ac-title">${escapeHtml(p.title || '')}</div>
@@ -1880,7 +2235,7 @@
       input.addEventListener('keydown', e => {
         if (e.key === 'Enter') {
           e.preventDefault();
-          if (focusIdx >= 0 && results[focusIdx]) window.viewProduct(results[focusIdx].id);
+          if (focusIdx >= 0 && results[focusIdx]) window.__onCardClick(String(results[focusIdx].id), 'product', window.viewProduct);
           else { const q = input.value.trim(); if (q) window.__goSearch(q); }
         } else if (e.key === 'ArrowDown') { e.preventDefault(); focusIdx = Math.min(focusIdx + 1, results.length - 1); render(input.value); }
         else if (e.key === 'ArrowUp') { e.preventDefault(); focusIdx = Math.max(focusIdx - 1, -1); render(input.value); }
@@ -1908,16 +2263,7 @@
       window.addEventListener('resize', () => { if (portal.classList.contains('show')) position(); });
     }
 
-    /* ============ AUTO-SCROLL (JS driven, per card) ============
-       Smoothly scrolls .shelf-track leftward by pixel each frame.
-       When it passes the width of the first card, we jump back by that
-       exact width — the user never sees a jump because the card that
-       was off-screen is now exactly where the previous one was.
-       Content must be duplicated at least twice (renderAllShelves does this
-       for services and top stores). Pauses on hover/touch/focus.
-    ================================================================ */
-    const _autoScrollers = new WeakMap();
-
+    /* ============ AUTO-SCROLL ============ */
     function enableAutoScroll(track) {
       if (!track || track.dataset.autoInit === '1') return;
       track.dataset.autoInit = '1';
@@ -1926,18 +2272,7 @@
       let paused = false;
       let rafId = null;
       let lastTs = 0;
-      const SPEED = 40; // px per second (adjust for speed)
-
-      // Pre-measure one "cycle" width on demand
-      function cycleWidth() {
-        const first = track.firstElementChild;
-        const last = track.lastElementChild;
-        if (!first || !last) return 0;
-        // Find the first repeated element: walk children and sum until we hit a repeated id
-        // Simpler: just measure first card and count visible copies. We rely on
-        // the renderer having duplicated the list — so cycle = half of scrollWidth.
-        return track.scrollWidth / 2;
-      }
+      const SPEED = 40;
 
       function tick(ts) {
         rafId = requestAnimationFrame(tick);
@@ -1946,17 +2281,11 @@
         const dt = (ts - lastTs) / 1000;
         lastTs = ts;
         const move = SPEED * dt;
-
-        // Increment scrollLeft; when we reach half of scrollWidth (the end
-        // of the first copy), jump back by exactly that half.
         track.scrollLeft += move;
         const half = track.scrollWidth / 2;
-        if (half > 0 && track.scrollLeft >= half) {
-          track.scrollLeft -= half;
-        }
+        if (half > 0 && track.scrollLeft >= half) track.scrollLeft -= half;
       }
 
-      // Pause on any user intent
       const pause = () => { paused = true; };
       const resume = () => { paused = false; };
       track.addEventListener('mouseenter', pause);
@@ -1966,7 +2295,6 @@
       track.addEventListener('touchstart', pause, { passive: true });
       track.addEventListener('touchend', resume, { passive: true });
 
-      // Also pause when the section is off-screen (saves CPU)
       if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver(entries => {
           entries.forEach(en => {
@@ -1977,13 +2305,9 @@
         io.observe(track);
       }
 
-      // Kick off
       rafId = requestAnimationFrame(tick);
-      _autoScrollers.set(track, { stop: () => { cancelAnimationFrame(rafId); } });
     }
 
-    // Content must be duplicated so the loop looks seamless. This helper
-    // duplicates a shelf-track's existing children once (idempotent).
     function duplicateForLoop(track) {
       if (!track || track.dataset.loopDup === '1') return;
       const html = track.innerHTML;
@@ -2024,13 +2348,14 @@
             hoverPreview.style.left = left + 'px';
             hoverPreview.style.top = top + 'px';
             hoverPreview.classList.add('show');
+            // Algorithm signal: hovering shows interest
+            bumpInterest(product, null, 0.02);
           }, 550);
         });
         card.addEventListener('mouseleave', () => { clearTimeout(hoverTimer); hoverPreview.classList.remove('show'); });
       });
     }
 
-    /* ============ RECENTLY VIEWED ============ */
     function loadRecentlyViewed() {
       const panel = document.getElementById('recentlyViewedPanel');
       const list = document.getElementById('rvList');
@@ -2044,7 +2369,7 @@
         const price = v >= 1e6 ? `₦${(v/1e6).toFixed(1)}M` : formatNaira(v);
         const raw = (Array.isArray(p.images) && p.images[0]) || '';
         const img = raw ? fixImg(raw) : 'https://placehold.co/60x60?text=Z';
-        return `<div class="rv-item" onclick="window.viewProduct('${String(p.id).replace(/'/g, "\\'")}')">
+        return `<div class="rv-item" onclick="window.__onCardClick('${String(p.id).replace(/'/g, "\\'")}', 'product', window.viewProduct)">
           <img src="${escapeHtml(img)}" alt="">
           <div class="rv-info">
             <div class="rv-title">${escapeHtml(p.title || '')}</div>
@@ -2055,7 +2380,6 @@
       panel.classList.add('show');
     }
 
-    /* ============ SHELF ARROWS ============ */
     function shelfArrowInit() {
       document.querySelectorAll('.shelf-arrow').forEach(btn => {
         const track = document.getElementById(btn.dataset.shelf);
@@ -2088,7 +2412,6 @@
       });
     }
 
-    /* ============ KEYBOARD ============ */
     function setupKeyboard() {
       document.getElementById('kbdBtn')?.addEventListener('click', e => {
         e.stopPropagation();
@@ -2117,7 +2440,6 @@
       });
     }
 
-    /* ============ PULL TO REFRESH ============ */
     function initPullToRefresh() {
       if (window.innerWidth >= 1024) return;
       let startY = 0, pulling = false;
@@ -2143,51 +2465,145 @@
       });
     }
 
-    /* ============ POST BUTTONS ============ */
+    /* ============ POST BUTTONS + DISCOVERY FAB GATE ============ */
     function setupPostButtons() {
       const fab = document.getElementById('fabPostAd');
-      if (fab) fab.onclick = () => { window.location.href = '/post.html'; };
+      if (fab) {
+        fab.onclick = () => {
+          // Post gate: must be signed up
+          if (typeof getCurrentUser === 'function' && !getCurrentUser()) {
+            window.__pendingAction = '/post.html';
+            openSignup();
+            return;
+          }
+          window.location.href = '/post.html';
+        };
+      }
       const cta = document.getElementById('postAdCta');
-      if (cta) cta.onclick = () => { window.location.href = '/post.html'; };
-    }
-
-    /* ============ STATE DROPDOWN ============ */
-    (function initStateDropdownInline() {
-      const nigerianStates = ['Abia','Adamawa','Akwa Ibom','Anambra','Bauchi','Bayelsa','Benue','Borno','Cross River','Delta','Ebonyi','Edo','Ekiti','Enugu','FCT','Gombe','Imo','Jigawa','Kaduna','Kano','Katsina','Kebbi','Kogi','Kwara','Lagos','Nasarawa','Niger','Ogun','Ondo','Osun','Oyo','Plateau','Rivers','Sokoto','Taraba','Yobe','Zamfara'];
-      const sc = document.getElementById('stateSelect');
-      const trigger = document.getElementById('stateTrigger');
-      const search = document.getElementById('stateSearchInput');
-      const opts = document.getElementById('stateOptionsList');
-      const hidden = document.getElementById('signupState');
-      if (!sc || !trigger || !search || !opts || !hidden) return;
-      function render(filter) {
-        const f = (filter || '').toLowerCase();
-        const list = nigerianStates.filter(s => s.toLowerCase().includes(f));
-        opts.innerHTML = list.length
-          ? list.map(s => `<li data-value="${s}">${s}</li>`).join('')
-          : '<li style="text-align:center;color:#94A3B8;">No state found</li>';
-        opts.querySelectorAll('li').forEach(li => {
-          li.addEventListener('click', e => {
-            e.stopPropagation();
-            hidden.value = li.dataset.value;
-            trigger.querySelector('span').textContent = li.dataset.value;
-            sc.classList.remove('active');
-            search.value = '';
-            render();
-          });
+      if (cta) {
+        cta.onclick = () => {
+          if (typeof getCurrentUser === 'function' && !getCurrentUser()) {
+            window.__pendingAction = '/post.html';
+            openSignup();
+            return;
+          }
+          window.location.href = '/post.html';
+        };
+      }
+      // Discovery FAB gate: must be signed up
+      const disc = document.getElementById('discoveryFab');
+      if (disc) {
+        disc.addEventListener('click', (e) => {
+          if (typeof getCurrentUser === 'function' && !getCurrentUser()) {
+            e.preventDefault();
+            window.__pendingAction = '/discovery.html';
+            openSignup();
+            return;
+          }
         });
       }
-      render();
-      trigger.addEventListener('click', e => {
-        e.preventDefault(); e.stopPropagation();
-        sc.classList.toggle('active');
-        if (sc.classList.contains('active')) setTimeout(() => search.focus(), 50);
+    }
+
+    /* ============ STATE DROPDOWN — native select, always populated ============ */
+    function populateStateSelect() {
+      const sel = document.getElementById('signupState');
+      if (!sel) return;
+      // Clear any existing options except the placeholder
+      while (sel.options.length > 1) sel.remove(1);
+      NIGERIAN_STATES.forEach(state => {
+        const opt = document.createElement('option');
+        opt.value = state;
+        opt.textContent = state;
+        sel.appendChild(opt);
       });
-      search.addEventListener('input', e => { e.stopPropagation(); render(search.value); });
-      search.addEventListener('click', e => e.stopPropagation());
-      document.addEventListener('click', e => { if (!sc.contains(e.target)) sc.classList.remove('active'); });
-      document.addEventListener('keydown', e => { if (e.key === 'Escape') sc.classList.remove('active'); });
-    })();
+    }
+
+    /* ============ SIGNUP MODAL ============ */
+    function openSignup() {
+      const modal = document.getElementById('signupModal');
+      if (modal) modal.classList.add('active');
+    }
+    window.openSignup = openSignup;
+
+    function setupSignupModal() {
+      const modal = document.getElementById('signupModal');
+      const closeBtn = document.getElementById('closeSignupModalBtn');
+      const form = document.getElementById('signupForm');
+      if (!modal || !form) return;
+
+      // Close on backdrop tap
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('active');
+      });
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => modal.classList.remove('active'));
+      }
+
+      // Populate states ONCE (native select — always works)
+      populateStateSelect();
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('signupName').value.trim();
+        const phone = document.getElementById('signupPhone').value.trim();
+        const state = document.getElementById('signupState').value;
+        const terms = document.getElementById('termsCheckbox').checked;
+
+        if (!name || !phone || !state || !terms) {
+          showToastMsg('Please fill all fields and accept the terms.');
+          return;
+        }
+
+        // Persist via main.js signupUser if available
+        if (typeof signupUser === 'function') {
+          try {
+            signupUser(name, phone, state);
+          } catch (err) {
+            console.warn('signupUser failed, falling back to localStorage', err);
+            localStorage.setItem('zaure_user', JSON.stringify({ name, phone, state, joined: new Date().toISOString() }));
+          }
+        } else {
+          localStorage.setItem('zaure_user', JSON.stringify({ name, phone, state, joined: new Date().toISOString() }));
+        }
+
+        // Refresh header
+        if (typeof loadUser === 'function') loadUser();
+        if (typeof updateFavoriteBadge === 'function') updateFavoriteBadge();
+
+        modal.classList.remove('active');
+        form.reset();
+
+        // If we were gated by an action, redirect
+        const pending = window.__pendingAction;
+        window.__pendingAction = null;
+        if (pending) {
+          window.location.href = pending;
+        } else {
+          showToastMsg('Welcome to Zaure, ' + name.split(' ')[0] + '!');
+        }
+      });
+    }
+
+    function showToastMsg(msg) {
+      // Small inline toast fallback (main.js may not have one)
+      let t = document.getElementById('__zaure_toast');
+      if (!t) {
+        t = document.createElement('div');
+        t.id = '__zaure_toast';
+        t.style.cssText = 'position:fixed;top:24px;left:50%;transform:translateX(-50%) translateY(-20px);background:rgba(26,54,80,0.96);color:#fff;padding:10px 20px;border-radius:30px;font-size:0.85rem;font-weight:600;opacity:0;transition:all 0.3s;z-index:10000;pointer-events:none;backdrop-filter:blur(10px);max-width:calc(100vw - 32px);';
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      requestAnimationFrame(() => {
+        t.style.opacity = '1';
+        t.style.transform = 'translateX(-50%) translateY(0)';
+      });
+      clearTimeout(window.__zaure_toast_t);
+      window.__zaure_toast_t = setTimeout(() => {
+        t.style.opacity = '0';
+        t.style.transform = 'translateX(-50%) translateY(-20px)';
+      }, 2400);
+    }
 
     /* ============ BOOT ============ */
     document.addEventListener('DOMContentLoaded', async function () {
@@ -2195,7 +2611,11 @@
       if (typeof loadUser === 'function') loadUser();
       if (typeof updateFavoriteBadge === 'function') updateFavoriteBadge();
 
+      // Load session interest (algorithm memory)
+      loadInterest();
+
       setupPostButtons();
+      setupSignupModal();
       setupKeyboard();
       initPullToRefresh();
       shelfArrowInit();
@@ -2203,6 +2623,7 @@
 
       fillShelfSkeleton('shelfNew', 8);
       fillShelfSkeleton('shelfYourState', 8);
+      fillShelfSkeleton('shelfFeatured', 8);
       fillShelfSkeleton('shelfTopStores', 8);
       fillShelfSkeleton('shelfLand', 8);
       fillShelfSkeleton('shelfTrending', 8);
@@ -2222,16 +2643,10 @@
       initSearch();
       initProgressiveImages();
 
-      // Enable JS auto-scroll on the two data-shelves that opted in.
-      // Duplicate their contents for a seamless loop first.
       ['shelfServices', 'shelfTopStores'].forEach(id => {
         const track = document.getElementById(id);
         if (!track) return;
-        // Remove skeleton + ensure real content, then duplicate + enable.
-        // Services are static HTML — just duplicate; top-stores already
-        // rendered with stores from renderAllShelves().
         if (id === 'shelfTopStores') {
-          // Give the DOM a tick so cards are actually painted with real sizes.
           setTimeout(() => {
             duplicateForLoop(track);
             enableAutoScroll(track);
@@ -2245,6 +2660,7 @@
       setTimeout(attachHoverPreview, 300);
       loadRecentlyViewed();
 
+      // Refresh "New near you" every 30s
       refreshTimer = setInterval(async () => {
         try {
           await loadAllData(true);
