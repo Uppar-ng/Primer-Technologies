@@ -2,15 +2,33 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>Terms & Conditions – Zaure</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <title>Terms &amp; Conditions – Zaure</title>
   <meta name="description" content="Terms and conditions for using the Zaure platform — marketplace, services, and discovery.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://zauretech.xyz/terms.html">
   <link rel="icon" type="image/svg+xml" href="/assets/logo-icon.svg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
+
   <style>
-    /* ============ HERO ============ */
+    /* =========================================================
+       READING PROGRESS
+       ========================================================= */
+    .reading-progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #1a3650, #B49450);
+      z-index: 9999;
+      transition: width 0.1s linear;
+    }
+
+    /* =========================================================
+       HERO
+       ========================================================= */
     .terms-header {
       margin: 30px 0 8px;
       text-align: center;
@@ -32,8 +50,85 @@
       font-size: 0.85rem;
       margin-top: 6px;
     }
+    .terms-meta {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      justify-content: center;
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+    .terms-meta span { display: inline-flex; align-items: center; gap: 5px; }
+    .terms-meta i { font-size: 0.7rem; color: #B49450; }
 
-    /* ============ KEY NOTICES ============ */
+    /* =========================================================
+       ACTION BAR (print / email / search)
+       ========================================================= */
+    .terms-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin: 20px 0 24px;
+    }
+    .terms-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      min-height: 40px;
+    }
+    .terms-action-btn:hover {
+      background: var(--navy-2, #1a3650);
+      color: #fff;
+      border-color: var(--navy-2, #1a3650);
+    }
+    .terms-action-btn i { font-size: 0.72rem; }
+
+    /* In-page search */
+    .terms-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      min-height: 40px;
+      width: 100%;
+      max-width: 360px;
+    }
+    .terms-search i { color: var(--text-secondary); font-size: 0.8rem; }
+    .terms-search input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      outline: none;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-family: inherit;
+      min-width: 0;
+    }
+    .search-result-count {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* =========================================================
+       KEY NOTICES
+       ========================================================= */
     .key-notices {
       background: linear-gradient(135deg, #f8fbfe 0%, #f1f6fb 100%);
       border: 1px solid var(--border);
@@ -53,11 +148,7 @@
       align-items: center;
       gap: 7px;
     }
-    .key-notices ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
+    .key-notices ul { list-style: none; padding: 0; margin: 0; }
     .key-notices li {
       display: flex;
       gap: 10px;
@@ -72,11 +163,35 @@
       margin-top: 5px;
       flex-shrink: 0;
     }
-    [data-theme="dark"] .key-notices {
-      background: rgba(212,184,122,0.06);
+    [data-theme="dark"] .key-notices { background: rgba(212,184,122,0.06); }
+
+    /* =========================================================
+       TWO-COLUMN LAYOUT (TOC + content)
+       ========================================================= */
+    .terms-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 1024px) {
+      .terms-layout { grid-template-columns: 260px 1fr; gap: 32px; align-items: start; }
     }
 
-    /* ============ TOC ============ */
+    /* Sticky TOC sidebar */
+    .toc-sticky { display: none; }
+    @media (min-width: 1024px) {
+      .toc-sticky {
+        display: block;
+        position: sticky;
+        top: 90px;
+        max-height: calc(100vh - 110px);
+        overflow-y: auto;
+        padding-right: 6px;
+      }
+      .toc-sticky::-webkit-scrollbar { width: 4px; }
+      .toc-sticky::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    }
+
     .toc {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -92,38 +207,74 @@
       color: var(--text-secondary);
       margin-bottom: 12px;
     }
-    .toc ol {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 4px;
-    }
-    @media (min-width: 640px) {
-      .toc ol { grid-template-columns: 1fr 1fr; gap: 4px 20px; }
-    }
+    .toc ol { list-style: none; padding: 0; margin: 0; }
     .toc ol li a {
       display: flex;
       align-items: baseline;
       gap: 8px;
-      padding: 5px 0;
-      font-size: 0.82rem;
+      padding: 6px 0;
+      font-size: 0.8rem;
       color: var(--text);
       text-decoration: none;
       transition: color 0.15s;
       line-height: 1.4;
+      border-left: 2px solid transparent;
+      padding-left: 8px;
     }
     .toc ol li a:hover { color: var(--navy-2, #1a3650); }
+    .toc ol li a.active {
+      color: var(--navy-2, #1a3650);
+      font-weight: 700;
+      border-left-color: #B49450;
+    }
+    [data-theme="dark"] .toc ol li a.active { color: #D4B87A; }
     .toc ol li .num {
       color: #B49450;
       font-weight: 800;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       flex-shrink: 0;
-      min-width: 20px;
+      min-width: 18px;
     }
 
-    /* ============ CONTENT ============ */
+    /* Mobile TOC — collapsible */
+    @media (max-width: 1023px) {
+      .toc-mobile {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        margin-bottom: 20px;
+        overflow: hidden;
+      }
+      .toc-mobile summary {
+        list-style: none;
+        padding: 14px 18px;
+        cursor: pointer;
+        font-size: 0.82rem;
+        font-weight: 800;
+        color: var(--text);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .toc-mobile summary::-webkit-details-marker { display: none; }
+      .toc-mobile summary::after {
+        content: '\f078';
+        font-family: 'Font Awesome 6 Free';
+        font-weight: 900;
+        font-size: 0.6rem;
+        color: var(--text-secondary);
+        transition: transform 0.2s;
+      }
+      .toc-mobile[open] summary::after { transform: rotate(180deg); }
+      .toc-mobile .toc { border: none; border-radius: 0; border-top: 1px solid var(--border); margin-bottom: 0; }
+    }
+    @media (min-width: 1024px) { .toc-mobile { display: none; } }
+
+    /* =========================================================
+       CONTENT
+       ========================================================= */
     .terms-content {
       background: var(--surface);
       border-radius: 20px;
@@ -136,7 +287,8 @@
 
     .terms-section {
       scroll-margin-top: 90px;
-      margin-bottom: 32px;
+      margin-bottom: 36px;
+      padding-bottom: 8px;
     }
     .terms-section:last-of-type { margin-bottom: 0; }
 
@@ -149,7 +301,7 @@
       letter-spacing: -0.3px;
       line-height: 1.3;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
     }
     .terms-section h2 .section-num {
@@ -158,6 +310,7 @@
       font-size: 0.85rem;
       font-weight: 700;
       flex-shrink: 0;
+      margin-top: 4px;
     }
 
     .terms-section h3 {
@@ -166,6 +319,7 @@
       color: var(--text);
       margin: 18px 0 8px;
       letter-spacing: -0.1px;
+      scroll-margin-top: 90px;
     }
 
     .terms-section p {
@@ -196,12 +350,27 @@
       font-weight: 900;
       font-size: 1rem;
     }
-    .terms-section ul li strong {
-      color: var(--text);
-      font-weight: 700;
-    }
+    .terms-section ul li strong { color: var(--text); font-weight: 700; }
 
-    /* Callout within content */
+    /* In short summary box */
+    .in-short {
+      display: flex;
+      gap: 10px;
+      background: #f0f7ee;
+      border-left: 3px solid #16a34a;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 0 0 16px;
+      font-size: 0.84rem;
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .in-short strong { color: #166534; }
+    .in-short i { color: #16a34a; font-size: 0.8rem; margin-top: 3px; flex-shrink: 0; }
+    [data-theme="dark"] .in-short { background: rgba(22,163,74,0.08); }
+    [data-theme="dark"] .in-short strong { color: #4ade80; }
+
+    /* Callout */
     .terms-callout {
       background: #f8fbfe;
       border-left: 3px solid #B49450;
@@ -213,17 +382,15 @@
       line-height: 1.6;
     }
     .terms-callout strong { color: #1a3650; }
-    [data-theme="dark"] .terms-callout {
-      background: rgba(212,184,122,0.06);
-    }
+    [data-theme="dark"] .terms-callout { background: rgba(212,184,122,0.06); }
     [data-theme="dark"] .terms-callout strong { color: #D4B87A; }
 
-    /* Back to top */
+    /* Back to top inline */
     .back-to-top {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-top: 14px;
+      margin-top: 8px;
       font-size: 0.76rem;
       font-weight: 600;
       color: var(--text-secondary);
@@ -233,7 +400,7 @@
     .back-to-top:hover { color: var(--navy-2, #1a3650); }
     .back-to-top i { font-size: 0.65rem; }
 
-    /* Contact link */
+    /* Text links in content */
     .terms-content a:not(.back-to-top) {
       color: #B49450;
       font-weight: 600;
@@ -241,19 +408,74 @@
     }
     .terms-content a:not(.back-to-top):hover { text-decoration: underline; }
 
+    /* Highlight search matches */
+    mark.search-hit {
+      background: #FEF3C7;
+      color: #92400E;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+    [data-theme="dark"] mark.search-hit { background: rgba(212,184,122,0.35); color: #fff; }
+
+    /* No results */
+    .search-empty {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* =========================================================
+       FLOATING BACK-TO-TOP
+       ========================================================= */
+    .fab-top {
+      position: fixed;
+      right: max(16px, env(safe-area-inset-right));
+      bottom: max(80px, calc(env(safe-area-inset-bottom) + 80px));
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(11,31,51,0.15);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 999;
+      font-size: 0.85rem;
+    }
+    .fab-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .fab-top:hover { background: var(--navy-2, #1a3650); color: #fff; }
+
     /* Print */
     @media print {
-      .navbar, .footer, .bottom-nav, .modal-overlay, .back-to-top { display: none !important; }
+      .navbar, .footer, .bottom-nav, .modal-overlay, .back-to-top,
+      .terms-actions, .reading-progress, .fab-top, .toc-mobile, .toc-sticky { display: none !important; }
       .terms-content { border: none; padding: 0; }
       .key-notices { border: 1px solid #ccc; }
+      .terms-layout { display: block; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition: none !important; animation: none !important; }
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media (max-width: 1023px) {
+      input, select, textarea { font-size: 16px !important; }
     }
   </style>
 </head>
 <body>
+
+  <div class="reading-progress" id="readingProgress"></div>
+
   <nav class="navbar">
     <div class="container nav-container">
       <a href="/" class="logo-wrapper">
@@ -270,10 +492,10 @@
         <a href="/contact.html">Contact</a>
       </div>
       <div class="nav-actions">
-        <button class="icon-btn" id="themeToggle" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
-        <a href="/favorites.html" class="icon-btn" style="position:relative;text-decoration:none;">
+        <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+        <a href="/favorites.html" class="icon-btn" style="position:relative;text-decoration:none;" aria-label="Favorites">
           <i class="fas fa-heart"></i>
-          <span id="favBadge">0</span>
+          <span id="favBadge" hidden>0</span>
         </a>
         <div id="headerUserArea">
           <div class="avatar" id="userAvatar" onclick="openSignup()">ZA</div>
@@ -285,369 +507,514 @@
   <div class="container">
     <div class="terms-header">
       <h1>Terms &amp; Conditions</h1>
-      <p>Last updated: 12 November 2026 · Effective immediately</p>
+      <p>
+        Version 1.0 ·
+        Effective <time datetime="2026-11-12">12 November 2026</time> ·
+        Last updated <time datetime="2026-11-12">12 November 2026</time>
+      </p>
+      <div class="terms-meta">
+        <span><i class="fas fa-globe"></i> zauretech.xyz</span>
+        <span><i class="fas fa-envelope"></i> get.zaure@proton.me</span>
+        <span><i class="fas fa-scale-balanced"></i> Governed by Nigerian law</span>
+      </div>
+    </div>
+
+    <!-- ACTION BAR -->
+    <div class="terms-actions">
+      <div class="terms-search">
+        <i class="fas fa-search" aria-hidden="true"></i>
+        <input type="text" id="termsSearch" placeholder="Search within terms…" aria-label="Search within terms">
+        <span class="search-result-count" id="searchResultCount" aria-live="polite"></span>
+      </div>
+      <button type="button" class="terms-action-btn" id="printBtn">
+        <i class="fas fa-print" aria-hidden="true"></i> Print
+      </button>
+      <button type="button" class="terms-action-btn" id="emailBtn">
+        <i class="fas fa-envelope" aria-hidden="true"></i> Email me a copy
+      </button>
     </div>
 
     <!-- KEY NOTICES -->
     <div class="key-notices">
-      <h3><i class="fas fa-circle-info"></i> Key things to know</h3>
+      <h3><i class="fas fa-circle-info" aria-hidden="true"></i> Key things to know</h3>
       <ul>
-        <li><i class="fas fa-circle"></i> <span><strong>Zaure is a platform, not a party</strong> to peer-to-peer transactions. Buyers and sellers deal directly with each other.</span></li>
-        <li><i class="fas fa-circle"></i> <span><strong>Zaure Services</strong> (e.g. Zaure Clean) and <strong>Zaure Official Store</strong> are operated by Zaure Technologies directly — different terms apply.</span></li>
-        <li><i class="fas fa-circle"></i> <span><strong>Communication happens on WhatsApp.</strong> Zaure does not record, monitor, or moderate your conversations with other users.</span></li>
-        <li><i class="fas fa-circle"></i> <span><strong>Verification is not a guarantee.</strong> A verified badge means we've checked what we can — it does not replace your own due diligence.</span></li>
+        <li><i class="fas fa-circle" aria-hidden="true"></i> <span><strong>Zaure is a platform, not a party</strong> to peer-to-peer transactions. Buyers and sellers deal directly with each other.</span></li>
+        <li><i class="fas fa-circle" aria-hidden="true"></i> <span><strong>Zaure Services</strong> (e.g. Zaure Clean) and <strong>Zaure Official Store</strong> are operated by Zaure Technologies directly — different terms apply.</span></li>
+        <li><i class="fas fa-circle" aria-hidden="true"></i> <span><strong>Communication happens on WhatsApp.</strong> Zaure does not record, monitor, or moderate your conversations with other users.</span></li>
+        <li><i class="fas fa-circle" aria-hidden="true"></i> <span><strong>Verification is not a guarantee.</strong> A verified badge means we've checked what we can — it does not replace your own due diligence.</span></li>
+        <li><i class="fas fa-circle" aria-hidden="true"></i> <span><strong>Refunds for marketplace transactions are between buyer and seller.</strong> Zaure-owned services follow their own quote terms.</span></li>
+        <li><i class="fas fa-circle" aria-hidden="true"></i> <span><strong>You must be 18 or older.</strong> Zaure is not liable if a minor signs up using false information.</span></li>
       </ul>
     </div>
 
-    <!-- TOC -->
-    <div class="toc">
-      <h3>Contents</h3>
-      <ol>
-        <li><a href="#s1"><span class="num">01</span> Acceptance of These Terms</a></li>
-        <li><a href="#s2"><span class="num">02</span> About Zaure</a></li>
-        <li><a href="#s3"><span class="num">03</span> Eligibility &amp; Your Account</a></li>
-        <li><a href="#s4"><span class="num">04</span> Our Platform Model</a></li>
-        <li><a href="#s5"><span class="num">05</span> Buying &amp; Selling on the Marketplace</a></li>
-        <li><a href="#s6"><span class="num">06</span> Wholesale &amp; B2B Orders</a></li>
-        <li><a href="#s7"><span class="num">07</span> Zaure Services &amp; Official Store</a></li>
-        <li><a href="#s8"><span class="num">08</span> Hotspots &amp; Find a Pro</a></li>
-        <li><a href="#s9"><span class="num">09</span> Verification &amp; Trust</a></li>
-        <li><a href="#s10"><span class="num">10</span> Communication via WhatsApp</a></li>
-        <li><a href="#s11"><span class="num">11</span> Prohibited Items &amp; Activities</a></li>
-        <li><a href="#s12"><span class="num">12</span> User Conduct</a></li>
-        <li><a href="#s13"><span class="num">13</span> Payments, Pricing &amp; Taxes</a></li>
-        <li><a href="#s14"><span class="num">14</span> Disputes Between Users</a></li>
-        <li><a href="#s15"><span class="num">15</span> Liability &amp; Disclaimers</a></li>
-        <li><a href="#s16"><span class="num">16</span> Intellectual Property</a></li>
-        <li><a href="#s17"><span class="num">17</span> Suspension &amp; Termination</a></li>
-        <li><a href="#s18"><span class="num">18</span> Privacy</a></li>
-        <li><a href="#s19"><span class="num">19</span> Changes to These Terms</a></li>
-        <li><a href="#s20"><span class="num">20</span> Governing Law</a></li>
-        <li><a href="#s21"><span class="num">21</span> Contact Us</a></li>
-      </ol>
-    </div>
+    <div class="terms-layout">
 
-    <div class="terms-content">
-
-      <!-- 1 -->
-      <section class="terms-section" id="s1">
-        <h2><span class="section-num">01</span> Acceptance of These Terms</h2>
-        <p>By accessing or using Zaure (zauretech.xyz and any subdomain), you agree to be bound by these Terms &amp; Conditions and our <a href="/privacy.html">Privacy Policy</a>. If you do not agree, please do not use the platform.</p>
-        <p>These terms apply to everyone who uses Zaure — buyers, sellers, service providers, visitors, and businesses.</p>
-        <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i> Back to top</a>
-      </section>
-
-      <!-- 2 -->
-      <section class="terms-section" id="s2">
-        <h2><span class="section-num">02</span> About Zaure</h2>
-        <p>Zaure is operated by <strong>Zaure Technologies</strong>, a Nigerian company. The platform provides:</p>
-        <ul>
-          <li>A <strong>marketplace</strong> where buyers and sellers meet</li>
-          <li>A <strong>wholesale tier</strong> for businesses buying in bulk</li>
-          <li><strong>Zaure Services</strong> — house-operated services such as Zaure Clean</li>
-          <li><strong>Zaure Official Store</strong> — products sold directly by Zaure</li>
-          <li><strong>El</strong> — a Nigerian lifestyle brand owned by Zaure Technologies</li>
-          <li><strong>Hotspots</strong> — a discovery guide to places across Nigeria</li>
-          <li><strong>Find a Pro</strong> — a directory of service professionals</li>
-        </ul>
-        <p>Zaure is not an escrow provider, a delivery company, or a financial institution. We do not hold money, control shipments, or guarantee transactions between users.</p>
-        <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i> Back to top</a>
-      </section>
-
-      <!-- 3 -->
-      <section class="terms-section" id="s3">
-        <h2><span class="section-num">03</span> Eligibility &amp; Your Account</h2>
-        <p>You must be at least 18 years old to use Zaure. To access certain features, you must create an account. By creating an account, you agree to:</p>
-        <ul>
-          <li>Provide <strong>accurate, current, and complete</strong> information</li>
-          <li>Keep your login details <strong>secure and private</strong></li>
-          <li>Not share your account with anyone else</li>
-          <li>Notify Zaure immediately if you suspect unauthorized access</li>
-          <li>Take full responsibility for all activity under your account</li>
-        </ul>
-        <p>Accounts created with false information, or that impersonate another person or business, may be suspended or terminated without notice.</p>
-        <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i> Back to top</a>
-      </section>
-
-      <!-- 4 -->
-      <section class="terms-section" id="s4">
-        <h2><span class="section-num">04</span> Our Platform Model</h2>
-        <p>Zaure operates in <strong>two distinct modes</strong>, and it is important to understand which applies to you:</p>
-
-        <div class="terms-callout">
-          <strong>Mode 1 — Platform (peer-to-peer):</strong> Buyers and sellers transact <em>directly with each other</em>. Zaure provides the listing space and the discovery tools. Zaure is <strong>not a party</strong> to the transaction.
+      <!-- DESKTOP STICKY TOC -->
+      <aside class="toc-sticky">
+        <div class="toc" id="tocDesktop">
+          <h3>Contents</h3>
+          <ol id="tocListDesktop"></ol>
         </div>
+      </aside>
 
-        <div class="terms-callout">
-          <strong>Mode 2 — Zaure as the seller or service provider:</strong> When you buy from <strong>Zaure Official Store</strong>, hire <strong>Zaure Clean</strong>, or purchase any <strong>Zaure-operated service</strong>, Zaure Technologies itself is the counterparty. Different obligations and liability terms apply.
+      <!-- MOBILE TOC + CONTENT -->
+      <div>
+        <details class="toc-mobile">
+          <summary>Contents <span id="tocCount"></span></summary>
+          <div class="toc">
+            <ol id="tocListMobile"></ol>
+          </div>
+        </details>
+
+        <div class="terms-content" id="termsContent">
+
+          <!-- 1 -->
+          <section class="terms-section" id="s1">
+            <h2><span class="section-num">01</span> Acceptance of These Terms</h2>
+            <div class="in-short"><i class="fas fa-lightbulb" aria-hidden="true"></i><span><strong>In short:</strong> Using Zaure means you agree to these terms and our Privacy Policy.</span></div>
+            <p>By accessing or using Zaure (zauretech.xyz and any subdomain), you agree to be bound by these Terms &amp; Conditions and our <a href="/privacy.html">Privacy Policy</a>. If you do not agree, please do not use the platform.</p>
+            <p>These terms apply to everyone who uses Zaure — buyers, sellers, service providers, visitors, and businesses. By using the platform you confirm you have read, understood, and agree to be bound by these terms. Your acceptance is recorded at the time of first use and at the time of account registration.</p>
+            <a href="#" class="back-to-top"><i class="fas fa-arrow-up" aria-hidden="true"></i> Back to top</a>
+          </section>
+
+          <!-- 2 -->
+          <section class="terms-section" id="s2">
+            <h2><span class="section-num">02</span> About Zaure</h2>
+            <div class="in-short"><i class="fas fa-lightbulb" aria-hidden="true"></i><span><strong>In short:</strong> Zaure is a Nigerian platform company that runs a marketplace, some own-brand services, and discovery tools.</span></div>
+            <p>Zaure is operated by <strong>Zaure Technologies</strong>, a Nigerian company. The platform provides:</p>
+            <ul>
+              <li>A <strong>marketplace</strong> where buyers and sellers meet</li>
+              <li>A <strong>wholesale tier</strong> for businesses buying in bulk</li>
+              <li><strong>Zaure Services</strong> — house-operated services such as Zaure Clean</li>
+              <li><strong>Zaure Official Store</strong> — products sold directly by Zaure</li>
+              <li><strong>El</strong> — a Nigerian lifestyle brand owned by Zaure Technologies</li>
+              <li><strong>Hotspots</strong> — a discovery guide to places across Nigeria</li>
+              <li><strong>Find a Pro</strong> — a directory of service professionals</li>
+            </ul>
+            <p>Zaure is not an escrow provider, a delivery company, or a financial institution. We do not hold money, control shipments, or guarantee transactions between users.</p>
+            <a href="#" class="back-to-top"><i class="fas fa-arrow-up" aria-hidden="true"></i> Back to top</a>
+          </section>
+
+          <!-- 3 -->
+          <section class="terms-section" id="s3">
+            <h2><span class="section-num">03</span> Eligibility &amp; Your Account</h2>
+            <div class="in-short"><i class="fas fa-lightbulb" aria-hidden="true"></i><span><strong>In short:</strong> You must be 18+. Keep your account secure. If a minor signs up with false information, the parent/guardian is fully liable and Zaure is not responsible.</span></div>
+            <p>You must be at least <strong>18 years old</strong> to use Zaure. To access certain features, you must create an account. By creating an account, you agree to:</p>
+            <ul>
+              <li>Provide <strong>accurate, current, and complete</strong> information</li>
+              <li>Keep your login details <strong>secure and private</strong></li>
+              <li>Not share your account with anyone else</li>
+              <li>Notify Zaure immediately if you suspect unauthorized access</li>
+              <li>Take full responsibility for all activity under your account</li>
+            </ul>
+
+            <h3 id="s3-minors">Minors</h3>
+            <p>Zaure does not knowingly allow anyone under 18 to register or use the platform. If you are under 18, you must not create an account or use Zaure.</p>
+            <div class="terms-callout">
+              <strong>Zaure is not liable for minors.</strong> If a person under 18 signs up using false information, Zaure accepts no liability for any consequence. The parent or legal guardian of the minor assumes full responsibility for any activity, transaction, loss, or damage arising from that use. Accounts discovered to belong to minors will be removed without notice.
+            </div>
+
+            <a href="#" class="back-to-top"><i class="fas fa-arrow-up" aria-hidden="true"></i> Back to top</a>
+          </section>
+
+          <!-- 4 -->
+          <section class="terms-section" id="s4">
+            <h2><span class="section-num">04</span> Our Platform Model</h2>
+            <div class="in-short"><i class="fas fa-lightbulb" aria-hidden="true"></i><span><strong>In short:</strong> Zaure works two ways — as a marketplace (we're not the seller) and as a direct seller/service provider (we are). Know which one you're using.</span></div>
+            <p>Zaure operates in <strong>two distinct modes</strong>, and it is important to understand which applies to you:</p>
+            <div class="terms-callout">
+              <strong>Mode 1 — Platform (peer-to-peer):</strong> Buyers and sellers transact <em>directly with each other</em>. Zaure provides the listing space and the discovery tools. Zaure is <strong>not a party</strong> to the transaction.
+            </div>
+            <div class="terms-callout">
+              <strong>Mode 2 — Zaure as the seller or service provider:</strong> When you buy from <strong>Zaure Official Store</strong>, hire <strong>Zaure Clean</strong>, or purchase any <strong>Zaure-operated service</strong>, Zaure Technologies itself is the counterparty. Different obligations and liability terms apply.
+            </div>
+            <p>Pay attention to whether the seller is a third party or Zaure Technologies. The seller name is always displayed on the listing.</p>
+            <a href="#" class="back-to-top"><i class="fas fa-arrow-up" aria-hidden="true"></i> Back to top</a>
+          </section>
+
+          <!-- 5 -->
+          <section class="terms-section" id="s5">
+            <h2><span class="section-num">05</span> Buying &amp; Selling on the Marketplace</h2>
+            <div class="in-short"><i class="fas fa-lightbulb" aria-hidden="true"></i><span><strong>In short:</strong> Sellers are responsible for their listings. Buyers are responsible for inspecting before paying. Zaure is not a party to your deal.</span></div>
+
+            <h3 id="s5-sellers">For sellers</h3>
+            <ul>
+              <li>You are <strong>solely responsible</strong> for the accuracy of your listings, including title, description, price, condition, and photos</li>
+              <li>You must <strong>own the item</strong> or have the legal right to sell it</li>
+              <li>You must <strong>own or have permission to use</strong> all photos and content you upload</li>
+              <li>You must <strong>honor the price</strong> you list unless mutually renegotiated with the buyer</li>
+              <li>You must comply with all Nigerian laws applicable to your listings</li>
+              <li>You must deliver items or services as described</li>
+            </ul>
+
+            <h3 id="s5-buyers">For buyers</h3>
+            <ul>
+              <li>You are responsible for <strong>inspecting items</strong> before paying or accepting delivery</li>
+              <li>You must confirm the seller's legitimacy independently</li>
+              <li>You must communicate your intentions clearly before committing to a purchase</li>
+              <li>You must not commit to buying unless you intend to complete the purchase</li>
+            </ul>
+
+            <div class="terms-callout">
+              <strong>Important:</strong> Zaure is <strong>not a party to peer-to-peer transactions</strong>. All transactions, payments, deliveries, and disputes between buyers and sellers are between those two parties. Zaure may assist in good faith but is under no obligation to intervene.
+            </div>
+
+            <h3 id="s5-moderation">Listing moderation &amp; removal</h3>
+            <ul>
+              <li>A listing may be <strong>removed</strong> when it receives sufficient genuine reports from users, or</li>
+              <li>When the seller requests removal. Payment for removal <strong>may or may not apply</strong> depending on the type and status of the listing.</li>
+            </ul>
+
+            <a href="#" class="back-to-top"><i class="fas fa-arrow-up" aria-hidden="true"></i> Back to top</a>
+          </section>
+
+          <!-- 6 -->
+          <section class="terms-section" id="s6">
+            <h2><span class="section-num">06</span> Wholesale &amp; B2B Orders</h2>
+            <div class="in-short"><i class="fas fa-lightbulb" aria-hidden="true"></i><span><strong>In short:</strong> Bulk prices are indicative. Final quote, lead time, and delivery are between buyer and seller. Zaure doesn't enforce wholesale terms.</span></div>
+            <p>Some sellers on Zaure offer wholesale pricing for bulk orders. Wholesale pricing is available when a product listing shows a "Buy in Bulk" option.</p>
+            <ul>
+              <li><strong>Minimum Order Quantities (MOQ)</strong> are set by the seller and must be respected</li>
+              <li><strong>Prices displayed for bulk tiers are indicative</strong> — the final quote is confirmed between buyer and seller, typically over WhatsApp</li>
+              <li><strong>Lead times, shipping, and delivery terms</strong> are arranged directly between buyer and seller</li>
+              <li>Zaure does not enforce wholesale terms, take deposits, or guarantee bulk delivery</li>
+              <li>Sample orders (if offered) are subject to the seller's own terms</li>
+            </ul>
+            <p>For B2B buyers, we recommend confirming business details of the seller before placing large orders, and using written agreements for high-value transactions.</p>
+            <a href="#" class="back-to-top"><i class="fas fa-arrow-up" aria-hidden="true"></i> Back to top</a>
+          </section>
+
+          <!-- 7 -->
+          <section class="terms-section" id="s7">
+            <h2><span class="section-num">07</span> Zaure Services &amp; Official Store</h2>
+            <div class="in-short"><i class="fas fa-lightbulb" aria-hidden="true"></i><span><strong>In short:</strong> When you hire Zaure Clean or buy from Zaure Official Store, Zaure is the seller. Liability is limited to the quote value.</span></div>
+            <p>Zaure Technologies operates certain services and stores directly. These include (but are not limited to):</p>
+            <ul>
+              <li><strong>Zaure Clean</strong> — post-construction, pest control, weed control, and carpet cleaning services</li>
+              <li><strong>Zaure Official Store</strong> — products sold directly by Zaure</li>
+              <li><strong>El</strong> — a house brand owned and operated by Zaure Technologies</li>
+            </ul>
+
+            <h3 id="s7-direct">When you hire or buy from Zaure directly</h3>
+            <ul>
+              <li>Zaure is the <strong>service provider or seller</strong>, not a platform intermediary</li>
+              <li>Quotes, bookings, and job details are confirmed in writing (typically WhatsApp or email)</li>
+              <li>Zaure is responsible for delivering the service to the standard described in the quote</li>
+              <li>Payment terms, deposits, and cancellation policies are set out in the individual service quote</li>
+              <li>For Zaure Clean: jobs are performed by Zaure staff or vetted sub-contractors engaged by Zaure</li>
+            </ul>
+
+            <div class="terms-callout">
+              <strong>Liability for Zaure Services:</strong> Zaure's liability is capped at the total value stated in the service quote (or, for products, the price paid). This does not extend to indirect or consequential loss, and does not apply to third-party marketplace sellers.
+            </div>
+
+            <a href="#" class="back-to-top"><i class="fas fa-arrow-up" aria-hidden="true"></i> Back to top</a>
+          </section>
+
+          <!-- 8 -->
+          <section class="terms-section" id="s8">
+            <h2><span class="section-num">08</span> Hotspots &amp; Find a Pro</h2>
+            <div class="in-short"><i class="fas fa-lightbulb" aria-hidden="true"></i><span><strong>In short:</strong> Hotspots listings and Find a Pro professionals are not verified or endorsed by Zaure. Vet them yourself.</span></div>
+
+            <h3 id="s8-hotspots">Hotspots</h3>
+            <p>Hotspots is a discovery guide to places across Nigeria. Zaure does not own, operate, or endorse any venue listed. Information (hours, location, pricing, contact) is provided in good faith but may be out of date. If you transact with a hotspot venue, that transaction is <strong>between you and the venue</strong> — Zaure is not involved.</p>
+
+            <h3 id="s8-pro">Find a Pro</h3>
+            <p>Find a Pro is a directory of service professionals (plumbers, electricians, etc.). <strong>Zaure does not vet, employ, or guarantee these professionals.</strong> You are responsible for checking references, agreeing scope and price, and confirming the professional's qualifications. Zaure is not a party to any job arranged through the directory.</p>
+
+            <a href="#" class="back-to-top"><i class="fas fa-arrow-up" aria-hidden="true"></i> Back to top</a>
+          </section>
+
+          <!-- 9 -->
+          <section class="terms-section" id="s9">
+            <h2><span class="section-num">09</span> Verification &amp; Trust</h2>
+            <div class="in-short"><i class="fas fa-lightbulb" aria-hidden="true"></i><span><strong>In short:</strong> A verified badge means we've checked some basics. It is not a guarantee of quality or honesty.</span></div>
+            <p>Zaure offers verification badges to sellers and businesses. Verification means we have checked certain information (phone, email, business documents, or physical address) at the time of verification.</p>
+            <ul>
+              <li><strong>Verification is not a guarantee</strong> of quality, reliability, or honesty</li>
+              <li>Verification status can change — a badge today does not guarantee the seller's conduct tomorrow</li>
+              <li>Users must still exercise their own due diligence. See our <a href="/safety.html">Safety Tips</a>.</li>
+              <li>Zaure may revoke verification at any time if new information emerges</li>
+            </ul>
+            <p>Verification is offered in tiers (Verified, Business Verified, Trade Assured). Each tier requires different checks. The badge shown on a seller's page reflects their current tier.</p>
+            <a href="#" class="back-to-top"><i class="fas fa-arrow-up" aria-hidden="true"></i> Back to top</a>
+          </section>
+
+          <!-- 10 -->
+          <section class="terms-section" id="s10">
+            <h2><span class="section-num">10</span> Communication via WhatsApp</h2>
+            <div class="in-short"><i class="fas fa-lightbulb" aria-hidden="true"></i><span><strong>In short:</strong> All business happens on WhatsApp. Zaure doesn't see, record, or read your chats. Keep records yourself.</span></div>
+            <p>Zaure intentionally does <strong>not</strong> operate a native messaging system. All commercial conversations between buyers and sellers happen on <strong>WhatsApp</strong>. We made this choice because WhatsApp is where Nigerian commerce already happens.</p>
+            <ul>
+              <li>Zaure does <strong>not read, record, or monitor</strong> your WhatsApp conversations</li>
+              <li>Zaure has <strong>no visibility into</strong> agreements, payments, or promises made on WhatsApp</li>
+              <li>Zaure <strong>cannot retrieve</strong> deleted messages or resolve disputes based on chat history</li>
+              <li>You are solely responsible for what you say, promise, and agree to on WhatsApp</li>
+            </ul>
+            <p>Keep records of important conversations. For high-value transactions, use a written agreement in addition to WhatsApp.</p>
+            <a href="#" class="back-to-top"><i class="fas fa-arrow-up" aria-hidden="true"></i> Back to top</a>
+          </section>
+
+          <!-- 11 -->
+          <section class="terms-section" id="s11">
+            <h2><span class="section-num">11</span> Prohibited Items &amp; Activities</h2>
+            <div class="in-short"><i class="fas fa-lightbulb" aria-hidden="true"></i><span><strong>In short:</strong> Illegal or dangerous items are banned. Age-restricted categories are not allowed on Zaure at all.</span></div>
+            <p>The following items may not be listed, sold, or promoted on Zaure:</p>
+            <ul>
+              <li>Illegal drugs, controlled substances, or drug paraphernalia</li>
+              <li>Firearms, ammunition, or explosives</li>
+              <li>Weapons of any kind (except legal kitchen or agricultural tools)</li>
+              <li>Stolen, counterfeit, or smuggled goods</li>
+              <li>Human organs, blood, or biological material</li>
+              <li>Endangered species or wildlife products</li>
+              <li>Human trafficking or exploitation in any form</li>
+              <li>Fraudulent documents, fake IDs, or official forgeries</li>
+              <li>Recalled or dangerous products</li>
+              <li>Any item or service that violates Nigerian law or international sanctions</li>
+            </ul>
+
+            <h3 id="s11-age-restricted">Age-restricted categories</h3>
+            <p>Zaure does <strong>not</strong> permit any age-restricted product category. This includes (but is not limited to): alcohol, tobacco and vaping products, gambling services, adult content, sexual services, and any other product or service requiring age verification by law. Listings in these categories will be removed and may result in account suspension or ban.</p>
+
+            <a href="#" class="back-to-top"><i class="fas fa-arrow-up" aria-hidden="true"></i> Back to top</a>
+          </section>
+
+          <!-- 12 -->
+          <section class="terms-section" id="s12">
+            <h2><span class="section-num">12</span> User Conduct</h2>
+            <div class="in-short"><i class="fas fa-lightbulb" aria-hidden="true"></i><span><strong>In short:</strong> Be honest, don't scam, don't spam, don't break the law, don't attack the platform.</span></div>
+            <p>You agree not to:</p>
+            <ul>
+              <li>Harass, threaten, or abuse any user</li>
+              <li>Post false, misleading, or defamatory information</li>
+              <li>Impersonate any person, business, or Zaure staff</li>
+              <li>Attempt to scam, defraud, or deceive other users</li>
+              <li>Use the platform for money laundering or any illegal purpose</li>
+              <li>Post duplicate or spam listings. <strong>Spam listings may result in immediate suspension or a permanent ban.</strong></li>
+              <li>Scrape, crawl, or extract data from Zaure without written permission</li>
+              <li>Attempt to interfere with the platform's operation, security, or other users' access</li>
+              <li>Reverse-engineer or attempt to gain unauthorized access to Zaure systems</li>
+              <li>Solicit Zaure users to transact outside the platform in a way that circumvents these terms</li>
+            </ul>
+            <a href="#" class="back-to-top"><i class="fas fa-arrow-up" aria-hidden="true"></i> Back to top</a>
+          </section>
+
+          <!-- 13 -->
+          <section class="terms-section" id="s13">
+            <h2><span class="section-num">13</span> Payments, Pricing &amp; Taxes</h2>
+            <div class="in-short"><i class="fas fa-lightbulb" aria-hidden="true"></i><span><strong>In short:</strong> Zaure doesn't process marketplace payments. Sellers handle their own tax. Zaure may charge commission in the future with 30 days' notice.</span></div>
+            <ul>
+              <li><strong>Zaure does not process payments</strong> between marketplace buyers and sellers. Payment methods are agreed directly between the parties.</li>
+              <li><strong>Zaure may accept payment</strong> for its own services (Zaure Clean, Zaure Official Store, El). These are set out in the relevant quote or checkout.</li>
+              <li>Prices shown on listings are set by the seller. Zaure does not set, control, or verify marketplace prices.</li>
+              <li><strong>Sellers are responsible</strong> for their own tax obligations (VAT, income tax, and any other applicable taxes).</li>
+              <li><strong>Zaure is responsible</strong> for tax on its own direct sales and services.</li>
+              <li>Zaure does not currently charge commission on marketplace transactions. This may change in the future — any change will be announced at least <strong>30 days in advance</strong> on the platform.</li>
+            </ul>
+            <a href="#" class="back-to-top"><i class="fas fa-arrow-up" aria-hidden="true"></i> Back to top</a>
+          </section>
+
+          <!-- 14 -->
+          <section class="terms-section" id="s14">
+            <h2><span class="section-num">14</span> Refunds &amp; Returns</h2>
+            <div class="in-short"><i class="fas fa-lightbulb" aria-hidden="true"></i><span><strong>In short:</strong> Refunds for marketplace transactions are strictly between buyer and seller. Zaure does not process, guarantee, or enforce refunds on marketplace deals. Zaure-owned services follow their quote terms.</span></div>
+
+            <h3 id="s14-marketplace">Marketplace (peer-to-peer)</h3>
+            <ul>
+              <li>All refunds, returns, and exchanges for marketplace transactions are <strong>between the buyer and the seller</strong> directly.</li>
+              <li>Zaure does not process refunds on behalf of marketplace sellers, does not hold buyer funds, and does not guarantee refunds of any kind.</li>
+              <li>Refund eligibility, timing, and method are agreed between the two parties. Zaure is not a party to that agreement.</li>
+              <li>If a seller refuses to refund, that is a matter between buyer and seller. Zaure may, at its sole discretion, remove a fraudulent listing or suspend an account, but is not obligated to compensate.</li>
+            </ul>
+
+            <h3 id="s14-services">Zaure Services &amp; Official Store</h3>
+            <ul>
+              <li>Refund and cancellation terms for Zaure Services (e.g. Zaure Clean) are set out in the individual service quote.</li>
+              <li>Refunds for products bought from Zaure Official Store or El follow the terms on the relevant product listing or checkout.</li>
+              <li>To request a refund on a Zaure-operated service or product, contact us at <a href="mailto:get.zaure@proton.me">get.zaure@proton.me</a>.</li>
+            </ul>
+
+            <a href="#" class="back-to-top"><i class="fas fa-arrow-up" aria-hidden="true"></i> Back to top</a>
+          </section>
+
+          <!-- 15 -->
+          <section class="terms-section" id="s15">
+            <h2><span class="section-num">15</span> Disputes Between Users</h2>
+            <div class="in-short"><i class="fas fa-lightbulb" aria-hidden="true"></i><span><strong>In short:</strong> Buyer–seller disputes are between those parties. Zaure isn't obligated to mediate but may help in good faith.</span></div>
+            <p>Disputes between buyers and sellers on the marketplace are <strong>between those parties</strong>. Zaure is not obligated to mediate, resolve, or compensate.</p>
+            <p>Zaure may, at its sole discretion, offer goodwill assistance — such as removing a fraudulent listing, suspending an account, or providing information to authorities. This is not a guarantee of resolution and does not create an obligation to mediate future disputes.</p>
+            <p>For disputes involving Zaure-operated services (Zaure Clean, Zaure Official Store, El), please contact us at <a href="mailto:get.zaure@proton.me">get.zaure@proton.me</a>. We aim to resolve service disputes fairly and promptly.</p>
+            <a href="#" class="back-to-top"><i class="fas fa-arrow-up" aria-hidden="true"></i> Back to top</a>
+          </section>
+
+          <!-- 16 -->
+          <section class="terms-section" id="s16">
+            <h2><span class="section-num">16</span> Reporting Abuse</h2>
+            <div class="in-short"><i class="fas fa-lightbulb" aria-hidden="true"></i><span><strong>In short:</strong> Report fraudulent listings, scams, or abusive users using the report button on the listing, or by email to us.</span></div>
+            <p>If you see a listing or user that violates these terms, report it. You can:</p>
+            <ul>
+              <li>Use the <strong>Report</strong> button on any listing page</li>
+              <li>Email <a href="mailto:get.zaure@proton.me">get.zaure@proton.me</a> with details (listing link, screenshots, description)</li>
+              <li>Mark WhatsApp messages as <strong>"URGENT — FRAUD"</strong> when contacting us about active fraud</li>
+            </ul>
+            <p>We review reports, remove listings that accumulate sufficient genuine reports, and may suspend accounts where warranted. False or malicious reports are themselves a violation of these terms.</p>
+            <a href="#" class="back-to-top"><i class="fas fa-arrow-up" aria-hidden="true"></i> Back to top</a>
+          </section>
+
+          <!-- 17 -->
+          <section class="terms-section" id="s17">
+            <h2><span class="section-num">17</span> Liability &amp; Disclaimers</h2>
+            <div class="in-short"><i class="fas fa-lightbulb" aria-hidden="true"></i><span><strong>In short:</strong> Zaure is provided "as is". We're not liable for third-party sellers, user misconduct, or indirect losses. Our liability on our own services is capped at the quote value.</span></div>
+            <p>Zaure is provided <strong>"as is"</strong> without warranties of any kind, express or implied. To the maximum extent permitted by law, Zaure is not liable for:</p>
+            <ul>
+              <li>The quality, safety, legality, or accuracy of any listing by a third-party seller</li>
+              <li>Fraud, misrepresentation, or misconduct by any user</li>
+              <li>Disputes, losses, or damages arising from peer-to-peer transactions</li>
+              <li>The accuracy of information on Hotspots or Find a Pro listings</li>
+              <li>Content posted by users (descriptions, photos)</li>
+              <li>Interruption, downtime, or technical failure of the platform</li>
+              <li>Any indirect, incidental, special, or consequential damages</li>
+            </ul>
+
+            <div class="terms-callout">
+              <strong>For Zaure-operated services</strong> (Zaure Clean, Zaure Official Store, El), Zaure's liability is capped at the value stated in the service quote (or the price paid, whichever is higher). Zaure is not liable for indirect or consequential loss arising from a service.
+            </div>
+
+            <p>Zaure does not guarantee that the platform will be uninterrupted, error-free, or free from harmful components. You use the platform at your own risk.</p>
+            <a href="#" class="back-to-top"><i class="fas fa-arrow-up" aria-hidden="true"></i> Back to top</a>
+          </section>
+
+          <!-- 18 -->
+          <section class="terms-section" id="s18">
+            <h2><span class="section-num">18</span> Indemnification</h2>
+            <div class="in-short"><i class="fas fa-lightbulb" aria-hidden="true"></i><span><strong>In short:</strong> If your listings or conduct get Zaure sued, you cover Zaure.</span></div>
+            <p>You agree to indemnify, defend, and hold harmless <strong>Zaure Technologies</strong>, its officers, employees, and agents from any claim, loss, liability, damage, or expense (including reasonable legal fees) arising out of:</p>
+            <ul>
+              <li>Your listings, content, or conduct on Zaure</li>
+              <li>Your violation of these Terms</li>
+              <li>Your violation of any law or third-party right</li>
+              <li>Any transaction, dispute, or dealing you have with another user</li>
+            </ul>
+            <p>This obligation survives the end of your use of Zaure.</p>
+            <a href="#" class="back-to-top"><i class="fas fa-arrow-up" aria-hidden="true"></i> Back to top</a>
+          </section>
+
+          <!-- 19 -->
+          <section class="terms-section" id="s19">
+            <h2><span class="section-num">19</span> Force Majeure</h2>
+            <div class="in-short"><i class="fas fa-lightbulb" aria-hidden="true"></i><span><strong>In short:</strong> If something outside our control stops us (outage, disaster, government action), we're not in breach.</span></div>
+            <p>Zaure is not liable for any failure or delay in performing obligations caused by events outside our reasonable control, including but not limited to: natural disasters, power outages, internet or mobile network failures, third-party service outages (including WhatsApp, Google, or hosting providers), government action, strikes, war, riots, or epidemics.</p>
+            <a href="#" class="back-to-top"><i class="fas fa-arrow-up" aria-hidden="true"></i> Back to top</a>
+          </section>
+
+          <!-- 20 -->
+          <section class="terms-section" id="s20">
+            <h2><span class="section-num">20</span> Intellectual Property</h2>
+            <div class="in-short"><i class="fas fa-lightbulb" aria-hidden="true"></i><span><strong>In short:</strong> Zaure owns its brand and platform. You keep ownership of your own content but let us display it.</span></div>
+            <p>All content on Zaure — including the Zaure name, logo, monogram, El brand, design, code, and copy — is owned by <strong>Zaure Technologies</strong> or its licensors. You may not copy, modify, distribute, or use our content without written permission.</p>
+            <p>By posting content (photos, descriptions) on Zaure, you confirm you own or have the rights to that content, and you grant Zaure a <strong>non-exclusive, worldwide, royalty-free licence</strong> to use, display, and reproduce that content for the purpose of operating the platform. You retain ownership of your content.</p>
+            <a href="#" class="back-to-top"><i class="fas fa-arrow-up" aria-hidden="true"></i> Back to top</a>
+          </section>
+
+          <!-- 21 -->
+          <section class="terms-section" id="s21">
+            <h2><span class="section-num">21</span> Suspension, Termination &amp; Appeals</h2>
+            <div class="in-short"><i class="fas fa-lightbulb" aria-hidden="true"></i><span><strong>In short:</strong> We can suspend or ban accounts for violations. You can request reinstatement by contacting us.</span></div>
+            <p>Zaure may suspend or terminate any account, at any time, with or without notice, if:</p>
+            <ul>
+              <li>We reasonably believe the account has violated these Terms</li>
+              <li>The account is involved in fraud, scams, or illegal activity</li>
+              <li>The account is used to harm or deceive other users</li>
+              <li>The account posts spam or duplicate listings</li>
+              <li>We are required to do so by law or a lawful order</li>
+              <li>The account has been inactive for an extended period</li>
+            </ul>
+
+            <h3 id="s21-appeals">Appeals</h3>
+            <p>If your account has been suspended or terminated and you believe it was in error, you may request reinstatement by emailing <a href="mailto:get.zaure@proton.me">get.zaure@proton.me</a> with your account phone number and a description of the issue. We will review and respond within a reasonable time. Reinstatement is not guaranteed.</p>
+            <p>You may delete your account at any time. Upon deletion, your listings will be removed and your personal data handled according to our <a href="/privacy.html">Privacy Policy</a> and Section 22 (Data Retention).</p>
+            <a href="#" class="back-to-top"><i class="fas fa-arrow-up" aria-hidden="true"></i> Back to top</a>
+          </section>
+
+          <!-- 22 -->
+          <section class="terms-section" id="s22">
+            <h2><span class="section-num">22</span> Privacy &amp; Data Retention</h2>
+            <div class="in-short"><i class="fas fa-lightbulb" aria-hidden="true"></i><span><strong>In short:</strong> We collect only what we need, never sell your data, and after account deletion we keep data for <strong>15 days</strong> for legal/audit purposes.</span></div>
+            <p>Your use of Zaure is also governed by our <a href="/privacy.html">Privacy Policy</a>, which explains what data we collect, how we use it, and your rights over it under the <strong>Nigeria Data Protection Act 2023 (NDPA)</strong>.</p>
+            <p>Key points:</p>
+            <ul>
+              <li>We collect only what we need to operate the platform</li>
+              <li>We never sell your personal data</li>
+              <li>We use cookies and analytics to improve the platform. See our <a href="/cookies.html">Cookie Policy</a>.</li>
+              <li>You have the right to request, correct, or delete your data</li>
+            </ul>
+
+            <h3 id="s22-retention">Data retention after account deletion</h3>
+            <p>When you delete your account, your personal data is retained for <strong>15 days</strong> for legal, audit, fraud-prevention, and dispute-resolution purposes. After this period, it is deleted or anonymised in line with the NDPA 2023 and our Privacy Policy.</p>
+
+            <a href="#" class="back-to-top"><i class="fas fa-arrow-up" aria-hidden="true"></i> Back to top</a>
+          </section>
+
+          <!-- 23 -->
+          <section class="terms-section" id="s23">
+            <h2><span class="section-num">23</span> Changes to These Terms</h2>
+            <div class="in-short"><i class="fas fa-lightbulb" aria-hidden="true"></i><span><strong>In short:</strong> We may update these terms. Material changes get notice. Continued use means you accept.</span></div>
+            <p>We may update these Terms &amp; Conditions at any time. When we do, we will update the "Last updated" date at the top of this page. For material changes, we will notify registered users by email or a visible notice on the platform, at least <strong>14 days</strong> before the changes take effect.</p>
+            <p>Continued use of Zaure after changes takes effect constitutes acceptance of the updated terms. If you do not agree, you should stop using the platform.</p>
+            <a href="#" class="back-to-top"><i class="fas fa-arrow-up" aria-hidden="true"></i> Back to top</a>
+          </section>
+
+          <!-- 24 -->
+          <section class="terms-section" id="s24">
+            <h2><span class="section-num">24</span> Governing Law &amp; Consumer Rights</h2>
+            <div class="in-short"><i class="fas fa-lightbulb" aria-hidden="true"></i><span><strong>In short:</strong> Nigerian law applies. Nothing here removes your rights under the FCCPA 2018.</span></div>
+            <p>These Terms &amp; Conditions are governed by the laws of the <strong>Federal Republic of Nigeria</strong>. Any dispute arising from the use of Zaure or these terms is subject to the exclusive jurisdiction of the courts of Nigeria.</p>
+            <div class="terms-callout">
+              <strong>Consumer rights:</strong> Nothing in these terms limits or excludes any rights you have as a consumer under the <strong>Federal Competition and Consumer Protection Act 2018 (FCCPA)</strong> or any other applicable Nigerian consumer protection law. If any provision of these terms conflicts with the FCCPA, the FCCPA prevails.
+            </div>
+            <p>Where the law permits, we encourage parties to seek amicable resolution before resorting to formal legal action.</p>
+            <a href="#" class="back-to-top"><i class="fas fa-arrow-up" aria-hidden="true"></i> Back to top</a>
+          </section>
+
+          <!-- 25 -->
+          <section class="terms-section" id="s25">
+            <h2><span class="section-num">25</span> General Provisions</h2>
+            <div class="in-short"><i class="fas fa-lightbulb" aria-hidden="true"></i><span><strong>In short:</strong> Standard legal boilerplate — entire agreement, severability, waiver, assignment.</span></div>
+
+            <h3 id="s25-entire">Entire agreement</h3>
+            <p>These Terms, together with the Privacy Policy and Cookie Policy, form the entire agreement between you and Zaure regarding your use of the platform. They supersede all prior agreements and understandings.</p>
+
+            <h3 id="s25-severability">Severability</h3>
+            <p>If any provision of these terms is found to be unlawful, void, or unenforceable, that provision will be limited or removed to the minimum extent necessary, and the remaining provisions will remain in full force and effect.</p>
+
+            <h3 id="s25-waiver">Waiver</h3>
+            <p>If Zaure does not enforce any provision of these terms on a particular occasion, this does not waive the right to enforce it later.</p>
+
+            <h3 id="s25-assignment">Assignment</h3>
+            <p>You may not assign or transfer your rights or obligations under these terms without our written consent. Zaure may assign or transfer these terms (including in a merger, acquisition, or sale of assets) without your consent.</p>
+
+            <a href="#" class="back-to-top"><i class="fas fa-arrow-up" aria-hidden="true"></i> Back to top</a>
+          </section>
+
+          <!-- 26 -->
+          <section class="terms-section" id="s26">
+            <h2><span class="section-num">26</span> Contact Us</h2>
+            <div class="in-short"><i class="fas fa-lightbulb" aria-hidden="true"></i><span><strong>In short:</strong> Email get.zaure@proton.me for any questions, reports, or disputes.</span></div>
+            <p>Questions, complaints, or concerns about these Terms? We'd like to hear from you.</p>
+            <ul>
+              <li><strong>Email:</strong> <a href="mailto:get.zaure@proton.me">get.zaure@proton.me</a></li>
+              <li><strong>WhatsApp:</strong> <a href="https://wa.me/2349042339411" target="_blank" rel="noopener">+234 904 233 9411</a></li>
+              <li><strong>For urgent safety or fraud reports:</strong> email or WhatsApp us and mark your message "URGENT"</li>
+            </ul>
+            <a href="#" class="back-to-top"><i class="fas fa-arrow-up" aria-hidden="true"></i> Back to top</a>
+          </section>
+
         </div>
-
-        <p>Pay attention to whether the seller is a third party or Zaure Technologies. The seller name is always displayed on the listing.</p>
-        <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i> Back to top</a>
-      </section>
-
-      <!-- 5 -->
-      <section class="terms-section" id="s5">
-        <h2><span class="section-num">05</span> Buying &amp; Selling on the Marketplace</h2>
-
-        <h3>For sellers</h3>
-        <ul>
-          <li>You are <strong>solely responsible</strong> for the accuracy of your listings, including title, description, price, condition, and photos</li>
-          <li>You must <strong>own the item</strong> or have the legal right to sell it</li>
-          <li>You must <strong>honor the price</strong> you list unless mutually renegotiated with the buyer</li>
-          <li>You must comply with all Nigerian laws applicable to your listings</li>
-          <li>You must deliver items or services as described</li>
-        </ul>
-
-        <h3>For buyers</h3>
-        <ul>
-          <li>You are responsible for <strong>inspecting items</strong> before paying or accepting delivery</li>
-          <li>You must confirm the seller's legitimacy independently</li>
-          <li>You must communicate your intentions clearly before committing to a purchase</li>
-          <li>You must not commit to buying unless you intend to complete the purchase</li>
-        </ul>
-
-        <div class="terms-callout">
-          <strong>Important:</strong> Zaure is <strong>not a party to peer-to-peer transactions</strong>. All transactions, payments, deliveries, and disputes between buyers and sellers are between those two parties. Zaure may assist in good faith but is under no obligation to intervene.
-        </div>
-
-        <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i> Back to top</a>
-      </section>
-
-      <!-- 6 -->
-      <section class="terms-section" id="s6">
-        <h2><span class="section-num">06</span> Wholesale &amp; B2B Orders</h2>
-        <p>Some sellers on Zaure offer wholesale pricing for bulk orders. Wholesale pricing is available when a product listing shows a "Buy in Bulk" option.</p>
-        <ul>
-          <li><strong>Minimum Order Quantities (MOQ)</strong> are set by the seller and must be respected</li>
-          <li><strong>Prices displayed for bulk tiers are indicative</strong> — the final quote is confirmed between buyer and seller, typically over WhatsApp</li>
-          <li><strong>Lead times, shipping, and delivery terms</strong> are arranged directly between buyer and seller</li>
-          <li>Zaure does not enforce wholesale terms, take deposits, or guarantee bulk delivery</li>
-          <li>Sample orders (if offered) are subject to the seller's own terms</li>
-        </ul>
-        <p>For B2B buyers, we recommend confirming business details of the seller before placing large orders, and using written agreements for high-value transactions.</p>
-        <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i> Back to top</a>
-      </section>
-
-      <!-- 7 -->
-      <section class="terms-section" id="s7">
-        <h2><span class="section-num">07</span> Zaure Services &amp; Official Store</h2>
-        <p>Zaure Technologies operates certain services and stores directly. These include (but are not limited to):</p>
-        <ul>
-          <li><strong>Zaure Clean</strong> — post-construction, pest control, weed control, and carpet cleaning services</li>
-          <li><strong>Zaure Official Store</strong> — products sold directly by Zaure</li>
-          <li><strong>El</strong> — a house brand owned and operated by Zaure Technologies</li>
-        </ul>
-
-        <h3>When you hire or buy from Zaure directly</h3>
-        <ul>
-          <li>Zaure is the <strong>service provider or seller</strong>, not a platform intermediary</li>
-          <li>Quotes, bookings, and job details are confirmed in writing (typically WhatsApp or email)</li>
-          <li>Zaure is responsible for delivering the service to the standard described in the quote</li>
-          <li>Payment terms, deposits, and cancellation policies are set out in the individual service quote</li>
-          <li>For Zaure Clean: jobs are performed by Zaure staff or vetted sub-contractors engaged by Zaure</li>
-        </ul>
-
-        <div class="terms-callout">
-          <strong>Liability for Zaure Services</strong> is different from marketplace transactions. If Zaure damages your property while performing a service, Zaure will cover it up to the value stated in the service quote. This does not extend to third-party sellers on the marketplace.
-        </div>
-
-        <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i> Back to top</a>
-      </section>
-
-      <!-- 8 -->
-      <section class="terms-section" id="s8">
-        <h2><span class="section-num">08</span> Hotspots &amp; Find a Pro</h2>
-
-        <h3>Hotspots</h3>
-        <p>Hotspots is a discovery guide to places across Nigeria. Zaure does not own, operate, or endorse any venue listed. Information (hours, location, pricing, contact) is provided in good faith but may be out of date. If you transact with a hotspot venue, that transaction is <strong>between you and the venue</strong> — Zaure is not involved.</p>
-
-        <h3>Find a Pro</h3>
-        <p>Find a Pro is a directory of service professionals (plumbers, electricians, etc.). <strong>Zaure does not vet, employ, or guarantee these professionals.</strong> You are responsible for checking references, agreeing scope and price, and confirming the professional's qualifications. Zaure is not a party to any job arranged through the directory.</p>
-
-        <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i> Back to top</a>
-      </section>
-
-      <!-- 9 -->
-      <section class="terms-section" id="s9">
-        <h2><span class="section-num">09</span> Verification &amp; Trust</h2>
-        <p>Zaure offers verification badges to sellers and businesses. Verification means we have checked certain information (phone, email, business documents, or physical address) at the time of verification.</p>
-        <ul>
-          <li><strong>Verification is not a guarantee</strong> of quality, reliability, or honesty</li>
-          <li>Verification status can change — a badge today does not guarantee the seller's conduct tomorrow</li>
-          <li>Users must still exercise their own due diligence</li>
-          <li>Zaure may revoke verification at any time if new information emerges</li>
-        </ul>
-        <p>Verification is offered in tiers (Verified, Business Verified, Trade Assured). Each tier requires different checks. The badge shown on a seller's page reflects their current tier.</p>
-        <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i> Back to top</a>
-      </section>
-
-      <!-- 10 -->
-      <section class="terms-section" id="s10">
-        <h2><span class="section-num">10</span> Communication via WhatsApp</h2>
-        <p>Zaure intentionally does <strong>not</strong> operate a native messaging system. All commercial conversations between buyers and sellers happen on <strong>WhatsApp</strong>. We made this choice because WhatsApp is where Nigerian commerce already happens.</p>
-        <ul>
-          <li>Zaure does <strong>not read, record, or monitor</strong> your WhatsApp conversations</li>
-          <li>Zaure has <strong>no visibility into</strong> agreements, payments, or promises made on WhatsApp</li>
-          <li>Zaure <strong>cannot retrieve</strong> deleted messages or resolve disputes based on chat history</li>
-          <li>You are solely responsible for what you say, promise, and agree to on WhatsApp</li>
-        </ul>
-        <p>Keep records of important conversations. For high-value transactions, use a written agreement in addition to WhatsApp.</p>
-        <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i> Back to top</a>
-      </section>
-
-      <!-- 11 -->
-      <section class="terms-section" id="s11">
-        <h2><span class="section-num">11</span> Prohibited Items &amp; Activities</h2>
-        <p>The following items may not be listed, sold, or promoted on Zaure:</p>
-        <ul>
-          <li>Illegal drugs, controlled substances, or drug paraphernalia</li>
-          <li>Firearms, ammunition, or explosives</li>
-          <li>Weapons of any kind (except legal kitchen or agricultural tools)</li>
-          <li>Stolen, counterfeit, or smuggled goods</li>
-          <li>Human organs, blood, or biological material</li>
-          <li>Endangered species or wildlife products</li>
-          <li>Adult content or sexual services</li>
-          <li>Human trafficking or exploitation in any form</li>
-          <li>Fraudulent documents, fake IDs, or official forgeries</li>
-          <li>Live animals (except where explicitly permitted by law and listed under our livestock category)</li>
-          <li>Recalled or dangerous products</li>
-          <li>Any item or service that violates Nigerian law or international sanctions</li>
-        </ul>
-        <p>Zaure may remove any listing that violates these rules, with or without notice, and may suspend the account.</p>
-        <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i> Back to top</a>
-      </section>
-
-      <!-- 12 -->
-      <section class="terms-section" id="s12">
-        <h2><span class="section-num">12</span> User Conduct</h2>
-        <p>You agree not to:</p>
-        <ul>
-          <li>Harass, threaten, or abuse any user</li>
-          <li>Post false, misleading, or defamatory information</li>
-          <li>Impersonate any person, business, or Zaure staff</li>
-          <li>Attempt to scam, defraud, or deceive other users</li>
-          <li>Use the platform for money laundering or any illegal purpose</li>
-          <li>Scrape, crawl, or extract data from Zaure without written permission</li>
-          <li>Attempt to interfere with the platform's operation, security, or other users' access</li>
-          <li>Reverse-engineer or attempt to gain unauthorized access to Zaure systems</li>
-          <li>Solicit Zaure users to transact outside the platform in a way that circumvents these terms</li>
-        </ul>
-        <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i> Back to top</a>
-      </section>
-
-      <!-- 13 -->
-      <section class="terms-section" id="s13">
-        <h2><span class="section-num">13</span> Payments, Pricing &amp; Taxes</h2>
-        <ul>
-          <li><strong>Zaure does not process payments</strong> between marketplace buyers and sellers. Payment methods are agreed directly between the parties.</li>
-          <li><strong>Zaure may accept payment</strong> for its own services (Zaure Clean, Zaure Official Store, El). These are set out in the relevant quote or checkout.</li>
-          <li>Prices shown on listings are set by the seller. Zaure does not set, control, or verify marketplace prices.</li>
-          <li><strong>Sellers are responsible</strong> for their own tax obligations (VAT, income tax, and any other applicable taxes).</li>
-          <li><strong>Zaure is responsible</strong> for tax on its own direct sales and services.</li>
-          <li>Zaure does not currently charge commission on marketplace transactions. This may change in the future, and any change will be announced in advance.</li>
-        </ul>
-        <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i> Back to top</a>
-      </section>
-
-      <!-- 14 -->
-      <section class="terms-section" id="s14">
-        <h2><span class="section-num">14</span> Disputes Between Users</h2>
-        <p>Disputes between buyers and sellers on the marketplace are <strong>between those parties</strong>. Zaure is not obligated to mediate, resolve, or compensate.</p>
-        <p>Zaure may, at its sole discretion, offer goodwill assistance — such as removing a fraudulent listing, suspending an account, or providing information to authorities. This is not a guarantee of resolution and does not create an obligation to mediate future disputes.</p>
-        <p>For disputes involving Zaure-operated services (Zaure Clean, Zaure Official Store, El), please contact us directly via the contact details below. We aim to resolve service disputes fairly and promptly.</p>
-        <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i> Back to top</a>
-      </section>
-
-      <!-- 15 -->
-      <section class="terms-section" id="s15">
-        <h2><span class="section-num">15</span> Liability &amp; Disclaimers</h2>
-        <p>Zaure is provided <strong>"as is"</strong> without warranties of any kind, express or implied. To the maximum extent permitted by law, Zaure is not liable for:</p>
-        <ul>
-          <li>The quality, safety, legality, or accuracy of any listing by a third-party seller</li>
-          <li>Fraud, misrepresentation, or misconduct by any user</li>
-          <li>Disputes, losses, or damages arising from peer-to-peer transactions</li>
-          <li>The accuracy of information on Hotspots or Find a Pro listings</li>
-          <li>Content posted by users (reviews, descriptions, photos)</li>
-          <li>Interruption, downtime, or technical failure of the platform</li>
-          <li>Any indirect, incidental, special, or consequential damages</li>
-        </ul>
-
-        <div class="terms-callout">
-          <strong>For Zaure-operated services</strong> (Zaure Clean, Zaure Official Store, El), Zaure's liability is limited to the value stated in the service quote or the price paid for the product. Zaure is not liable for indirect or consequential loss arising from a service.
-        </div>
-
-        <p>Zaure does not guarantee that the platform will be uninterrupted, error-free, or free from harmful components. You use the platform at your own risk.</p>
-        <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i> Back to top</a>
-      </section>
-
-      <!-- 16 -->
-      <section class="terms-section" id="s16">
-        <h2><span class="section-num">16</span> Intellectual Property</h2>
-        <p>All content on Zaure — including the Zaure name, logo, monogram, El brand, design, code, and copy — is owned by <strong>Zaure Technologies</strong> or its licensors. You may not copy, modify, distribute, or use our content without written permission.</p>
-        <p>By posting content (photos, descriptions, reviews) on Zaure, you grant Zaure a <strong>non-exclusive, worldwide, royalty-free licence</strong> to use, display, and reproduce that content for the purpose of operating the platform. You retain ownership of your content.</p>
-        <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i> Back to top</a>
-      </section>
-
-      <!-- 17 -->
-      <section class="terms-section" id="s17">
-        <h2><span class="section-num">17</span> Suspension &amp; Termination</h2>
-        <p>Zaure may suspend or terminate any account, at any time, with or without notice, if:</p>
-        <ul>
-          <li>We reasonably believe the account has violated these Terms</li>
-          <li>The account is involved in fraud, scams, or illegal activity</li>
-          <li>The account is used to harm or deceive other users</li>
-          <li>We are required to do so by law or a lawful order</li>
-          <li>The account has been inactive for an extended period</li>
-        </ul>
-        <p>You may delete your account at any time. Upon deletion, your listings will be removed and your personal data handled according to our <a href="/privacy.html">Privacy Policy</a>.</p>
-        <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i> Back to top</a>
-      </section>
-
-      <!-- 18 -->
-      <section class="terms-section" id="s18">
-        <h2><span class="section-num">18</span> Privacy</h2>
-        <p>Your use of Zaure is also governed by our <a href="/privacy.html">Privacy Policy</a>, which explains what data we collect, how we use it, and your rights over it.</p>
-        <p>Key points:</p>
-        <ul>
-          <li>We collect only what we need to operate the platform</li>
-          <li>We never sell your personal data</li>
-          <li>We use cookies and analytics to improve the platform</li>
-          <li>You have the right to request, correct, or delete your data</li>
-        </ul>
-        <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i> Back to top</a>
-      </section>
-
-      <!-- 19 -->
-      <section class="terms-section" id="s19">
-        <h2><span class="section-num">19</span> Changes to These Terms</h2>
-        <p>We may update these Terms &amp; Conditions at any time. When we do, we will update the "Last updated" date at the top of this page. For material changes, we will notify registered users by email or a visible notice on the platform.</p>
-        <p>Continued use of Zaure after changes takes effect constitutes acceptance of the updated terms. If you do not agree, you should stop using the platform.</p>
-        <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i> Back to top</a>
-      </section>
-
-      <!-- 20 -->
-      <section class="terms-section" id="s20">
-        <h2><span class="section-num">20</span> Governing Law</h2>
-        <p>These Terms &amp; Conditions are governed by the laws of the <strong>Federal Republic of Nigeria</strong>. Any dispute arising from the use of Zaure or these terms is subject to the exclusive jurisdiction of the courts of Nigeria.</p>
-        <p>Where the law permits, we encourage parties to seek amicable resolution before resorting to formal legal action.</p>
-        <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i> Back to top</a>
-      </section>
-
-      <!-- 21 -->
-      <section class="terms-section" id="s21">
-        <h2><span class="section-num">21</span> Contact Us</h2>
-        <p>Questions, complaints, or concerns about these Terms? We'd like to hear from you.</p>
-        <ul>
-          <li><strong>WhatsApp:</strong> <a href="https://wa.me/2349042339411" target="_blank" rel="noopener">+234 904 233 9411</a></li>
-          <li><strong>Email:</strong> <a href="mailto:hello@zauretech.xyz">hello@zauretech.xyz</a></li>
-          <li><strong>For urgent safety or fraud reports:</strong> use the WhatsApp number above and mark your message "URGENT"</li>
-        </ul>
-        <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i> Back to top</a>
-      </section>
-
+      </div>
     </div>
   </div>
+
+  <button type="button" class="fab-top" id="fabTop" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
 
   <footer class="footer">
     <div class="container">
@@ -659,10 +1026,10 @@
           </div>
           <p>Nigeria's most trusted online marketplace. Buy, sell, or trade locally. No commission, no middlemen.</p>
           <div class="social">
-            <a href="https://twitter.com/zauretech" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-            <a href="https://instagram.com/zauretech" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            <a href="https://linkedin.com/company/zauretech" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-            <a href="https://facebook.com/zauretech" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://twitter.com/zauretech" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="https://instagram.com/zauretech" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://linkedin.com/company/zauretech" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://facebook.com/zauretech" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
           </div>
         </div>
         <div class="footer-col">
@@ -672,7 +1039,7 @@
           <a href="/services.html">Find a Pro</a>
           <a href="/category.html?slug=fashion">Fashion</a>
           <a href="/category.html?slug=electronics">Electronics</a>
-          <a href="/category.html?slug=home-kitchen">Home & Kitchen</a>
+          <a href="/category.html?slug=home-kitchen">Home &amp; Kitchen</a>
         </div>
         <div class="footer-col">
           <h4>Support</h4>
@@ -689,42 +1056,27 @@
           <a href="/privacy.html">Privacy Policy</a>
           <a href="/terms.html">Terms of Service</a>
         </div>
-        <div class="trust-badges">
-          <div class="badges-row">
-            <span class="badge-item"><i class="fas fa-shield-alt"></i> Verified Users</span>
-            <span class="badge-item"><i class="fas fa-handshake"></i> No Commission</span>
-            <span class="badge-item"><i class="fas fa-user-check"></i> Identity Verified</span>
-            <span class="badge-item"><i class="fas fa-lock"></i> Secure Platform</span>
-            <span class="badge-item"><i class="fas fa-clock"></i> 24/7 Support</span>
-            <span class="badge-item"><i class="fas fa-star"></i> Trusted by Thousands</span>
-            <span class="badge-item"><i class="fas fa-phone"></i> Direct Contact</span>
-            <span class="badge-item"><i class="fas fa-credit-card"></i> Secure Payments</span>
-          </div>
-        </div>
         <div class="footer-bottom">
           <span>&copy; 2026 <strong>Zaure Technologies</strong>. All rights reserved.</span>
           <span class="footer-lang"><i class="fas fa-globe"></i> Nigeria · English</span>
-        </div>
-        <div style="grid-column: 1/-1; text-align: center; margin-top: 8px; font-size: 0.8rem; color: #94A3B8;">
-          For info or to report an issue, contact us on WhatsApp: <a href="https://wa.me/2349042339411" target="_blank" style="color: #D4B87A; text-decoration: none; font-weight: 600;">+2349042339411</a>
         </div>
       </div>
     </div>
   </footer>
 
   <div class="bottom-nav">
-    <a href="/" class="nav-item"><i class="fas fa-home"></i><span>Home</span></a>
-    <a href="/categories.html" class="nav-item"><i class="fas fa-th-large"></i><span>Categories</span></a>
-    <button class="post-btn" id="fabPostAd"><i class="fas fa-plus"></i></button>
-    <a href="/favorites.html" class="nav-item"><i class="fas fa-heart"></i><span>Favorites</span></a>
-    <a href="/profile.html" class="nav-item"><i class="fas fa-user"></i><span>Profile</span></a>
+    <a href="/" class="nav-item"><i class="fas fa-home" aria-hidden="true"></i><span>Home</span></a>
+    <a href="/categories.html" class="nav-item"><i class="fas fa-th-large" aria-hidden="true"></i><span>Categories</span></a>
+    <button class="post-btn" id="fabPostAd" aria-label="Post an ad"><i class="fas fa-plus" aria-hidden="true"></i></button>
+    <a href="/favorites.html" class="nav-item"><i class="fas fa-heart" aria-hidden="true"></i><span>Favorites</span></a>
+    <a href="/profile.html" class="nav-item"><i class="fas fa-user" aria-hidden="true"></i><span>Profile</span></a>
   </div>
 
   <div class="modal-overlay" id="signupModal">
     <div class="modal">
       <div class="modal-header">
         <h3>Create your account</h3>
-        <button class="modal-close" id="closeSignupModalBtn"><i class="fas fa-times"></i></button>
+        <button class="modal-close" id="closeSignupModalBtn" aria-label="Close"><i class="fas fa-times" aria-hidden="true"></i></button>
       </div>
       <form id="signupForm" class="modal-form">
         <label for="signupName">Full Name</label>
@@ -735,7 +1087,7 @@
         <div class="custom-select" id="stateSelect">
           <div class="custom-select-trigger" id="stateTrigger">
             <span>Select your state</span>
-            <i class="fas fa-chevron-down"></i>
+            <i class="fas fa-chevron-down" aria-hidden="true"></i>
           </div>
           <div class="custom-select-dropdown" id="stateDropdown">
             <input type="text" id="stateSearchInput" placeholder="Search state...">
@@ -745,7 +1097,7 @@
         <input type="hidden" id="signupState" value="">
         <label class="terms-checkbox">
           <input type="checkbox" id="termsCheckbox" required>
-          <span>By creating an account, you agree to Zaure's <a href="/terms.html" target="_blank">Terms & Conditions</a> and <a href="/privacy.html" target="_blank">Privacy Policy</a>.</span>
+          <span>By creating an account, you agree to Zaure's <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a> and <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
         </label>
         <button type="submit" class="btn-primary">Sign Up</button>
       </form>
@@ -754,35 +1106,213 @@
 
   <script src="/js/main.js"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      initStateDropdown();
-      document.getElementById('fabPostAd')?.addEventListener('click', function() {
-        if (!currentUser) { openSignup(); } else { window.location.href = '/post.html'; }
-      });
-      loadUser();
-      initTheme();
-      updateFavoriteBadge();
+  (function () {
+    'use strict';
 
-      // Smooth scroll for TOC links
-      document.querySelectorAll('.toc a, .back-to-top').forEach(a => {
-        a.addEventListener('click', function(e) {
-          const href = this.getAttribute('href');
-          if (href === '#') {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            return;
-          }
-          if (href && href.startsWith('#')) {
-            const target = document.querySelector(href);
-            if (target) {
-              e.preventDefault();
-              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              history.replaceState(null, '', href);
-            }
+    /* ---------- TOC generation ---------- */
+    function buildToc() {
+      const sections = document.querySelectorAll('.terms-section');
+      const listD = document.getElementById('tocListDesktop');
+      const listM = document.getElementById('tocListMobile');
+      const count = document.getElementById('tocCount');
+      if (!listD || !listM) return;
+
+      let html = '';
+      sections.forEach((sec) => {
+        const id = sec.id;
+        const h2 = sec.querySelector('h2');
+        if (!h2) return;
+        const numEl = h2.querySelector('.section-num');
+        const num = numEl ? numEl.textContent : '';
+        const title = h2.textContent.replace(num, '').trim();
+        html += `<li><a href="#${id}" data-target="${id}"><span class="num">${num}</span> <span>${title}</span></a></li>`;
+      });
+      listD.innerHTML = html;
+      listM.innerHTML = html;
+      if (count) count.textContent = `(${sections.length})`;
+
+      // Click smooth scroll
+      document.querySelectorAll('.toc a').forEach(a => {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.getElementById(this.dataset.target);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            history.replaceState(null, '', '#' + this.dataset.target);
           }
         });
       });
+    }
+
+    /* ---------- Reading progress ---------- */
+    function updateProgress() {
+      const bar = document.getElementById('readingProgress');
+      const content = document.getElementById('termsContent');
+      if (!bar || !content) return;
+      const rect = content.getBoundingClientRect();
+      const total = content.offsetHeight - window.innerHeight;
+      const scrolled = -rect.top;
+      let pct = total > 0 ? (scrolled / total) * 100 : 0;
+      pct = Math.max(0, Math.min(100, pct));
+      bar.style.width = pct + '%';
+    }
+
+    /* ---------- Back to top FAB ---------- */
+    function updateFab() {
+      const fab = document.getElementById('fabTop');
+      if (!fab) return;
+      if (window.scrollY > 600) fab.classList.add('visible');
+      else fab.classList.remove('visible');
+    }
+    document.getElementById('fabTop')?.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
+
+    /* ---------- Active TOC highlighting ---------- */
+    function updateActiveToc() {
+      const sections = document.querySelectorAll('.terms-section');
+      const links = document.querySelectorAll('#tocListDesktop a');
+      let currentId = '';
+      sections.forEach(sec => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= 120) currentId = sec.id;
+      });
+      links.forEach(a => {
+        a.classList.toggle('active', a.dataset.target === currentId);
+      });
+    }
+
+    /* ---------- In-page search ---------- */
+    function initSearch() {
+      const input = document.getElementById('termsSearch');
+      const countEl = document.getElementById('searchResultCount');
+      const content = document.getElementById('termsContent');
+      if (!input || !countEl || !content) return;
+
+      // Store original text once
+      const originalHtml = content.innerHTML;
+      let debounceTimer;
+
+      function clearMarks() {
+        content.querySelectorAll('mark.search-hit').forEach(m => {
+          const parent = m.parentNode;
+          parent.replaceChild(document.createTextNode(m.textContent), m);
+          parent.normalize();
+        });
+      }
+
+      function runSearch(q) {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+          if (!q || q.length < 2) {
+            content.innerHTML = originalHtml;
+            countEl.textContent = '';
+            rebindDynamic(content);
+            return;
+          }
+          content.innerHTML = originalHtml;
+          rebindDynamic(content);
+          const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+          let hits = 0;
+          const walker = document.createTreeWalker(content, NodeFilter.SHOW_TEXT, {
+            acceptNode: (node) => {
+              if (node.parentElement.closest('script, style, mark')) return NodeFilter.FILTER_REJECT;
+              return re.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+            }
+          });
+          const nodes = [];
+          let n;
+          while ((n = walker.nextNode())) nodes.push(n);
+          nodes.forEach(node => {
+            const frag = document.createDocumentFragment();
+            let lastIdx = 0;
+            let match;
+            const text = node.nodeValue;
+            while ((match = re.exec(text)) !== null) {
+              hits++;
+              if (match.index > lastIdx) frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
+              const mark = document.createElement('mark');
+              mark.className = 'search-hit';
+              mark.textContent = match[0];
+              frag.appendChild(mark);
+              lastIdx = match.index + match[0].length;
+            }
+            if (lastIdx < text.length) frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+            node.parentNode.replaceChild(frag, node);
+          });
+          countEl.textContent = hits ? `${hits} match${hits !== 1 ? 'es' : ''}` : 'No matches';
+          if (hits === 0) {
+            content.innerHTML = `<div class="search-empty"><i class="fas fa-search" aria-hidden="true" style="font-size:1.5rem;opacity:0.4;display:block;margin-bottom:10px;"></i>No matches for "${q}".</div>`;
+          }
+        }, 250);
+      }
+
+      function rebindDynamic(root) {
+        root.querySelectorAll('.back-to-top').forEach(a => {
+          a.addEventListener('click', e => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+      }
+
+      input.addEventListener('input', function () { runSearch(this.value.trim()); });
+    }
+
+    /* ---------- Print & Email ---------- */
+    function initActions() {
+      document.getElementById('printBtn')?.addEventListener('click', () => window.print());
+      document.getElementById('emailBtn')?.addEventListener('click', () => {
+        const subject = encodeURIComponent('Zaure Terms & Conditions — Copy');
+        const body = encodeURIComponent(
+          'Here is the link to Zaure Terms & Conditions:\n\nhttps://zauretech.xyz/terms.html\n\n' +
+          'Version 1.0 — Last updated 12 November 2026\n\n' +
+          'For questions: get.zaure@proton.me'
+        );
+        window.location.href = `mailto:?subject=${subject}&body=${body}`;
+      });
+    }
+
+    /* ---------- Back to top inline links ---------- */
+    function bindBackToTop() {
+      document.querySelectorAll('.back-to-top').forEach(a => {
+        a.addEventListener('click', e => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    /* ---------- Init ---------- */
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof initTheme === 'function') initTheme();
+      if (typeof loadUser === 'function') loadUser();
+      if (typeof updateFavoriteBadge === 'function') updateFavoriteBadge();
+
+      buildToc();
+      bindBackToTop();
+      initSearch();
+      initActions();
+
+      window.addEventListener('scroll', function () {
+        updateProgress();
+        updateFab();
+        updateActiveToc();
+      }, { passive: true });
+
+      updateProgress();
+      updateFab();
+      updateActiveToc();
+
+      document.getElementById('fabPostAd')?.addEventListener('click', function () {
+        if (typeof currentUser !== 'undefined' && !currentUser) {
+          if (typeof openSignup === 'function') openSignup();
+        } else {
+          window.location.href = '/post.html';
+        }
+      });
+    });
+  })();
   </script>
 </body>
 </html>
