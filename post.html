@@ -2960,6 +2960,13 @@
       });
 
       // Logo upload
+      const logoUploader = $('#sfLogoFile')?.closest('.uploader');
+      if (logoUploader) {
+        logoUploader.addEventListener('click', (e) => {
+          if (e.target.id === 'sfLogoUrl' || e.target.id === 'sfLogoUrlAdd') return;
+          document.getElementById('sfLogoFile').click();
+        });
+      }
       const logoFile = $('#sfLogoFile');
       if (logoFile) logoFile.addEventListener('change', async function (e) {
         if (!e.target.files.length) return;
