@@ -5,101 +5,182 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <title>My Profile — Zaure</title>
   <meta name="description" content="Your Zaure account — manage listings, favorites, and book Zaure services.">
-  <meta name="theme-color" content="#1a3650">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0f2940">
   <link rel="icon" type="image/svg+xml" href="/assets/logo-icon.svg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
-  <style>
-    .container { padding-left: 16px; padding-right: 16px; }
-    @media (min-width: 1024px) { .container { padding-left: 24px; padding-right: 24px; } }
 
+  <style>
+    /* =========================================================
+       TOKENS
+       ========================================================= */
+    :root {
+      --navy:      #0f2940;
+      --navy-2:    #1a3650;
+      --gold:      #D4B87A;
+      --gold-deep: #B49450;
+      --surface-2: #f7f9fb;
+      --text-3:    #8a97a6;
+      --danger:    #c0392b;
+      --radius:    14px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 1px 2px rgba(15,41,64,0.04), 0 2px 8px rgba(15,41,64,0.04);
+      --shadow-md: 0 8px 24px rgba(15,41,64,0.08);
+      --shadow-lg: 0 20px 48px rgba(15,41,64,0.14);
+    }
+    [data-theme="dark"] {
+      --surface-2: #0b1927;
+      --text-3:    #65788f;
+      --danger:    #ff7b7b;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.2), 0 2px 8px rgba(0,0,0,0.25);
+      --shadow-md: 0 8px 24px rgba(0,0,0,0.35);
+      --shadow-lg: 0 20px 48px rgba(0,0,0,0.5);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+    body { overflow-x: hidden; }
+    :focus-visible { outline: 2px solid var(--navy-2); outline-offset: 2px; border-radius: 6px; }
+    [data-theme="dark"] :focus-visible { outline-color: var(--gold); }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding-left: max(16px, env(safe-area-inset-left));
+      padding-right: max(16px, env(safe-area-inset-right));
+    }
+    @media (min-width: 768px) {
+      .container { padding-left: max(32px, env(safe-area-inset-left)); padding-right: max(32px, env(safe-area-inset-right)); }
+    }
+
+    /* =========================================================
+       PAGE HEAD
+       ========================================================= */
     .profile-page-head {
-      padding: 32px 0 24px;
+      padding: clamp(22px, 4vw, 34px) 0 clamp(18px, 3vw, 24px);
       border-bottom: 1px solid var(--border);
-      margin-bottom: 28px;
+      margin-bottom: clamp(20px, 3vw, 28px);
+    }
+    .profile-page-head .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.62rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2.4px;
+      color: var(--gold-deep);
+      margin-bottom: 8px;
     }
     .profile-page-head h1 {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-size: clamp(1.4rem, 3.6vw, 2rem);
       font-weight: 800;
       color: var(--text);
       letter-spacing: -0.6px;
       margin: 0 0 4px;
+      line-height: 1.15;
     }
     .profile-page-head p {
-      font-size: 0.88rem;
+      font-size: clamp(0.84rem, 2vw, 0.9rem);
       color: var(--text-secondary);
       margin: 0;
       line-height: 1.55;
     }
 
+    /* =========================================================
+       PROFILE CARD
+       ========================================================= */
     .profile-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 28px;
+      border-radius: var(--radius-lg);
+      padding: clamp(18px, 3.5vw, 26px);
+      margin-bottom: clamp(22px, 3.5vw, 30px);
+      position: relative;
+      overflow: hidden;
+    }
+    .profile-card::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 180px; height: 180px;
+      background: radial-gradient(circle, rgba(212,184,122,0.12) 0%, transparent 65%);
+      border-radius: 50%;
+      pointer-events: none;
     }
     .profile-card-top {
       display: flex;
       align-items: center;
       gap: 16px;
       flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
     }
     .profile-avatar {
       width: 64px; height: 64px;
       border-radius: 50%;
-      background: #1a3650;
+      background: var(--navy-2);
       color: #fff;
       display: flex; align-items: center; justify-content: center;
       font-family: 'Playfair Display', serif;
-      font-size: 1.5rem; font-weight: 800;
+      font-size: 1.4rem; font-weight: 800;
       letter-spacing: -1px;
       flex-shrink: 0;
+      cursor: pointer;
+      box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px rgba(212,184,122,0.45);
+      transition: box-shadow 0.2s, transform 0.15s;
+    }
+    .profile-avatar:hover {
+      box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--gold);
+      transform: scale(1.03);
     }
     @media (min-width: 640px) {
-      .profile-avatar { width: 72px; height: 72px; font-size: 1.7rem; }
+      .profile-avatar { width: 72px; height: 72px; font-size: 1.6rem; }
     }
     .profile-details { flex: 1; min-width: 180px; }
     .profile-details h2 {
       font-family: 'Playfair Display', serif;
-      font-size: 1.2rem;
+      font-size: clamp(1.05rem, 2.6vw, 1.2rem);
       font-weight: 800;
       color: var(--text);
       letter-spacing: -0.3px;
-      margin: 0 0 4px;
+      margin: 0 0 6px;
       line-height: 1.2;
     }
     .profile-details .meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px 14px;
+      gap: 6px 14px;
       font-size: 0.78rem;
       color: var(--text-secondary);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     .profile-details .meta span {
       display: inline-flex; align-items: center; gap: 5px;
     }
     .profile-details .meta i { font-size: 0.68rem; opacity: 0.7; }
+
     .verified-badge {
       display: inline-flex; align-items: center; gap: 5px;
-      font-size: 0.66rem; font-weight: 700;
-      color: #1a3650;
-      background: rgba(26,54,80,0.08);
-      border: 1px solid rgba(26,54,80,0.18);
+      font-size: 0.66rem; font-weight: 800;
+      color: #15803d;
+      background: rgba(22,163,74,0.10);
+      border: 1px solid rgba(22,163,74,0.25);
       padding: 3px 10px;
       border-radius: 30px;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.4px;
       text-transform: uppercase;
     }
     [data-theme="dark"] .verified-badge {
-      color: #D4B87A;
-      background: rgba(212,184,122,0.1);
-      border-color: rgba(212,184,122,0.3);
+      color: #4ade80;
+      background: rgba(74,222,128,0.10);
+      border-color: rgba(74,222,128,0.30);
     }
-    .verified-badge i { font-size: 0.55rem; }
+    .verified-badge i { font-size: 0.6rem; }
 
     .profile-edit {
       flex-shrink: 0;
@@ -110,56 +191,99 @@
       color: var(--text);
       font-family: inherit;
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       transition: all 0.2s;
+      min-height: 40px;
     }
     .profile-edit:hover {
-      border-color: #1a3650;
-      background: #1a3650;
+      border-color: var(--navy-2);
+      background: var(--navy-2);
       color: #fff;
     }
     [data-theme="dark"] .profile-edit:hover {
-      border-color: #D4B87A;
-      background: #D4B87A;
-      color: #0f2940;
+      border-color: var(--gold);
+      background: var(--gold);
+      color: var(--navy);
     }
     .profile-edit i { font-size: 0.68rem; }
 
-    .profile-stat-single {
+    /* Stats */
+    .profile-stats {
       margin-top: 20px;
       padding-top: 20px;
       border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+    @media (min-width: 640px) {
+      .profile-stats { grid-template-columns: repeat(2, minmax(0, 160px)); }
+    }
+    .stat-tile {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 0.86rem;
-      color: var(--text-secondary);
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s, background 0.2s;
     }
-    .profile-stat-single .num {
+    a.stat-tile:hover {
+      border-color: rgba(212,184,122,0.5);
+      background: var(--surface);
+    }
+    .stat-icon {
+      width: 34px; height: 34px;
+      border-radius: 9px;
+      background: rgba(212,184,122,0.12);
+      color: var(--gold-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .stat-icon { color: var(--gold); }
+    .stat-body { min-width: 0; }
+    .stat-num {
       font-family: 'Playfair Display', serif;
       font-size: 1.25rem;
       font-weight: 800;
       color: var(--text);
       line-height: 1;
+      margin-bottom: 2px;
     }
-    .profile-stat-single i { color: #1a3650; font-size: 0.85rem; }
-    [data-theme="dark"] .profile-stat-single i { color: #D4B87A; }
+    .stat-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
 
+    /* =========================================================
+       SECTION HEAD
+       ========================================================= */
     .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
     .section-head h3 {
       font-family: 'Playfair Display', serif;
-      font-size: 1.1rem;
+      font-size: clamp(1rem, 2.6vw, 1.12rem);
       font-weight: 800;
       color: var(--text);
       letter-spacing: -0.3px;
@@ -175,18 +299,21 @@
       gap: 4px;
       transition: color 0.2s;
     }
-    .section-head a:hover { color: #1a3650; }
-    [data-theme="dark"] .section-head a:hover { color: #D4B87A; }
+    .section-head a:hover { color: var(--navy-2); }
+    [data-theme="dark"] .section-head a:hover { color: var(--gold); }
     .section-head a i { font-size: 0.6rem; }
 
+    /* =========================================================
+       SERVICE LINKS
+       ========================================================= */
     .service-links {
       display: grid;
       grid-template-columns: 1fr;
       gap: 10px;
-      margin-bottom: 28px;
+      margin-bottom: clamp(22px, 3.5vw, 30px);
     }
-    @media (min-width: 640px) { .service-links { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1024px) { .service-links { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 640px) { .service-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .service-links { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
     .service-link {
       display: flex;
@@ -195,33 +322,48 @@
       padding: 14px 16px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: var(--radius);
       text-decoration: none;
       color: var(--text);
-      transition: border-color 0.2s, background 0.2s;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-link::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; bottom: 0;
+      width: 3px;
+      background: var(--service-accent, var(--gold));
+      transform: scaleY(0.2);
+      transform-origin: center;
+      transition: transform 0.25s;
     }
     .service-link:hover {
-      border-color: #1a3650;
-      background: var(--surface-alt);
+      border-color: rgba(212,184,122,0.5);
+      transform: translateY(-1px);
     }
-    [data-theme="dark"] .service-link:hover { border-color: #D4B87A; }
+    .service-link:hover::before { transform: scaleY(1); }
+
+    .service-link.findr    { --service-accent: #B49450; }
+    .service-link.clean    { --service-accent: #0d9488; }
+    .service-link.move     { --service-accent: #ea580c; }
+    .service-link.delivery { --service-accent: #7c3aed; }
+
     .service-link-icon {
       width: 36px; height: 36px;
       border-radius: 9px;
-      background: rgba(26,54,80,0.08);
-      color: #1a3650;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--service-accent, var(--gold-deep));
       display: flex; align-items: center; justify-content: center;
       font-size: 0.85rem;
       flex-shrink: 0;
     }
-    [data-theme="dark"] .service-link-icon {
-      background: rgba(212,184,122,0.12);
-      color: #D4B87A;
-    }
     .service-link-body { flex: 1; min-width: 0; }
     .service-link-body h4 {
       font-size: 0.86rem;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--text);
       margin: 0 0 2px;
       line-height: 1.2;
@@ -238,12 +380,15 @@
       flex-shrink: 0;
     }
 
+    /* =========================================================
+       MENU
+       ========================================================= */
     .menu-list {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: var(--radius);
       overflow: hidden;
-      margin-bottom: 28px;
+      margin-bottom: clamp(22px, 3.5vw, 30px);
     }
     .menu-row {
       display: flex;
@@ -251,6 +396,7 @@
       gap: 14px;
       padding: 14px 16px;
       border-bottom: 1px solid var(--border);
+      border-left: 3px solid transparent;
       text-decoration: none;
       color: var(--text);
       background: transparent;
@@ -259,154 +405,213 @@
       text-align: left;
       font-family: inherit;
       font-size: 0.88rem;
-      border-left: none;
-      border-right: none;
-      border-top: none;
-      transition: background 0.15s;
+      transition: background 0.15s, border-left-color 0.15s;
+      min-height: 60px;
     }
     .menu-row:last-child { border-bottom: none; }
-    .menu-row:hover { background: var(--surface-alt); }
+    .menu-row:hover {
+      background: var(--surface-2);
+      border-left-color: var(--gold);
+    }
     .menu-row-icon {
-      width: 32px; height: 32px;
-      border-radius: 8px;
-      background: rgba(26,54,80,0.06);
-      color: #1a3650;
+      width: 34px; height: 34px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--navy-2);
       display: flex; align-items: center; justify-content: center;
       font-size: 0.78rem;
       flex-shrink: 0;
     }
     [data-theme="dark"] .menu-row-icon {
-      background: rgba(212,184,122,0.1);
-      color: #D4B87A;
+      color: var(--gold);
     }
     .menu-row-body { flex: 1; min-width: 0; }
     .menu-row-body .title {
       font-size: 0.88rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text);
-      margin: 0 0 1px;
+      margin: 0 0 2px;
+      line-height: 1.3;
     }
     .menu-row-body .sub {
       font-size: 0.72rem;
       color: var(--text-secondary);
       margin: 0;
+      line-height: 1.4;
     }
     .menu-row-arrow {
       color: var(--text-secondary);
       font-size: 0.6rem;
       flex-shrink: 0;
     }
-    .menu-row.danger .menu-row-icon { background: rgba(231,76,60,0.08); color: #c0392b; }
-    .menu-row.danger .menu-row-body .title { color: #c0392b; }
-    [data-theme="dark"] .menu-row.danger .menu-row-icon { background: rgba(231,76,60,0.15); color: #ff7b7b; }
-    [data-theme="dark"] .menu-row.danger .menu-row-body .title { color: #ff7b7b; }
+    .menu-row.danger { border-left-color: rgba(192,57,43,0.15); }
+    .menu-row.danger:hover { border-left-color: var(--danger); background: rgba(192,57,43,0.04); }
+    .menu-row.danger .menu-row-icon { background: rgba(192,57,43,0.08); color: var(--danger); border-color: transparent; }
+    .menu-row.danger .menu-row-body .title { color: var(--danger); }
+    [data-theme="dark"] .menu-row.danger { border-left-color: rgba(255,123,123,0.15); }
+    [data-theme="dark"] .menu-row.danger:hover { border-left-color: var(--danger); background: rgba(255,123,123,0.06); }
+    [data-theme="dark"] .menu-row.danger .menu-row-icon { background: rgba(255,123,123,0.12); }
 
+    /* =========================================================
+       EMPTY
+       ========================================================= */
     .empty-block {
       padding: 28px 20px;
       text-align: center;
       background: var(--surface);
       border: 1px dashed var(--border);
-      border-radius: 14px;
+      border-radius: var(--radius);
       color: var(--text-secondary);
       font-size: 0.86rem;
-      margin-bottom: 28px;
+      margin-bottom: clamp(22px, 3.5vw, 30px);
     }
-    .empty-block i {
-      font-size: 1.5rem;
-      display: block;
-      margin-bottom: 8px;
-      opacity: 0.35;
+    .empty-icon {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      margin: 0 auto 12px;
+      opacity: 0.7;
     }
+    .empty-block strong { color: var(--text); }
     .empty-block a {
-      color: #1a3650;
-      font-weight: 600;
+      color: var(--navy-2);
+      font-weight: 700;
       text-decoration: none;
       display: inline-block;
-      margin-top: 6px;
+      margin-top: 8px;
     }
-    [data-theme="dark"] .empty-block a { color: #D4B87A; }
+    [data-theme="dark"] .empty-block a { color: var(--gold); }
+    .empty-block a:hover { text-decoration: underline; }
 
+    /* =========================================================
+       SIGNED-OUT
+       ========================================================= */
     .signed-out-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px 24px;
+      border-radius: var(--radius-lg);
+      padding: clamp(28px, 5vw, 40px) clamp(20px, 4vw, 32px);
       text-align: center;
       margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
     }
+    .signed-out-card::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 180px; height: 180px;
+      background: radial-gradient(circle, rgba(212,184,122,0.12) 0%, transparent 65%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .signed-out-card > * { position: relative; z-index: 1; }
     .signed-out-card .icon {
       width: 56px; height: 56px;
       border-radius: 50%;
       background: rgba(26,54,80,0.08);
-      color: #1a3650;
+      color: var(--navy-2);
       display: flex; align-items: center; justify-content: center;
       font-size: 1.2rem;
       margin: 0 auto 16px;
     }
     [data-theme="dark"] .signed-out-card .icon {
-      background: rgba(212,184,122,0.1);
-      color: #D4B87A;
+      background: rgba(212,184,122,0.12);
+      color: var(--gold);
     }
     .signed-out-card h2 {
       font-family: 'Playfair Display', serif;
-      font-size: 1.2rem;
+      font-size: clamp(1.1rem, 3vw, 1.25rem);
       font-weight: 800;
       color: var(--text);
       margin: 0 0 8px;
       letter-spacing: -0.3px;
     }
-    .signed-out-card p {
-      font-size: 0.86rem;
+    .signed-out-card > p {
+      font-size: clamp(0.82rem, 2vw, 0.88rem);
       color: var(--text-secondary);
       line-height: 1.55;
-      max-width: 400px;
+      max-width: 420px;
       margin: 0 auto 18px;
     }
+    .signed-out-benefits {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 18px;
+      max-width: 480px;
+      margin: 0 auto 22px;
+    }
+    .signed-out-benefits span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .signed-out-benefits i { color: #16a34a; font-size: 0.7rem; }
+
     .signed-out-card .btn-primary {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 11px 24px;
+      gap: 8px;
+      padding: 12px 26px;
       border-radius: 40px;
-      background: #1a3650;
+      background: var(--navy-2);
       color: #fff;
       border: none;
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
-      transition: filter 0.2s;
+      transition: background 0.2s, transform 0.15s;
+      min-height: 46px;
     }
-    .signed-out-card .btn-primary:hover { filter: brightness(1.1); }
+    .signed-out-card .btn-primary:hover {
+      background: var(--navy);
+      transform: translateY(-1px);
+    }
     [data-theme="dark"] .signed-out-card .btn-primary {
-      background: #D4B87A;
-      color: #0f2940;
+      background: var(--gold);
+      color: var(--navy);
+    }
+    [data-theme="dark"] .signed-out-card .btn-primary:hover {
+      background: var(--gold-deep);
     }
     .signed-out-card .btn-primary i { font-size: 0.72rem; }
 
+    /* =========================================================
+       QUICK LINKS
+       ========================================================= */
     .mobile-quick-links {
-      display: block;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 8px;
-      margin-bottom: 28px;
+      border-radius: var(--radius);
+      padding: 10px;
+      margin-bottom: clamp(22px, 3.5vw, 30px);
     }
-    .mobile-quick-links .ql-title {
-      font-size: 0.7rem;
-      font-weight: 700;
+    .ql-title {
+      font-size: 0.68rem;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 1.2px;
+      letter-spacing: 1.4px;
       color: var(--text-secondary);
       padding: 8px 8px 10px;
       display: flex; align-items: center; gap: 6px;
     }
-    .mobile-quick-links .ql-title i { color: #1a3650; font-size: 0.6rem; }
-    [data-theme="dark"] .mobile-quick-links .ql-title i { color: #D4B87A; }
-    .mobile-quick-links .ql-grid {
+    .ql-title i { color: var(--gold-deep); font-size: 0.62rem; }
+    .ql-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 6px;
+    }
+    @media (min-width: 640px) {
+      .ql-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     .mobile-quick-links a {
       display: flex;
@@ -414,60 +619,94 @@
       gap: 8px;
       padding: 10px 12px;
       border-radius: 9px;
-      background: var(--surface-alt);
+      background: var(--surface-2);
       color: var(--text);
       text-decoration: none;
       font-size: 0.8rem;
-      font-weight: 500;
+      font-weight: 600;
       transition: background 0.2s;
+      min-height: 42px;
     }
     .mobile-quick-links a:hover { background: var(--border); }
     .mobile-quick-links a i {
       font-size: 0.75rem;
-      color: #1a3650;
+      color: var(--navy-2);
       width: 16px;
       text-align: center;
+      flex-shrink: 0;
     }
-    [data-theme="dark"] .mobile-quick-links a i { color: #D4B87A; }
+    [data-theme="dark"] .mobile-quick-links a i { color: var(--gold); }
 
-    /* State dropdown — matches main.js expectations exactly */
-    .custom-select { position: relative !important; width: 100% !important; user-select: none !important; }
+    /* =========================================================
+       MODALS — full overrides
+       ========================================================= */
+    .modal-overlay {
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    [data-theme="dark"] .modal-overlay.active {
+      background: rgba(0,0,0,0.75);
+    }
+    .modal {
+      max-width: 480px;
+      width: calc(100% - 32px);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    /* State dropdown — used inside both modals */
+    .custom-select { position: relative; width: 100%; user-select: none; }
     .custom-select-trigger {
-      display: flex !important; justify-content: space-between !important; align-items: center !important;
-      padding: 12px 14px !important; border: 1px solid var(--border) !important; border-radius: 10px !important;
-      background: var(--surface) !important; cursor: pointer !important; font-size: 0.92rem !important;
-      color: var(--text) !important; transition: border-color 0.2s !important;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px;
+      background: var(--surface); cursor: pointer; font-size: 0.92rem;
+      color: var(--text); transition: border-color 0.2s;
+      min-height: 46px;
     }
-    .custom-select-trigger:hover { border-color: #1a3650 !important; }
-    [data-theme="dark"] .custom-select-trigger:hover { border-color: #D4B87A !important; }
+    .custom-select-trigger:hover { border-color: var(--navy-2); }
+    [data-theme="dark"] .custom-select-trigger:hover { border-color: var(--gold); }
     .custom-select-dropdown {
-      position: absolute !important; top: calc(100% + 4px) !important;
-      left: 0 !important; right: 0 !important; background: var(--surface) !important;
-      border: 1px solid var(--border) !important; border-radius: 10px !important;
-      box-shadow: 0 8px 28px rgba(0,0,0,0.18) !important; max-height: 240px !important;
-      overflow-y: auto !important; z-index: 99999 !important; display: none !important;
+      position: absolute; top: calc(100% + 4px);
+      left: 0; right: 0; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 10px;
+      box-shadow: var(--shadow-lg); max-height: 240px;
+      overflow-y: auto; z-index: 99999; display: none;
     }
-    .custom-select.active .custom-select-dropdown { display: block !important; }
+    .custom-select.active .custom-select-dropdown { display: block; }
     .custom-select-dropdown input[type="text"] {
-      width: calc(100% - 16px) !important; margin: 8px !important; padding: 8px 10px !important;
-      border: 1px solid var(--border) !important; border-radius: 8px !important; font-size: 0.85rem !important;
-      background: var(--surface-alt) !important; color: var(--text) !important; outline: none !important;
-      box-sizing: border-box !important; font-family: inherit !important;
+      width: calc(100% - 16px); margin: 8px; padding: 8px 10px;
+      border: 1px solid var(--border); border-radius: 8px; font-size: 0.85rem;
+      background: var(--surface-2); color: var(--text); outline: none;
+      box-sizing: border-box; font-family: inherit;
     }
-    .custom-select-options { list-style: none !important; padding: 4px 0 !important; margin: 0 !important; }
+    .custom-select-options { list-style: none; padding: 4px 0; margin: 0; }
     .custom-select-options li {
-      padding: 9px 14px !important; cursor: pointer !important; font-size: 0.88rem !important;
-      color: var(--text) !important; transition: background 0.15s !important;
+      padding: 9px 14px; cursor: pointer; font-size: 0.88rem;
+      color: var(--text); transition: background 0.15s;
     }
-    .custom-select-options li:hover { background: var(--surface-alt) !important; }
+    .custom-select-options li:hover { background: var(--surface-2); }
 
+    /* Logged-in/out */
     .signed-in-only { display: none; }
     .signed-out-only { display: block; }
     body.logged-in .signed-in-only { display: block; }
     body.logged-in .signed-out-only { display: none; }
 
+    /* Save button spinner */
+    .btn-primary .spinner { display: none; }
+    .btn-primary.saving .spinner { display: inline-block; }
+    .btn-primary.saving .label { opacity: 0.7; }
+
+    /* iOS zoom prevention */
+    @media (max-width: 1023px) {
+      input, select, textarea { font-size: 16px !important; }
+    }
     @media (prefers-reduced-motion: reduce) {
-      * { animation: none !important; transition: none !important; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
     }
   </style>
 </head>
@@ -487,12 +726,13 @@
         <a href="/land.html">Land</a>
         <a href="/zaure-services.html">Services</a>
         <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
       </div>
       <div class="nav-actions">
-        <button class="icon-btn" id="themeToggle" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
-        <a href="/favorites.html" class="icon-btn" style="position:relative;text-decoration:none;">
+        <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+        <a href="/favorites.html" class="icon-btn" style="position:relative;text-decoration:none;" aria-label="Favorites">
           <i class="fas fa-heart"></i>
-          <span id="favBadge">0</span>
+          <span id="favBadge" hidden>0</span>
         </a>
         <div id="headerUserArea">
           <div class="avatar" id="userAvatar" onclick="openSignup()">ZA</div>
@@ -504,118 +744,133 @@
   <main class="container">
 
     <div class="profile-page-head">
+      <div class="eyebrow"><i class="fas fa-user" aria-hidden="true"></i> Account</div>
       <h1>Profile</h1>
       <p>Your account, favorites and Zaure services — all in one place.</p>
     </div>
 
-    <!-- ============ SIGNED-OUT ============ -->
+    <!-- SIGNED-OUT -->
     <div class="signed-out-only">
       <div class="signed-out-card">
-        <div class="icon"><i class="fas fa-user"></i></div>
+        <div class="icon"><i class="fas fa-user" aria-hidden="true"></i></div>
         <h2>Sign in to your account</h2>
-        <p>Create an account or sign in to manage your listings, save favorites, and book Zaure services.</p>
+        <p>Create an account or sign in to unlock everything Zaure offers.</p>
+        <div class="signed-out-benefits">
+          <span><i class="fas fa-check" aria-hidden="true"></i> Save favorites</span>
+          <span><i class="fas fa-check" aria-hidden="true"></i> Post listings</span>
+          <span><i class="fas fa-check" aria-hidden="true"></i> Book services</span>
+        </div>
         <button type="button" class="btn-primary" onclick="openSignup()">
-          <i class="fas fa-user-plus"></i> Create account / Sign in
+          <i class="fas fa-user-plus" aria-hidden="true"></i> Create account / Sign in
         </button>
       </div>
 
       <div class="mobile-quick-links">
-        <div class="ql-title"><i class="fas fa-compass"></i> Explore Zaure</div>
+        <div class="ql-title"><i class="fas fa-compass" aria-hidden="true"></i> Explore Zaure</div>
         <div class="ql-grid">
-          <a href="/post.html"><i class="fas fa-plus-circle"></i> Post a listing</a>
-          <a href="/favorites.html"><i class="fas fa-heart"></i> Favorites</a>
-          <a href="/category.html?slug=all"><i class="fas fa-th-large"></i> Browse items</a>
-          <a href="/land.html"><i class="fas fa-map-marked-alt"></i> Land for sale</a>
-          <a href="/zaure-services.html"><i class="fas fa-briefcase"></i> Zaure Services</a>
-          <a href="/help.html"><i class="fas fa-circle-question"></i> Help center</a>
-          <a href="/about.html"><i class="fas fa-info-circle"></i> About us</a>
-          <a href="/contact.html"><i class="fas fa-envelope"></i> Contact</a>
+          <a href="/category.html?slug=all"><i class="fas fa-th-large" aria-hidden="true"></i> Browse items</a>
+          <a href="/land.html"><i class="fas fa-map-marked-alt" aria-hidden="true"></i> Land for sale</a>
+          <a href="/zaure-services.html"><i class="fas fa-briefcase" aria-hidden="true"></i> Zaure Services</a>
+          <a href="/help.html"><i class="fas fa-circle-question" aria-hidden="true"></i> Help center</a>
+          <a href="/about.html"><i class="fas fa-info-circle" aria-hidden="true"></i> About us</a>
+          <a href="/contact.html"><i class="fas fa-envelope" aria-hidden="true"></i> Contact</a>
         </div>
       </div>
     </div>
 
-    <!-- ============ SIGNED-IN ============ -->
+    <!-- SIGNED-IN -->
     <div class="signed-in-only">
 
       <div class="profile-card">
         <div class="profile-card-top">
-          <div class="profile-avatar" id="profileAvatar">ZA</div>
+          <div class="profile-avatar" id="profileAvatar" role="button" tabindex="0" aria-label="Edit profile">ZA</div>
           <div class="profile-details">
             <h2 id="profileName">Your Name</h2>
             <div class="meta">
-              <span id="profilePhone"><i class="fas fa-phone"></i> —</span>
-              <span id="profileState"><i class="fas fa-map-pin"></i> —</span>
-              <span id="profileJoined"><i class="fas fa-calendar"></i> —</span>
+              <span id="profilePhone"><i class="fas fa-phone" aria-hidden="true"></i> —</span>
+              <span id="profileState"><i class="fas fa-map-pin" aria-hidden="true"></i> —</span>
+              <span id="profileJoined"><i class="fas fa-calendar" aria-hidden="true"></i> —</span>
             </div>
-            <span class="verified-badge"><i class="fas fa-check-circle"></i> Verified</span>
+            <span class="verified-badge"><i class="fas fa-check-circle" aria-hidden="true"></i> Verified</span>
           </div>
           <button type="button" class="profile-edit" id="editProfileBtn">
-            <i class="fas fa-pen"></i> Edit
+            <i class="fas fa-pen" aria-hidden="true"></i> Edit
           </button>
         </div>
 
-        <div class="profile-stat-single">
-          <i class="fas fa-heart"></i>
-          <span class="num" id="statFavorites">0</span>
-          <span>items saved to favorites</span>
+        <div class="profile-stats">
+          <a href="/favorites.html" class="stat-tile">
+            <div class="stat-icon"><i class="fas fa-heart" aria-hidden="true"></i></div>
+            <div class="stat-body">
+              <div class="stat-num" id="statFavorites" aria-live="polite">0</div>
+              <div class="stat-label">Favorites</div>
+            </div>
+          </a>
+          <a href="/category.html?slug=all" class="stat-tile">
+            <div class="stat-icon"><i class="fas fa-box-open" aria-hidden="true"></i></div>
+            <div class="stat-body">
+              <div class="stat-num" id="statListings" aria-live="polite">0</div>
+              <div class="stat-label">Listings</div>
+            </div>
+          </a>
         </div>
       </div>
 
       <div class="section-head">
         <h3>Zaure Services</h3>
-        <a href="/zaure-services.html">View all <i class="fas fa-arrow-right"></i></a>
+        <a href="/zaure-services.html">View all <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
       </div>
       <div class="service-links">
-        <a href="/book-findr.html" class="service-link">
-          <div class="service-link-icon"><i class="fas fa-search-location"></i></div>
+        <a href="/book-findr.html" class="service-link findr">
+          <div class="service-link-icon"><i class="fas fa-search-location" aria-hidden="true"></i></div>
           <div class="service-link-body">
             <h4>Zaure Findr</h4>
-            <p>Land search &amp; title verification</p>
+            <p>Land search &amp; verification</p>
           </div>
-          <i class="fas fa-chevron-right service-link-arrow"></i>
+          <i class="fas fa-chevron-right service-link-arrow" aria-hidden="true"></i>
         </a>
-        <a href="/book-clean.html" class="service-link">
-          <div class="service-link-icon"><i class="fas fa-broom"></i></div>
+        <a href="/book-clean.html" class="service-link clean">
+          <div class="service-link-icon"><i class="fas fa-broom" aria-hidden="true"></i></div>
           <div class="service-link-body">
             <h4>Zaure Clean</h4>
-            <p>Post-construction &amp; deep cleaning</p>
+            <p>Post-construction cleaning</p>
           </div>
-          <i class="fas fa-chevron-right service-link-arrow"></i>
+          <i class="fas fa-chevron-right service-link-arrow" aria-hidden="true"></i>
         </a>
-        <a href="/book-move.html" class="service-link">
-          <div class="service-link-icon"><i class="fas fa-truck-moving"></i></div>
+        <a href="/book-move.html" class="service-link move">
+          <div class="service-link-icon"><i class="fas fa-truck-moving" aria-hidden="true"></i></div>
           <div class="service-link-body">
             <h4>Zaure Move</h4>
-            <p>Small &amp; medium moves across Kaduna</p>
+            <p>Small &amp; medium moves</p>
           </div>
-          <i class="fas fa-chevron-right service-link-arrow"></i>
+          <i class="fas fa-chevron-right service-link-arrow" aria-hidden="true"></i>
         </a>
-        <a href="/book-delivery.html" class="service-link">
-          <div class="service-link-icon"><i class="fas fa-truck-fast"></i></div>
+        <a href="/book-delivery.html" class="service-link delivery">
+          <div class="service-link-icon"><i class="fas fa-truck-fast" aria-hidden="true"></i></div>
           <div class="service-link-body">
             <h4>Zaure Delivery</h4>
-            <p>Parcels, documents &amp; small items</p>
+            <p>Parcels &amp; small items</p>
           </div>
-          <i class="fas fa-chevron-right service-link-arrow"></i>
+          <i class="fas fa-chevron-right service-link-arrow" aria-hidden="true"></i>
         </a>
       </div>
 
       <div class="section-head">
         <h3>My Listings</h3>
-        <a href="/post.html">Post new <i class="fas fa-arrow-right"></i></a>
+        <a href="/post.html">Post new <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
       </div>
       <div class="empty-block" id="listingsBlock">
-        <i class="fas fa-box-open"></i>
+        <div class="empty-icon"><i class="fas fa-box-open" aria-hidden="true"></i></div>
         You haven't posted anything yet.
         <a href="/post.html">Post your first listing →</a>
       </div>
 
       <div class="section-head">
         <h3>Favorites</h3>
-        <a href="/favorites.html">View all <i class="fas fa-arrow-right"></i></a>
+        <a href="/favorites.html">View all <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
       </div>
       <div class="empty-block" id="favoritesBlock">
-        <i class="fas fa-heart"></i>
+        <div class="empty-icon"><i class="fas fa-heart" aria-hidden="true"></i></div>
         No favorites yet.
         <a href="/category.html?slug=all">Browse listings →</a>
       </div>
@@ -625,60 +880,60 @@
       </div>
       <div class="menu-list">
         <button type="button" class="menu-row" id="menuEditAccount">
-          <div class="menu-row-icon"><i class="fas fa-user-pen"></i></div>
+          <div class="menu-row-icon"><i class="fas fa-user-pen" aria-hidden="true"></i></div>
           <div class="menu-row-body">
             <div class="title">Edit account</div>
             <div class="sub">Name, phone, state and profile</div>
           </div>
-          <i class="fas fa-chevron-right menu-row-arrow"></i>
+          <i class="fas fa-chevron-right menu-row-arrow" aria-hidden="true"></i>
         </button>
         <a href="/favorites.html" class="menu-row">
-          <div class="menu-row-icon"><i class="fas fa-heart"></i></div>
+          <div class="menu-row-icon"><i class="fas fa-heart" aria-hidden="true"></i></div>
           <div class="menu-row-body">
             <div class="title">Saved items</div>
             <div class="sub">Your favorites and wishlist</div>
           </div>
-          <i class="fas fa-chevron-right menu-row-arrow"></i>
+          <i class="fas fa-chevron-right menu-row-arrow" aria-hidden="true"></i>
         </a>
         <a href="/help.html" class="menu-row">
-          <div class="menu-row-icon"><i class="fas fa-circle-question"></i></div>
+          <div class="menu-row-icon"><i class="fas fa-circle-question" aria-hidden="true"></i></div>
           <div class="menu-row-body">
             <div class="title">Help &amp; support</div>
             <div class="sub">FAQs, contact and safety tips</div>
           </div>
-          <i class="fas fa-chevron-right menu-row-arrow"></i>
+          <i class="fas fa-chevron-right menu-row-arrow" aria-hidden="true"></i>
         </a>
         <button type="button" class="menu-row danger" id="logoutBtn">
-          <div class="menu-row-icon"><i class="fas fa-right-from-bracket"></i></div>
+          <div class="menu-row-icon"><i class="fas fa-right-from-bracket" aria-hidden="true"></i></div>
           <div class="menu-row-body">
             <div class="title">Log out</div>
             <div class="sub">Sign out of your Zaure account</div>
           </div>
-          <i class="fas fa-chevron-right menu-row-arrow"></i>
+          <i class="fas fa-chevron-right menu-row-arrow" aria-hidden="true"></i>
         </button>
       </div>
 
       <div class="mobile-quick-links">
-        <div class="ql-title"><i class="fas fa-compass"></i> Explore Zaure</div>
+        <div class="ql-title"><i class="fas fa-compass" aria-hidden="true"></i> Explore Zaure</div>
         <div class="ql-grid">
-          <a href="/post.html"><i class="fas fa-plus-circle"></i> Post a listing</a>
-          <a href="/favorites.html"><i class="fas fa-heart"></i> Favorites</a>
-          <a href="/category.html?slug=all"><i class="fas fa-th-large"></i> Browse items</a>
-          <a href="/land.html"><i class="fas fa-map-marked-alt"></i> Land for sale</a>
-          <a href="/zaure-services.html"><i class="fas fa-briefcase"></i> Zaure Services</a>
-          <a href="/help.html"><i class="fas fa-circle-question"></i> Help center</a>
+          <a href="/post.html"><i class="fas fa-plus-circle" aria-hidden="true"></i> Post a listing</a>
+          <a href="/favorites.html"><i class="fas fa-heart" aria-hidden="true"></i> Favorites</a>
+          <a href="/category.html?slug=all"><i class="fas fa-th-large" aria-hidden="true"></i> Browse items</a>
+          <a href="/land.html"><i class="fas fa-map-marked-alt" aria-hidden="true"></i> Land for sale</a>
+          <a href="/zaure-services.html"><i class="fas fa-briefcase" aria-hidden="true"></i> Services</a>
+          <a href="/help.html"><i class="fas fa-circle-question" aria-hidden="true"></i> Help</a>
         </div>
       </div>
 
     </div>
   </main>
 
-  <!-- ============ SIGNUP MODAL (IDs match main.js initStateDropdown) ============ -->
+  <!-- SIGNUP MODAL -->
   <div class="modal-overlay" id="signupModal">
-    <div class="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="signupTitle">
       <div class="modal-header">
-        <h3>Create your account</h3>
-        <button class="modal-close" id="closeSignupModalBtn"><i class="fas fa-times"></i></button>
+        <h3 id="signupTitle">Create your account</h3>
+        <button class="modal-close" id="closeSignupModalBtn" aria-label="Close"><i class="fas fa-times" aria-hidden="true"></i></button>
       </div>
       <form id="signupForm" class="modal-form">
         <label for="signupName">Full Name</label>
@@ -687,31 +942,31 @@
         <input type="tel" id="signupPhone" placeholder="Enter your phone number" required>
         <label>State</label>
         <div class="custom-select" id="stateSelect">
-          <div class="custom-select-trigger" id="stateTrigger">
+          <div class="custom-select-trigger" id="stateTrigger" role="button" tabindex="0" aria-haspopup="listbox" aria-expanded="false">
             <span>Select your state</span>
-            <i class="fas fa-chevron-down"></i>
+            <i class="fas fa-chevron-down" aria-hidden="true"></i>
           </div>
           <div class="custom-select-dropdown" id="stateDropdown">
             <input type="text" id="stateSearchInput" placeholder="Search state...">
-            <ul class="custom-select-options" id="stateOptionsList"></ul>
+            <ul class="custom-select-options" id="stateOptionsList" role="listbox"></ul>
           </div>
         </div>
         <input type="hidden" id="signupState" value="">
         <label class="terms-checkbox">
           <input type="checkbox" id="termsCheckbox" required>
-          <span>By creating an account, you agree to Zaure's <a href="/terms.html" target="_blank">Terms</a> and <a href="/privacy.html" target="_blank">Privacy Policy</a>.</span>
+          <span>By creating an account, you agree to Zaure's <a href="/terms.html" target="_blank" rel="noopener">Terms</a> and <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
         </label>
         <button type="submit" class="btn-primary">Sign Up</button>
       </form>
     </div>
   </div>
 
-  <!-- ============ EDIT PROFILE MODAL ============ -->
+  <!-- EDIT PROFILE MODAL -->
   <div class="modal-overlay" id="editProfileModal">
-    <div class="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="editProfileTitle">
       <div class="modal-header">
-        <h3>Edit your account</h3>
-        <button class="modal-close" id="closeEditModalBtn" type="button"><i class="fas fa-times"></i></button>
+        <h3 id="editProfileTitle">Edit your account</h3>
+        <button class="modal-close" id="closeEditModalBtn" type="button" aria-label="Close"><i class="fas fa-times" aria-hidden="true"></i></button>
       </div>
       <form id="editProfileForm" class="modal-form">
         <label for="editName">Full Name</label>
@@ -722,60 +977,64 @@
 
         <label>State</label>
         <div class="custom-select" id="editStateSelect">
-          <div class="custom-select-trigger" id="editStateTrigger">
+          <div class="custom-select-trigger" id="editStateTrigger" role="button" tabindex="0" aria-haspopup="listbox" aria-expanded="false">
             <span>Select your state</span>
-            <i class="fas fa-chevron-down"></i>
+            <i class="fas fa-chevron-down" aria-hidden="true"></i>
           </div>
           <div class="custom-select-dropdown" id="editStateDropdown">
             <input type="text" id="editStateSearchInput" placeholder="Search state...">
-            <ul class="custom-select-options" id="editStateOptionsList"></ul>
+            <ul class="custom-select-options" id="editStateOptionsList" role="listbox"></ul>
           </div>
         </div>
         <input type="hidden" id="editState" value="">
 
-        <button type="submit" class="btn-primary" style="margin-top:8px;">Save changes</button>
+        <button type="submit" class="btn-primary" id="saveProfileBtn" style="margin-top:8px;">
+          <i class="fas fa-spinner fa-spin spinner" aria-hidden="true"></i>
+          <span class="label">Save changes</span>
+        </button>
       </form>
     </div>
   </div>
 
-  <!-- Bottom nav -->
   <div class="bottom-nav">
-    <a href="/" class="nav-item"><i class="fas fa-home"></i><span>Home</span></a>
-    <a href="/categories.html" class="nav-item"><i class="fas fa-th-large"></i><span>Categories</span></a>
-    <button class="post-btn" id="fabPostAd"><i class="fas fa-plus"></i></button>
-    <a href="/favorites.html" class="nav-item"><i class="fas fa-heart"></i><span>Favorites</span></a>
-    <a href="/profile.html" class="nav-item active"><i class="fas fa-user"></i><span>Profile</span></a>
+    <a href="/" class="nav-item"><i class="fas fa-home" aria-hidden="true"></i><span>Home</span></a>
+    <a href="/categories.html" class="nav-item"><i class="fas fa-th-large" aria-hidden="true"></i><span>Categories</span></a>
+    <button class="post-btn" id="fabPostAd" aria-label="Post an ad"><i class="fas fa-plus" aria-hidden="true"></i></button>
+    <a href="/favorites.html" class="nav-item"><i class="fas fa-heart" aria-hidden="true"></i><span>Favorites</span></a>
+    <a href="/profile.html" class="nav-item active" aria-current="page"><i class="fas fa-user" aria-hidden="true"></i><span>Profile</span></a>
   </div>
 
   <script src="/js/main.js"></script>
   <script>
+  (function () {
+    'use strict';
+
+    const NIGERIAN_STATES = [
+      'Abia','Adamawa','Akwa Ibom','Anambra','Bauchi','Bayelsa','Benue','Borno',
+      'Cross River','Delta','Ebonyi','Edo','Ekiti','Enugu','FCT','Gombe','Imo',
+      'Jigawa','Kaduna','Kano','Katsina','Kebbi','Kogi','Kwara','Lagos','Nasarawa',
+      'Niger','Ogun','Ondo','Osun','Oyo','Plateau','Rivers','Sokoto','Taraba','Yobe','Zamfara'
+    ];
+
     /* ============================================================
-       EDIT STATE DROPDOWN — build our own for the edit modal
-       (main.js only handles #stateSelect; we add a second one)
+       Edit-state dropdown (standalone — main.js only wires the signup one)
        ============================================================ */
     function initEditStateDropdown() {
-      const STATES = [
-        'Abia','Adamawa','Akwa Ibom','Anambra','Bauchi','Bayelsa','Benue','Borno',
-        'Cross River','Delta','Ebonyi','Edo','Ekiti','Enugu','FCT','Gombe','Imo',
-        'Jigawa','Kaduna','Kano','Katsina','Kebbi','Kogi','Kwara','Lagos','Nasarawa',
-        'Niger','Ogun','Ondo','Osun','Oyo','Plateau','Rivers','Sokoto','Taraba','Yobe','Zamfara'
-      ];
       const container = document.getElementById('editStateSelect');
       const trigger = document.getElementById('editStateTrigger');
-      const dropdown = document.getElementById('editStateDropdown');
       const search = document.getElementById('editStateSearchInput');
       const list = document.getElementById('editStateOptionsList');
       const hidden = document.getElementById('editState');
-      if (!container || !trigger || !dropdown || !search || !list || !hidden) return;
+      if (!container || !trigger || !search || !list || !hidden) return;
 
       let open = false;
 
       function render(filter) {
         const f = (filter || '').trim().toLowerCase();
-        const filtered = f ? STATES.filter(s => s.toLowerCase().includes(f)) : STATES;
+        const filtered = f ? NIGERIAN_STATES.filter(s => s.toLowerCase().includes(f)) : NIGERIAN_STATES;
         list.innerHTML = filtered.length
-          ? filtered.map(s => `<li data-value="${s}">${s}</li>`).join('')
-          : '<li style="text-align:center;color:var(--text-secondary);pointer-events:none;">No state found</li>';
+          ? filtered.map(s => `<li data-value="${s}" role="option">${s}</li>`).join('')
+          : '<li style="text-align:center;color:var(--text-secondary);pointer-events:none;padding:12px;">No state found</li>';
         list.querySelectorAll('li[data-value]').forEach(li => {
           li.addEventListener('click', function (e) {
             e.stopPropagation();
@@ -789,19 +1048,22 @@
       function openMenu() {
         open = true;
         container.classList.add('active');
+        trigger.setAttribute('aria-expanded', 'true');
         render('');
         setTimeout(() => search.focus(), 40);
       }
       function close() {
         open = false;
         container.classList.remove('active');
+        trigger.setAttribute('aria-expanded', 'false');
         search.value = '';
         render('');
       }
 
-      trigger.addEventListener('click', e => {
-        e.preventDefault(); e.stopPropagation();
-        if (open) close(); else openMenu();
+      trigger.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); open ? close() : openMenu(); });
+      trigger.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open ? close() : openMenu(); }
+        else if (e.key === 'Escape' && open) { e.preventDefault(); close(); }
       });
       search.addEventListener('click', e => e.stopPropagation());
       search.addEventListener('input', function () { render(this.value); });
@@ -809,12 +1071,9 @@
         e.stopPropagation();
         if (e.key === 'Escape') close();
       });
-      document.addEventListener('pointerdown', e => {
-        if (open && !container.contains(e.target)) close();
-      });
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && open) close();
-      });
+      document.addEventListener('pointerdown', e => { if (open && !container.contains(e.target)) close(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && open) close(); });
+
       render('');
 
       window.__setEditState = function (val) {
@@ -825,7 +1084,25 @@
     }
 
     /* ============================================================
-       PROFILE VIEW
+       Helpers
+       ============================================================ */
+    function formatPhone(raw) {
+      const digits = String(raw || '').replace(/\D/g, '');
+      if (!digits) return '—';
+      if (digits.startsWith('234') && digits.length >= 13) {
+        return `+234 ${digits.slice(3, 6)} ${digits.slice(6, 9)} ${digits.slice(9)}`;
+      }
+      if (digits.startsWith('0') && digits.length === 11) {
+        return `${digits.slice(0, 4)} ${digits.slice(4, 7)} ${digits.slice(7)}`;
+      }
+      return raw;
+    }
+    function getInitials(name) {
+      return String(name || 'ZA').trim().split(/\s+/).map(n => n[0]).slice(0, 2).join('').toUpperCase();
+    }
+
+    /* ============================================================
+       Render profile view
        ============================================================ */
     function renderProfileView() {
       const user = (typeof getCurrentUser === 'function') ? getCurrentUser() : null;
@@ -837,21 +1114,20 @@
       document.body.classList.add('logged-in');
 
       const name = user.name || 'Zaure User';
-      const initials = name.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase();
 
       const setHTML = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
       const setText = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
 
-      setText('profileAvatar', initials);
+      setText('profileAvatar', getInitials(name));
       setText('profileName', name);
-      setHTML('profilePhone', `<i class="fas fa-phone"></i> ${user.phone || '—'}`);
-      setHTML('profileState', `<i class="fas fa-map-pin"></i> ${user.state || 'Nigeria'}`);
+      setHTML('profilePhone', `<i class="fas fa-phone" aria-hidden="true"></i> ${formatPhone(user.phone)}`);
+      setHTML('profileState', `<i class="fas fa-map-pin" aria-hidden="true"></i> ${user.state || 'Nigeria'}`);
 
       const joinedRaw = user.joined || user.joinedAt;
       if (joinedRaw) {
         const d = new Date(joinedRaw);
         if (!isNaN(d)) {
-          setHTML('profileJoined', `<i class="fas fa-calendar"></i> Joined ${d.toLocaleDateString('en-NG', { month: 'short', year: 'numeric' })}`);
+          setHTML('profileJoined', `<i class="fas fa-calendar" aria-hidden="true"></i> Joined ${d.toLocaleDateString('en-NG', { month: 'short', year: 'numeric' })}`);
         }
       }
 
@@ -861,32 +1137,39 @@
       const favBlock = document.getElementById('favoritesBlock');
       if (favBlock && favCount > 0) {
         favBlock.innerHTML = `
-          <i class="fas fa-heart"></i>
+          <div class="empty-icon"><i class="fas fa-heart" aria-hidden="true"></i></div>
           You have <strong>${favCount}</strong> saved item${favCount === 1 ? '' : 's'}.
           <a href="/favorites.html">View favorites →</a>
         `;
       }
 
+      // Listings count
+      let listingCount = 0;
       try {
         const products = (typeof getProductsSync === 'function') ? getProductsSync() : [];
-        const mine = products.filter(p =>
+        const mine = (products || []).filter(p =>
           String(p.sellerId) === String(user.id) ||
           p.seller?.phone === user.phone ||
           p.seller?.name === user.name
         );
+        listingCount = mine.length;
+        setText('statListings', listingCount);
+
         const block = document.getElementById('listingsBlock');
-        if (block && mine.length > 0) {
+        if (block && listingCount > 0) {
           block.innerHTML = `
-            <i class="fas fa-box-open"></i>
-            You have <strong>${mine.length}</strong> listing${mine.length === 1 ? '' : 's'}.
+            <div class="empty-icon"><i class="fas fa-box-open" aria-hidden="true"></i></div>
+            You have <strong>${listingCount}</strong> listing${listingCount === 1 ? '' : 's'}.
             <a href="/category.html?slug=all">Manage listings →</a>
           `;
         }
-      } catch (err) {}
+      } catch (err) {
+        // Silent — non-critical
+      }
     }
 
     /* ============================================================
-       EDIT PROFILE MODAL
+       Edit modal
        ============================================================ */
     function openEditProfileModal() {
       const user = (typeof getCurrentUser === 'function') ? getCurrentUser() : null;
@@ -910,63 +1193,95 @@
       const phone = (document.getElementById('editPhone').value || '').trim();
       const state = (document.getElementById('editState').value || '').trim();
 
-      if (!name) { alert('Please enter your name.'); return; }
-      if (phone.replace(/\D/g, '').length < 10) { alert('Please enter a valid phone number.'); return; }
-      if (!state) { alert('Please select your state.'); return; }
+      if (!name) { document.getElementById('editName').focus(); return; }
+      if (phone.replace(/\D/g, '').length < 10) { document.getElementById('editPhone').focus(); return; }
+      if (!state) { document.getElementById('editStateTrigger').focus(); return; }
 
-      // Use main.js's updateUserProfile if available
+      const btn = document.getElementById('saveProfileBtn');
+      if (btn) { btn.disabled = true; btn.classList.add('saving'); }
+
+      let ok = true;
+
       if (typeof updateUserProfile === 'function') {
         const updated = updateUserProfile({ name, phone, state });
-        if (updated && updated.error) { alert(updated.error); return; }
+        if (updated && (updated.error || updated.ok === false)) ok = false;
       } else {
-        // Fallback — write directly to the key main.js reads
-        const current = getCurrentUser() || {};
-        const merged = Object.assign({}, current, { name, phone, state });
-        try { localStorage.setItem('zaure_user', JSON.stringify(merged)); } catch (err) {}
+        try {
+          const current = (typeof getCurrentUser === 'function') ? getCurrentUser() : {};
+          const merged = Object.assign({}, current || {}, { name, phone, state });
+          localStorage.setItem('zaure_user', JSON.stringify(merged));
+        } catch (err) { ok = false; }
       }
 
-      // Refresh everything
+      // Refresh
       if (typeof loadUser === 'function') { try { loadUser(); } catch (err) {} }
       if (typeof updateFavoriteBadge === 'function') { try { updateFavoriteBadge(); } catch (err) {} }
       renderProfileView();
-      closeEditProfileModal();
+      if (btn) { btn.disabled = false; btn.classList.remove('saving'); }
+      if (ok) closeEditProfileModal();
     }
 
     /* ============================================================
-       BOOT
+       Logout
+       ============================================================ */
+    function logout() {
+      // Try main.js's own logout first
+      if (typeof logoutUser === 'function') {
+        try { logoutUser(); return location.replace('/'); } catch (err) {}
+      }
+      // Fallback: clear all likely keys
+      const keys = ['zaure_user', 'zaure_token', 'zaure_auth', 'zaure_session'];
+      keys.forEach(k => {
+        try { localStorage.removeItem(k); } catch (e) {}
+        try { sessionStorage.removeItem(k); } catch (e) {}
+      });
+      location.replace('/');
+    }
+
+    /* ============================================================
+       Boot
        ============================================================ */
     document.addEventListener('DOMContentLoaded', function () {
-      // main.js runs its own boot too — this just adds what it doesn't do
       if (typeof loadUser === 'function') loadUser();
       if (typeof initTheme === 'function') initTheme();
       if (typeof updateFavoriteBadge === 'function') updateFavoriteBadge();
+      if (typeof initStateDropdown === 'function') initStateDropdown();
 
-      // main.js already wires the signup state dropdown via initStateDropdown().
-      // Add the second (edit) dropdown.
       initEditStateDropdown();
-
       renderProfileView();
+      // Re-render after main.js has fully hydrated
+      setTimeout(renderProfileView, 200);
 
       document.getElementById('editProfileBtn')?.addEventListener('click', openEditProfileModal);
       document.getElementById('menuEditAccount')?.addEventListener('click', openEditProfileModal);
+      document.getElementById('profileAvatar')?.addEventListener('click', openEditProfileModal);
+      document.getElementById('profileAvatar')?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEditProfileModal(); }
+      });
       document.getElementById('closeEditModalBtn')?.addEventListener('click', closeEditProfileModal);
       document.getElementById('editProfileForm')?.addEventListener('submit', saveEditProfile);
       document.getElementById('editProfileModal')?.addEventListener('click', function (e) {
         if (e.target === this) closeEditProfileModal();
       });
-      document.addEventListener('keydown', function (e) {
+      document.addEventListener('keydown', (e) => {
         const m = document.getElementById('editProfileModal');
         if (e.key === 'Escape' && m && m.classList.contains('active')) closeEditProfileModal();
       });
 
-      // Logout — main.js has no logout, so we clear zaure_user ourselves
-      document.getElementById('logoutBtn')?.addEventListener('click', function () {
-        try { localStorage.removeItem('zaure_user'); } catch (e) {}
-        try { localStorage.removeItem('zaure_token'); } catch (e) {}
-        try { localStorage.removeItem('zaure_auth'); } catch (e) {}
-        window.location.reload();
-      });
+      document.getElementById('logoutBtn')?.addEventListener('click', logout);
+
+      const fab = document.getElementById('fabPostAd');
+      if (fab) {
+        fab.addEventListener('click', function () {
+          if (typeof currentUser !== 'undefined' && !currentUser) {
+            if (typeof openSignup === 'function') openSignup();
+          } else {
+            window.location.href = '/post.html';
+          }
+        });
+      }
     });
+  })();
   </script>
 </body>
 </html>
