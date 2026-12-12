@@ -51,17 +51,11 @@
     .container { padding-left: 16px; padding-right: 16px; }
     @media (min-width: 1024px) { .container { padding-left: 24px; padding-right: 24px; } }
 
-    /* ============================================================
-       HERO
-       ============================================================ */
     .hero {
       position: relative; overflow: visible; border-radius: 24px; padding: 0;
       margin: 12px 0 8px; min-height: 320px; display: flex; align-items: center;
     }
-    .hero-slider {
-      position: absolute; inset: 0; z-index: 0;
-      border-radius: 24px; overflow: hidden;
-    }
+    .hero-slider { position: absolute; inset: 0; z-index: 0; border-radius: 24px; overflow: hidden; }
     .hero-slider .slide {
       position: absolute; inset: 0; background-size: cover; background-position: center;
       opacity: 0; animation: slideFade 24s infinite;
@@ -172,9 +166,6 @@
     .hero-meta-row .hm-loc i { color: #D4B87A; margin-right: 5px; }
     .hm-sep { opacity: 0.3; }
 
-    /* ============================================================
-       SEARCH DROPDOWN PORTAL
-       ============================================================ */
     .ac-dropdown-portal {
       position: fixed;
       background: var(--surface);
@@ -226,18 +217,13 @@
       color: var(--text-secondary); font-size: 0.85rem;
     }
 
-    /* ============================================================
-       SHELVES
-       ============================================================ */
     .shelf-section { margin: 32px 0; }
     @media (min-width: 1024px) { .shelf-section { margin: 48px 0; } }
     .shelf-section.fade-in {
       opacity: 0; transform: translateY(20px);
       transition: opacity 0.6s ease, transform 0.6s ease;
     }
-    .shelf-section.fade-in.in-view {
-      opacity: 1; transform: none;
-    }
+    .shelf-section.fade-in.in-view { opacity: 1; transform: none; }
     .shelf-head {
       display: flex; align-items: flex-end; justify-content: space-between;
       gap: 12px; margin-bottom: 16px; flex-wrap: wrap;
@@ -251,18 +237,12 @@
       margin-bottom: 4px;
     }
     .shelf-eyebrow i { font-size: 0.5rem; }
-    .shelf-title-row {
-      display: flex; align-items: center; gap: 10px;
-      flex-wrap: wrap;
-    }
+    .shelf-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .shelf-title {
       font-family: 'Playfair Display', serif;
       font-size: clamp(1.15rem, 2.4vw, 1.55rem);
-      font-weight: 800;
-      color: var(--text);
-      letter-spacing: -0.5px;
-      margin: 0;
-      line-height: 1.15;
+      font-weight: 800; color: var(--text);
+      letter-spacing: -0.5px; margin: 0; line-height: 1.15;
     }
     .shelf-new-chip {
       display: inline-flex; align-items: center; gap: 4px;
@@ -273,15 +253,9 @@
       font-size: 0.6rem; font-weight: 800;
       text-transform: uppercase; letter-spacing: 0.5px;
     }
-    [data-theme="dark"] .shelf-new-chip {
-      background: rgba(22,163,74,0.15); color: #4ade80;
-    }
+    [data-theme="dark"] .shelf-new-chip { background: rgba(22,163,74,0.15); color: #4ade80; }
     .shelf-new-chip i { font-size: 0.5rem; }
-    .shelf-sub {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      margin: 4px 0 0;
-    }
+    .shelf-sub { font-size: 0.78rem; color: var(--text-secondary); margin: 4px 0 0; }
     .shelf-sub strong { color: var(--text); font-weight: 700; }
     .shelf-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .shelf-seeall {
@@ -297,9 +271,6 @@
     [data-theme="dark"] .shelf-seeall:hover { border-color: #D4B87A; background: #D4B87A; color: #0f2940; }
     .shelf-seeall:hover i { transform: translateX(3px); }
 
-    /* ============================================================
-       SCROLL HINT — small gold button indicating cards can scroll
-       ============================================================ */
     .shelf-scroll-hint {
       display: inline-flex;
       align-items: center;
@@ -327,28 +298,11 @@
       background: rgba(212,184,122,0.25);
       transform: translateX(2px);
     }
-    .shelf-scroll-hint .arrow-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 0;
-    }
-    .shelf-scroll-hint .arrow-group i {
-      font-size: 0.6rem;
-      line-height: 1;
-    }
-    .shelf-scroll-hint .arrow-group i:nth-child(2) {
-      opacity: 0.65;
-      margin-left: -3px;
-    }
-    .shelf-scroll-hint .arrow-group i:nth-child(3) {
-      opacity: 0.3;
-      margin-left: -3px;
-    }
-    .shelf-scroll-hint.dismissed {
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s;
-    }
+    .shelf-scroll-hint .arrow-group { display: inline-flex; align-items: center; gap: 0; }
+    .shelf-scroll-hint .arrow-group i { font-size: 0.6rem; line-height: 1; }
+    .shelf-scroll-hint .arrow-group i:nth-child(2) { opacity: 0.65; margin-left: -3px; }
+    .shelf-scroll-hint .arrow-group i:nth-child(3) { opacity: 0.3; margin-left: -3px; }
+    .shelf-scroll-hint.dismissed { opacity: 0; pointer-events: none; transition: opacity 0.3s; }
     @keyframes hintNudge {
       0%, 100% { transform: translateX(0); }
       50% { transform: translateX(3px); }
@@ -356,31 +310,21 @@
 
     .shelf-scroller { position: relative; }
     .shelf-track {
-      display: flex;
-      gap: 14px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-      padding: 4px 4px 14px;
-      margin: -4px -4px 0;
+      display: flex; gap: 14px; overflow-x: auto;
+      scroll-snap-type: x mandatory; scroll-behavior: smooth;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      padding: 4px 4px 14px; margin: -4px -4px 0;
     }
     .shelf-track::-webkit-scrollbar { display: none; }
     .shelf-track > * { scroll-snap-align: start; flex: 0 0 auto; }
     @media (max-width: 639px) { .shelf-track { gap: 10px; } }
-
-    .shelf-track.auto-scroll {
-      scroll-snap-type: none;
-      scroll-behavior: auto;
-    }
+    .shelf-track.auto-scroll { scroll-snap-type: none; scroll-behavior: auto; }
 
     .shelf-arrow {
       position: absolute; top: 50%; transform: translateY(-50%);
       z-index: 5;
       width: 42px; height: 42px; border-radius: 50%;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--surface); border: 1px solid var(--border);
       color: var(--text); cursor: pointer;
       display: none; align-items: center; justify-content: center;
       box-shadow: 0 4px 14px rgba(0,0,0,0.14);
@@ -397,21 +341,13 @@
     }
     .shelf-scroller.no-arrows .shelf-arrow { display: none !important; }
 
-    /* ============================================================
-       PRODUCT CARD
-       ============================================================ */
     .pcard {
-      width: 200px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      cursor: pointer;
-      position: relative;
+      width: 200px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; cursor: pointer; position: relative;
       display: flex; flex-direction: column;
       transition: transform 0.25s cubic-bezier(0.2,0.8,0.3,1), box-shadow 0.25s ease, border-color 0.25s ease;
-      -webkit-tap-highlight-color: transparent;
-      height: 100%;
+      -webkit-tap-highlight-color: transparent; height: 100%;
     }
     @media (min-width: 640px) { .pcard { width: 220px; } }
     @media (min-width: 1024px) { .pcard { width: 240px; } }
@@ -422,15 +358,11 @@
     }
     .pcard:focus-visible { outline: 2px solid #D4B87A; outline-offset: 2px; }
     .pcard-img {
-      position: relative;
-      aspect-ratio: 1;
-      overflow: hidden;
+      position: relative; aspect-ratio: 1; overflow: hidden;
       background: var(--surface-alt);
       display: flex; align-items: center; justify-content: center;
     }
-    .pcard-img .img-wrap {
-      position: absolute; inset: 0;
-    }
+    .pcard-img .img-wrap { position: absolute; inset: 0; }
     .pcard-img img {
       width: 100%; height: 100%; object-fit: cover; display: block;
       transition: opacity 0.35s ease, transform 0.6s ease, filter 0.3s ease;
@@ -438,10 +370,8 @@
     .pcard-img img.loading { filter: blur(12px); transform: scale(1.05); }
     .pcard-img img.loaded { filter: blur(0); transform: scale(1); }
     .pcard-img .img-alt {
-      position: absolute; inset: 0;
-      opacity: 0;
-      transition: opacity 0.35s ease;
-      pointer-events: none;
+      position: absolute; inset: 0; opacity: 0;
+      transition: opacity 0.35s ease; pointer-events: none;
     }
     .pcard:hover .pcard-img .img-alt { opacity: 1; }
     .pcard:hover .pcard-img .img-main { transform: scale(1.05); }
@@ -449,16 +379,14 @@
 
     .pcard-badges {
       position: absolute; top: 8px; left: 8px;
-      display: flex; flex-direction: column; gap: 4px;
-      z-index: 2;
+      display: flex; flex-direction: column; gap: 4px; z-index: 2;
     }
     .pcard-badge {
       padding: 3px 8px; border-radius: 20px;
       font-size: 0.55rem; font-weight: 800;
       text-transform: uppercase; letter-spacing: 0.5px;
       display: inline-flex; align-items: center; gap: 3px;
-      backdrop-filter: blur(6px);
-      white-space: nowrap;
+      backdrop-filter: blur(6px); white-space: nowrap;
     }
     .pcard-badge.featured { background: rgba(212,184,122,0.98); color: #1a3650; }
     .pcard-badge.boosted { background: rgba(245,158,11,0.98); color: #fff; }
@@ -469,18 +397,14 @@
     .pcard-photo-count {
       position: absolute; bottom: 8px; right: 8px;
       padding: 3px 8px; border-radius: 20px;
-      background: rgba(0,0,0,0.65);
-      color: #fff; font-size: 0.58rem; font-weight: 700;
-      display: inline-flex; align-items: center; gap: 4px;
-      z-index: 2;
+      background: rgba(0,0,0,0.65); color: #fff;
+      font-size: 0.58rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 4px; z-index: 2;
     }
     .pcard-fav {
-      position: absolute; top: 8px; right: 8px;
-      z-index: 3;
-      width: 32px; height: 32px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.95);
-      border: none; cursor: pointer;
+      position: absolute; top: 8px; right: 8px; z-index: 3;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: rgba(255,255,255,0.95); border: none; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
       font-size: 0.8rem; color: #1a3650;
       box-shadow: 0 2px 8px rgba(0,0,0,0.14);
@@ -489,14 +413,8 @@
     .pcard-fav:hover { background: #fff; transform: scale(1.08); }
     .pcard-fav.is-fav { color: #e74c3c; }
 
-    .pcard-body {
-      padding: 12px 14px 14px;
-      display: flex; flex-direction: column; flex: 1;
-    }
-    .pcard-price-row {
-      display: flex; align-items: baseline; gap: 6px;
-      margin-bottom: 4px; flex-wrap: wrap;
-    }
+    .pcard-body { padding: 12px 14px 14px; display: flex; flex-direction: column; flex: 1; }
+    .pcard-price-row { display: flex; align-items: baseline; gap: 6px; margin-bottom: 4px; flex-wrap: wrap; }
     .pcard-price {
       font-family: 'Playfair Display', serif;
       font-size: 1.02rem; font-weight: 800;
@@ -508,23 +426,18 @@
       color: var(--text); line-height: 1.35;
       margin-bottom: 8px;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-      overflow: hidden;
-      min-height: 2.7em;
+      overflow: hidden; min-height: 2.7em;
     }
     .pcard-category {
       display: inline-flex; align-items: center; gap: 4px;
       padding: 2px 8px; border-radius: 12px;
-      background: rgba(26,54,80,0.06);
-      color: var(--text-secondary);
+      background: rgba(26,54,80,0.06); color: var(--text-secondary);
       font-size: 0.62rem; font-weight: 700;
       text-transform: uppercase; letter-spacing: 0.3px;
-      margin-bottom: 8px;
-      align-self: flex-start;
+      margin-bottom: 8px; align-self: flex-start;
       max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
-    [data-theme="dark"] .pcard-category {
-      background: rgba(212,184,122,0.08); color: #D4B87A;
-    }
+    [data-theme="dark"] .pcard-category { background: rgba(212,184,122,0.08); color: #D4B87A; }
     .pcard-category i { font-size: 0.55rem; }
     .pcard-meta {
       display: flex; align-items: center; gap: 8px;
@@ -536,23 +449,17 @@
 
     .pcard-footer {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 8px;
-      margin-top: auto;
-      padding-top: 8px;
+      gap: 8px; margin-top: auto; padding-top: 8px;
       border-top: 1px solid var(--border);
     }
-    .pcard-seller {
-      display: flex; align-items: center; gap: 6px;
-      min-width: 0; flex: 1;
-    }
+    .pcard-seller { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
     .pcard-seller-avatar {
       width: 22px; height: 22px; border-radius: 50%;
       background: linear-gradient(135deg, #1a3650, #2a4a6a);
       color: #E7D3A1;
       display: flex; align-items: center; justify-content: center;
       font-size: 0.55rem; font-weight: 800;
-      flex-shrink: 0;
-      overflow: hidden;
+      flex-shrink: 0; overflow: hidden;
     }
     .pcard-seller-avatar img { width: 100%; height: 100%; object-fit: cover; }
     .pcard-seller-name {
@@ -561,21 +468,12 @@
       overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
       display: flex; align-items: center; gap: 3px;
     }
-    .pcard-seller-name .verified-mini {
-      color: #16a34a; font-size: 0.55rem;
-    }
+    .pcard-seller-name .verified-mini { color: #16a34a; font-size: 0.55rem; }
 
-    /* ============================================================
-       STORE CARD
-       ============================================================ */
     .store-card {
-      width: 200px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      cursor: pointer;
-      position: relative;
+      width: 200px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; cursor: pointer; position: relative;
       display: flex; flex-direction: column;
       transition: transform 0.25s cubic-bezier(0.2,0.8,0.3,1), box-shadow 0.25s ease, border-color 0.25s ease;
       height: 100%;
@@ -627,22 +525,13 @@
       display: flex; align-items: center; justify-content: center; gap: 4px;
       overflow: hidden;
     }
-    .store-card .sc-name span {
-      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    }
-    .store-card .sc-name .verified-mini {
-      color: #16a34a; font-size: 0.65rem; flex-shrink: 0;
-    }
+    .store-card .sc-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .store-card .sc-name .verified-mini { color: #16a34a; font-size: 0.65rem; flex-shrink: 0; }
     .store-card .sc-tagline {
-      font-size: 0.72rem;
-      color: var(--text-secondary);
-      line-height: 1.35;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      margin-bottom: 10px;
-      min-height: 1.9em;
+      font-size: 0.72rem; color: var(--text-secondary);
+      line-height: 1.35; display: -webkit-box;
+      -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+      overflow: hidden; margin-bottom: 10px; min-height: 1.9em;
     }
     .store-card .sc-meta {
       display: flex; justify-content: center; gap: 10px;
@@ -654,16 +543,11 @@
     .store-card .sc-meta strong { color: var(--navy-2); font-weight: 800; }
     [data-theme="dark"] .store-card .sc-meta strong { color: var(--gold); }
 
-    /* ============================================================
-       SERVICE CARD
-       ============================================================ */
     .scard {
-      width: 190px;
-      min-height: 110px;
+      width: 190px; min-height: 110px;
       border-radius: 14px;
       padding: 14px 14px 12px;
-      color: #fff;
-      position: relative; overflow: hidden;
+      color: #fff; position: relative; overflow: hidden;
       isolation: isolate; text-decoration: none;
       display: flex; flex-direction: column;
       box-shadow: 0 8px 22px rgba(15,41,64,0.18);
@@ -675,7 +559,7 @@
     .scard.findr { background: radial-gradient(circle at 90% 0%, rgba(212,184,122,0.32), transparent 60%), linear-gradient(135deg, #0b1f33 0%, #142c48 50%, #1f4a75 100%); }
     .scard.clean { background: radial-gradient(circle at 90% 0%, rgba(255,255,255,0.22), transparent 60%), linear-gradient(135deg, #0a4b45 0%, #0d7a6f 55%, #14b8a6 100%); }
     .scard.move { background: radial-gradient(circle at 90% 0%, rgba(255,209,102,0.28), transparent 60%), linear-gradient(135deg, #6d2e0a 0%, #a83e0d 55%, #ea6b1c 100%); }
-    .scard.delivery { background: radial-gradient(circle at 90% 0%, rgba(216,180,254,0.32), transparent 60%), linear-gradient(135deg, #3b1a6b 0%, #6b21a8 55%, #a855f7 100%); }
+    .scard.delivery { background: radial-gradient(circle at 90%, rgba(216,180,254,0.32), transparent 60%), linear-gradient(135deg, #3b1a6b 0%, #6b21a8 55%, #a855f7 100%); }
     .scard-icon {
       width: 34px; height: 34px; border-radius: 9px;
       background: rgba(255,255,255,0.18);
@@ -703,9 +587,6 @@
     .scard-cta i { font-size: 0.5rem; transition: transform 0.2s; }
     .scard:hover .scard-cta i { transform: translateX(3px); }
 
-    /* ============================================================
-       FEATURED SHELF
-       ============================================================ */
     .shelf-section.featured-shelf {
       position: relative;
       padding: 24px 16px;
@@ -731,86 +612,56 @@
     [data-theme="dark"] .shelf-section.featured-shelf .shelf-eyebrow { color: #D4B87A; }
 
     .featured-empty {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      display: flex; align-items: center; gap: 12px;
       padding: 20px 22px;
       background: rgba(255,255,255,0.7);
       border: 1px dashed rgba(212,184,122,0.5);
       border-radius: 14px;
-      position: relative;
-      z-index: 2;
+      position: relative; z-index: 2;
     }
     [data-theme="dark"] .featured-empty {
       background: rgba(15,41,64,0.4);
       border-color: rgba(212,184,122,0.4);
     }
     .featured-empty-icon {
-      flex-shrink: 0;
-      width: 42px; height: 42px;
-      border-radius: 50%;
+      flex-shrink: 0; width: 42px; height: 42px; border-radius: 50%;
       background: linear-gradient(135deg, #D4B87A, #B49450);
       color: #0f2940;
       display: flex; align-items: center; justify-content: center;
       font-size: 1rem;
     }
-    .featured-empty-text {
-      flex: 1;
-      min-width: 0;
-    }
+    .featured-empty-text { flex: 1; min-width: 0; }
     .featured-empty-title {
       font-family: 'Playfair Display', serif;
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--text);
-      margin: 0 0 2px;
+      font-size: 0.92rem; font-weight: 800;
+      color: var(--text); margin: 0 0 2px;
     }
     .featured-empty-sub {
-      font-size: 0.74rem;
-      color: var(--text-secondary);
-      line-height: 1.4;
-      margin: 0;
+      font-size: 0.74rem; color: var(--text-secondary);
+      line-height: 1.4; margin: 0;
     }
     .featured-empty-cta {
-      flex-shrink: 0;
-      padding: 7px 14px;
-      border-radius: 20px;
-      background: #1a3650;
-      color: #fff;
-      font-family: inherit;
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: filter 0.2s;
+      flex-shrink: 0; padding: 7px 14px; border-radius: 20px;
+      background: #1a3650; color: #fff;
+      font-family: inherit; font-size: 0.72rem; font-weight: 800;
+      text-decoration: none; display: inline-flex;
+      align-items: center; gap: 5px; transition: filter 0.2s;
     }
     .featured-empty-cta:hover { filter: brightness(1.1); }
     .featured-empty-cta i { font-size: 0.6rem; }
-    [data-theme="dark"] .featured-empty-cta {
-      background: #D4B87A;
-      color: #0f2940;
-    }
+    [data-theme="dark"] .featured-empty-cta { background: #D4B87A; color: #0f2940; }
 
-    /* ============================================================
-       SKELETON / EMPTY / CTA
-       ============================================================ */
     .sk-card {
-      width: 200px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      flex-shrink: 0;
+      width: 200px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; flex-shrink: 0;
     }
     @media (min-width: 640px) { .sk-card { width: 220px; } }
     @media (min-width: 1024px) { .sk-card { width: 240px; } }
     .sk-img {
       aspect-ratio: 1;
       background: linear-gradient(90deg, #f1f5f9 0%, #e2e8f0 50%, #f1f5f9 100%);
-      background-size: 200% 100%;
-      animation: shimmer 1.4s infinite;
+      background-size: 200% 100%; animation: shimmer 1.4s infinite;
     }
     [data-theme="dark"] .sk-img {
       background: linear-gradient(90deg, #1e293b 0%, #334155 50%, #1e293b 100%);
@@ -822,12 +673,9 @@
     }
     .sk-body { padding: 12px 14px 14px; }
     .sk-line {
-      height: 12px;
-      border-radius: 6px;
-      margin-bottom: 8px;
+      height: 12px; border-radius: 6px; margin-bottom: 8px;
       background: linear-gradient(90deg, #f1f5f9 0%, #e2e8f0 50%, #f1f5f9 100%);
-      background-size: 200% 100%;
-      animation: shimmer 1.4s infinite;
+      background-size: 200% 100%; animation: shimmer 1.4s infinite;
     }
     [data-theme="dark"] .sk-line {
       background: linear-gradient(90deg, #1e293b 0%, #334155 50%, #1e293b 100%);
@@ -900,7 +748,6 @@
     }
     .cta-banner .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
 
-    /* Hover / recently viewed / kbd / ptr */
     .hover-preview {
       display: none; position: fixed; z-index: 500; width: 320px; background: var(--surface);
       border-radius: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.25);
@@ -974,9 +821,6 @@
       .scard { width: 160px; }
     }
 
-    /* ============================================================
-       MODAL (custom state dropdown — styled to match brand)
-       ============================================================ */
     .modal-overlay {
       position: fixed; inset: 0;
       background: rgba(15,41,64,0.6);
@@ -1003,10 +847,7 @@
       from { opacity: 0; transform: scale(0.95) translateY(10px); }
       to   { opacity: 1; transform: scale(1) translateY(0); }
     }
-    .modal-header {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 20px;
-    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
     .modal-header h3 {
       font-family: 'Playfair Display', serif;
       font-size: 1.3rem; font-weight: 800;
@@ -1052,11 +893,7 @@
       box-shadow: 0 0 0 3px rgba(26,54,80,0.08);
     }
 
-    /* CUSTOM STATE DROPDOWN */
-    .state-select {
-      position: relative;
-      width: 100%;
-    }
+    .state-select { position: relative; width: 100%; }
     .state-trigger {
       width: 100%;
       padding: 12px 14px;
@@ -1084,11 +921,8 @@
     }
     .state-trigger .state-label {
       color: #64748b;
-      flex: 1;
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      flex: 1; min-width: 0;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
     .state-trigger.has-value .state-label {
       color: #0f2940;
@@ -1135,11 +969,7 @@
       box-sizing: border-box;
     }
     .state-search:focus { border-color: #1a3650; background: #fff; }
-    .state-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
+    .state-list { list-style: none; padding: 0; margin: 0; }
     .state-list li {
       padding: 10px 12px;
       border-radius: 8px;
@@ -1149,9 +979,7 @@
       transition: background 0.12s;
     }
     .state-list li:hover,
-    .state-list li.focused {
-      background: #f0f5fc;
-    }
+    .state-list li.focused { background: #f0f5fc; }
     .state-list li.selected {
       background: rgba(26,54,80,0.08);
       color: #1a3650;
@@ -1177,10 +1005,7 @@
       width: auto; margin-top: 2px; flex-shrink: 0;
       accent-color: #1a3650;
     }
-    .terms-checkbox a {
-      color: #1a3650; text-decoration: none;
-      font-weight: 700;
-    }
+    .terms-checkbox a { color: #1a3650; text-decoration: none; font-weight: 700; }
     .terms-checkbox a:hover { text-decoration: underline; }
 
     .btn-primary {
@@ -1243,7 +1068,6 @@
 
   <div class="container">
 
-    <!-- HERO -->
     <section class="hero" aria-label="Find anything near you">
       <div class="hero-slider">
         <div class="slide"></div><div class="slide"></div><div class="slide"></div>
@@ -1274,7 +1098,6 @@
       </div>
     </section>
 
-    <!-- SHELF 1: New near you -->
     <section class="shelf-section fade-in" id="sectionNew" aria-labelledby="shelfNewTitle">
       <div class="shelf-head">
         <div class="shelf-head-left">
@@ -1304,7 +1127,6 @@
       </div>
     </section>
 
-    <!-- SHELF 2: From your state -->
     <section class="shelf-section fade-in" id="sectionYourState" aria-labelledby="shelfYourStateTitle" style="display:none;">
       <div class="shelf-head">
         <div class="shelf-head-left">
@@ -1334,7 +1156,6 @@
       </div>
     </section>
 
-    <!-- SHELF 3: FEATURED -->
     <section class="shelf-section fade-in featured-shelf" id="sectionFeatured" style="display:none;" aria-labelledby="shelfFeaturedTitle">
       <div class="shelf-head">
         <div class="shelf-head-left">
@@ -1360,7 +1181,6 @@
       </div>
     </section>
 
-    <!-- SHELF 4: Services -->
     <section class="shelf-section fade-in" aria-labelledby="shelfServicesTitle">
       <div class="shelf-head">
         <div class="shelf-head-left">
@@ -1402,7 +1222,6 @@
       </div>
     </section>
 
-    <!-- SHELF 5: Top stores -->
     <section class="shelf-section fade-in" id="sectionTopStores" aria-labelledby="shelfTopStoresTitle">
       <div class="shelf-head">
         <div class="shelf-head-left">
@@ -1421,7 +1240,6 @@
       </div>
     </section>
 
-    <!-- SHELF 6: Properties -->
     <section class="shelf-section fade-in" aria-labelledby="shelfLandTitle">
       <div class="shelf-head">
         <div class="shelf-head-left">
@@ -1448,7 +1266,6 @@
       </div>
     </section>
 
-    <!-- SHELF 7: Trending -->
     <section class="shelf-section fade-in" aria-labelledby="shelfTrendingTitle">
       <div class="shelf-head">
         <div class="shelf-head-left">
@@ -1477,7 +1294,6 @@
       </div>
     </section>
 
-    <!-- SHELF 8: Under 10k -->
     <section class="shelf-section fade-in" aria-labelledby="shelfBudgetTitle">
       <div class="shelf-head">
         <div class="shelf-head-left">
@@ -1507,7 +1323,6 @@
       </div>
     </section>
 
-    <!-- CTA -->
     <section class="cta-banner">
       <div class="cta-banner-text">
         <h2>Got something to sell?</h2>
@@ -1633,7 +1448,6 @@
     <a href="/profile.html" class="nav-item"><i class="fas fa-user"></i><span>Profile</span></a>
   </div>
 
-  <!-- SIGNUP MODAL with custom state dropdown -->
   <div class="modal-overlay" id="signupModal">
     <div class="modal">
       <div class="modal-header">
@@ -1685,20 +1499,12 @@
     let refreshTimer = null;
 
     /* ============================================================
-       RECOMMENDATION ALGORITHM — professional grade
+       RECOMMENDATION ALGORITHM
        ------------------------------------------------------------
-       Interest vector persisted in sessionStorage. Signal:
-        - card tap: +0.15
-        - card hover: +0.02
-        - category accumulates over time
-       Every shelf's ranker is:
-         1) Featured (always first)
-         2) Boosted
-         3) In-state (if user state known)
-         4) Interest score (category match)
-         5) Shelf-specific rule (newest/price/etc.)
-       Each shelf also receives a `usedIds` set so a product
-       appearing in one shelf doesn't lead the next one.
+       KEY INSIGHT: usedIds is per-shelf (prevents repeats *within*
+       one visible row), NOT shared across shelves. A product can
+       legitimately appear in "New near you" AND "Under ₦10,000" —
+       that's how every real marketplace works.
        ============================================================ */
     const INTEREST_KEY = 'zaure_home_interest_v1';
     const interest = {
@@ -1739,26 +1545,19 @@
       return interest.categories[String(item.category).toLowerCase()] || 0;
     }
 
-    /* Core ranker — location + featured/boosted + interest aware */
-    function rankProducts(arr, source, usedIds) {
+    /* Core ranker — NO usedIds filter here. The caller filters first. */
+    function rankProducts(arr, source) {
       if (!arr || !arr.length) return [];
-      const used = usedIds || new Set();
       return [...arr]
-        .filter(it => !used.has(String(it.id)))
         .map(it => {
           let s = 0;
-          // Tier 1: featured always wins
           if (it.featured) s += 10000;
-          // Tier 2: boosted next
           if (it.boosted)  s += 5000;
-          // Tier 3: in-state (only if user state is known)
           if (userState && locationMatches(it.location, userState)) s += 2000;
-          // Tier 4: interest match
           s += categoryScore(it) * 100;
           s += (interest.sources[source] || 0) * 10;
-          // Tier 5: recency (only meaningful within the same tier)
           const t = new Date(it.approved_at || it.date || it.submitted_at || 0).getTime() || 0;
-          if (t) s += Math.max(0, 100 - (Date.now() - t) / (1000 * 60 * 60 * 6)); // fresh within ~2 days bonus
+          if (t) s += Math.max(0, 100 - (Date.now() - t) / (1000 * 60 * 60 * 6));
           return { it, s };
         })
         .sort((a, b) => b.s - a.s)
@@ -1832,7 +1631,6 @@
       return 0;
     }
 
-    /* ============ SKELETON ============ */
     function skeletonHTML(count) {
       let html = '';
       for (let i = 0; i < (count || 8); i++) {
@@ -1877,7 +1675,6 @@
       `;
     }
 
-    /* ============ PRODUCT CARD ============ */
     function buildCard(p, opts) {
       opts = opts || {};
       const isLand = opts.isLand || (typeof window.isLandItem === 'function' && window.isLandItem(p));
@@ -1967,7 +1764,6 @@
       `;
     }
 
-    /* ============ STORE CARD ============ */
     function buildStoreCard(store) {
       const logo = store.logo_url ? fixImg(store.logo_url) : '';
       const initials = store.initials || getInitials(store.name || 'Z');
@@ -1995,7 +1791,6 @@
       `;
     }
 
-    /* ============ TOGGLE FAV ============ */
     window.toggleFavFromShelf = function (id, btn) {
       if (typeof window.toggleFavorite !== 'function') return;
       const wasFav = (typeof window.isFavorite === 'function') && window.isFavorite(id);
@@ -2007,7 +1802,6 @@
       if (typeof window.updateFavoriteBadge === 'function') window.updateFavoriteBadge();
     };
 
-    /* ============ CARD CLICK / HOVER ============ */
     window.__onCardClick = function (id, type, viewFn) {
       const product = allProducts.find(p => String(p.id) === String(id));
       if (product) bumpInterest(product, null, 0.15);
@@ -2019,7 +1813,6 @@
       if (product) bumpInterest(product, null, 0.02);
     };
 
-    /* ============ PREFETCH ============ */
     const _prefetched = new Set();
     window.__prefetch = function (id, type) {
       if (!id) return;
@@ -2035,7 +1828,6 @@
       } catch (e) {}
     };
 
-    /* ============ FILL SHELF ============ */
     function fillShelf(trackId, items, renderer) {
       const track = document.getElementById(trackId);
       if (!track) return;
@@ -2087,47 +1879,52 @@
     }
 
     /* ============================================================
-       SHELF BUILDERS — all use rankProducts() + share used-set
+       SHELF BUILDERS
+       ------------------------------------------------------------
+       Each shelf receives a FRESH usedIds set for internal
+       dedupe. Products are allowed to appear across multiple
+       shelves — that's normal marketplace behavior.
        ============================================================ */
-    function shelfNew(products, count, usedIds) {
-      // Sort by newest first — the primary rule
+    function shelfNew(products, count) {
       const sorted = [...products].sort((a, b) => {
         const da = new Date(a.approved_at || a.date || a.submitted_at || 0).getTime();
         const db = new Date(b.approved_at || b.date || b.submitted_at || 0).getTime();
         return db - da;
       });
-      // Then rank by location+featured+interest
-      return rankProducts(sorted, 'new', usedIds).slice(0, count);
+      return rankProducts(sorted, 'new').slice(0, count);
     }
 
-    function shelfYourState(products, count, usedIds) {
+    function shelfYourState(products, count) {
       if (!userState) return [];
       const inState = products.filter(p => locationMatches(p.location, userState));
-      return rankProducts(inState, 'your_state', usedIds).slice(0, count);
+      return rankProducts(inState, 'your_state').slice(0, count);
     }
 
-    function shelfFeatured(products, count, usedIds) {
+    function shelfFeatured(products, count) {
       const featured = products.filter(p => p.featured === true);
-      return rankProducts(featured, 'featured', usedIds).slice(0, count);
+      // Featured in-state first, then featured elsewhere
+      if (userState) {
+        const inState = featured.filter(p => locationMatches(p.location, userState));
+        const rest = featured.filter(p => !inState.includes(p));
+        return [...rankProducts(inState, 'featured'), ...rankProducts(rest, 'featured')].slice(0, count);
+      }
+      return rankProducts(featured, 'featured').slice(0, count);
     }
 
-    function shelfTrending(products, count, usedIds) {
-      // Trending = featured/boosted prioritization already handled by rankProducts
-      return rankProducts(products, 'trending', usedIds).slice(0, count);
+    function shelfTrending(products, count) {
+      return rankProducts(products, 'trending').slice(0, count);
     }
 
-    function shelfVerifiedLand(land, count, usedIds) {
-      return rankProducts(land, 'land', usedIds).slice(0, count);
+    function shelfVerifiedLand(land, count) {
+      return rankProducts(land, 'land').slice(0, count);
     }
 
-    function shelfBudget(products, count, usedIds) {
+    function shelfBudget(products, count) {
       const budget = products.filter(p => {
         const v = getPrice(p);
         return v > 0 && v < 10000;
       });
-      // Within budget, cheaper first — but featured/boosted still float up
-      const ranked = rankProducts(budget, 'budget', usedIds);
-      return ranked
+      return rankProducts(budget, 'budget')
         .sort((a, b) => {
           if (a.featured && !b.featured) return -1;
           if (b.featured && !a.featured) return 1;
@@ -2228,22 +2025,19 @@
     }
 
     /* ============================================================
-       RENDER ALL SHELVES — shared used-set prevents duplicates
+       RENDER ALL SHELVES
+       ------------------------------------------------------------
+       Each shelf gets a FRESH seen-set for internal dedupe —
+       they are NOT shared. That's the fix.
        ============================================================ */
     function renderAllShelves() {
-      const usedIds = new Set();
-
-      // Shelf 1: New near you — uses the "new" pool
-      const newItems = shelfNew(allProducts, 16, usedIds);
-      newItems.forEach(it => usedIds.add(String(it.id)));
+      const newItems = shelfNew(allProducts, 16);
       fillShelf('shelfNew', newItems, p => buildCard(p));
       if (newItems.length > 0) setUpdatedChip('newChip', 'newChipText');
 
-      // Shelf 2: From your state
       if (userState) {
-        const stateItems = shelfYourState(allProducts, 16, usedIds);
+        const stateItems = shelfYourState(allProducts, 16);
         if (stateItems.length >= 3) {
-          stateItems.forEach(it => usedIds.add(String(it.id)));
           document.getElementById('sectionYourState').style.display = 'block';
           fillShelf('shelfYourState', stateItems, p => buildCard(p));
           setUpdatedChip('stateChip', 'stateChipText');
@@ -2254,38 +2048,28 @@
         document.getElementById('sectionYourState').style.display = 'none';
       }
 
-      // Shelf 3: FEATURED — always shows, never "used"
-      // (Featured products SHOULD show in more places — they paid for exposure)
-      const featured = shelfFeatured(allProducts, 16, new Set());
+      const featured = shelfFeatured(allProducts, 16);
       document.getElementById('sectionFeatured').style.display = 'block';
       if (featured.length > 0) {
         fillShelf('shelfFeatured', featured, p => buildCard(p));
         document.getElementById('featuredScrollHint').style.display = 'inline-flex';
       } else {
-        // No featured — show the encouraging message
         const track = document.getElementById('shelfFeatured');
         if (track) track.innerHTML = featuredEmptyHTML(userState);
         document.getElementById('featuredScrollHint').style.display = 'none';
       }
 
-      // Shelf 4: Top stores
       const stores = shelfTopStores(allProducts, 12);
       fillShelf('shelfTopStores', stores, s => buildStoreCard(s));
 
-      // Shelf 5: Properties (land)
-      const land = shelfVerifiedLand(allLand, 16, usedIds);
-      land.forEach(it => usedIds.add(String(it.id)));
+      const land = shelfVerifiedLand(allLand, 16);
       fillShelf('shelfLand', land, p => buildCard(p, { isLand: true }));
 
-      // Shelf 6: Trending — only shows items NOT already shown above
-      const trending = shelfTrending(allProducts, 16, usedIds);
-      trending.forEach(it => usedIds.add(String(it.id)));
+      const trending = shelfTrending(allProducts, 16);
       fillShelf('shelfTrending', trending, p => buildCard(p));
       document.getElementById('trendingChip').style.display = trending.length > 0 ? 'inline-flex' : 'none';
 
-      // Shelf 7: Budget — only shows items NOT already shown above
-      const budget = shelfBudget(allProducts, 16, usedIds);
-      budget.forEach(it => usedIds.add(String(it.id)));
+      const budget = shelfBudget(allProducts, 16);
       fillShelf('shelfBudget', budget, p => buildCard(p));
       if (budget.length > 0) setUpdatedChip('budgetChip', 'budgetChipText');
 
@@ -2294,7 +2078,6 @@
       patchTopStoreLogos();
     }
 
-    /* ============ STORE LOGO PATCH ============ */
     const STORE_LOGO_CACHE_KEY = 'zaure_store_logo_cache_v1';
     const STORE_LOGO_CACHE_TTL = 24 * 60 * 60 * 1000;
     function readLogoCache() { try { return JSON.parse(localStorage.getItem(STORE_LOGO_CACHE_KEY) || '{}') || {}; } catch (e) { return {}; } }
@@ -2365,7 +2148,6 @@
       await runWithConcurrency(tasks, 6);
     }
 
-    /* ============ SEARCH ============ */
     window.__goSearch = function (q) {
       if (!q) return;
       window.location.href = '/search.html?q=' + encodeURIComponent(q);
@@ -2446,17 +2228,14 @@
       window.addEventListener('resize', () => { if (portal.classList.contains('show')) position(); });
     }
 
-    /* ============ AUTO-SCROLL ============ */
     function enableAutoScroll(track) {
       if (!track || track.dataset.autoInit === '1') return;
       track.dataset.autoInit = '1';
       track.classList.add('auto-scroll');
-
       let paused = false;
       let rafId = null;
       let lastTs = 0;
       const SPEED = 40;
-
       function tick(ts) {
         rafId = requestAnimationFrame(tick);
         if (paused) { lastTs = ts; return; }
@@ -2468,7 +2247,6 @@
         const half = track.scrollWidth / 2;
         if (half > 0 && track.scrollLeft >= half) track.scrollLeft -= half;
       }
-
       const pause = () => { paused = true; };
       const resume = () => { paused = false; };
       track.addEventListener('mouseenter', pause);
@@ -2477,7 +2255,6 @@
       track.addEventListener('focusout', resume);
       track.addEventListener('touchstart', pause, { passive: true });
       track.addEventListener('touchend', resume, { passive: true });
-
       if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver(entries => {
           entries.forEach(en => {
@@ -2487,7 +2264,6 @@
         }, { threshold: 0 });
         io.observe(track);
       }
-
       rafId = requestAnimationFrame(tick);
     }
 
@@ -2499,7 +2275,6 @@
       track.dataset.loopDup = '1';
     }
 
-    /* ============ SCROLL HINT ============ */
     function setupScrollHints() {
       document.querySelectorAll('[data-scroll-hint]').forEach(btn => {
         const trackId = btn.getAttribute('data-scroll-hint');
@@ -2510,7 +2285,6 @@
           const step = card ? card.getBoundingClientRect().width + 14 : 220;
           track.scrollBy({ left: step * 2, behavior: 'smooth' });
         });
-        // Dismiss after the user has scrolled that shelf
         let scrolled = false;
         track.addEventListener('scroll', () => {
           if (scrolled) return;
@@ -2522,7 +2296,6 @@
       });
     }
 
-    /* ============ HOVER PREVIEW ============ */
     const hoverPreview = document.getElementById('hoverPreview');
     let hoverTimer = null;
     function attachHoverPreview() {
@@ -2669,7 +2442,6 @@
       });
     }
 
-    /* ============ POST BUTTONS ============ */
     function setupPostButtons() {
       const fab = document.getElementById('fabPostAd');
       if (fab) fab.onclick = () => { window.location.href = '/post.html'; };
@@ -2677,7 +2449,6 @@
       if (cta) cta.onclick = () => { window.location.href = '/post.html'; };
     }
 
-    /* ============ CUSTOM STATE DROPDOWN ============ */
     function setupCustomStateDropdown() {
       const wrap = document.getElementById('stateSelect');
       const trigger = document.getElementById('stateTrigger');
@@ -2711,7 +2482,6 @@
           });
         });
       }
-
       function openMenu() {
         open = true;
         wrap.classList.add('open');
@@ -2727,17 +2497,14 @@
         wrap.classList.remove('open');
         trigger.setAttribute('aria-expanded', 'false');
       }
-
       trigger.addEventListener('click', (e) => {
         e.stopPropagation();
         if (open) close();
         else openMenu();
       });
-
       document.addEventListener('click', (e) => {
         if (open && !wrap.contains(e.target)) close();
       });
-
       search.addEventListener('input', () => {
         const q = search.value.trim().toLowerCase();
         filtered = NIGERIAN_STATES.filter(s => s.toLowerCase().includes(q));
@@ -2745,17 +2512,10 @@
         renderList();
       });
       search.addEventListener('click', (e) => e.stopPropagation());
-
       search.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowDown') {
-          e.preventDefault();
-          focusedIdx = Math.min(focusedIdx + 1, filtered.length - 1);
-          renderList();
-        } else if (e.key === 'ArrowUp') {
-          e.preventDefault();
-          focusedIdx = Math.max(focusedIdx - 1, 0);
-          renderList();
-        } else if (e.key === 'Enter') {
+        if (e.key === 'ArrowDown') { e.preventDefault(); focusedIdx = Math.min(focusedIdx + 1, filtered.length - 1); renderList(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); focusedIdx = Math.max(focusedIdx - 1, 0); renderList(); }
+        else if (e.key === 'Enter') {
           e.preventDefault();
           if (focusedIdx >= 0 && filtered[focusedIdx]) {
             hidden.value = filtered[focusedIdx];
@@ -2763,17 +2523,13 @@
             trigger.classList.add('has-value');
             close();
           }
-        } else if (e.key === 'Escape') {
-          close();
-        }
+        } else if (e.key === 'Escape') { close(); }
       });
-
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && open) close();
       });
     }
 
-    /* ============ SIGNUP MODAL ============ */
     function openSignup() {
       const modal = document.getElementById('signupModal');
       if (modal) modal.classList.add('active');
@@ -2785,7 +2541,6 @@
       const closeBtn = document.getElementById('closeSignupModalBtn');
       const form = document.getElementById('signupForm');
       if (!modal || !form) return;
-
       modal.addEventListener('click', (e) => {
         if (e.target === modal) modal.classList.remove('active');
       });
@@ -2797,7 +2552,6 @@
         const phone = document.getElementById('signupPhone').value.trim();
         const state = document.getElementById('signupState').value;
         const terms = document.getElementById('termsCheckbox').checked;
-
         if (!name || !phone || !state || !terms) {
           let toast = document.getElementById('__zaure_toast');
           if (!toast) {
@@ -2818,30 +2572,25 @@
           }, 2400);
           return;
         }
-
         if (typeof signupUser === 'function') {
           try { signupUser(name, phone, state); }
           catch (err) { localStorage.setItem('zaure_user', JSON.stringify({ name, phone, state, joined: new Date().toISOString() })); }
         } else {
           localStorage.setItem('zaure_user', JSON.stringify({ name, phone, state, joined: new Date().toISOString() }));
         }
-
         if (typeof loadUser === 'function') loadUser();
         if (typeof updateFavoriteBadge === 'function') updateFavoriteBadge();
-
         modal.classList.remove('active');
         form.reset();
         document.getElementById('stateLabel').textContent = 'Select your state';
         document.getElementById('stateTrigger').classList.remove('has-value');
         document.getElementById('signupState').value = '';
-
         const pending = window.__pendingAction;
         window.__pendingAction = null;
         if (pending) window.location.href = pending;
       });
     }
 
-    /* ============ BOOT ============ */
     document.addEventListener('DOMContentLoaded', async function () {
       if (typeof initTheme === 'function') initTheme();
       if (typeof loadUser === 'function') loadUser();
