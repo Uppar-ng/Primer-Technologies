@@ -2,30 +2,67 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <title>Support – Zaure</title>
   <meta name="description" content="Get help with Zaure — buying, selling, wholesale, services, and account support. We respond fastest on WhatsApp.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://zauretech.xyz/support.html">
+  <meta name="theme-color" content="#0f2940">
   <link rel="icon" type="image/svg+xml" href="/assets/logo-icon.svg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
+
   <style>
+    /* =========================================================
+       TOKENS
+       ========================================================= */
     :root {
-      --navy: #0f2940;
-      --navy-2: #1a3650;
-      --gold: #D4B87A;
+      --navy:      #0f2940;
+      --navy-2:    #1a3650;
+      --gold:      #D4B87A;
       --gold-deep: #B49450;
-      --wa: #25D366;
-      --wa-dark: #1DA851;
-      --urgent: #dc2626;
-      --urgent-bg: rgba(220,38,38,0.06);
+      --wa:        #25D366;
+      --urgent:    #dc2626;
+      --urgent-bg: rgba(220,38,38,0.05);
+      --surface-2: #f7f9fb;
+      --text-3:    #8a97a6;
+      --radius:    14px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 1px 2px rgba(15,41,64,0.04), 0 2px 8px rgba(15,41,64,0.04);
+      --shadow-md: 0 8px 24px rgba(15,41,64,0.08);
+    }
+    [data-theme="dark"] {
+      --surface-2: #0b1927;
+      --text-3:    #65788f;
     }
 
-    /* ============ BREADCRUMB ============ */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { overflow-x: hidden; }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding-left: max(20px, env(safe-area-inset-left));
+      padding-right: max(20px, env(safe-area-inset-right));
+    }
+    @media (min-width: 768px) {
+      .container { padding-left: max(32px, env(safe-area-inset-left)); padding-right: max(32px, env(safe-area-inset-right)); }
+    }
+    :focus-visible { outline: 2px solid var(--navy-2); outline-offset: 2px; border-radius: 6px; }
+    button { font-family: inherit; }
+
+    /* =========================================================
+       BREADCRUMB
+       ========================================================= */
     .support-breadcrumb {
       display: flex; align-items: center; gap: 7px;
-      margin: 20px 0 16px; font-size: 0.76rem;
-      color: var(--text-secondary); flex-wrap: wrap;
+      margin: 20px 0 16px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
     }
     .support-breadcrumb a {
       color: var(--text-secondary); text-decoration: none;
@@ -35,35 +72,39 @@
     .support-breadcrumb i { font-size: 0.5rem; opacity: 0.55; }
     .support-breadcrumb .current { color: var(--text); font-weight: 600; }
 
-    /* ============ HERO ============ */
+    /* =========================================================
+       HERO — one calm surface
+       ========================================================= */
     .support-hero {
       position: relative;
       overflow: hidden;
       isolation: isolate;
-      background: linear-gradient(135deg, #0f2940 0%, #1a3650 55%, #2a4a6a 100%);
-      border-radius: 22px;
-      padding: 40px 24px 36px;
+      background: var(--navy);
+      border-radius: var(--radius-lg);
+      padding: clamp(36px, 6vw, 56px) clamp(22px, 5vw, 40px);
       text-align: center;
-      color: white;
+      color: #fff;
       margin-bottom: 24px;
     }
     .support-hero::before {
       content: '';
       position: absolute;
-      top: -30%; right: -15%;
-      width: 400px; height: 400px;
-      background: radial-gradient(circle, rgba(212,184,122,0.22) 0%, transparent 65%);
+      top: -40%; right: -20%;
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, rgba(212,184,122,0.18) 0%, transparent 65%);
       border-radius: 50%;
       pointer-events: none;
       z-index: 0;
     }
     .support-hero::after {
       content: '';
-      position: absolute;
-      bottom: -30%; left: -15%;
-      width: 340px; height: 340px;
-      background: radial-gradient(circle, rgba(212,184,122,0.10) 0%, transparent 65%);
-      border-radius: 50%;
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at 50% 60%, black 20%, transparent 70%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 60%, black 20%, transparent 70%);
       pointer-events: none;
       z-index: 0;
     }
@@ -79,8 +120,8 @@
       letter-spacing: 1.8px;
       color: var(--gold);
       padding: 5px 12px;
-      background: rgba(212,184,122,0.12);
-      border: 1px solid rgba(212,184,122,0.35);
+      background: rgba(212,184,122,0.10);
+      border: 1px solid rgba(212,184,122,0.30);
       border-radius: 40px;
       margin-bottom: 14px;
     }
@@ -88,36 +129,39 @@
 
     .support-hero h1 {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(1.7rem, 5vw, 2.4rem);
+      font-size: clamp(1.6rem, 4.6vw, 2.2rem);
       font-weight: 800;
       line-height: 1.15;
       letter-spacing: -0.6px;
-      margin-bottom: 10px;
+      margin: 0 0 10px;
     }
     .support-hero p {
-      font-size: clamp(0.85rem, 2vw, 0.95rem);
-      color: rgba(255,255,255,0.8);
-      line-height: 1.55;
+      font-size: clamp(0.85rem, 2vw, 0.94rem);
+      color: rgba(255,255,255,0.72);
+      line-height: 1.6;
       max-width: 460px;
-      margin: 0 auto 20px;
+      margin: 0 auto 22px;
     }
 
     /* Search */
     .support-search {
+      position: relative;
       max-width: 520px;
       margin: 0 auto;
       display: flex;
-      background: rgba(255,255,255,0.98);
+      align-items: center;
+      background: #fff;
       border-radius: 40px;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.2);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
       overflow: hidden;
       border: 1px solid rgba(255,255,255,0.2);
+      min-height: 50px;
     }
-    .support-search i {
-      align-self: center;
+    .support-search i.fa-search {
       padding-left: 18px;
       color: var(--text-secondary);
       font-size: 0.9rem;
+      flex-shrink: 0;
     }
     .support-search input {
       flex: 1;
@@ -132,7 +176,7 @@
     }
     .support-search input::placeholder { color: var(--text-secondary); }
     .support-search button {
-      padding: 0 8px;
+      padding: 0 16px 0 8px;
       background: transparent;
       border: none;
       color: var(--text-secondary);
@@ -140,67 +184,66 @@
       display: none;
       align-items: center;
       font-size: 0.85rem;
+      height: 100%;
     }
     .support-search button.show { display: flex; }
     .support-search button:hover { color: var(--navy-2); }
 
     .popular-searches {
-      margin-top: 14px;
+      margin-top: 16px;
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       justify-content: center;
+      align-items: center;
     }
     .popular-searches span {
       font-size: 0.7rem;
-      color: rgba(255,255,255,0.6);
-      margin-right: 4px;
-      align-self: center;
+      color: rgba(255,255,255,0.55);
+      margin-right: 2px;
     }
     .popular-searches button {
-      padding: 5px 12px;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.15);
+      padding: 6px 12px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.14);
       border-radius: 30px;
       color: rgba(255,255,255,0.85);
       font-size: 0.72rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.2s;
-      font-family: inherit;
+      transition: background 0.2s, border-color 0.2s;
+      min-height: 30px;
     }
     .popular-searches button:hover {
-      background: rgba(255,255,255,0.18);
-      color: white;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border-color: rgba(255,255,255,0.25);
     }
 
-    /* ============ URGENT STRIP ============ */
+    /* =========================================================
+       URGENT STRIP
+       ========================================================= */
     .urgent-strip {
       display: flex;
       align-items: center;
       gap: 14px;
-      padding: 16px 18px;
+      padding: 14px 18px;
       background: var(--urgent-bg);
-      border: 1px solid rgba(220,38,38,0.22);
+      border: 1px solid rgba(220,38,38,0.18);
       border-left: 4px solid var(--urgent);
-      border-radius: 14px;
-      margin-bottom: 24px;
+      border-radius: var(--radius);
+      margin-bottom: 28px;
       text-decoration: none;
       transition: background 0.2s;
     }
-    .urgent-strip:hover {
-      background: rgba(220,38,38,0.1);
-    }
+    .urgent-strip:hover { background: rgba(220,38,38,0.09); }
     .urgent-icon {
-      width: 38px;
-      height: 38px;
+      width: 36px; height: 36px;
       border-radius: 10px;
       background: var(--urgent);
-      color: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.95rem;
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
       flex-shrink: 0;
     }
     .urgent-body { flex: 1; min-width: 0; }
@@ -208,113 +251,116 @@
       font-size: 0.88rem;
       font-weight: 800;
       color: var(--text);
-      margin-bottom: 2px;
+      margin: 0 0 2px;
       line-height: 1.3;
     }
     .urgent-body p {
       font-size: 0.76rem;
       color: var(--text-secondary);
       line-height: 1.4;
+      margin: 0;
     }
     .urgent-arrow {
       color: var(--urgent);
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       flex-shrink: 0;
     }
 
-    /* ============ SECTION ============ */
-    .support-section {
-      margin-bottom: 32px;
-    }
-    .support-section-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    /* =========================================================
+       SECTION HEAD
+       ========================================================= */
+    .support-section { margin-bottom: 40px; }
+    .support-section-head { margin-bottom: 16px; }
     .support-section-title {
       font-family: 'Playfair Display', serif;
-      font-size: 1.35rem;
+      font-size: clamp(1.2rem, 3.4vw, 1.4rem);
       font-weight: 800;
       color: var(--text);
       letter-spacing: -0.3px;
       line-height: 1.2;
+      margin: 0 0 4px;
     }
     .support-section-sub {
       font-size: 0.82rem;
       color: var(--text-secondary);
-      margin-top: 4px;
+      margin: 0;
     }
 
-    /* ============ CATEGORIES ============ */
+    /* =========================================================
+       CATEGORY CARDS
+       ========================================================= */
     .support-categories {
       display: grid;
       grid-template-columns: 1fr;
       gap: 10px;
     }
     @media (min-width: 640px) {
-      .support-categories { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .support-categories { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     }
-
     .cat-card {
       display: flex;
       gap: 14px;
       padding: 18px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: var(--radius);
       cursor: pointer;
       text-align: left;
       text-decoration: none;
       color: var(--text);
       transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-      font-family: inherit;
+      min-height: 76px;
+      align-items: center;
     }
     .cat-card:hover {
       border-color: rgba(212,184,122,0.5);
-      box-shadow: 0 6px 18px rgba(15,41,64,0.06);
+      box-shadow: var(--shadow-sm);
       transform: translateY(-2px);
     }
+    .cat-card:active { transform: translateY(0); }
     .cat-icon {
-      width: 42px;
-      height: 42px;
+      width: 42px; height: 42px;
       border-radius: 11px;
-      background: linear-gradient(135deg, var(--navy-2), #2a4a6a);
-      color: var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--gold-deep);
+      display: flex; align-items: center; justify-content: center;
       font-size: 0.95rem;
       flex-shrink: 0;
+    }
+    [data-theme="dark"] .cat-icon {
+      background: rgba(212,184,122,0.08);
+      border-color: rgba(212,184,122,0.2);
+      color: var(--gold);
     }
     .cat-body { flex: 1; min-width: 0; }
     .cat-body h3 {
       font-size: 0.92rem;
       font-weight: 800;
       color: var(--text);
-      margin-bottom: 3px;
+      margin: 0 0 3px;
       line-height: 1.3;
     }
     .cat-body p {
       font-size: 0.78rem;
       color: var(--text-secondary);
       line-height: 1.5;
+      margin: 0;
     }
 
-    /* ============ FAQ ============ */
+    /* =========================================================
+       FAQ FILTERS
+       ========================================================= */
     .faq-filters {
       display: flex;
       gap: 6px;
       overflow-x: auto;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
-      padding: 4px 0 10px;
-      margin-bottom: 8px;
+      padding: 2px 0 12px;
+      margin-bottom: 6px;
     }
     .faq-filters::-webkit-scrollbar { display: none; }
-
     .faq-filter {
       flex-shrink: 0;
       padding: 8px 16px;
@@ -327,36 +373,42 @@
       cursor: pointer;
       transition: all 0.2s;
       white-space: nowrap;
-      font-family: inherit;
       min-height: 36px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
     }
     .faq-filter:hover { border-color: var(--navy-2); color: var(--text); }
     .faq-filter.active {
       background: var(--navy-2);
-      color: white;
+      color: #fff;
       border-color: var(--navy-2);
     }
 
+    /* Results count */
+    .faq-results-count {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .faq-results-count.show { display: block; }
+    .faq-results-count strong { color: var(--text); }
+
+    /* =========================================================
+       FAQ LIST
+       ========================================================= */
     .faq-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
-
     .faq-item {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: var(--radius);
       overflow: hidden;
       transition: border-color 0.2s;
     }
-    .faq-item[open] {
-      border-color: rgba(212,184,122,0.5);
-    }
-
+    .faq-item[open] { border-color: rgba(212,184,122,0.5); }
     .faq-item summary {
       padding: 15px 18px;
       font-size: 0.88rem;
@@ -371,6 +423,7 @@
       transition: background 0.15s;
       user-select: none;
       line-height: 1.4;
+      min-height: 52px;
     }
     .faq-item summary::-webkit-details-marker { display: none; }
     .faq-item summary:hover { background: var(--surface-alt); }
@@ -382,9 +435,10 @@
       transition: transform 0.2s;
       flex-shrink: 0;
       line-height: 1;
+      width: 18px;
+      text-align: center;
     }
     .faq-item[open] summary::after { content: '−'; }
-
     .faq-answer {
       padding: 0 18px 16px;
       font-size: 0.85rem;
@@ -398,16 +452,18 @@
     }
     .faq-answer a:hover { text-decoration: underline; }
 
+    /* Empty state */
     .faq-empty {
       display: none;
       text-align: center;
       padding: 40px 20px;
       background: var(--surface-alt);
       border: 1px dashed var(--border);
-      border-radius: 14px;
+      border-radius: var(--radius);
     }
+    .faq-empty.show { display: block; }
     .faq-empty i {
-      font-size: 2rem;
+      font-size: 1.6rem;
       color: var(--text-secondary);
       opacity: 0.4;
       margin-bottom: 10px;
@@ -416,13 +472,13 @@
     .faq-empty h4 {
       font-size: 0.95rem;
       color: var(--text);
-      margin-bottom: 4px;
+      margin: 0 0 4px;
       font-weight: 700;
     }
     .faq-empty p {
       font-size: 0.82rem;
       color: var(--text-secondary);
-      margin-bottom: 14px;
+      margin: 0 0 16px;
     }
     .faq-empty a {
       display: inline-flex;
@@ -430,117 +486,114 @@
       gap: 6px;
       padding: 10px 20px;
       background: var(--wa);
-      color: white;
+      color: #fff;
       border-radius: 30px;
       text-decoration: none;
       font-weight: 700;
       font-size: 0.82rem;
+      min-height: 40px;
     }
 
-    /* ============ CONTACT ============ */
+    /* =========================================================
+       CONTACT BAND
+       ========================================================= */
     .contact-section {
-      background: linear-gradient(135deg, #0f2940 0%, #1a3650 100%);
-      border-radius: 20px;
-      padding: 32px 24px;
-      color: white;
-      margin-bottom: 30px;
+      background: var(--navy);
+      border-radius: var(--radius-lg);
+      padding: clamp(28px, 5vw, 40px) clamp(20px, 4vw, 32px);
+      color: #fff;
+      margin-bottom: 40px;
     }
-    .contact-section-head {
-      text-align: center;
-      margin-bottom: 22px;
-    }
+    .contact-section-head { text-align: center; margin-bottom: 22px; }
     .contact-section h2 {
       font-family: 'Playfair Display', serif;
-      font-size: 1.4rem;
+      font-size: clamp(1.3rem, 3.6vw, 1.5rem);
       font-weight: 800;
-      margin-bottom: 6px;
+      margin: 0 0 6px;
       letter-spacing: -0.3px;
     }
     .contact-section p {
       font-size: 0.85rem;
-      color: rgba(255,255,255,0.75);
+      color: rgba(255,255,255,0.7);
       line-height: 1.55;
       max-width: 420px;
       margin: 0 auto;
     }
-
     .contact-methods {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-width: 520px;
+      max-width: 500px;
       margin: 0 auto;
     }
-
     .contact-method {
       display: flex;
       align-items: center;
       gap: 14px;
       padding: 14px 16px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 14px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: var(--radius);
       text-decoration: none;
-      color: white;
+      color: #fff;
       transition: background 0.2s, border-color 0.2s;
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
+      min-height: 68px;
     }
     .contact-method:hover {
-      background: rgba(255,255,255,0.12);
-      border-color: rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.10);
+      border-color: rgba(255,255,255,0.18);
     }
-    .contact-method.whatsapp { border-color: rgba(37,211,102,0.4); }
+    .contact-method.whatsapp { border-color: rgba(37,211,102,0.35); }
     .contact-method.whatsapp:hover {
-      background: rgba(37,211,102,0.15);
-      border-color: rgba(37,211,102,0.6);
+      background: rgba(37,211,102,0.12);
+      border-color: rgba(37,211,102,0.55);
     }
-
     .cm-icon {
-      width: 40px;
-      height: 40px;
+      width: 40px; height: 40px;
       border-radius: 10px;
-      background: rgba(255,255,255,0.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
       font-size: 1rem;
       flex-shrink: 0;
     }
     .contact-method.whatsapp .cm-icon {
       background: var(--wa);
-      color: white;
+      color: #fff;
     }
-    .contact-method.email .cm-icon { color: var(--gold); }
+    .contact-method.email .cm-icon,
     .contact-method.form .cm-icon { color: var(--gold); }
-
     .cm-body { flex: 1; min-width: 0; }
     .cm-body h4 {
       font-size: 0.88rem;
       font-weight: 800;
-      margin-bottom: 2px;
+      margin: 0 0 2px;
       line-height: 1.3;
     }
     .cm-body p {
       font-size: 0.74rem;
-      color: rgba(255,255,255,0.65);
+      color: rgba(255,255,255,0.6);
       line-height: 1.4;
+      margin: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
-
     .cm-arrow {
-      color: rgba(255,255,255,0.5);
+      color: rgba(255,255,255,0.4);
       font-size: 0.8rem;
       flex-shrink: 0;
     }
 
-    /* ============ RESOURCES ============ */
+    /* =========================================================
+       RESOURCES
+       ========================================================= */
     .resources-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 8px;
     }
     @media (min-width: 640px) {
-      .resources-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .resources-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
     }
     .resource-link {
       display: flex;
@@ -549,10 +602,11 @@
       padding: 14px 16px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: var(--radius);
       text-decoration: none;
       color: var(--text);
       transition: border-color 0.2s, background 0.2s;
+      min-height: 50px;
     }
     .resource-link:hover {
       border-color: var(--navy-2);
@@ -563,21 +617,34 @@
       font-size: 0.85rem;
       width: 16px;
       text-align: center;
+      flex-shrink: 0;
     }
     .resource-link span {
       font-size: 0.82rem;
       font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
+    /* =========================================================
+       RESPONSIVE & MOTION
+       ========================================================= */
+    @media (max-width: 1023px) {
+      input, select, textarea { font-size: 16px !important; }
+      .support-search input { font-size: 16px !important; }
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation: none !important;
         transition: none !important;
+        scroll-behavior: auto !important;
       }
     }
   </style>
 </head>
 <body>
+
   <nav class="navbar">
     <div class="container nav-container">
       <a href="/" class="logo-wrapper">
@@ -594,10 +661,10 @@
         <a href="/contact.html">Contact</a>
       </div>
       <div class="nav-actions">
-        <button class="icon-btn" id="themeToggle" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
-        <a href="/favorites.html" class="icon-btn" style="position:relative;text-decoration:none;">
+        <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+        <a href="/favorites.html" class="icon-btn" style="position:relative;text-decoration:none;" aria-label="Favorites">
           <i class="fas fa-heart"></i>
-          <span id="favBadge">0</span>
+          <span id="favBadge" hidden>0</span>
         </a>
         <div id="headerUserArea">
           <div class="avatar" id="userAvatar" onclick="openSignup()">ZA</div>
@@ -606,33 +673,29 @@
     </div>
   </nav>
 
-  <div class="container">
+  <main class="container">
 
     <div class="support-breadcrumb">
       <a href="/">Home</a>
-      <i class="fas fa-chevron-right"></i>
+      <i class="fas fa-chevron-right" aria-hidden="true"></i>
       <span class="current">Support</span>
     </div>
 
-    <!-- ============ HERO ============ -->
+    <!-- HERO -->
     <section class="support-hero">
       <span class="support-hero-eyebrow">
-        <i class="fas fa-life-ring"></i> We're here to help
+        <i class="fas fa-life-ring" aria-hidden="true"></i> We're here to help
       </span>
       <h1>How can we help?</h1>
       <p>Search common questions, browse topics, or reach us directly. Our team responds fastest on WhatsApp.</p>
 
       <div class="support-search" role="search">
         <i class="fas fa-search" aria-hidden="true"></i>
-        <input
-          type="search"
-          id="supportSearch"
-          placeholder="Search for help — e.g. bulk order, verification…"
-          autocomplete="off"
-          aria-label="Search help topics"
-        >
+        <input type="search" id="supportSearch"
+               placeholder="Search for help — e.g. bulk order, verification…"
+               autocomplete="off" aria-label="Search help topics">
         <button type="button" id="searchClear" aria-label="Clear search">
-          <i class="fas fa-times"></i>
+          <i class="fas fa-times" aria-hidden="true"></i>
         </button>
       </div>
 
@@ -646,55 +709,48 @@
       </div>
     </section>
 
-    <!-- ============ URGENT STRIP ============ -->
+    <!-- URGENT -->
     <a href="https://wa.me/2349042339411?text=URGENT%3A%20I%20need%20to%20report%20a%20scam%20or%20safety%20issue%20on%20Zaure."
-       target="_blank"
-       rel="noopener"
-       class="urgent-strip">
-      <div class="urgent-icon"><i class="fas fa-exclamation-triangle"></i></div>
+       target="_blank" rel="noopener" class="urgent-strip">
+      <div class="urgent-icon"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i></div>
       <div class="urgent-body">
         <h3>Report a scam or safety issue</h3>
         <p>Fraud, threats, or dangerous listings — message us now, marked URGENT.</p>
       </div>
-      <i class="fas fa-chevron-right urgent-arrow"></i>
+      <i class="fas fa-chevron-right urgent-arrow" aria-hidden="true"></i>
     </a>
 
-    <!-- ============ BROWSE BY TOPIC ============ -->
+    <!-- TOPICS -->
     <section class="support-section">
       <div class="support-section-head">
-        <div>
-          <h2 class="support-section-title">Browse by topic</h2>
-          <p class="support-section-sub">Choose the area you need help with</p>
-        </div>
+        <h2 class="support-section-title">Browse by topic</h2>
+        <p class="support-section-sub">Choose the area you need help with</p>
       </div>
 
       <div class="support-categories">
-        <button type="button" class="cat-card" onclick="filterCategory('buying')">
-          <div class="cat-icon"><i class="fas fa-shopping-bag"></i></div>
+        <button type="button" class="cat-card" data-cat="buying">
+          <div class="cat-icon"><i class="fas fa-shopping-bag" aria-hidden="true"></i></div>
           <div class="cat-body">
             <h3>Buying</h3>
             <p>Delivery, refunds, item issues, favorites</p>
           </div>
         </button>
-
-        <button type="button" class="cat-card" onclick="filterCategory('selling')">
-          <div class="cat-icon"><i class="fas fa-tag"></i></div>
+        <button type="button" class="cat-card" data-cat="selling">
+          <div class="cat-icon"><i class="fas fa-tag" aria-hidden="true"></i></div>
           <div class="cat-body">
             <h3>Selling</h3>
             <p>Listings, verification, boosting, scam protection</p>
           </div>
         </button>
-
-        <button type="button" class="cat-card" onclick="filterCategory('wholesale')">
-          <div class="cat-icon"><i class="fas fa-cubes"></i></div>
+        <button type="button" class="cat-card" data-cat="wholesale">
+          <div class="cat-icon"><i class="fas fa-cubes" aria-hidden="true"></i></div>
           <div class="cat-body">
             <h3>Wholesale &amp; business</h3>
             <p>Bulk orders, MOQ, quotes, supplier onboarding</p>
           </div>
         </button>
-
-        <button type="button" class="cat-card" onclick="filterCategory('services')">
-          <div class="cat-icon"><i class="fas fa-hand-sparkles"></i></div>
+        <button type="button" class="cat-card" data-cat="services">
+          <div class="cat-icon"><i class="fas fa-hand-sparkles" aria-hidden="true"></i></div>
           <div class="cat-body">
             <h3>Zaure Services</h3>
             <p>Zaure Clean bookings, rescheduling, quality</p>
@@ -703,23 +759,23 @@
       </div>
     </section>
 
-    <!-- ============ FAQ ============ -->
-    <section class="support-section">
+    <!-- FAQ -->
+    <section class="support-section" id="faqSection">
       <div class="support-section-head">
-        <div>
-          <h2 class="support-section-title">Common questions</h2>
-          <p class="support-section-sub">Answers to what users ask us most</p>
-        </div>
+        <h2 class="support-section-title">Common questions</h2>
+        <p class="support-section-sub">Answers to what users ask us most</p>
       </div>
 
-      <div class="faq-filters" id="faqFilters">
-        <button type="button" class="faq-filter active" data-cat="all">All</button>
-        <button type="button" class="faq-filter" data-cat="buying">Buying</button>
-        <button type="button" class="faq-filter" data-cat="selling">Selling</button>
-        <button type="button" class="faq-filter" data-cat="wholesale">Wholesale</button>
-        <button type="button" class="faq-filter" data-cat="services">Services</button>
-        <button type="button" class="faq-filter" data-cat="account">Account</button>
+      <div class="faq-filters" id="faqFilters" role="tablist" aria-label="FAQ categories">
+        <button type="button" class="faq-filter active" data-cat="all" aria-pressed="true">All</button>
+        <button type="button" class="faq-filter" data-cat="buying" aria-pressed="false">Buying</button>
+        <button type="button" class="faq-filter" data-cat="selling" aria-pressed="false">Selling</button>
+        <button type="button" class="faq-filter" data-cat="wholesale" aria-pressed="false">Wholesale</button>
+        <button type="button" class="faq-filter" data-cat="services" aria-pressed="false">Services</button>
+        <button type="button" class="faq-filter" data-cat="account" aria-pressed="false">Account</button>
       </div>
+
+      <div class="faq-results-count" id="faqResultsCount" aria-live="polite"></div>
 
       <div class="faq-list" id="faqList">
 
@@ -835,105 +891,81 @@
 
       </div>
 
-      <!-- Empty state for search -->
       <div class="faq-empty" id="faqEmpty">
-        <i class="fas fa-search"></i>
+        <i class="fas fa-search" aria-hidden="true"></i>
         <h4>No results for that search</h4>
         <p>Try a different keyword, or message our team directly.</p>
         <a href="https://wa.me/2349042339411?text=Hi%20Zaure%20Support%2C%20I%20need%20help%20with%3A%20" target="_blank" rel="noopener">
-          <i class="fab fa-whatsapp"></i> Ask us on WhatsApp
+          <i class="fab fa-whatsapp" aria-hidden="true"></i> Ask us on WhatsApp
         </a>
       </div>
     </section>
 
-    <!-- ============ CONTACT ============ -->
+    <!-- CONTACT -->
     <section class="contact-section">
       <div class="contact-section-head">
         <h2>Still need help?</h2>
         <p>Our team responds on WhatsApp — usually within a few hours, Monday to Saturday.</p>
       </div>
-
       <div class="contact-methods">
         <a href="https://wa.me/2349042339411" target="_blank" rel="noopener" class="contact-method whatsapp">
-          <div class="cm-icon"><i class="fab fa-whatsapp"></i></div>
+          <div class="cm-icon"><i class="fab fa-whatsapp" aria-hidden="true"></i></div>
           <div class="cm-body">
             <h4>WhatsApp</h4>
             <p>+234 904 233 9411 · Fastest response</p>
           </div>
-          <i class="fas fa-chevron-right cm-arrow"></i>
+          <i class="fas fa-chevron-right cm-arrow" aria-hidden="true"></i>
         </a>
-
         <a href="mailto:hello@zauretech.xyz" class="contact-method email">
-          <div class="cm-icon"><i class="fas fa-envelope"></i></div>
+          <div class="cm-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
           <div class="cm-body">
             <h4>Email</h4>
             <p>hello@zauretech.xyz · For non-urgent matters</p>
           </div>
-          <i class="fas fa-chevron-right cm-arrow"></i>
+          <i class="fas fa-chevron-right cm-arrow" aria-hidden="true"></i>
         </a>
-
         <a href="/contact.html" class="contact-method form">
-          <div class="cm-icon"><i class="fas fa-paper-plane"></i></div>
+          <div class="cm-icon"><i class="fas fa-paper-plane" aria-hidden="true"></i></div>
           <div class="cm-body">
             <h4>Contact form</h4>
             <p>Send a message through the platform</p>
           </div>
-          <i class="fas fa-chevron-right cm-arrow"></i>
+          <i class="fas fa-chevron-right cm-arrow" aria-hidden="true"></i>
         </a>
       </div>
     </section>
 
-    <!-- ============ RESOURCES ============ -->
+    <!-- RESOURCES -->
     <section class="support-section">
       <div class="support-section-head">
-        <div>
-          <h2 class="support-section-title">More resources</h2>
-        </div>
+        <h2 class="support-section-title">More resources</h2>
       </div>
       <div class="resources-grid">
-        <a href="/help.html" class="resource-link">
-          <i class="fas fa-book-open"></i>
-          <span>Help Center</span>
-        </a>
-        <a href="/safety.html" class="resource-link">
-          <i class="fas fa-shield-halved"></i>
-          <span>Safety Tips</span>
-        </a>
-        <a href="/faq.html" class="resource-link">
-          <i class="fas fa-circle-question"></i>
-          <span>Full FAQ</span>
-        </a>
-        <a href="/terms.html" class="resource-link">
-          <i class="fas fa-file-contract"></i>
-          <span>Terms &amp; Conditions</span>
-        </a>
-        <a href="/privacy.html" class="resource-link">
-          <i class="fas fa-user-shield"></i>
-          <span>Privacy Policy</span>
-        </a>
-        <a href="/about.html" class="resource-link">
-          <i class="fas fa-info-circle"></i>
-          <span>About Zaure</span>
-        </a>
+        <a href="/help.html" class="resource-link"><i class="fas fa-book-open" aria-hidden="true"></i><span>Help Center</span></a>
+        <a href="/safety.html" class="resource-link"><i class="fas fa-shield-halved" aria-hidden="true"></i><span>Safety Tips</span></a>
+        <a href="/faq.html" class="resource-link"><i class="fas fa-circle-question" aria-hidden="true"></i><span>Full FAQ</span></a>
+        <a href="/terms.html" class="resource-link"><i class="fas fa-file-contract" aria-hidden="true"></i><span>Terms &amp; Conditions</span></a>
+        <a href="/privacy.html" class="resource-link"><i class="fas fa-user-shield" aria-hidden="true"></i><span>Privacy Policy</span></a>
+        <a href="/about.html" class="resource-link"><i class="fas fa-info-circle" aria-hidden="true"></i><span>About Zaure</span></a>
       </div>
     </section>
 
-  </div>
+  </main>
 
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col brand">
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
             <span style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:white;">Zaure</span>
             <span style="font-size:0.7rem;color:#94A3B8;">Buy with Confidence</span>
           </div>
           <p>Nigeria's most trusted online marketplace. Buy, sell, or trade locally. No commission, no middlemen.</p>
           <div class="social">
-            <a href="https://twitter.com/zauretech" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-            <a href="https://instagram.com/zauretech" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            <a href="https://linkedin.com/company/zauretech" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-            <a href="https://facebook.com/zauretech" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://twitter.com/zauretech" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="https://instagram.com/zauretech" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://linkedin.com/company/zauretech" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://facebook.com/zauretech" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
           </div>
         </div>
         <div class="footer-col">
@@ -943,7 +975,7 @@
           <a href="/services.html">Find a Pro</a>
           <a href="/category.html?slug=fashion">Fashion</a>
           <a href="/category.html?slug=electronics">Electronics</a>
-          <a href="/category.html?slug=home-kitchen">Home & Kitchen</a>
+          <a href="/category.html?slug=home-kitchen">Home &amp; Kitchen</a>
         </div>
         <div class="footer-col">
           <h4>Support</h4>
@@ -964,38 +996,31 @@
           <div class="badges-row">
             <span class="badge-item"><i class="fas fa-shield-alt"></i> Verified Users</span>
             <span class="badge-item"><i class="fas fa-handshake"></i> No Commission</span>
-            <span class="badge-item"><i class="fas fa-user-check"></i> Identity Verified</span>
             <span class="badge-item"><i class="fas fa-lock"></i> Secure Platform</span>
             <span class="badge-item"><i class="fas fa-clock"></i> 24/7 Support</span>
-            <span class="badge-item"><i class="fas fa-star"></i> Trusted by Thousands</span>
-            <span class="badge-item"><i class="fas fa-phone"></i> Direct Contact</span>
-            <span class="badge-item"><i class="fas fa-credit-card"></i> Secure Payments</span>
           </div>
         </div>
         <div class="footer-bottom">
           <span>&copy; 2026 <strong>Zaure Technologies</strong>. All rights reserved.</span>
           <span class="footer-lang"><i class="fas fa-globe"></i> Nigeria · English</span>
         </div>
-        <div style="grid-column: 1/-1; text-align: center; margin-top: 8px; font-size: 0.8rem; color: #94A3B8;">
-          For info or to report an issue, contact us on WhatsApp: <a href="https://wa.me/2349042339411" target="_blank" style="color: #D4B87A; text-decoration: none; font-weight: 600;">+2349042339411</a>
-        </div>
       </div>
     </div>
   </footer>
 
   <div class="bottom-nav">
-    <a href="/" class="nav-item"><i class="fas fa-home"></i><span>Home</span></a>
-    <a href="/categories.html" class="nav-item"><i class="fas fa-th-large"></i><span>Categories</span></a>
-    <button class="post-btn" id="fabPostAd"><i class="fas fa-plus"></i></button>
-    <a href="/favorites.html" class="nav-item"><i class="fas fa-heart"></i><span>Favorites</span></a>
-    <a href="/profile.html" class="nav-item"><i class="fas fa-user"></i><span>Profile</span></a>
+    <a href="/" class="nav-item"><i class="fas fa-home" aria-hidden="true"></i><span>Home</span></a>
+    <a href="/categories.html" class="nav-item"><i class="fas fa-th-large" aria-hidden="true"></i><span>Categories</span></a>
+    <button class="post-btn" id="fabPostAd" aria-label="Post an ad"><i class="fas fa-plus" aria-hidden="true"></i></button>
+    <a href="/favorites.html" class="nav-item"><i class="fas fa-heart" aria-hidden="true"></i><span>Favorites</span></a>
+    <a href="/profile.html" class="nav-item"><i class="fas fa-user" aria-hidden="true"></i><span>Profile</span></a>
   </div>
 
   <div class="modal-overlay" id="signupModal">
     <div class="modal">
       <div class="modal-header">
         <h3>Create your account</h3>
-        <button class="modal-close" id="closeSignupModalBtn"><i class="fas fa-times"></i></button>
+        <button class="modal-close" id="closeSignupModalBtn" aria-label="Close"><i class="fas fa-times" aria-hidden="true"></i></button>
       </div>
       <form id="signupForm" class="modal-form">
         <label for="signupName">Full Name</label>
@@ -1006,7 +1031,7 @@
         <div class="custom-select" id="stateSelect">
           <div class="custom-select-trigger" id="stateTrigger">
             <span>Select your state</span>
-            <i class="fas fa-chevron-down"></i>
+            <i class="fas fa-chevron-down" aria-hidden="true"></i>
           </div>
           <div class="custom-select-dropdown" id="stateDropdown">
             <input type="text" id="stateSearchInput" placeholder="Search state...">
@@ -1016,7 +1041,7 @@
         <input type="hidden" id="signupState" value="">
         <label class="terms-checkbox">
           <input type="checkbox" id="termsCheckbox" required>
-          <span>By creating an account, you agree to Zaure's <a href="/terms.html" target="_blank">Terms & Conditions</a> and <a href="/privacy.html" target="_blank">Privacy Policy</a>.</span>
+          <span>By creating an account, you agree to Zaure's <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a> and <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
         </label>
         <button type="submit" class="btn-primary">Sign Up</button>
       </form>
@@ -1028,126 +1053,125 @@
   (function () {
     'use strict';
 
-    /* ============================================================
-       SEARCH + CATEGORY FILTER
-       ============================================================ */
     const searchInput = document.getElementById('supportSearch');
     const searchClear = document.getElementById('searchClear');
     const faqList = document.getElementById('faqList');
     const faqEmpty = document.getElementById('faqEmpty');
     const filterBtns = document.querySelectorAll('.faq-filter');
+    const resultsCountEl = document.getElementById('faqResultsCount');
+    const faqSection = document.getElementById('faqSection');
 
     let activeCategory = 'all';
 
     function filterFAQs() {
       const query = (searchInput.value || '').toLowerCase().trim();
-
-      // Show/hide clear button
       searchClear.classList.toggle('show', query.length > 0);
 
+      const items = faqList.querySelectorAll('.faq-item');
       let visible = 0;
-      faqList.querySelectorAll('.faq-item').forEach(function (item) {
+      const total = items.length;
+
+      items.forEach(function (item) {
         const cat = item.dataset.cat;
-        const haystack = (item.dataset.search + ' ' + item.querySelector('summary').textContent).toLowerCase();
+        const summary = item.querySelector('summary').textContent;
+        const answer = item.querySelector('.faq-answer').textContent;
+        const haystack = (item.dataset.search + ' ' + summary + ' ' + answer).toLowerCase();
 
         const catMatch = activeCategory === 'all' || cat === activeCategory;
         const textMatch = !query || haystack.includes(query);
-
         const show = catMatch && textMatch;
-        item.style.display = show ? '' : 'none';
-        if (show) visible++;
 
-        // Collapse when hidden
+        item.style.display = show ? '' : 'none';
         if (!show && item.open) item.open = false;
+        if (show) visible++;
       });
 
-      faqEmpty.style.display = visible === 0 ? 'block' : 'none';
+      if (query || activeCategory !== 'all') {
+        resultsCountEl.innerHTML = `Showing <strong>${visible}</strong> of <strong>${total}</strong> questions`;
+        resultsCountEl.classList.add('show');
+      } else {
+        resultsCountEl.classList.remove('show');
+      }
+
+      faqEmpty.classList.toggle('show', visible === 0);
     }
 
-    // Search input handler (instant — small dataset)
     searchInput.addEventListener('input', filterFAQs);
 
-    // Clear button
+    searchInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        searchInput.value = '';
+        filterFAQs();
+      }
+    });
+
     searchClear.addEventListener('click', function () {
       searchInput.value = '';
       filterFAQs();
       searchInput.focus();
     });
 
-    // Category pill clicks
+    function setActiveCategory(cat) {
+      activeCategory = cat;
+      filterBtns.forEach(function (b) {
+        const isActive = b.dataset.cat === cat;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+    }
+
     filterBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        filterBtns.forEach(function (b) { b.classList.remove('active'); });
-        this.classList.add('active');
-        activeCategory = this.dataset.cat;
-
-        // Scroll FAQ into view
-        const section = this.closest('.support-section');
-        if (section) {
-          const y = section.getBoundingClientRect().top + window.scrollY - 80;
-          window.scrollTo({ top: y, behavior: 'smooth' });
-        }
-
+        setActiveCategory(this.dataset.cat);
         filterFAQs();
+        scrollToFaq();
       });
     });
 
-    /* ============================================================
-       POPULAR SEARCH CHIPS
-       ============================================================ */
+    // Topic cards
+    document.querySelectorAll('.cat-card').forEach(function (card) {
+      card.addEventListener('click', function () {
+        setActiveCategory(this.dataset.cat);
+        searchInput.value = '';
+        filterFAQs();
+        scrollToFaq();
+      });
+    });
+
+    // Popular searches
     document.querySelectorAll('.popular-searches button').forEach(function (btn) {
       btn.addEventListener('click', function () {
         searchInput.value = this.dataset.q || this.textContent.trim();
-        // Reset category to "all" so the query gets full results
-        activeCategory = 'all';
-        filterBtns.forEach(function (b) {
-          b.classList.toggle('active', b.dataset.cat === 'all');
-        });
+        setActiveCategory('all');
         filterFAQs();
-
-        // Scroll to FAQ section
-        const section = document.getElementById('faqList').closest('.support-section');
-        if (section) {
-          const y = section.getBoundingClientRect().top + window.scrollY - 80;
-          window.scrollTo({ top: y, behavior: 'smooth' });
-        }
+        scrollToFaq();
       });
     });
 
-    /* ============================================================
-       CATEGORY CARD CLICKS (browse by topic)
-       ============================================================ */
-    window.filterCategory = function (cat) {
-      // Set the filter pill
-      activeCategory = cat;
-      filterBtns.forEach(function (b) {
-        b.classList.toggle('active', b.dataset.cat === cat);
-      });
-      // Clear search
-      searchInput.value = '';
-      filterFAQs();
+    function scrollToFaq() {
+      if (!faqSection) return;
+      const y = faqSection.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
 
-      // Scroll to FAQ section
-      const section = document.getElementById('faqList').closest('.support-section');
-      if (section) {
-        const y = section.getBoundingClientRect().top + window.scrollY - 80;
-        window.scrollTo({ top: y, behavior: 'smooth' });
-      }
-    };
-
-    /* ============================================================
-       INIT
-       ============================================================ */
     document.addEventListener('DOMContentLoaded', function () {
-      initStateDropdown();
-      document.getElementById('fabPostAd')?.addEventListener('click', function () {
-        if (!currentUser) { openSignup(); } else { window.location.href = '/post.html'; }
-      });
-      loadUser();
-      initTheme();
-      updateFavoriteBadge();
+      if (typeof initStateDropdown === 'function') initStateDropdown();
+      if (typeof loadUser === 'function') loadUser();
+      if (typeof initTheme === 'function') initTheme();
+      if (typeof updateFavoriteBadge === 'function') updateFavoriteBadge();
 
-      filterFAQs(); // Initialize state
+      const fab = document.getElementById('fabPostAd');
+      if (fab) {
+        fab.addEventListener('click', function () {
+          if (typeof currentUser !== 'undefined' && !currentUser) {
+            if (typeof openSignup === 'function') openSignup();
+          } else {
+            window.location.href = '/post.html';
+          }
+        });
+      }
+
+      filterFAQs();
     });
   })();
   </script>
