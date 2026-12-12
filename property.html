@@ -25,7 +25,9 @@
     .container { padding-left: 16px; padding-right: 16px; }
     @media (min-width: 1024px) { .container { padding-left: 24px; padding-right: 24px; } }
 
-    /* ============ HERO ============ */
+    /* ============================================================
+       HERO
+       ============================================================ */
     .property-hero {
       position: relative;
       border-radius: 24px;
@@ -41,11 +43,17 @@
       background-image: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600&h=800&fit=crop&q=85');
       background-size: cover;
       background-position: center;
+      transform: scale(1.04);
+      animation: heroKenBurns 20s ease-in-out infinite alternate;
+    }
+    @keyframes heroKenBurns {
+      0% { transform: scale(1.04) translate(0, 0); }
+      100% { transform: scale(1.12) translate(-1%, -1%); }
     }
     .property-hero::after {
       content: '';
       position: absolute; inset: 0;
-      background: linear-gradient(135deg, rgba(10,18,32,0.92) 0%, rgba(10,18,32,0.6) 55%, rgba(10,18,32,0.85) 100%);
+      background: linear-gradient(135deg, rgba(10,18,32,0.92) 0%, rgba(10,18,32,0.6) 55%, rgba(10,18,32,0.88) 100%);
     }
     .property-hero-inner {
       position: relative; z-index: 2;
@@ -54,7 +62,7 @@
     }
     @media (min-width: 768px) {
       .property-hero-inner { padding: 56px; }
-      .property-hero { min-height: 340px; }
+      .property-hero { min-height: 360px; }
     }
     .property-eyebrow {
       display: inline-flex; align-items: center; gap: 6px;
@@ -69,59 +77,185 @@
     .property-eyebrow i { font-size: 0.55rem; }
     .property-hero h1 {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(1.8rem, 4.6vw, 2.8rem);
+      font-size: clamp(1.9rem, 4.8vw, 3rem);
       font-weight: 800;
       color: #fff;
-      line-height: 1.1;
-      letter-spacing: -0.9px;
+      line-height: 1.06;
+      letter-spacing: -1px;
       margin: 0 0 14px;
     }
     .property-hero h1 .accent { color: #D4B87A; }
     .property-hero p {
       color: rgba(255,255,255,0.82);
-      font-size: 0.95rem;
-      line-height: 1.55;
-      max-width: 520px;
-      margin: 0 0 20px;
+      font-size: 0.98rem;
+      line-height: 1.6;
+      max-width: 540px;
+      margin: 0 0 22px;
     }
     .property-hero-stats {
-      display: flex; gap: 20px; flex-wrap: wrap;
-      padding-top: 16px;
+      display: flex; gap: 24px; flex-wrap: wrap;
+      padding-top: 18px;
       border-top: 1px solid rgba(255,255,255,0.15);
     }
-    .ph-stat {
-      display: flex; flex-direction: column;
-    }
+    .ph-stat { display: flex; flex-direction: column; }
     .ph-stat-num {
       font-family: 'Playfair Display', serif;
-      font-size: 1.4rem; font-weight: 800;
+      font-size: 1.55rem; font-weight: 800;
       color: #D4B87A; line-height: 1;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
     }
     .ph-stat-label {
       font-size: 0.6rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 1.3px;
+      text-transform: uppercase; letter-spacing: 1.4px;
       color: rgba(255,255,255,0.6);
     }
 
-    /* ============ FILTER BAR ============ */
+    /* ============================================================
+       FEATURED SHELF (gold strip)
+       ============================================================ */
+    .featured-shelf {
+      position: relative;
+      padding: 24px 16px;
+      margin: 0 -16px 32px;
+      background: linear-gradient(135deg, rgba(212,184,122,0.08) 0%, rgba(212,184,122,0.02) 100%);
+      border-top: 1px solid rgba(212,184,122,0.25);
+      border-bottom: 1px solid rgba(212,184,122,0.25);
+      overflow: hidden;
+    }
+    [data-theme="dark"] .featured-shelf {
+      background: linear-gradient(135deg, rgba(212,184,122,0.10) 0%, rgba(212,184,122,0.03) 100%);
+    }
+    .featured-shelf::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,184,122,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .featured-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      gap: 12px; margin-bottom: 16px; flex-wrap: wrap;
+      position: relative; z-index: 2;
+    }
+    .featured-eyebrow {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 0.6rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 2px;
+      color: #8B6F2E;
+      margin-bottom: 4px;
+    }
+    [data-theme="dark"] .featured-eyebrow { color: #D4B87A; }
+    .featured-eyebrow i { font-size: 0.5rem; }
+    .featured-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.5px;
+      margin: 0;
+      line-height: 1.15;
+    }
+    .featured-sub {
+      font-size: 0.78rem; color: var(--text-secondary);
+      margin: 4px 0 0;
+    }
+    .featured-track-wrap {
+      position: relative;
+      overflow: hidden;
+      padding: 4px 4px 14px;
+      position: relative;
+      z-index: 2;
+    }
+    .featured-track {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+    }
+    .featured-track::-webkit-scrollbar { display: none; }
+    .featured-track > * { flex: 0 0 auto; scroll-snap-align: start; }
+
+    /* Featured empty message */
+    .featured-empty {
+      display: flex; align-items: center; gap: 12px;
+      padding: 20px 22px;
+      background: rgba(255,255,255,0.7);
+      border: 1px dashed rgba(212,184,122,0.5);
+      border-radius: 14px;
+      position: relative; z-index: 2;
+    }
+    [data-theme="dark"] .featured-empty {
+      background: rgba(15,41,64,0.4);
+      border-color: rgba(212,184,122,0.4);
+    }
+    .featured-empty-icon {
+      flex-shrink: 0; width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, #D4B87A, #B49450);
+      color: #0f2940;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .featured-empty-text { flex: 1; min-width: 0; }
+    .featured-empty-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.92rem; font-weight: 800;
+      color: var(--text); margin: 0 0 2px;
+    }
+    .featured-empty-sub {
+      font-size: 0.74rem; color: var(--text-secondary);
+      line-height: 1.4; margin: 0;
+    }
+    .featured-empty-cta {
+      flex-shrink: 0; padding: 7px 14px; border-radius: 20px;
+      background: #1a3650; color: #fff;
+      font-family: inherit; font-size: 0.72rem; font-weight: 800;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 5px;
+      transition: filter 0.2s;
+    }
+    .featured-empty-cta:hover { filter: brightness(1.1); }
+    .featured-empty-cta i { font-size: 0.6rem; }
+    [data-theme="dark"] .featured-empty-cta { background: #D4B87A; color: #0f2940; }
+
+    /* ============================================================
+       FILTER BAR
+       ============================================================ */
     .filter-bar {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 18px 20px;
-      margin-bottom: 24px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
+      transition: box-shadow 0.2s, transform 0.2s;
     }
-    @media (min-width: 768px) {
-      .filter-bar {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-      }
+    .filter-bar.is-sticky {
+      position: sticky;
+      top: 8px;
+      z-index: 50;
+      box-shadow: 0 10px 30px rgba(15,41,64,0.10);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(255,255,255,0.94);
+    }
+    [data-theme="dark"] .filter-bar.is-sticky {
+      background: rgba(15,41,64,0.94);
+    }
+
+    .filter-top {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
     }
     .filter-tabs {
       display: flex; gap: 4px;
@@ -173,6 +307,46 @@
       color: #D4B87A;
     }
 
+    /* Price chips */
+    .price-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .price-chip {
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .price-chip:hover { border-color: var(--navy-2); color: var(--text); }
+    .price-chip.active {
+      background: var(--navy-2);
+      color: #fff;
+      border-color: var(--navy-2);
+    }
+    [data-theme="dark"] .price-chip.active {
+      background: #D4B87A;
+      color: #0f2940;
+      border-color: #D4B87A;
+    }
+    .price-chip .chip-x {
+      opacity: 0.7;
+      font-size: 0.55rem;
+      margin-left: 2px;
+    }
+
     .filter-controls {
       display: flex;
       gap: 8px;
@@ -222,7 +396,38 @@
     }
     .filter-select:focus { border-color: var(--navy-2); }
 
-    /* ============ RESULTS HEADER ============ */
+    .filter-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .clear-filters-btn {
+      padding: 8px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+    .clear-filters-btn.show { display: inline-flex; }
+    .clear-filters-btn:hover {
+      border-color: #e74c3c;
+      color: #e74c3c;
+      background: rgba(231,76,60,0.05);
+    }
+    .clear-filters-btn i { font-size: 0.6rem; }
+
+    /* ============================================================
+       RESULTS HEADER
+       ============================================================ */
     .results-head {
       display: flex;
       justify-content: space-between;
@@ -244,25 +449,23 @@
     }
     .results-count strong { color: var(--text); }
 
-    /* ============ GRID ============ */
+    /* ============================================================
+       GRID
+       ============================================================ */
     .property-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
       margin-bottom: 40px;
     }
-    @media (min-width: 640px) {
-      .property-grid { gap: 16px; }
-    }
-    @media (min-width: 1024px) {
-      .property-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-    @media (min-width: 1280px) {
-      .property-grid { grid-template-columns: repeat(4, 1fr); }
-    }
+    @media (min-width: 640px) { .property-grid { gap: 16px; } }
+    @media (min-width: 1024px) { .property-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 1280px) { .property-grid { grid-template-columns: repeat(4, 1fr); } }
     .property-grid .pcard { width: 100% !important; }
 
-    /* ============ SKELETON ============ */
+    /* ============================================================
+       SKELETON
+       ============================================================ */
     .sk-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -300,7 +503,9 @@
     .sk-line.w70 { width: 70%; }
     .sk-line.w90 { width: 90%; }
 
-    /* ============ EMPTY ============ */
+    /* ============================================================
+       EMPTY — buyer-side
+       ============================================================ */
     .empty-state {
       grid-column: 1/-1;
       text-align: center;
@@ -325,21 +530,42 @@
     }
     .empty-state p {
       font-size: 0.88rem; color: var(--text-secondary);
-      line-height: 1.6; max-width: 420px;
+      line-height: 1.6; max-width: 440px;
       margin: 0 auto 20px;
     }
-    .empty-state a {
+    .empty-actions {
+      display: flex; gap: 10px;
+      justify-content: center; flex-wrap: wrap;
+    }
+    .empty-actions a,
+    .empty-actions button {
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 10px 22px;
-      background: var(--navy-2);
-      color: #fff;
+      padding: 11px 22px;
       border-radius: 30px;
       text-decoration: none;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: filter 0.2s;
     }
+    .empty-actions .primary {
+      background: var(--navy-2);
+      color: #fff;
+      border: none;
+    }
+    .empty-actions .primary:hover { filter: brightness(1.1); }
+    .empty-actions .secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .empty-actions .secondary:hover { border-color: var(--navy-2); }
+    [data-theme="dark"] .empty-actions .secondary:hover { border-color: #D4B87A; color: #D4B87A; }
 
-    /* Load more */
+    /* ============================================================
+       LOAD MORE
+       ============================================================ */
     .load-more-wrap {
       text-align: center;
       margin-bottom: 40px;
@@ -369,6 +595,111 @@
       color: var(--navy);
     }
 
+    /* ============================================================
+       TOAST
+       ============================================================ */
+    .toast {
+      position: fixed;
+      top: calc(20px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: rgba(26,54,80,0.96);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0;
+      transition: all 0.3s;
+      z-index: 10000;
+      pointer-events: none;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.12);
+      max-width: calc(100vw - 32px);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ============================================================
+       NOTIFY MODAL
+       ============================================================ */
+    .notify-modal {
+      position: fixed; inset: 0;
+      background: rgba(15,41,64,0.6);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 9000;
+      display: none;
+      align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .notify-modal.active { display: flex; }
+    .notify-card {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 420px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+      animation: modalIn 0.25s ease both;
+    }
+    [data-theme="dark"] .notify-card { background: #1a3650; color: #fff; }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .notify-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; font-weight: 800;
+      color: #0f2940; margin: 0 0 6px;
+    }
+    [data-theme="dark"] .notify-card h3 { color: #fff; }
+    .notify-card p {
+      font-size: 0.85rem; color: #64748b;
+      line-height: 1.55; margin: 0 0 18px;
+    }
+    [data-theme="dark"] .notify-card p { color: rgba(255,255,255,0.7); }
+    .notify-card input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #e5ecf3;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      box-sizing: border-box;
+      margin-bottom: 12px;
+    }
+    .notify-card input:focus {
+      border-color: #1a3650;
+      box-shadow: 0 0 0 3px rgba(26,54,80,0.08);
+    }
+    .notify-actions {
+      display: flex; gap: 8px;
+    }
+    .notify-actions button {
+      flex: 1;
+      padding: 12px;
+      border-radius: 30px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: filter 0.2s;
+    }
+    .notify-actions .cancel {
+      background: transparent;
+      border: 1px solid #e5ecf3;
+      color: #64748b;
+    }
+    .notify-actions .submit {
+      background: #1a3650;
+      color: #fff;
+    }
+    .notify-actions .submit:hover { filter: brightness(1.1); }
+    .notify-actions .submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
     @media (max-width: 1023px) {
       input, select, textarea { font-size: 16px !important; }
     }
@@ -382,6 +713,8 @@
   </style>
 </head>
 <body>
+
+  <div class="toast" id="toast"></div>
 
   <nav class="navbar">
     <div class="container nav-container">
@@ -415,41 +748,70 @@
     <!-- HERO -->
     <section class="property-hero">
       <div class="property-hero-inner">
-        <span class="property-eyebrow"><i class="fas fa-shield-alt"></i> Verified titles</span>
-        <h1>Property for sale in <span class="accent">Nigeria</span>.</h1>
-        <p>Plots, farms and property with titles checked by our team. Buy with confidence.</p>
+        <span class="property-eyebrow"><i class="fas fa-shield-alt"></i> Verified titles · Nationwide</span>
+        <h1>Land you can <span class="accent">trust</span>.</h1>
+        <p>Every plot inspected. Every title checked. Buy land without fear.</p>
         <div class="property-hero-stats">
           <div class="ph-stat">
             <div class="ph-stat-num" id="statTotal">—</div>
-            <div class="ph-stat-label">Listings</div>
+            <div class="ph-stat-label">Plots available</div>
           </div>
           <div class="ph-stat">
             <div class="ph-stat-num" id="statVerified">—</div>
-            <div class="ph-stat-label">Verified</div>
+            <div class="ph-stat-label">Titles verified</div>
           </div>
           <div class="ph-stat">
             <div class="ph-stat-num" id="statStates">—</div>
-            <div class="ph-stat-label">States</div>
+            <div class="ph-stat-label">States covered</div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- FEATURED SHELF -->
+    <section class="featured-shelf" id="featuredShelf" style="display:none;">
+      <div class="featured-head">
+        <div>
+          <div class="featured-eyebrow"><i class="fas fa-star"></i> Handpicked</div>
+          <h2 class="featured-title">Featured properties</h2>
+          <p class="featured-sub" id="featuredSub">Premium picks, curated by our team.</p>
+        </div>
+      </div>
+      <div class="featured-track-wrap">
+        <div class="featured-track" id="featuredTrack"></div>
+      </div>
+    </section>
+
     <!-- FILTERS -->
-    <div class="filter-bar">
-      <div class="filter-tabs" id="typeTabs">
-        <button class="filter-tab active" data-type="all">
-          All <span class="tab-count" id="tabCountAll">0</span>
-        </button>
-        <button class="filter-tab" data-type="plot">
-          Plots <span class="tab-count" id="tabCountPlot">0</span>
-        </button>
-        <button class="filter-tab" data-type="farm">
-          Farms <span class="tab-count" id="tabCountFarm">0</span>
-        </button>
-        <button class="filter-tab" data-type="verified">
-          <i class="fas fa-check-circle" style="color:#16a34a;font-size:0.72rem;"></i> Verified <span class="tab-count" id="tabCountVerified">0</span>
-        </button>
+    <div class="filter-bar" id="filterBar">
+      <div class="filter-top">
+        <div class="filter-tabs" id="typeTabs">
+          <button class="filter-tab active" data-type="all">
+            All <span class="tab-count" id="tabCountAll">0</span>
+          </button>
+          <button class="filter-tab" data-type="plot">
+            Plots <span class="tab-count" id="tabCountPlot">0</span>
+          </button>
+          <button class="filter-tab" data-type="farm">
+            Farms <span class="tab-count" id="tabCountFarm">0</span>
+          </button>
+          <button class="filter-tab" data-type="verified">
+            <i class="fas fa-check-circle" style="color:#16a34a;font-size:0.72rem;"></i> Verified <span class="tab-count" id="tabCountVerified">0</span>
+          </button>
+        </div>
+        <div class="filter-actions">
+          <button type="button" class="clear-filters-btn" id="clearFilters">
+            <i class="fas fa-times"></i> Clear filters
+          </button>
+        </div>
+      </div>
+
+      <div class="price-chips" id="priceChips">
+        <button class="price-chip active" data-range="all">Any price</button>
+        <button class="price-chip" data-range="0-1000000">Under ₦1M</button>
+        <button class="price-chip" data-range="1000000-5000000">₦1M – ₦5M</button>
+        <button class="price-chip" data-range="5000000-20000000">₦5M – ₦20M</button>
+        <button class="price-chip" data-range="20000000-">₦20M+</button>
       </div>
 
       <div class="filter-controls">
@@ -461,6 +823,7 @@
           <option value="">All states</option>
         </select>
         <select class="filter-select" id="sortSelect">
+          <option value="featured">Featured first</option>
           <option value="newest">Newest first</option>
           <option value="price-low">Price: Low to high</option>
           <option value="price-high">Price: High to low</option>
@@ -480,6 +843,19 @@
       <button type="button" class="load-more-btn" id="loadMoreBtn">Load more</button>
     </div>
 
+  </div>
+
+  <!-- NOTIFY MODAL -->
+  <div class="notify-modal" id="notifyModal">
+    <div class="notify-card">
+      <h3>Notify me</h3>
+      <p id="notifyMessage">We'll send you a message as soon as new properties arrive.</p>
+      <input type="tel" id="notifyPhone" placeholder="Your WhatsApp number" inputmode="tel" autocomplete="tel">
+      <div class="notify-actions">
+        <button type="button" class="cancel" id="notifyCancel">Cancel</button>
+        <button type="button" class="submit" id="notifySubmit">Notify me</button>
+      </div>
+    </div>
   </div>
 
   <div class="bottom-nav">
@@ -567,6 +943,8 @@
   (function () {
     'use strict';
 
+    const SUPPLIER_API = 'https://script.google.com/macros/s/AKfycbwgJ2gyI893liW8GyjziKDYaOXgO_Lv6trq1XK9gqdyN9ZzXzmZO3DrwranJ_y6CQWz/exec';
+
     const NIGERIAN_STATES = [
       'Abia','Adamawa','Akwa Ibom','Anambra','Bauchi','Bayelsa','Benue','Borno',
       'Cross River','Delta','Ebonyi','Edo','Ekiti','Enugu','FCT','Gombe','Imo',
@@ -582,9 +960,21 @@
       type: 'all',
       search: '',
       stateFilter: '',
-      sort: 'newest'
+      sort: 'featured',
+      priceRange: 'all',
+      min: null,
+      max: null
     };
 
+    const PRICE_RANGES = {
+      'all': { min: null, max: null, label: 'Any price' },
+      '0-1000000': { min: null, max: 1000000, label: 'Under ₦1M' },
+      '1000000-5000000': { min: 1000000, max: 5000000, label: '₦1M – ₦5M' },
+      '5000000-20000000': { min: 5000000, max: 20000000, label: '₦5M – ₦20M' },
+      '20000000-': { min: 20000000, max: null, label: '₦20M+' }
+    };
+
+    /* ============ UTILS ============ */
     function escapeHtml(s) {
       return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
         '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
@@ -607,6 +997,7 @@
     }
     function formatNaira(n) {
       const v = Math.round(Number(n) || 0);
+      if (v >= 1e6) return `₦${(v/1e6).toFixed(1)}M`;
       return '₦' + v.toLocaleString();
     }
     function timeAgo(iso) {
@@ -641,6 +1032,47 @@
       const tier = String(p.verificationTier || p.verification_tier || '').toLowerCase();
       return tier === 'verified' || tier === 'guaranteed';
     }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window.__toast);
+      window.__toast = setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    /* Animate number from 0 → target */
+    function animateNumber(el, target, duration) {
+      if (!el) return;
+      const to = Number(target) || 0;
+      if (to === 0) { el.textContent = '0'; return; }
+      const start = performance.now();
+      const dur = duration || 900;
+      function step(now) {
+        const p = Math.min((now - start) / dur, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(to * eased).toLocaleString();
+        if (p < 1) requestAnimationFrame(step);
+        else el.textContent = to.toLocaleString();
+      }
+      requestAnimationFrame(step);
+    }
+
+    /* Ranker — featured > boosted > verified > rest */
+    function rankProducts(arr) {
+      if (!arr || !arr.length) return [];
+      return [...arr]
+        .map(it => {
+          let s = 0;
+          if (it.featured) s += 10000;
+          if (it.boosted)  s += 5000;
+          if (isVerified(it)) s += 2000;
+          const t = new Date(it.approved_at || it.date || it.submitted_at || 0).getTime() || 0;
+          if (t) s += Math.max(0, 100 - (Date.now() - t) / (1000 * 60 * 60 * 6));
+          return { it, s };
+        })
+        .sort((a, b) => b.s - a.s)
+        .map(x => x.it);
+    }
 
     /* ============ CARD ============ */
     function buildCard(p) {
@@ -656,6 +1088,7 @@
       const plotSize = p.plotSize || p.plot_size || '';
       const type = classifyType(p);
       const verified = isVerified(p);
+      const photoCount = images.length;
 
       const badges = [];
       if (verified) badges.push(`<span class="pcard-badge verified"><i class="fas fa-check-circle"></i> Verified</span>`);
@@ -677,6 +1110,7 @@
           <div class="pcard-img">
             <div class="img-wrap">${imgHtml}</div>
             ${badges.length ? `<div class="pcard-badges">${badges.join('')}</div>` : ''}
+            ${photoCount > 1 ? `<span class="pcard-photo-count"><i class="fas fa-camera"></i> ${photoCount}</span>` : ''}
             <button type="button" class="${favClass}" onclick="event.stopPropagation(); window.toggleFavFromProperty && window.toggleFavFromProperty('${idSafe}', this)" aria-label="Save">
               <i class="${heartIcon}"></i>
             </button>
@@ -700,6 +1134,7 @@
       `;
     }
 
+    /* ============ FAV TOGGLE ============ */
     window.toggleFavFromProperty = function (id, btn) {
       if (typeof window.toggleFavorite !== 'function') return;
       const wasFav = (typeof window.isFavorite === 'function') && window.isFavorite(id);
@@ -729,11 +1164,11 @@
       return html;
     }
 
-    /* ============ APPLY FILTERS ============ */
+    /* ============ FILTER + RENDER ============ */
     function applyFilters() {
       let list = [...state.all];
 
-      // Type
+      // Type filter
       if (state.type === 'plot') list = list.filter(p => classifyType(p) === 'plot');
       else if (state.type === 'farm') list = list.filter(p => classifyType(p) === 'farm');
       else if (state.type === 'verified') list = list.filter(isVerified);
@@ -752,22 +1187,48 @@
         list = list.filter(p => locationMatches(p.location, state.stateFilter));
       }
 
+      // Price range
+      if (state.min != null || state.max != null) {
+        list = list.filter(p => {
+          const v = getPrice(p);
+          if (v <= 0) return false;
+          if (state.min != null && v < state.min) return false;
+          if (state.max != null && v > state.max) return false;
+          return true;
+        });
+      }
+
       // Sort
       if (state.sort === 'price-low') {
-        list.sort((a, b) => getPrice(a) - getPrice(b));
-      } else if (state.sort === 'price-high') {
-        list.sort((a, b) => getPrice(b) - getPrice(a));
-      } else {
         list.sort((a, b) => {
+          if (a.featured !== b.featured) return a.featured ? -1 : 1;
+          if (a.boosted !== b.boosted) return a.boosted ? -1 : 1;
+          return getPrice(a) - getPrice(b);
+        });
+      } else if (state.sort === 'price-high') {
+        list.sort((a, b) => {
+          if (a.featured !== b.featured) return a.featured ? -1 : 1;
+          if (a.boosted !== b.boosted) return a.boosted ? -1 : 1;
+          return getPrice(b) - getPrice(a);
+        });
+      } else if (state.sort === 'newest') {
+        list.sort((a, b) => {
+          if (a.featured !== b.featured) return a.featured ? -1 : 1;
+          if (a.boosted !== b.boosted) return a.boosted ? -1 : 1;
           const da = new Date(a.approved_at || a.date || a.submitted_at || 0).getTime();
           const db = new Date(b.approved_at || b.date || b.submitted_at || 0).getTime();
           return db - da;
         });
+      } else {
+        // Featured first (default)
+        list = rankProducts(list);
       }
 
       state.filtered = list;
       state.shown = 0;
       render();
+      syncUrl();
+      updateClearButton();
     }
 
     function render() {
@@ -776,12 +1237,17 @@
       const loadMore = document.getElementById('loadMoreWrap');
 
       if (state.filtered.length === 0) {
+        const hasFilters = state.type !== 'all' || state.search || state.stateFilter || state.priceRange !== 'all';
+        const where = state.stateFilter ? `<strong>${escapeHtml(state.stateFilter)}</strong>` : 'Zaure';
         grid.innerHTML = `
           <div class="empty-state">
             <div class="empty-icon"><i class="fas fa-map-marked-alt"></i></div>
-            <h2>No property found</h2>
-            <p>${state.all.length === 0 ? 'No property listings yet. Check back soon.' : 'Try a different filter or search.'}</p>
-            <a href="/post.html"><i class="fas fa-plus"></i> List your property</a>
+            <h2>No ${state.type === 'farm' ? 'farms' : state.type === 'plot' ? 'plots' : 'properties'} ${state.stateFilter ? 'in ' + where : 'here'} yet</h2>
+            <p>${hasFilters ? 'Try clearing your filters to see more listings.' : `Want to be the first to know when properties arrive ${state.stateFilter ? 'in ' + where : 'on Zaure'}?`}</p>
+            <div class="empty-actions">
+              ${hasFilters ? `<button class="primary" onclick="window.__clearFilters()"><i class="fas fa-times"></i> Clear filters</button>` : ''}
+              <button class="secondary" onclick="window.__openNotify()"><i class="fas fa-bell"></i> Notify me when listings arrive</button>
+            </div>
           </div>
         `;
         countEl.textContent = '';
@@ -802,8 +1268,100 @@
       }
     }
 
+    /* ============ FEATURED SHELF ============ */
+    function renderFeaturedShelf() {
+      const shelf = document.getElementById('featuredShelf');
+      const track = document.getElementById('featuredTrack');
+      const sub = document.getElementById('featuredSub');
+      if (!shelf || !track) return;
+
+      const featured = state.all.filter(p => p.featured === true);
+      shelf.style.display = 'block';
+
+      if (featured.length === 0) {
+        track.innerHTML = `
+          <div class="featured-empty">
+            <div class="featured-empty-icon"><i class="fas fa-star"></i></div>
+            <div class="featured-empty-text">
+              <p class="featured-empty-title">No featured properties yet.</p>
+              <p class="featured-empty-sub">Sellers: boost your listing to be seen here first.</p>
+            </div>
+            <a class="featured-empty-cta" href="/post.html">
+              Feature now <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        `;
+        if (sub) sub.textContent = 'Premium picks, curated by our team.';
+        return;
+      }
+
+      const ranked = rankProducts(featured);
+      track.innerHTML = ranked.slice(0, 12).map(buildCard).join('');
+      if (sub) sub.innerHTML = `Premium picks from across Nigeria.`;
+    }
+
+    /* ============ URL SYNC ============ */
+    function syncUrl() {
+      const p = new URLSearchParams();
+      if (state.type !== 'all') p.set('type', state.type);
+      if (state.search) p.set('q', state.search);
+      if (state.stateFilter) p.set('state', state.stateFilter);
+      if (state.sort !== 'featured') p.set('sort', state.sort);
+      if (state.priceRange !== 'all') p.set('price', state.priceRange);
+      const qs = p.toString();
+      const newUrl = location.pathname + (qs ? '?' + qs : '');
+      history.replaceState(null, '', newUrl);
+    }
+
+    function readUrl() {
+      const params = new URLSearchParams(location.search);
+      const typeParam = params.get('type');
+      if (typeParam && ['plot', 'farm', 'verified'].includes(typeParam)) state.type = typeParam;
+      const qParam = params.get('q');
+      if (qParam) state.search = qParam.trim();
+      const stateParam = params.get('state');
+      if (stateParam && NIGERIAN_STATES.includes(stateParam)) state.stateFilter = stateParam;
+      const sortParam = params.get('sort');
+      if (sortParam && ['featured', 'newest', 'price-low', 'price-high'].includes(sortParam)) state.sort = sortParam;
+      const priceParam = params.get('price');
+      if (priceParam && PRICE_RANGES[priceParam]) {
+        state.priceRange = priceParam;
+        state.min = PRICE_RANGES[priceParam].min;
+        state.max = PRICE_RANGES[priceParam].max;
+      }
+    }
+
+    function updateClearButton() {
+      const hasFilters = state.type !== 'all' || state.search || state.stateFilter || state.priceRange !== 'all';
+      document.getElementById('clearFilters').classList.toggle('show', hasFilters);
+    }
+
+    window.__clearFilters = function () {
+      state.type = 'all';
+      state.search = '';
+      state.stateFilter = '';
+      state.sort = 'featured';
+      state.priceRange = 'all';
+      state.min = null;
+      state.max = null;
+
+      // Reset UI
+      document.querySelectorAll('#typeTabs .filter-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.type === 'all');
+      });
+      document.querySelectorAll('#priceChips .price-chip').forEach(c => {
+        c.classList.toggle('active', c.dataset.range === 'all');
+      });
+      document.getElementById('searchInput').value = '';
+      document.getElementById('stateSelect').value = '';
+      document.getElementById('sortSelect').value = 'featured';
+
+      applyFilters();
+    };
+
     /* ============ BIND ============ */
     function bindFilters() {
+      // Type tabs
       document.querySelectorAll('#typeTabs .filter-tab').forEach(tab => {
         tab.addEventListener('click', () => {
           document.querySelectorAll('#typeTabs .filter-tab').forEach(t => t.classList.remove('active'));
@@ -813,6 +1371,20 @@
         });
       });
 
+      // Price chips
+      document.querySelectorAll('#priceChips .price-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('#priceChips .price-chip').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          state.priceRange = chip.dataset.range;
+          const range = PRICE_RANGES[state.priceRange];
+          state.min = range ? range.min : null;
+          state.max = range ? range.max : null;
+          applyFilters();
+        });
+      });
+
+      // Search
       let searchTimer;
       document.getElementById('searchInput').addEventListener('input', function () {
         clearTimeout(searchTimer);
@@ -822,16 +1394,22 @@
         }, 180);
       });
 
+      // State select
       document.getElementById('stateSelect').addEventListener('change', function () {
         state.stateFilter = this.value;
         applyFilters();
       });
 
+      // Sort
       document.getElementById('sortSelect').addEventListener('change', function () {
         state.sort = this.value;
         applyFilters();
       });
 
+      // Clear
+      document.getElementById('clearFilters').addEventListener('click', window.__clearFilters);
+
+      // Load more
       document.getElementById('loadMoreBtn').addEventListener('click', () => {
         const start = state.shown;
         const end = Math.min(state.shown + state.perPage, state.filtered.length);
@@ -847,7 +1425,7 @@
       });
     }
 
-    /* ============ STATE DROPDOWN ============ */
+    /* ============ STATE SELECT ============ */
     function initStateSelectOptions() {
       const sel = document.getElementById('stateSelect');
       if (!sel) return;
@@ -859,6 +1437,76 @@
       });
     }
 
+    /* ============ NOTIFY MODAL ============ */
+    function setupNotifyModal() {
+      const modal = document.getElementById('notifyModal');
+      const cancel = document.getElementById('notifyCancel');
+      const submit = document.getElementById('notifySubmit');
+      const phone = document.getElementById('notifyPhone');
+      const message = document.getElementById('notifyMessage');
+
+      window.__openNotify = function () {
+        const where = state.stateFilter ? state.stateFilter : 'Nigeria';
+        message.textContent = `We'll send you a WhatsApp message as soon as new properties arrive in ${where}.`;
+        modal.classList.add('active');
+        setTimeout(() => phone.focus(), 100);
+      };
+
+      cancel.addEventListener('click', () => modal.classList.remove('active'));
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('active');
+      });
+
+      submit.addEventListener('click', async () => {
+        const num = phone.value.replace(/\D/g, '');
+        if (num.length < 10) {
+          showToast('Please enter a valid phone number.');
+          return;
+        }
+        submit.disabled = true;
+        submit.textContent = 'Saving…';
+        try {
+          const payload = {
+            type: 'property_alert',
+            action: 'subscribe',
+            phone: num,
+            state: state.stateFilter || '',
+            filter_type: state.type,
+            price_range: state.priceRange,
+            timestamp: new Date().toISOString()
+          };
+          await fetch(SUPPLIER_API, {
+            method: 'POST',
+            mode: 'no-cors',
+            body: JSON.stringify(payload)
+          }).catch(() => {});
+          modal.classList.remove('active');
+          showToast('Done — we\'ll alert you when listings arrive.');
+          phone.value = '';
+        } catch (e) {
+          showToast('Something went wrong. Please try again.');
+        } finally {
+          submit.disabled = false;
+          submit.textContent = 'Notify me';
+        }
+      });
+    }
+
+    /* ============ STICKY FILTER BAR ============ */
+    function setupStickyFilter() {
+      const bar = document.getElementById('filterBar');
+      if (!bar) return;
+      const observer = new IntersectionObserver(
+        ([entry]) => bar.classList.toggle('is-sticky', !entry.isIntersecting && entry.boundingClientRect.top < 0),
+        { threshold: [0, 1], rootMargin: '-80px 0px 0px 0px' }
+      );
+      // Observe a sentinel right before the bar
+      const sentinel = document.createElement('div');
+      sentinel.style.cssText = 'height:1px;';
+      bar.parentElement.insertBefore(sentinel, bar);
+      observer.observe(sentinel);
+    }
+
     /* ============ INIT ============ */
     document.addEventListener('DOMContentLoaded', async function () {
       if (typeof initTheme === 'function') initTheme();
@@ -866,21 +1514,29 @@
       if (typeof updateFavoriteBadge === 'function') updateFavoriteBadge();
 
       initStateSelectOptions();
+      readUrl();
+      setupNotifyModal();
+      setupStickyFilter();
       bindFilters();
 
-      // Read URL params
-      const params = new URLSearchParams(location.search);
-      const typeParam = params.get('type');
-      if (typeParam && ['plot', 'farm', 'verified'].includes(typeParam)) {
-        state.type = typeParam;
+      // Hydrate UI from URL
+      if (state.type !== 'all') {
         document.querySelectorAll('#typeTabs .filter-tab').forEach(t => {
-          t.classList.toggle('active', t.dataset.type === typeParam);
+          t.classList.toggle('active', t.dataset.type === state.type);
+        });
+      }
+      if (state.search) document.getElementById('searchInput').value = state.search;
+      if (state.stateFilter) document.getElementById('stateSelect').value = state.stateFilter;
+      if (state.sort !== 'featured') document.getElementById('sortSelect').value = state.sort;
+      if (state.priceRange !== 'all') {
+        document.querySelectorAll('#priceChips .price-chip').forEach(c => {
+          c.classList.toggle('active', c.dataset.range === state.priceRange);
         });
       }
 
       document.getElementById('propertyGrid').innerHTML = skeletonHTML(12);
 
-      // Load products
+      // Load data
       let allProducts = [];
       try {
         allProducts = (typeof window.loadProducts === 'function')
@@ -888,37 +1544,38 @@
           : [];
       } catch (e) {}
 
-    state.all = allProducts.filter(p => {
-  const hay = [
-    p.category,
-    p.categorySlug,
-    p.subcategory,
-    p.type,
-    p.propertyType
-  ].filter(Boolean).join(' ').toLowerCase();
-  return /land|plot|farm|property|real\s*estate/.test(hay);
-});
+      state.all = allProducts.filter(p => {
+        const hay = [
+          p.category,
+          p.categorySlug,
+          p.subcategory,
+          p.type,
+          p.propertyType
+        ].filter(Boolean).join(' ').toLowerCase();
+        return /land|plot|farm|property|real\s*estate/.test(hay);
+      });
 
-      // Update stats
-      document.getElementById('statTotal').textContent = state.all.length.toLocaleString();
-      document.getElementById('statVerified').textContent = state.all.filter(isVerified).length.toLocaleString();
+      // Animated stats
+      animateNumber(document.getElementById('statTotal'), state.all.length, 900);
+      animateNumber(document.getElementById('statVerified'), state.all.filter(isVerified).length, 900);
       const statesSet = new Set();
       state.all.forEach(p => {
         NIGERIAN_STATES.forEach(s => {
           if (locationMatches(p.location, s)) statesSet.add(s);
         });
       });
-      document.getElementById('statStates').textContent = statesSet.size;
+      animateNumber(document.getElementById('statStates'), statesSet.size, 900);
 
-      // Update tab counts
-      const plots = state.all.filter(p => classifyType(p) === 'plot').length;
-      const farms = state.all.filter(p => classifyType(p) === 'farm').length;
-      const verified = state.all.filter(isVerified).length;
+      // Tab counts
       document.getElementById('tabCountAll').textContent = state.all.length;
-      document.getElementById('tabCountPlot').textContent = plots;
-      document.getElementById('tabCountFarm').textContent = farms;
-      document.getElementById('tabCountVerified').textContent = verified;
+      document.getElementById('tabCountPlot').textContent = state.all.filter(p => classifyType(p) === 'plot').length;
+      document.getElementById('tabCountFarm').textContent = state.all.filter(p => classifyType(p) === 'farm').length;
+      document.getElementById('tabCountVerified').textContent = state.all.filter(isVerified).length;
 
+      // Featured shelf
+      renderFeaturedShelf();
+
+      // First apply
       applyFilters();
 
       // FAB
