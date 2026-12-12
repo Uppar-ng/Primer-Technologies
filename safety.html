@@ -2,34 +2,74 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <title>Safety Tips – Zaure</title>
   <meta name="description" content="Stay safe buying, selling, and booking services on Zaure. Real scam patterns to watch for, verification reality, and how to report.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://zauretech.xyz/safety.html">
+  <meta name="theme-color" content="#0f2940">
   <link rel="icon" type="image/svg+xml" href="/assets/logo-icon.svg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
+
   <style>
+    /* =========================================================
+       TOKENS
+       ========================================================= */
     :root {
-      --navy: #0f2940;
-      --navy-2: #1a3650;
-      --gold: #D4B87A;
+      --navy:      #0f2940;
+      --navy-2:    #1a3650;
+      --gold:      #D4B87A;
       --gold-deep: #B49450;
-      --wa: #25D366;
-      --wa-dark: #1DA851;
-      --danger: #dc2626;
+      --wa:        #25D366;
+      --danger:    #dc2626;
       --danger-bg: rgba(220,38,38,0.06);
-      --warn: #f59e0b;
-      --warn-bg: rgba(245,158,11,0.08);
-      --safe: #16a34a;
-      --safe-bg: rgba(22,163,74,0.08);
+      --warn:      #f59e0b;
+      --warn-bg:   rgba(245,158,11,0.08);
+      --safe:      #16a34a;
+      --safe-bg:   rgba(22,163,74,0.08);
+      --surface-2: #f7f9fb;
+      --text-3:    #8a97a6;
+      --radius:    14px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 1px 2px rgba(15,41,64,0.04), 0 2px 8px rgba(15,41,64,0.04);
+      --shadow-md: 0 8px 24px rgba(15,41,64,0.08);
+    }
+    [data-theme="dark"] {
+      --surface-2: #0b1927;
+      --text-3:    #65788f;
+      --danger-bg: rgba(220,38,38,0.08);
+      --warn-bg:   rgba(245,158,11,0.1);
+      --safe-bg:   rgba(22,163,74,0.1);
     }
 
-    /* ============ BREADCRUMB ============ */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { overflow-x: hidden; }
+    :focus-visible { outline: 2px solid var(--navy-2); outline-offset: 2px; border-radius: 6px; }
+    button { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding-left: max(20px, env(safe-area-inset-left));
+      padding-right: max(20px, env(safe-area-inset-right));
+    }
+    @media (min-width: 768px) {
+      .container { padding-left: max(32px, env(safe-area-inset-left)); padding-right: max(32px, env(safe-area-inset-right)); }
+    }
+
+    /* =========================================================
+       BREADCRUMB
+       ========================================================= */
     .safety-breadcrumb {
       display: flex; align-items: center; gap: 7px;
-      margin: 20px 0 16px; font-size: 0.76rem;
-      color: var(--text-secondary); flex-wrap: wrap;
+      margin: 20px 0 16px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
     }
     .safety-breadcrumb a {
       color: var(--text-secondary); text-decoration: none;
@@ -39,35 +79,39 @@
     .safety-breadcrumb i { font-size: 0.5rem; opacity: 0.55; }
     .safety-breadcrumb .current { color: var(--text); font-weight: 600; }
 
-    /* ============ HERO ============ */
+    /* =========================================================
+       HERO
+       ========================================================= */
     .safety-hero {
       position: relative;
       overflow: hidden;
       isolation: isolate;
-      background: linear-gradient(135deg, #0f2940 0%, #1a3650 55%, #2a4a6a 100%);
-      border-radius: 22px;
-      padding: 40px 24px 36px;
+      background: var(--navy);
+      border-radius: var(--radius-lg);
+      padding: clamp(36px, 6vw, 56px) clamp(22px, 5vw, 40px);
       text-align: center;
-      color: white;
-      margin-bottom: 20px;
+      color: #fff;
+      margin-bottom: 22px;
     }
     .safety-hero::before {
       content: '';
       position: absolute;
-      top: -30%; right: -15%;
-      width: 400px; height: 400px;
-      background: radial-gradient(circle, rgba(212,184,122,0.22) 0%, transparent 65%);
+      top: -40%; right: -20%;
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, rgba(212,184,122,0.18) 0%, transparent 65%);
       border-radius: 50%;
       pointer-events: none;
       z-index: 0;
     }
     .safety-hero::after {
       content: '';
-      position: absolute;
-      bottom: -30%; left: -15%;
-      width: 340px; height: 340px;
-      background: radial-gradient(circle, rgba(212,184,122,0.10) 0%, transparent 65%);
-      border-radius: 50%;
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at 50% 60%, black 20%, transparent 70%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 60%, black 20%, transparent 70%);
       pointer-events: none;
       z-index: 0;
     }
@@ -83,8 +127,8 @@
       letter-spacing: 1.8px;
       color: var(--gold);
       padding: 5px 12px;
-      background: rgba(212,184,122,0.12);
-      border: 1px solid rgba(212,184,122,0.35);
+      background: rgba(212,184,122,0.10);
+      border: 1px solid rgba(212,184,122,0.30);
       border-radius: 40px;
       margin-bottom: 14px;
     }
@@ -92,20 +136,19 @@
 
     .safety-hero h1 {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(1.7rem, 5vw, 2.4rem);
+      font-size: clamp(1.6rem, 4.6vw, 2.2rem);
       font-weight: 800;
       line-height: 1.15;
       letter-spacing: -0.6px;
-      margin-bottom: 10px;
+      margin: 0 0 10px;
     }
     .safety-hero p {
-      font-size: clamp(0.85rem, 2vw, 0.95rem);
-      color: rgba(255,255,255,0.8);
-      line-height: 1.55;
+      font-size: clamp(0.85rem, 2vw, 0.94rem);
+      color: rgba(255,255,255,0.72);
+      line-height: 1.6;
       max-width: 500px;
       margin: 0 auto 22px;
     }
-
     .safety-hero-actions {
       display: flex;
       flex-wrap: wrap;
@@ -122,43 +165,39 @@
       text-decoration: none;
       font-weight: 700;
       font-size: 0.85rem;
-      transition: all 0.2s;
-      font-family: inherit;
-      border: none;
-      cursor: pointer;
-      min-height: 44px;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s, border-color 0.2s;
+      min-height: 46px;
     }
+    .safety-hero-btn:active { transform: scale(0.97); }
     .safety-hero-btn.danger {
       background: var(--danger);
-      color: white;
-      box-shadow: 0 6px 20px rgba(220,38,38,0.35);
+      color: #fff;
     }
     .safety-hero-btn.danger:hover {
       background: #b91c1c;
-      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(220,38,38,0.35);
     }
     .safety-hero-btn.ghost {
-      background: rgba(255,255,255,0.1);
-      color: white;
-      border: 1px solid rgba(255,255,255,0.2);
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.20);
     }
     .safety-hero-btn.ghost:hover {
-      background: rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.15);
+      border-color: rgba(255,255,255,0.30);
     }
+    .safety-hero-btn i { font-size: 0.72rem; }
 
-    /* ============ QUICK RULES ============ */
+    /* =========================================================
+       QUICK RULES
+       ========================================================= */
     .quick-rules {
-      background: linear-gradient(135deg, #f8fbfe 0%, #f1f6fb 100%);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-left: 4px solid var(--gold);
-      border-radius: 14px;
+      border-radius: var(--radius);
       padding: 20px 22px;
-      margin-bottom: 28px;
-    }
-    [data-theme="dark"] .quick-rules {
-      background: rgba(212,184,122,0.06);
+      margin-bottom: 32px;
     }
     .quick-rules h2 {
       font-size: 0.78rem;
@@ -166,11 +205,12 @@
       text-transform: uppercase;
       letter-spacing: 1.2px;
       color: var(--gold-deep);
-      margin-bottom: 14px;
+      margin: 0 0 14px;
       display: flex;
       align-items: center;
       gap: 7px;
     }
+    .quick-rules h2 i { font-size: 0.72rem; }
     .quick-rules ol {
       list-style: none;
       padding: 0;
@@ -191,11 +231,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 24px;
-      height: 24px;
+      width: 24px; height: 24px;
       border-radius: 50%;
       background: var(--navy-2);
-      color: white;
+      color: #fff;
       font-size: 0.7rem;
       font-weight: 800;
       flex-shrink: 0;
@@ -207,18 +246,37 @@
     }
     [data-theme="dark"] .quick-rules li strong { color: var(--gold); }
 
-    /* ============ FILTER PILLS ============ */
+    /* =========================================================
+       SECTION HEAD
+       ========================================================= */
+    .safety-section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.2rem, 3.4vw, 1.4rem);
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+      margin: 0 0 4px;
+    }
+    .safety-section-sub {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin: 0 0 16px;
+    }
+
+    /* =========================================================
+       FILTER PILLS
+       ========================================================= */
     .safety-filters {
       display: flex;
       gap: 6px;
       overflow-x: auto;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
-      padding: 4px 0 14px;
+      padding: 2px 0 14px;
       margin-bottom: 4px;
     }
     .safety-filters::-webkit-scrollbar { display: none; }
-
     .safety-filter {
       flex-shrink: 0;
       padding: 8px 16px;
@@ -231,90 +289,86 @@
       cursor: pointer;
       transition: all 0.2s;
       white-space: nowrap;
-      font-family: inherit;
       min-height: 36px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
     }
     .safety-filter:hover { border-color: var(--navy-2); color: var(--text); }
     .safety-filter.active {
       background: var(--navy-2);
-      color: white;
+      color: #fff;
       border-color: var(--navy-2);
     }
 
-    /* ============ TIP CARDS ============ */
+    /* =========================================================
+       TIP CARDS
+       ========================================================= */
     .safety-tips-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 32px;
     }
-
     .safety-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: var(--radius);
       overflow: hidden;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .safety-card:hover {
+    .safety-card:hover { border-color: rgba(212,184,122,0.4); }
+    .safety-card.open {
       border-color: rgba(212,184,122,0.5);
-      box-shadow: 0 6px 18px rgba(15,41,64,0.06);
+      box-shadow: var(--shadow-sm);
     }
 
     .safety-card-header {
       display: flex;
       align-items: center;
       gap: 14px;
-      padding: 18px 20px;
+      padding: 16px 18px;
       cursor: pointer;
       user-select: none;
+      min-height: 68px;
+      transition: background 0.15s;
     }
+    .safety-card-header:hover { background: var(--surface-alt); }
+    .safety-card-header:focus-visible { outline-offset: -4px; }
 
     .safety-icon {
-      width: 44px;
-      height: 44px;
+      width: 42px; height: 42px;
       border-radius: 11px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1rem;
+      font-size: 0.95rem;
       flex-shrink: 0;
     }
     .safety-icon.do {
-      background: linear-gradient(135deg, var(--navy-2), #2a4a6a);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--gold-deep);
+    }
+    [data-theme="dark"] .safety-icon.do {
+      background: rgba(212,184,122,0.08);
+      border-color: rgba(212,184,122,0.2);
       color: var(--gold);
     }
-    .safety-icon.dont {
-      background: var(--danger);
-      color: white;
-    }
-    .safety-icon.caution {
-      background: var(--warn);
-      color: white;
-    }
-    .safety-icon.tip {
-      background: var(--safe);
-      color: white;
-    }
+    .safety-icon.dont { background: var(--danger); color: #fff; }
+    .safety-icon.caution { background: var(--warn); color: #fff; }
+    .safety-icon.safe { background: var(--safe); color: #fff; }
 
-    .safety-card-title {
-      flex: 1;
-      min-width: 0;
-    }
+    .safety-card-title { flex: 1; min-width: 0; }
     .safety-card-title h3 {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 800;
       color: var(--text);
-      margin-bottom: 3px;
+      margin: 0 0 3px;
       line-height: 1.3;
     }
     .safety-card-title p {
       font-size: 0.76rem;
       color: var(--text-secondary);
       line-height: 1.4;
+      margin: 0;
     }
 
     .safety-card-arrow {
@@ -323,22 +377,23 @@
       flex-shrink: 0;
       transition: transform 0.25s;
     }
-    .safety-card.open .safety-card-arrow {
-      transform: rotate(180deg);
-    }
+    .safety-card.open .safety-card-arrow { transform: rotate(180deg); }
 
     .safety-card-body {
-      padding: 0 20px 20px;
+      padding: 0 18px 18px;
       display: none;
       font-size: 0.86rem;
       color: var(--text-secondary);
       line-height: 1.7;
+      animation: fadeIn 0.2s ease;
     }
     .safety-card.open .safety-card-body { display: block; }
-
-    .safety-card-body p {
-      margin-bottom: 10px;
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
+
+    .safety-card-body p { margin: 0 0 10px; }
     .safety-card-body p:last-child { margin-bottom: 0; }
     .safety-card-body ul {
       list-style: none;
@@ -392,105 +447,94 @@
       background: var(--safe-bg);
       border-left-color: var(--safe);
     }
-    .safety-callout strong {
-      color: var(--text);
-      font-weight: 700;
-    }
-    [data-theme="dark"] .safety-callout { background: rgba(255,255,255,0.03); }
-    [data-theme="dark"] .safety-callout.danger { background: rgba(220,38,38,0.08); }
-    [data-theme="dark"] .safety-callout.warn { background: rgba(245,158,11,0.1); }
-    [data-theme="dark"] .safety-callout.safe { background: rgba(22,163,74,0.1); }
+    .safety-callout strong { color: var(--text); font-weight: 700; }
 
-    /* ============ VERIFICATION NOTE ============ */
+    /* =========================================================
+       VERIFICATION NOTE
+       ========================================================= */
     .verify-note {
-      background: linear-gradient(135deg, #0f2940, #1a3650);
-      border-radius: 16px;
-      padding: 24px 22px;
-      color: white;
-      margin-bottom: 28px;
-      position: relative;
-      overflow: hidden;
+      background: var(--navy);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 4.5vw, 32px) clamp(20px, 4vw, 28px);
+      color: #fff;
+      margin-bottom: 32px;
     }
-    .verify-note::before {
-      content: '';
-      position: absolute;
-      top: -40%; right: -15%;
-      width: 260px; height: 260px;
-      background: radial-gradient(circle, rgba(212,184,122,0.18) 0%, transparent 65%);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-    .verify-note > * { position: relative; z-index: 1; }
     .verify-note h3 {
       font-family: 'Playfair Display', serif;
-      font-size: 1.15rem;
+      font-size: clamp(1.1rem, 3vw, 1.25rem);
       font-weight: 800;
-      margin-bottom: 8px;
+      margin: 0 0 8px;
       display: flex;
       align-items: center;
       gap: 10px;
     }
-    .verify-note h3 i {
-      color: var(--gold);
-      font-size: 1rem;
-    }
+    .verify-note h3 i { color: var(--gold); font-size: 1rem; }
     .verify-note p {
       font-size: 0.85rem;
-      color: rgba(255,255,255,0.8);
-      line-height: 1.65;
-      margin-bottom: 10px;
+      color: rgba(255,255,255,0.78);
+      line-height: 1.7;
+      margin: 0 0 12px;
     }
     .verify-note p:last-child { margin-bottom: 0; }
-    .verify-note strong {
-      color: var(--gold);
-      font-weight: 700;
+    .verify-note strong { color: var(--gold); font-weight: 700; }
+    .verify-note .no-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 16px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 10px;
+      margin: 10px 0;
+      font-size: 0.82rem;
+    }
+    .verify-note .no-list span {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.5;
+    }
+    .verify-note .no-list i {
+      color: #ef4444;
+      font-size: 0.7rem;
+      margin-top: 3px;
+      flex-shrink: 0;
     }
 
-    /* ============ REPORT SECTION ============ */
+    /* =========================================================
+       REPORT
+       ========================================================= */
     .report-section {
-      background: linear-gradient(135deg, #0f2940, #1a3650);
-      border-radius: 20px;
-      padding: 32px 24px;
-      color: white;
+      background: var(--navy);
+      border-radius: var(--radius-lg);
+      padding: clamp(28px, 5vw, 40px) clamp(20px, 4vw, 32px);
+      color: #fff;
       text-align: center;
-      margin-bottom: 30px;
-      position: relative;
-      overflow: hidden;
+      margin-bottom: 40px;
     }
-    .report-section::before {
-      content: '';
-      position: absolute;
-      top: -30%; right: -15%;
-      width: 320px; height: 320px;
-      background: radial-gradient(circle, rgba(220,38,38,0.18) 0%, transparent 65%);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-    .report-section > * { position: relative; z-index: 1; }
     .report-icon {
-      width: 56px;
-      height: 56px;
+      width: 52px; height: 52px;
       border-radius: 50%;
       background: rgba(220,38,38,0.15);
-      border: 1px solid rgba(220,38,38,0.3);
-      color: #ff6b6b;
+      border: 1px solid rgba(220,38,38,0.30);
+      color: #f87171;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.3rem;
+      font-size: 1.15rem;
       margin: 0 auto 16px;
     }
     .report-section h3 {
       font-family: 'Playfair Display', serif;
-      font-size: 1.3rem;
+      font-size: clamp(1.15rem, 3vw, 1.3rem);
       font-weight: 800;
-      margin-bottom: 8px;
+      margin: 0 0 8px;
       letter-spacing: -0.3px;
     }
     .report-section p {
       font-size: 0.85rem;
-      color: rgba(255,255,255,0.8);
-      line-height: 1.55;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.6;
       max-width: 440px;
       margin: 0 auto 20px;
     }
@@ -501,46 +545,38 @@
       gap: 8px;
       padding: 14px 28px;
       background: var(--danger);
-      color: white;
+      color: #fff;
       border-radius: 40px;
       text-decoration: none;
       font-weight: 800;
       font-size: 0.9rem;
-      transition: all 0.2s;
-      box-shadow: 0 6px 20px rgba(220,38,38,0.35);
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
       min-height: 48px;
     }
     .report-btn:hover {
       background: #b91c1c;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(220,38,38,0.45);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(220,38,38,0.35);
     }
+    .report-btn:active { transform: translateY(0); }
 
-    /* ============ SECTION HEADING ============ */
-    .safety-section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--text);
-      letter-spacing: -0.3px;
-      line-height: 1.2;
-      margin-bottom: 4px;
+    /* =========================================================
+       RESPONSIVE / MOTION
+       ========================================================= */
+    @media (max-width: 1023px) {
+      input, select, textarea { font-size: 16px !important; }
     }
-    .safety-section-sub {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      margin-bottom: 16px;
-    }
-
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation: none !important;
         transition: none !important;
+        scroll-behavior: auto !important;
       }
     }
   </style>
 </head>
 <body>
+
   <nav class="navbar">
     <div class="container nav-container">
       <a href="/" class="logo-wrapper">
@@ -557,10 +593,10 @@
         <a href="/contact.html">Contact</a>
       </div>
       <div class="nav-actions">
-        <button class="icon-btn" id="themeToggle" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
-        <a href="/favorites.html" class="icon-btn" style="position:relative;text-decoration:none;">
+        <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+        <a href="/favorites.html" class="icon-btn" style="position:relative;text-decoration:none;" aria-label="Favorites">
           <i class="fas fa-heart"></i>
-          <span id="favBadge">0</span>
+          <span id="favBadge" hidden>0</span>
         </a>
         <div id="headerUserArea">
           <div class="avatar" id="userAvatar" onclick="openSignup()">ZA</div>
@@ -569,20 +605,20 @@
     </div>
   </nav>
 
-  <div class="container">
+  <main class="container">
 
     <div class="safety-breadcrumb">
       <a href="/">Home</a>
-      <i class="fas fa-chevron-right"></i>
+      <i class="fas fa-chevron-right" aria-hidden="true"></i>
       <a href="/support.html">Support</a>
-      <i class="fas fa-chevron-right"></i>
+      <i class="fas fa-chevron-right" aria-hidden="true"></i>
       <span class="current">Safety Tips</span>
     </div>
 
-    <!-- ============ HERO ============ -->
+    <!-- HERO -->
     <section class="safety-hero">
       <span class="safety-hero-eyebrow">
-        <i class="fas fa-shield-halved"></i> Your safety comes first
+        <i class="fas fa-shield-halved" aria-hidden="true"></i> Your safety comes first
       </span>
       <h1>Stay safe on Zaure</h1>
       <p>Simple habits that protect you — whether you're buying a phone, ordering in bulk, or booking a service.</p>
@@ -590,17 +626,17 @@
         <a href="https://wa.me/2349042339411?text=URGENT%3A%20I%20need%20to%20report%20a%20safety%20issue%20or%20suspicious%20activity%20on%20Zaure."
            target="_blank" rel="noopener"
            class="safety-hero-btn danger">
-          <i class="fas fa-exclamation-triangle"></i> Report now
+          <i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Report now
         </a>
         <a href="#safety-tips" class="safety-hero-btn ghost">
-          <i class="fas fa-list-check"></i> Read the tips
+          <i class="fas fa-list-check" aria-hidden="true"></i> Read the tips
         </a>
       </div>
     </section>
 
-    <!-- ============ QUICK RULES ============ -->
+    <!-- QUICK RULES -->
     <div class="quick-rules">
-      <h2><i class="fas fa-bolt"></i> The 5 rules to remember</h2>
+      <h2><i class="fas fa-bolt" aria-hidden="true"></i> The 5 rules to remember</h2>
       <ol>
         <li><strong>Inspect before you pay.</strong> See the item, test it, then pay.</li>
         <li><strong>Meet in public.</strong> Shopping malls, busy markets, police stations. Never at home.</li>
@@ -610,32 +646,32 @@
       </ol>
     </div>
 
-    <!-- ============ TIPS ============ -->
+    <!-- TIPS -->
     <section id="safety-tips">
       <h2 class="safety-section-title">Safety tips by situation</h2>
       <p class="safety-section-sub">Tap any tip to read more</p>
 
-      <div class="safety-filters" id="safetyFilters">
-        <button type="button" class="safety-filter active" data-cat="all">All tips</button>
-        <button type="button" class="safety-filter" data-cat="buying">Buying</button>
-        <button type="button" class="safety-filter" data-cat="selling">Selling</button>
-        <button type="button" class="safety-filter" data-cat="wholesale">Wholesale</button>
-        <button type="button" class="safety-filter" data-cat="services">Zaure Clean</button>
-        <button type="button" class="safety-filter" data-cat="hotspots">Hotspots</button>
-        <button type="button" class="safety-filter" data-cat="scams">Scam patterns</button>
+      <div class="safety-filters" id="safetyFilters" role="tablist" aria-label="Filter tips">
+        <button type="button" class="safety-filter active" data-cat="all" aria-pressed="true">All tips</button>
+        <button type="button" class="safety-filter" data-cat="buying" aria-pressed="false">Buying</button>
+        <button type="button" class="safety-filter" data-cat="selling" aria-pressed="false">Selling</button>
+        <button type="button" class="safety-filter" data-cat="wholesale" aria-pressed="false">Wholesale</button>
+        <button type="button" class="safety-filter" data-cat="services" aria-pressed="false">Zaure Clean</button>
+        <button type="button" class="safety-filter" data-cat="hotspots" aria-pressed="false">Hotspots</button>
+        <button type="button" class="safety-filter" data-cat="scams" aria-pressed="false">Scam patterns</button>
       </div>
 
       <div class="safety-tips-list" id="safetyList">
 
-        <!-- ============ BUYING ============ -->
+        <!-- BUYING -->
         <div class="safety-card" data-cat="buying">
-          <div class="safety-card-header">
-            <div class="safety-icon do"><i class="fas fa-map-pin"></i></div>
+          <div class="safety-card-header" role="button" tabindex="0" aria-expanded="false">
+            <div class="safety-icon do"><i class="fas fa-map-pin" aria-hidden="true"></i></div>
             <div class="safety-card-title">
               <h3>Meet in a safe, public place</h3>
               <p>Where to meet — and where never to meet</p>
             </div>
-            <i class="fas fa-chevron-down safety-card-arrow"></i>
+            <i class="fas fa-chevron-down safety-card-arrow" aria-hidden="true"></i>
           </div>
           <div class="safety-card-body">
             <p>Choose a well-lit, busy public location. Good options:</p>
@@ -653,13 +689,13 @@
         </div>
 
         <div class="safety-card" data-cat="buying">
-          <div class="safety-card-header">
-            <div class="safety-icon do"><i class="fas fa-magnifying-glass"></i></div>
+          <div class="safety-card-header" role="button" tabindex="0" aria-expanded="false">
+            <div class="safety-icon do"><i class="fas fa-magnifying-glass" aria-hidden="true"></i></div>
             <div class="safety-card-title">
               <h3>Inspect the item before paying</h3>
               <p>How to check properly — especially electronics</p>
             </div>
-            <i class="fas fa-chevron-down safety-card-arrow"></i>
+            <i class="fas fa-chevron-down safety-card-arrow" aria-hidden="true"></i>
           </div>
           <div class="safety-card-body">
             <p>Don't rush. A patient check saves you money and hassle.</p>
@@ -677,13 +713,13 @@
         </div>
 
         <div class="safety-card" data-cat="buying">
-          <div class="safety-card-header">
-            <div class="safety-icon dont"><i class="fas fa-money-bill-transfer"></i></div>
+          <div class="safety-card-header" role="button" tabindex="0" aria-expanded="false">
+            <div class="safety-icon dont"><i class="fas fa-money-bill-transfer" aria-hidden="true"></i></div>
             <div class="safety-card-title">
               <h3>Never pay in advance</h3>
               <p>No deposits. No booking fees. No exceptions.</p>
             </div>
-            <i class="fas fa-chevron-down safety-card-arrow"></i>
+            <i class="fas fa-chevron-down safety-card-arrow" aria-hidden="true"></i>
           </div>
           <div class="safety-card-body">
             <p>This is the #1 rule. If you pay before seeing the item, you've handed over your money with no protection. Zaure is not an escrow — we cannot recover payments made directly to a seller.</p>
@@ -702,13 +738,13 @@
         </div>
 
         <div class="safety-card" data-cat="buying">
-          <div class="safety-card-header">
-            <div class="safety-icon caution"><i class="fas fa-brain"></i></div>
+          <div class="safety-card-header" role="button" tabindex="0" aria-expanded="false">
+            <div class="safety-icon caution"><i class="fas fa-brain" aria-hidden="true"></i></div>
             <div class="safety-card-title">
               <h3>Trust your instincts</h3>
               <p>If it feels too good to be true, it is</p>
             </div>
-            <i class="fas fa-chevron-down safety-card-arrow"></i>
+            <i class="fas fa-chevron-down safety-card-arrow" aria-hidden="true"></i>
           </div>
           <div class="safety-card-body">
             <p>Pressure tactics are a warning sign. Legitimate sellers don't rush you.</p>
@@ -722,15 +758,15 @@
           </div>
         </div>
 
-        <!-- ============ SELLING ============ -->
+        <!-- SELLING -->
         <div class="safety-card" data-cat="selling">
-          <div class="safety-card-header">
-            <div class="safety-icon dont"><i class="fas fa-user-secret"></i></div>
+          <div class="safety-card-header" role="button" tabindex="0" aria-expanded="false">
+            <div class="safety-icon dont"><i class="fas fa-user-secret" aria-hidden="true"></i></div>
             <div class="safety-card-title">
               <h3>Watch for buyer scams</h3>
               <p>Fake payment screenshots, overpayment, "agent" tricks</p>
             </div>
-            <i class="fas fa-chevron-down safety-card-arrow"></i>
+            <i class="fas fa-chevron-down safety-card-arrow" aria-hidden="true"></i>
           </div>
           <div class="safety-card-body">
             <p>As a seller, you're just as exposed as buyers. Common tricks:</p>
@@ -748,13 +784,13 @@
         </div>
 
         <div class="safety-card" data-cat="selling">
-          <div class="safety-icon caution"><i class="fas fa-address-card"></i></div>
-          <div class="safety-card-header">
+          <div class="safety-card-header" role="button" tabindex="0" aria-expanded="false">
+            <div class="safety-icon caution"><i class="fas fa-address-card" aria-hidden="true"></i></div>
             <div class="safety-card-title">
               <h3>Protect your personal information</h3>
               <p>What to share, what to keep private</p>
             </div>
-            <i class="fas fa-chevron-down safety-card-arrow"></i>
+            <i class="fas fa-chevron-down safety-card-arrow" aria-hidden="true"></i>
           </div>
           <div class="safety-card-body">
             <p>You'll need to share contact details to sell — but only the right ones.</p>
@@ -767,15 +803,15 @@
           </div>
         </div>
 
-        <!-- ============ WHOLESALE / B2B ============ -->
+        <!-- WHOLESALE -->
         <div class="safety-card" data-cat="wholesale">
-          <div class="safety-card-header">
-            <div class="safety-icon do"><i class="fas fa-cubes"></i></div>
+          <div class="safety-card-header" role="button" tabindex="0" aria-expanded="false">
+            <div class="safety-icon do"><i class="fas fa-cubes" aria-hidden="true"></i></div>
             <div class="safety-card-title">
               <h3>Wholesale &amp; B2B: extra due diligence</h3>
               <p>Bulk orders need more checks than single purchases</p>
             </div>
-            <i class="fas fa-chevron-down safety-card-arrow"></i>
+            <i class="fas fa-chevron-down safety-card-arrow" aria-hidden="true"></i>
           </div>
           <div class="safety-card-body">
             <p>When you're spending ₦500,000+ on a bulk order, the checks should be proportionally bigger:</p>
@@ -794,15 +830,15 @@
           </div>
         </div>
 
-        <!-- ============ ZAURE CLEAN ============ -->
+        <!-- ZAURE CLEAN -->
         <div class="safety-card" data-cat="services">
-          <div class="safety-card-header">
-            <div class="safety-icon safe"><i class="fas fa-hand-sparkles"></i></div>
+          <div class="safety-card-header" role="button" tabindex="0" aria-expanded="false">
+            <div class="safety-icon safe"><i class="fas fa-hand-sparkles" aria-hidden="true"></i></div>
             <div class="safety-card-title">
               <h3>Zaure Clean: what to expect on-site</h3>
               <p>How to verify our staff and prepare your space</p>
             </div>
-            <i class="fas fa-chevron-down safety-card-arrow"></i>
+            <i class="fas fa-chevron-down safety-card-arrow" aria-hidden="true"></i>
           </div>
           <div class="safety-card-body">
             <p>Zaure Clean is operated directly by Zaure Technologies — not a third party. Staff are trained and vetted.</p>
@@ -819,15 +855,15 @@
           </div>
         </div>
 
-        <!-- ============ HOTSPOTS ============ -->
+        <!-- HOTSPOTS -->
         <div class="safety-card" data-cat="hotspots">
-          <div class="safety-card-header">
-            <div class="safety-icon caution"><i class="fas fa-fire"></i></div>
+          <div class="safety-card-header" role="button" tabindex="0" aria-expanded="false">
+            <div class="safety-icon caution"><i class="fas fa-fire" aria-hidden="true"></i></div>
             <div class="safety-card-title">
               <h3>Hotspots: what we know and what we don't</h3>
               <p>How to use the discovery guide safely</p>
             </div>
-            <i class="fas fa-chevron-down safety-card-arrow"></i>
+            <i class="fas fa-chevron-down safety-card-arrow" aria-hidden="true"></i>
           </div>
           <div class="safety-card-body">
             <p>Hotspots is a discovery guide — not a booking platform and not a review site. We provide information about places across Nigeria, but we don't own or operate any of them.</p>
@@ -840,29 +876,23 @@
           </div>
         </div>
 
-        <!-- ============ SCAM PATTERNS ============ -->
+        <!-- SCAMS -->
         <div class="safety-card" data-cat="scams">
-          <div class="safety-card-header">
-            <div class="safety-icon dont"><i class="fas fa-mask"></i></div>
+          <div class="safety-card-header" role="button" tabindex="0" aria-expanded="false">
+            <div class="safety-icon dont"><i class="fas fa-mask" aria-hidden="true"></i></div>
             <div class="safety-card-title">
               <h3>Recognise the 6 common scam patterns</h3>
               <p>The tricks you'll see most often in Nigeria</p>
             </div>
-            <i class="fas fa-chevron-down safety-card-arrow"></i>
+            <i class="fas fa-chevron-down safety-card-arrow" aria-hidden="true"></i>
           </div>
           <div class="safety-card-body">
             <p><strong>1. "I'm out of town — I'll ship it."</strong> Seller claims to be in another city/state and offers to send a courier after you pay. No inspection possible. Always a scam in 95% of cases.</p>
-
             <p><strong>2. The fake alert.</strong> "Check your phone, alert has entered." Buyer shows you a fake bank SMS screenshot. Never trust SMS — check your actual account balance in the app.</p>
-
             <p><strong>3. The overpayment refund.</strong> "I accidentally sent ₦X instead of ₦Y, please refund the difference." The original transfer was fake, the refund you send is real.</p>
-
             <p><strong>4. The military/pastor emergency.</strong> "I'm a soldier at the front line, I can only do bank transfer, my wife will collect." Fabricated credentials to bypass your caution. It's always a scam.</p>
-
             <p><strong>5. The "agent" pickup.</strong> Buyer's "agent" arrives, pays cash, collects goods — then days later, the "buyer" claims never to have received anything and reports you. Always get written confirmation from the buyer that their agent collected the item.</p>
-
             <p><strong>6. The fake Zaure verification fee.</strong> Someone messages you claiming to be from Zaure, saying your account will be suspended if you don't pay ₦5,000 for verification. <strong>Zaure never charges for verification and never asks for payment via DM.</strong> Report and block.</p>
-
             <div class="safety-callout danger">
               <strong>None of these tricks are new.</strong> The same 6 have been used for years. Now you know them — you'll spot them coming.
             </div>
@@ -872,27 +902,27 @@
       </div>
     </section>
 
-    <!-- ============ VERIFICATION REALITY ============ -->
+    <!-- VERIFICATION REALITY -->
     <div class="verify-note">
-      <h3><i class="fas fa-shield-halved"></i> What "Verified" actually means</h3>
+      <h3><i class="fas fa-shield-halved" aria-hidden="true"></i> What "Verified" actually means</h3>
       <p>
         A <strong>Verified badge</strong> means we've checked certain details — usually phone number, email, and for business verification, CAC registration and physical address. It does not mean:
       </p>
-      <p>
-        ❌ That the seller will never scam you.<br>
-        ❌ That the item is exactly as described.<br>
-        ❌ That the seller is honest, reliable, or fast.<br>
-        ❌ That Zaure will refund you if things go wrong.
-      </p>
+      <div class="no-list">
+        <span><i class="fas fa-times" aria-hidden="true"></i> That the seller will never scam you.</span>
+        <span><i class="fas fa-times" aria-hidden="true"></i> That the item is exactly as described.</span>
+        <span><i class="fas fa-times" aria-hidden="true"></i> That the seller is honest, reliable, or fast.</span>
+        <span><i class="fas fa-times" aria-hidden="true"></i> That Zaure will refund you if things go wrong.</span>
+      </div>
       <p>
         Verification is one signal, not a guarantee. Always do your own due diligence — inspect, meet, check. Trust, but verify.
       </p>
     </div>
 
-    <!-- ============ REPORT ============ -->
+    <!-- REPORT -->
     <section class="report-section">
       <div class="report-icon">
-        <i class="fas fa-exclamation-triangle"></i>
+        <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
       </div>
       <h3>See something suspicious?</h3>
       <p>
@@ -902,26 +932,26 @@
          target="_blank"
          rel="noopener"
          class="report-btn">
-        <i class="fab fa-whatsapp"></i> Report on WhatsApp
+        <i class="fab fa-whatsapp" aria-hidden="true"></i> Report on WhatsApp
       </a>
     </section>
 
-  </div>
+  </main>
 
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col brand">
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
             <span style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:white;">Zaure</span>
             <span style="font-size:0.7rem;color:#94A3B8;">Buy with Confidence</span>
           </div>
           <p>Nigeria's most trusted online marketplace. Buy, sell, or trade locally. No commission, no middlemen.</p>
           <div class="social">
-            <a href="https://twitter.com/zauretech" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-            <a href="https://instagram.com/zauretech" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            <a href="https://linkedin.com/company/zauretech" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-            <a href="https://facebook.com/zauretech" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://twitter.com/zauretech" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="https://instagram.com/zauretech" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://linkedin.com/company/zauretech" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://facebook.com/zauretech" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
           </div>
         </div>
         <div class="footer-col">
@@ -931,7 +961,7 @@
           <a href="/services.html">Find a Pro</a>
           <a href="/category.html?slug=fashion">Fashion</a>
           <a href="/category.html?slug=electronics">Electronics</a>
-          <a href="/category.html?slug=home-kitchen">Home & Kitchen</a>
+          <a href="/category.html?slug=home-kitchen">Home &amp; Kitchen</a>
         </div>
         <div class="footer-col">
           <h4>Support</h4>
@@ -952,12 +982,8 @@
           <div class="badges-row">
             <span class="badge-item"><i class="fas fa-shield-alt"></i> Verified Users</span>
             <span class="badge-item"><i class="fas fa-handshake"></i> No Commission</span>
-            <span class="badge-item"><i class="fas fa-user-check"></i> Identity Verified</span>
             <span class="badge-item"><i class="fas fa-lock"></i> Secure Platform</span>
             <span class="badge-item"><i class="fas fa-clock"></i> 24/7 Support</span>
-            <span class="badge-item"><i class="fas fa-star"></i> Trusted by Thousands</span>
-            <span class="badge-item"><i class="fas fa-phone"></i> Direct Contact</span>
-            <span class="badge-item"><i class="fas fa-credit-card"></i> Secure Payments</span>
           </div>
         </div>
         <div class="footer-bottom">
@@ -969,18 +995,18 @@
   </footer>
 
   <div class="bottom-nav">
-    <a href="/" class="nav-item"><i class="fas fa-home"></i><span>Home</span></a>
-    <a href="/categories.html" class="nav-item"><i class="fas fa-th-large"></i><span>Categories</span></a>
-    <button class="post-btn" id="fabPostAd"><i class="fas fa-plus"></i></button>
-    <a href="/favorites.html" class="nav-item"><i class="fas fa-heart"></i><span>Favorites</span></a>
-    <a href="/profile.html" class="nav-item"><i class="fas fa-user"></i><span>Profile</span></a>
+    <a href="/" class="nav-item"><i class="fas fa-home" aria-hidden="true"></i><span>Home</span></a>
+    <a href="/categories.html" class="nav-item"><i class="fas fa-th-large" aria-hidden="true"></i><span>Categories</span></a>
+    <button class="post-btn" id="fabPostAd" aria-label="Post an ad"><i class="fas fa-plus" aria-hidden="true"></i></button>
+    <a href="/favorites.html" class="nav-item"><i class="fas fa-heart" aria-hidden="true"></i><span>Favorites</span></a>
+    <a href="/profile.html" class="nav-item"><i class="fas fa-user" aria-hidden="true"></i><span>Profile</span></a>
   </div>
 
   <div class="modal-overlay" id="signupModal">
     <div class="modal">
       <div class="modal-header">
         <h3>Create your account</h3>
-        <button class="modal-close" id="closeSignupModalBtn"><i class="fas fa-times"></i></button>
+        <button class="modal-close" id="closeSignupModalBtn" aria-label="Close"><i class="fas fa-times" aria-hidden="true"></i></button>
       </div>
       <form id="signupForm" class="modal-form">
         <label for="signupName">Full Name</label>
@@ -991,7 +1017,7 @@
         <div class="custom-select" id="stateSelect">
           <div class="custom-select-trigger" id="stateTrigger">
             <span>Select your state</span>
-            <i class="fas fa-chevron-down"></i>
+            <i class="fas fa-chevron-down" aria-hidden="true"></i>
           </div>
           <div class="custom-select-dropdown" id="stateDropdown">
             <input type="text" id="stateSearchInput" placeholder="Search state...">
@@ -1001,7 +1027,7 @@
         <input type="hidden" id="signupState" value="">
         <label class="terms-checkbox">
           <input type="checkbox" id="termsCheckbox" required>
-          <span>By creating an account, you agree to Zaure's <a href="/terms.html" target="_blank">Terms</a> and <a href="/privacy.html" target="_blank">Privacy Policy</a>.</span>
+          <span>By creating an account, you agree to Zaure's <a href="/terms.html" target="_blank" rel="noopener">Terms</a> and <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
         </label>
         <button type="submit" class="btn-primary">Sign Up</button>
       </form>
@@ -1014,11 +1040,23 @@
     'use strict';
 
     /* ============================================================
-       TIP CARD EXPAND/COLLAPSE
+       CARD EXPAND / COLLAPSE (accessible)
        ============================================================ */
+    function toggleCard(card) {
+      const isOpen = card.classList.toggle('open');
+      const header = card.querySelector('.safety-card-header');
+      if (header) header.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
     document.querySelectorAll('.safety-card-header').forEach(function (header) {
       header.addEventListener('click', function () {
-        this.parentElement.classList.toggle('open');
+        toggleCard(this.parentElement);
+      });
+      header.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleCard(this.parentElement);
+        }
       });
     });
 
@@ -1027,17 +1065,27 @@
        ============================================================ */
     const filterBtns = document.querySelectorAll('.safety-filter');
 
+    function setActiveFilter(cat) {
+      filterBtns.forEach(function (b) {
+        const isActive = b.dataset.cat === cat;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+
+      document.querySelectorAll('.safety-card').forEach(function (card) {
+        const show = cat === 'all' || card.dataset.cat === cat;
+        card.style.display = show ? '' : 'none';
+        if (!show && card.classList.contains('open')) {
+          card.classList.remove('open');
+          const header = card.querySelector('.safety-card-header');
+          if (header) header.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
     filterBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        filterBtns.forEach(function (b) { b.classList.remove('active'); });
-        this.classList.add('active');
-        const cat = this.dataset.cat;
-
-        document.querySelectorAll('.safety-card').forEach(function (card) {
-          const show = cat === 'all' || card.dataset.cat === cat;
-          card.style.display = show ? '' : 'none';
-          if (!show) card.classList.remove('open');
-        });
+        setActiveFilter(this.dataset.cat);
       });
     });
 
@@ -1045,17 +1093,29 @@
        INIT
        ============================================================ */
     document.addEventListener('DOMContentLoaded', function () {
-      initStateDropdown();
-      document.getElementById('fabPostAd')?.addEventListener('click', function () {
-        if (!currentUser) { openSignup(); } else { window.location.href = '/post.html'; }
-      });
-      loadUser();
-      initTheme();
-      updateFavoriteBadge();
+      if (typeof initStateDropdown === 'function') initStateDropdown();
+      if (typeof loadUser === 'function') loadUser();
+      if (typeof initTheme === 'function') initTheme();
+      if (typeof updateFavoriteBadge === 'function') updateFavoriteBadge();
 
-      // Auto-open the first card for first-time visitors
+      const fab = document.getElementById('fabPostAd');
+      if (fab) {
+        fab.addEventListener('click', function () {
+          if (typeof currentUser !== 'undefined' && !currentUser) {
+            if (typeof openSignup === 'function') openSignup();
+          } else {
+            window.location.href = '/post.html';
+          }
+        });
+      }
+
+      // Auto-open first card
       const firstCard = document.querySelector('.safety-card');
-      if (firstCard) firstCard.classList.add('open');
+      if (firstCard) {
+        firstCard.classList.add('open');
+        const header = firstCard.querySelector('.safety-card-header');
+        if (header) header.setAttribute('aria-expanded', 'true');
+      }
     });
   })();
   </script>
