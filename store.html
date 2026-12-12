@@ -1139,10 +1139,16 @@
     }
 
     function renderBank(s) {
-      if (!s.has_bank_details) {
-        document.getElementById('bankSection').style.display = 'none';
-        return;
-      }
+  const hasBank =
+    s.has_bank_details === true ||
+    s.has_bank_details === 'TRUE' ||
+    s.hasBankDetails === true ||
+    (s.bank_name && s.bank_account_number && s.bank_account_name);
+
+  if (!hasBank) {
+    document.getElementById('bankSection').style.display = 'none';
+    return;
+  }
       document.getElementById('bankSection').style.display = 'block';
 
       const warning = s.bank_recently_changed ? `
