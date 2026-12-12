@@ -24,35 +24,44 @@
       --wa-green: #25D366;
       --glass-bg: rgba(255, 255, 255, 0.15);
       --glass-border: rgba(255, 255, 255, 0.25);
+      --feed-h: 100vh;
+      --feed-h: 100dvh; /* dynamic viewport — adjusts to URL bar */
     }
 
     * { box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       background-color: #000;
       color: var(--text);
       overflow: hidden;
-      height: 100vh;
       padding: 0 !important;
-      margin: 0;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
+      /* Prevent bounce on iOS when at the ends */
+      overscroll-behavior: none;
     }
 
     .discovery-feed {
-      height: 100vh;
+      height: var(--feed-h);
       width: 100vw;
       overflow-y: scroll;
       scroll-snap-type: y mandatory;
       scrollbar-width: none;
       -ms-overflow-style: none;
       overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
     }
     .discovery-feed::-webkit-scrollbar { display: none; }
 
     /* Individual feed item */
     .feed-item {
-      height: 100vh;
+      height: var(--feed-h);
       width: 100%;
       scroll-snap-align: start;
       scroll-snap-stop: always;
@@ -617,7 +626,7 @@
        LOADER
        ============================================ */
     .loader {
-      height: 100vh;
+      height: var(--feed-h);
       display: flex; flex-direction: column;
       align-items: center; justify-content: center;
       gap: 16px;
@@ -764,15 +773,13 @@
       land: [],
       stores: [],
       userState: null,
-      feed: [],              // [{ item, source, rendered: false }, …]
-      cursor: 0,             // index of the next item to render
-      renderedNodes: [],     // DOM nodes for cleanup
+      feed: [],
+      cursor: 0,
+      renderedNodes: [],
       seenIds: new Set(),
       guestGPS: { lat: null, lng: null, maps: null, state: null },
       deviceInfo: null,
-      muted: true,
-      // Learning
-      dwellMap: new Map(),   // id → ms accumulated on screen
+      dwellMap: new Map(),
       sourceInterest: {
         your_state: 0.2,
         new: 0.3,
@@ -781,12 +788,10 @@
         land: 0.1,
         store: 0.1
       },
-      categoryInterest: {},  // category → number
+      categoryInterest: {},
       fastSwipeStreak: 0,
-      // Per-item view tracking
       itemLastEnterTs: new Map(),
       itemInView: new Set(),
-      // Block cursor for learning
       lastBlockEndAt: 0,
       hasInjectedLand: false,
       hasInjectedStore: false
@@ -812,20 +817,16 @@
       return s;
     }
 
-    /* THE PRICE RESOLVER — same chain as homepage's getPrice() */
     function priceOf(p) {
       if (!p) return null;
-      // retail
       if (p.retail && p.retail.enabled && p.retail.price != null && p.retail.price !== '') {
         const n = Number(p.retail.price);
         if (isFinite(n) && n >= 0) return { price: n, from: false };
       }
-      // wholesale
       if (p.wholesale && p.wholesale.enabled && Array.isArray(p.wholesale.tiers) && p.wholesale.tiers.length) {
         const nums = p.wholesale.tiers.map(t => Number(t.price)).filter(n => isFinite(n) && n > 0);
         if (nums.length) return { price: Math.min(...nums), from: true };
       }
-      // legacy plain price
       const aliases = [p.price, p.retail_price, p.retailPrice, p.unit_price, p.unitPrice, p.amount];
       for (const raw of aliases) {
         if (raw === '' || raw == null) continue;
@@ -931,7 +932,7 @@
       };
     })();
 
-    /* ============ FEED SOURCES (mirror homepage shelves) ============ */
+    /* ============ SHELF FUNCTIONS (mirror homepage) ============ */
     function shelfNew(arr, n) {
       const sorted = [...arr].sort((a, b) => {
         const da = new Date(a.approved_at || a.date || a.submitted_at || 0).getTime();
@@ -980,31 +981,6 @@
       return scored.map(x => x.l).slice(0, n);
     }
 
-    /* ============ BUILD THE INITIAL FEED ============ */
-    function buildInitialFeed() {
-      const feed = [];
-      const add = (items, source) => {
-        for (const it of items) {
-          const key = String(it.id);
-          if (D.seenIds.has(key)) continue;
-          D.seenIds.add(key);
-          feed.push({ item: it, source, _type: 'product' });
-        }
-      };
-
-      // Default order — mirrors homepage shelf importance
-      if (D.userState) add(shelfYourState(D.products, 8), 'your_state');
-      add(shelfNew(D.products, 8), 'new');
-      add(shelfTrending(D.products, 6), 'trending');
-      add(shelfBudget(D.products, 6), 'budget');
-      add(shelfVerifiedLand(D.land, 4), 'land');
-      add(shelfTopStores(D.stores, 3).map(s => ({ ...s, _isStore: true })), 'store');
-      add(shelfNew(D.products, 6), 'new');
-      add(shelfTrending(D.products, 6), 'trending');
-
-      return feed;
-    }
-
     function shelfTopStores(products, n) {
       const map = {};
       products.forEach(p => {
@@ -1031,7 +1007,31 @@
         .slice(0, n || 12);
     }
 
-    /* ============ APPEND MORE FEED (the "never ends" logic) ============ */
+    /* ============ BUILD INITIAL FEED ============ */
+    function buildInitialFeed() {
+      const feed = [];
+      const add = (items, source) => {
+        for (const it of items) {
+          const key = String(it.id);
+          if (D.seenIds.has(key)) continue;
+          D.seenIds.add(key);
+          feed.push({ item: it, source, _type: 'product' });
+        }
+      };
+
+      if (D.userState) add(shelfYourState(D.products, 8), 'your_state');
+      add(shelfNew(D.products, 8), 'new');
+      add(shelfTrending(D.products, 6), 'trending');
+      add(shelfBudget(D.products, 6), 'budget');
+      add(shelfVerifiedLand(D.land, 4), 'land');
+      add(shelfTopStores(D.stores, 3).map(s => ({ ...s, _isStore: true })), 'store');
+      add(shelfNew(D.products, 6), 'new');
+      add(shelfTrending(D.products, 6), 'trending');
+
+      return feed;
+    }
+
+    /* ============ APPEND MORE ============ */
     function appendMoreFeed(targetSize) {
       targetSize = targetSize || 20;
       if (D.feed.length - D.cursor >= targetSize) return;
@@ -1046,8 +1046,6 @@
         }
       };
 
-      // 1. First try: learn-driven rebalance
-      //    Rank the homepage shelves by current interest
       const shelfPool = {
         your_state: shelfYourState(D.products, 30),
         new: shelfNew(D.products, 30),
@@ -1057,12 +1055,10 @@
         store: shelfTopStores(D.stores, 20).map(s => ({ ...s, _isStore: true }))
       };
 
-      // Score shelves against current interests + see what's still unseen
       const scoredShelves = Object.entries(shelfPool).map(([name, items]) => {
         const unseen = remaining(items, D.seenIds);
         if (!unseen.length) return { name, unseen, score: -1 };
         const base = D.sourceInterest[name] || 0.05;
-        // Bonus if this shelf has items in the user's favorite category
         const topCat = topCategory();
         let catMatch = 0;
         if (topCat) {
@@ -1086,10 +1082,7 @@
         added += take;
       }
 
-      // 2. If we STILL couldn't fill (all shelves exhausted), do the graceful
-      //    loop: neighbors → national → seen items as "encore"
       if (added < targetSize) {
-        // Neighbor states
         const neighbors = (typeof NEIGHBOR_STATES !== 'undefined' && D.userState)
           ? NEIGHBOR_STATES[D.userState] || []
           : [];
@@ -1102,14 +1095,12 @@
           added += Math.min(unseen.length, targetSize - added);
         }
 
-        // National fallback
         if (added < targetSize) {
           const unseen = remaining(D.products, D.seenIds);
           add(unseen.slice(0, targetSize - added), 'new');
           added += Math.min(unseen.length, targetSize - added);
         }
 
-        // If catalog truly exhausted, clear seen and loop
         if (added === 0) {
           D.seenIds.clear();
           const freshPool = shelfNew(D.products, 30);
@@ -1128,32 +1119,20 @@
 
     /* ============ INTEREST LEARNING ============ */
     function recordDwell(item, source, dwellMs) {
-      if (!item || dwellMs < 800) return; // ignore fly-bys
+      if (!item || dwellMs < 800) return;
       const weight = Math.min(dwellMs / 5000, 1) * 0.10;
-
-      // Decay everything slightly (recent items dominate)
       for (const k of Object.keys(D.sourceInterest)) D.sourceInterest[k] *= 0.98;
       for (const k of Object.keys(D.categoryInterest)) D.categoryInterest[k] *= 0.98;
-
-      // Bump this source
       D.sourceInterest[source] = (D.sourceInterest[source] || 0) + weight;
-
-      // Bump this category
       if (item.category) {
         const cat = String(item.category).toLowerCase();
         D.categoryInterest[cat] = (D.categoryInterest[cat] || 0) + weight * 0.85;
       }
-
-      // Fast-swipe detection: if dwell < 1200ms, it's a negative signal
-      if (dwellMs < 1200) {
-        D.fastSwipeStreak++;
-      } else {
-        D.fastSwipeStreak = 0;
-      }
+      if (dwellMs < 1200) D.fastSwipeStreak++;
+      else D.fastSwipeStreak = 0;
     }
 
     function applyOverrides() {
-      // Rule A: 3 fast swipes in a row → inject trending
       if (D.fastSwipeStreak >= 3) {
         D.fastSwipeStreak = 0;
         const trending = shelfTrending(D.products, 6).filter(p => !D.seenIds.has(String(p.id)));
@@ -1173,7 +1152,6 @@
       el.dataset.id = String(item.id);
       el.dataset.source = source;
 
-      // Media
       const images = Array.isArray(item.images)
         ? item.images
         : (item.images ? String(item.images).split(',').map(s => s.trim()).filter(Boolean) : []);
@@ -1202,7 +1180,6 @@
         `;
       }
 
-      // Shelf label mapping
       const shelfLabels = {
         your_state: { label: `From ${D.userState || 'Nigeria'}`, icon: 'fa-map-pin' },
         new: { label: 'Just listed', icon: 'fa-bolt' },
@@ -1213,7 +1190,6 @@
       };
       const shelfInfo = shelfLabels[source] || shelfLabels.new;
 
-      // Price
       const pInfo = priceOf(item);
       let priceHtml = '';
       if (pInfo) {
@@ -1222,7 +1198,6 @@
         priceHtml = `<span class="contact-for-price">Contact for price</span>`;
       }
 
-      // Seller
       const seller = item.seller || {};
       const sellerName = seller.name || 'Zaure Seller';
       const sellerInitials = seller.initials || getInitials(sellerName);
@@ -1234,28 +1209,24 @@
                 onerror="this.onerror=null;this.replaceWith(document.createTextNode('${esc(sellerInitials)}'));">`
         : esc(sellerInitials);
 
-      // Is favourite
       const isFav = typeof isFavorite === 'function' && isFavorite(item.id);
       const likeClass = isFav ? 'info-like-small liked' : 'info-like-small';
       const likeIcon = isFav ? 'fas fa-heart' : 'far fa-heart';
 
-      // Description
       const desc = item.description || '';
       const hasLongDesc = desc.length > 80;
 
-      // Time
       const tAgo = timeAgo(item.date || item.approved_at || item.submitted_at);
 
-      // WhatsApp number
       const waNum = normalizePhone(seller.whatsapp || seller.phone || '09042339411');
       const waMsg = `Hello ${sellerName}, I saw "${item.title}" on Zaure Discovery. Is it still available?`;
       const waLink = `https://wa.me/${waNum}?text=${encodeURIComponent(waMsg)}`;
 
-      // Swipe hint (only first item)
       const swipeHint = index === 0
         ? `<div class="swipe-hint"><i class="fas fa-chevron-up"></i>Swipe up</div>`
         : '';
 
+      /* NOTE: location shown ONLY in the top-bar loc-pill — removed from .info-meta */
       el.innerHTML = `
         <div class="media-stage">${mediaHtml}</div>
         <div class="overlay-top"></div>
@@ -1335,7 +1306,6 @@
           </div>
 
           <div class="info-meta">
-            <span><i class="fas fa-map-pin"></i> ${esc(item.location || 'Nigeria')}</span>
             ${tAgo ? `<span><i class="fas fa-clock"></i> ${tAgo}</span>` : ''}
           </div>
 
@@ -1354,9 +1324,7 @@
         </div>
       `;
 
-      // Wire double-tap on the media area
       setupDoubleTap(el, item);
-
       return el;
     }
 
@@ -1434,7 +1402,6 @@
           <div class="info-title">${esc(store.name || 'Store')}</div>
 
           <div class="info-meta">
-            ${store.location ? `<span><i class="fas fa-map-pin"></i> ${esc(store.location)}</span>` : ''}
             <span><i class="fas fa-box"></i> ${store.productCount || 0} products</span>
           </div>
 
@@ -1458,7 +1425,6 @@
 
       let rendered = 0;
       while (rendered < n) {
-        // Ensure we have feed items available
         if (D.cursor >= D.feed.length - 2) {
           appendMoreFeed(20);
         }
@@ -1471,6 +1437,7 @@
 
         feedEl.appendChild(el);
         D.renderedNodes.push(el);
+        if (window.__dViewObserver) window.__dViewObserver.observe(el);
         D.cursor++;
         rendered++;
       }
@@ -1486,7 +1453,6 @@
         if (now - lastTap < 320) {
           const heart = el.querySelector('.giant-heart');
           const likeBtn = el.querySelector('.info-like-small');
-          const saveBtn = el.querySelector('.btn-save');
 
           heart.classList.remove('animate');
           void heart.offsetWidth;
@@ -1494,7 +1460,6 @@
 
           if (likeBtn && !likeBtn.classList.contains('liked')) {
             window.__dToggleLike(null, String(item.id), likeBtn);
-            if (saveBtn) window.__dToggleLike(null, String(item.id), saveBtn, true);
           }
 
           if (navigator.vibrate) navigator.vibrate(10);
@@ -1513,10 +1478,9 @@
       if (typeof toggleFavorite !== 'function') return;
 
       const wasFav = typeof isFavorite === 'function' && isFavorite(id);
-      const isFavNow = toggleFavorite(id);
+      toggleFavorite(id);
       const nowFav = (typeof isFavorite === 'function') ? isFavorite(id) : !wasFav;
 
-      // Sync all like buttons for this item on screen
       document.querySelectorAll(`.feed-item[data-id="${CSS.escape(String(id))}"]`).forEach(node => {
         const smallLike = node.querySelector('.info-like-small');
         const saveBtn = node.querySelector('.btn-save');
@@ -1559,7 +1523,6 @@
 
     /* ============ OBSERVER — LEARNING & PROGRESS ============ */
     function setupObservers() {
-      // Viewability — track dwell time on each item
       const viewObserver = new IntersectionObserver(entries => {
         entries.forEach(en => {
           const el = en.target;
@@ -1576,13 +1539,11 @@
               const dwell = Date.now() - startTs;
               D.dwellMap.set(id, (D.dwellMap.get(id) || 0) + dwell);
 
-              // Record for learning
               const entry = D.feed.find(e => String(e.item.id) === String(id));
               if (entry && !entry.item._isStore) {
                 recordDwell(entry.item, source, dwell);
                 applyOverrides();
 
-                // Log dwell to sheet if > 3s
                 if (dwell > 3000) {
                   logInteraction(entry.item, entry.item.seller?.name || '', 'discovery_dwell', {
                     dwell_ms: dwell,
@@ -1599,23 +1560,21 @@
         threshold: [0, 0.3, 0.7, 1]
       });
 
-      document.querySelectorAll('.feed-item').forEach(el => viewObserver.observe(el));
       window.__dViewObserver = viewObserver;
+      document.querySelectorAll('.feed-item').forEach(el => viewObserver.observe(el));
 
-      // Progress bar — scroll progress through loaded items
       const feed = document.getElementById('discoveryFeed');
       feed.addEventListener('scroll', () => {
         const max = feed.scrollHeight - feed.clientHeight;
         const progress = max > 0 ? (feed.scrollTop / max) * 100 : 0;
-        const bar = document.getElementById('progressFill');
-        if (bar) bar.style.width = Math.min(progress, 100) + '%';
+        document.querySelectorAll('.progress-fill').forEach(bar => {
+          bar.style.width = Math.min(progress, 100) + '%';
+        });
 
-        // When nearing bottom, render more
         if (feed.scrollTop + feed.clientHeight * 1.5 >= feed.scrollHeight) {
           renderNext(6);
         }
 
-        // Remove swipe hint after first scroll
         const hint = document.querySelector('.swipe-hint');
         if (hint && feed.scrollTop > 100) hint.remove();
       }, { passive: true });
@@ -1626,7 +1585,6 @@
       const feedEl = document.getElementById('discoveryFeed');
 
       try {
-        // Load data
         let products = [], land = [], stores = [];
         if (typeof loadProducts === 'function') {
           try { products = await loadProducts(); } catch (e) {}
@@ -1646,7 +1604,6 @@
         D.land = land || [];
         D.stores = stores || [];
 
-        // Get user state
         if (typeof getUserState === 'function') {
           try {
             const maybe = getUserState();
@@ -1663,20 +1620,14 @@
           return;
         }
 
-        // Build initial feed
         D.feed = buildInitialFeed();
-
-        // Pad the feed to ensure we always have next items
         appendMoreFeed(20);
 
-        // Clear loader + render first items
         feedEl.innerHTML = '';
         renderNext(4);
 
-        // Set up observers + progress
         setupObservers();
 
-        // Pre-render a bit more in the background
         setTimeout(() => renderNext(4), 800);
 
       } catch (err) {
