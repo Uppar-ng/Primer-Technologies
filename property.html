@@ -112,7 +112,7 @@
     }
 
     /* ============================================================
-       FEATURED SHELF (gold strip)
+       FEATURED SHELF
        ============================================================ */
     .featured-shelf {
       position: relative;
@@ -177,11 +177,12 @@
       -webkit-overflow-scrolling: touch;
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
+      padding: 4px 4px 14px;
+      margin: -4px -4px 0;
     }
     .featured-track::-webkit-scrollbar { display: none; }
     .featured-track > * { flex: 0 0 auto; scroll-snap-align: start; }
 
-    /* Featured empty message */
     .featured-empty {
       display: flex; align-items: center; gap: 12px;
       padding: 20px 22px;
@@ -307,7 +308,6 @@
       color: #D4B87A;
     }
 
-    /* Price chips */
     .price-chips {
       display: flex;
       gap: 6px;
@@ -340,11 +340,6 @@
       background: #D4B87A;
       color: #0f2940;
       border-color: #D4B87A;
-    }
-    .price-chip .chip-x {
-      opacity: 0.7;
-      font-size: 0.55rem;
-      margin-left: 2px;
     }
 
     .filter-controls {
@@ -454,14 +449,267 @@
        ============================================================ */
     .property-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
-      margin-bottom: 40px;
+      margin-bottom: 32px;
     }
     @media (min-width: 640px) { .property-grid { gap: 16px; } }
-    @media (min-width: 1024px) { .property-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (min-width: 1280px) { .property-grid { grid-template-columns: repeat(4, 1fr); } }
-    .property-grid .pcard { width: 100% !important; }
+    @media (min-width: 1024px) { .property-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 1280px) { .property-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+    /* ============================================================
+       PRODUCT CARD — ported from index.html
+       ============================================================ */
+    .pcard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s cubic-bezier(0.2,0.8,0.3,1),
+                  box-shadow 0.25s ease,
+                  border-color 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+      height: 100%;
+      width: 100%;
+      min-width: 0;
+    }
+    .pcard:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 30px rgba(15,41,64,0.12);
+      border-color: rgba(212,184,122,0.45);
+    }
+    .pcard:focus-visible { outline: 2px solid #D4B87A; outline-offset: 2px; }
+
+    .pcard-img {
+      position: relative;
+      aspect-ratio: 1;
+      overflow: hidden;
+      background: var(--surface-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pcard-img .img-wrap {
+      position: absolute;
+      inset: 0;
+    }
+    .pcard-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.35s ease, transform 0.6s ease, filter 0.3s ease;
+    }
+    .pcard-img img.loading { filter: blur(12px); transform: scale(1.05); }
+    .pcard-img img.loaded { filter: blur(0); transform: scale(1); }
+    .pcard-img .img-alt {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .pcard:hover .pcard-img .img-alt { opacity: 1; }
+    .pcard:hover .pcard-img .img-main { transform: scale(1.05); }
+    .pcard-img .no-img {
+      color: var(--text-secondary);
+      font-size: 2.5rem;
+      opacity: 0.35;
+    }
+
+    .pcard-badges {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 2;
+    }
+    .pcard-badge {
+      padding: 3px 8px;
+      border-radius: 20px;
+      font-size: 0.55rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      white-space: nowrap;
+    }
+    .pcard-badge.verified { background: rgba(22,163,74,0.98); color: #fff; }
+    .pcard-badge.featured { background: rgba(212,184,122,0.98); color: #1a3650; }
+    .pcard-badge.boosted { background: rgba(245,158,11,0.98); color: #fff; }
+    .pcard-badge i { font-size: 0.5rem; }
+
+    .pcard-photo-count {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      padding: 3px 8px;
+      border-radius: 20px;
+      background: rgba(0,0,0,0.65);
+      color: #fff;
+      font-size: 0.58rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      z-index: 2;
+    }
+
+    .pcard-fav {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 3;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.95);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: #1a3650;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.14);
+      transition: transform 0.18s, background 0.2s;
+    }
+    .pcard-fav:hover { background: #fff; transform: scale(1.08); }
+    .pcard-fav.is-fav { color: #e74c3c; }
+
+    .pcard-body {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+    }
+    .pcard-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+    .pcard-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.1;
+    }
+    [data-theme="dark"] .pcard-price { color: #D4B87A; }
+
+    .pcard-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
+      margin-bottom: 8px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.7em;
+    }
+
+    .pcard-category {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 12px;
+      background: rgba(26,54,80,0.06);
+      color: var(--text-secondary);
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-bottom: 8px;
+      align-self: flex-start;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    [data-theme="dark"] .pcard-category {
+      background: rgba(212,184,122,0.08);
+      color: #D4B87A;
+    }
+    .pcard-category i { font-size: 0.55rem; }
+
+    .pcard-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .pcard-meta span { display: inline-flex; align-items: center; gap: 3px; }
+    .pcard-meta i { font-size: 0.58rem; opacity: 0.7; }
+
+    .pcard-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .pcard-seller {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+    .pcard-seller-avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1a3650, #2a4a6a);
+      color: #E7D3A1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.55rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .pcard-seller-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .pcard-seller-name {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .pcard-seller-name .verified-mini {
+      color: #16a34a;
+      font-size: 0.55rem;
+    }
 
     /* ============================================================
        SKELETON
@@ -504,7 +752,7 @@
     .sk-line.w90 { width: 90%; }
 
     /* ============================================================
-       EMPTY — buyer-side
+       EMPTY
        ============================================================ */
     .empty-state {
       grid-column: 1/-1;
@@ -515,31 +763,43 @@
       border-radius: 20px;
     }
     .empty-icon {
-      width: 72px; height: 72px; border-radius: 50%;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
       background: var(--surface-alt);
       color: var(--text-secondary);
-      display: flex; align-items: center; justify-content: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-size: 1.8rem;
       margin: 0 auto 18px;
       opacity: 0.7;
     }
     .empty-state h2 {
       font-family: 'Playfair Display', serif;
-      font-size: 1.3rem; font-weight: 800;
-      color: var(--text); margin: 0 0 8px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0 0 8px;
     }
     .empty-state p {
-      font-size: 0.88rem; color: var(--text-secondary);
-      line-height: 1.6; max-width: 440px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      max-width: 440px;
       margin: 0 auto 20px;
     }
     .empty-actions {
-      display: flex; gap: 10px;
-      justify-content: center; flex-wrap: wrap;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
     }
     .empty-actions a,
     .empty-actions button {
-      display: inline-flex; align-items: center; gap: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       padding: 11px 22px;
       border-radius: 30px;
       text-decoration: none;
@@ -568,7 +828,7 @@
        ============================================================ */
     .load-more-wrap {
       text-align: center;
-      margin-bottom: 40px;
+      margin: 8px 0 40px;
     }
     .load-more-btn {
       padding: 14px 40px;
@@ -624,13 +884,15 @@
        NOTIFY MODAL
        ============================================================ */
     .notify-modal {
-      position: fixed; inset: 0;
+      position: fixed;
+      inset: 0;
       background: rgba(15,41,64,0.6);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       z-index: 9000;
       display: none;
-      align-items: center; justify-content: center;
+      align-items: center;
+      justify-content: center;
       padding: 20px;
     }
     .notify-modal.active { display: flex; }
@@ -650,13 +912,17 @@
     }
     .notify-card h3 {
       font-family: 'Playfair Display', serif;
-      font-size: 1.25rem; font-weight: 800;
-      color: #0f2940; margin: 0 0 6px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0f2940;
+      margin: 0 0 6px;
     }
     [data-theme="dark"] .notify-card h3 { color: #fff; }
     .notify-card p {
-      font-size: 0.85rem; color: #64748b;
-      line-height: 1.55; margin: 0 0 18px;
+      font-size: 0.85rem;
+      color: #64748b;
+      line-height: 1.55;
+      margin: 0 0 18px;
     }
     [data-theme="dark"] .notify-card p { color: rgba(255,255,255,0.7); }
     .notify-card input {
@@ -675,7 +941,8 @@
       box-shadow: 0 0 0 3px rgba(26,54,80,0.08);
     }
     .notify-actions {
-      display: flex; gap: 8px;
+      display: flex;
+      gap: 8px;
     }
     .notify-actions button {
       flex: 1;
@@ -700,8 +967,17 @@
     .notify-actions .submit:hover { filter: brightness(1.1); }
     .notify-actions .submit:disabled { opacity: 0.6; cursor: not-allowed; }
 
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
     @media (max-width: 1023px) {
       input, select, textarea { font-size: 16px !important; }
+    }
+    @media (max-width: 400px) {
+      .property-grid { gap: 10px; }
+      .pcard-price { font-size: 0.95rem; }
+      .pcard-title { font-size: 0.8rem; }
+      .pcard-category { font-size: 0.58rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -745,7 +1021,6 @@
 
   <div class="container">
 
-    <!-- HERO -->
     <section class="property-hero">
       <div class="property-hero-inner">
         <span class="property-eyebrow"><i class="fas fa-shield-alt"></i> Verified titles · Nationwide</span>
@@ -768,7 +1043,6 @@
       </div>
     </section>
 
-    <!-- FEATURED SHELF -->
     <section class="featured-shelf" id="featuredShelf" style="display:none;">
       <div class="featured-head">
         <div>
@@ -782,7 +1056,6 @@
       </div>
     </section>
 
-    <!-- FILTERS -->
     <div class="filter-bar" id="filterBar">
       <div class="filter-top">
         <div class="filter-tabs" id="typeTabs">
@@ -831,7 +1104,6 @@
       </div>
     </div>
 
-    <!-- RESULTS -->
     <div class="results-head">
       <h2 class="results-title" id="resultsTitle">Property listings</h2>
       <span class="results-count" id="resultsCount">Loading…</span>
@@ -845,7 +1117,6 @@
 
   </div>
 
-  <!-- NOTIFY MODAL -->
   <div class="notify-modal" id="notifyModal">
     <div class="notify-card">
       <h3>Notify me</h3>
@@ -1040,7 +1311,6 @@
       window.__toast = setTimeout(() => t.classList.remove('show'), 2400);
     }
 
-    /* Animate number from 0 → target */
     function animateNumber(el, target, duration) {
       if (!el) return;
       const to = Number(target) || 0;
@@ -1057,7 +1327,6 @@
       requestAnimationFrame(step);
     }
 
-    /* Ranker — featured > boosted > verified > rest */
     function rankProducts(arr) {
       if (!arr || !arr.length) return [];
       return [...arr]
@@ -1134,7 +1403,6 @@
       `;
     }
 
-    /* ============ FAV TOGGLE ============ */
     window.toggleFavFromProperty = function (id, btn) {
       if (typeof window.toggleFavorite !== 'function') return;
       const wasFav = (typeof window.isFavorite === 'function') && window.isFavorite(id);
@@ -1146,7 +1414,6 @@
       if (typeof window.updateFavoriteBadge === 'function') window.updateFavoriteBadge();
     };
 
-    /* ============ SKELETON ============ */
     function skeletonHTML(count) {
       let html = '';
       for (let i = 0; i < (count || 8); i++) {
@@ -1164,16 +1431,13 @@
       return html;
     }
 
-    /* ============ FILTER + RENDER ============ */
     function applyFilters() {
       let list = [...state.all];
 
-      // Type filter
       if (state.type === 'plot') list = list.filter(p => classifyType(p) === 'plot');
       else if (state.type === 'farm') list = list.filter(p => classifyType(p) === 'farm');
       else if (state.type === 'verified') list = list.filter(isVerified);
 
-      // Search
       if (state.search) {
         const q = state.search.toLowerCase();
         list = list.filter(p => {
@@ -1182,12 +1446,10 @@
         });
       }
 
-      // State
       if (state.stateFilter) {
         list = list.filter(p => locationMatches(p.location, state.stateFilter));
       }
 
-      // Price range
       if (state.min != null || state.max != null) {
         list = list.filter(p => {
           const v = getPrice(p);
@@ -1198,7 +1460,6 @@
         });
       }
 
-      // Sort
       if (state.sort === 'price-low') {
         list.sort((a, b) => {
           if (a.featured !== b.featured) return a.featured ? -1 : 1;
@@ -1220,7 +1481,6 @@
           return db - da;
         });
       } else {
-        // Featured first (default)
         list = rankProducts(list);
       }
 
@@ -1268,7 +1528,6 @@
       }
     }
 
-    /* ============ FEATURED SHELF ============ */
     function renderFeaturedShelf() {
       const shelf = document.getElementById('featuredShelf');
       const track = document.getElementById('featuredTrack');
@@ -1297,10 +1556,9 @@
 
       const ranked = rankProducts(featured);
       track.innerHTML = ranked.slice(0, 12).map(buildCard).join('');
-      if (sub) sub.innerHTML = `Premium picks from across Nigeria.`;
+      if (sub) sub.textContent = 'Premium picks from across Nigeria.';
     }
 
-    /* ============ URL SYNC ============ */
     function syncUrl() {
       const p = new URLSearchParams();
       if (state.type !== 'all') p.set('type', state.type);
@@ -1309,8 +1567,7 @@
       if (state.sort !== 'featured') p.set('sort', state.sort);
       if (state.priceRange !== 'all') p.set('price', state.priceRange);
       const qs = p.toString();
-      const newUrl = location.pathname + (qs ? '?' + qs : '');
-      history.replaceState(null, '', newUrl);
+      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
     }
 
     function readUrl() {
@@ -1345,7 +1602,6 @@
       state.min = null;
       state.max = null;
 
-      // Reset UI
       document.querySelectorAll('#typeTabs .filter-tab').forEach(t => {
         t.classList.toggle('active', t.dataset.type === 'all');
       });
@@ -1359,9 +1615,7 @@
       applyFilters();
     };
 
-    /* ============ BIND ============ */
     function bindFilters() {
-      // Type tabs
       document.querySelectorAll('#typeTabs .filter-tab').forEach(tab => {
         tab.addEventListener('click', () => {
           document.querySelectorAll('#typeTabs .filter-tab').forEach(t => t.classList.remove('active'));
@@ -1371,7 +1625,6 @@
         });
       });
 
-      // Price chips
       document.querySelectorAll('#priceChips .price-chip').forEach(chip => {
         chip.addEventListener('click', () => {
           document.querySelectorAll('#priceChips .price-chip').forEach(c => c.classList.remove('active'));
@@ -1384,7 +1637,6 @@
         });
       });
 
-      // Search
       let searchTimer;
       document.getElementById('searchInput').addEventListener('input', function () {
         clearTimeout(searchTimer);
@@ -1394,22 +1646,18 @@
         }, 180);
       });
 
-      // State select
       document.getElementById('stateSelect').addEventListener('change', function () {
         state.stateFilter = this.value;
         applyFilters();
       });
 
-      // Sort
       document.getElementById('sortSelect').addEventListener('change', function () {
         state.sort = this.value;
         applyFilters();
       });
 
-      // Clear
       document.getElementById('clearFilters').addEventListener('click', window.__clearFilters);
 
-      // Load more
       document.getElementById('loadMoreBtn').addEventListener('click', () => {
         const start = state.shown;
         const end = Math.min(state.shown + state.perPage, state.filtered.length);
@@ -1425,7 +1673,6 @@
       });
     }
 
-    /* ============ STATE SELECT ============ */
     function initStateSelectOptions() {
       const sel = document.getElementById('stateSelect');
       if (!sel) return;
@@ -1437,7 +1684,6 @@
       });
     }
 
-    /* ============ NOTIFY MODAL ============ */
     function setupNotifyModal() {
       const modal = document.getElementById('notifyModal');
       const cancel = document.getElementById('notifyCancel');
@@ -1492,7 +1738,6 @@
       });
     }
 
-    /* ============ STICKY FILTER BAR ============ */
     function setupStickyFilter() {
       const bar = document.getElementById('filterBar');
       if (!bar) return;
@@ -1500,14 +1745,12 @@
         ([entry]) => bar.classList.toggle('is-sticky', !entry.isIntersecting && entry.boundingClientRect.top < 0),
         { threshold: [0, 1], rootMargin: '-80px 0px 0px 0px' }
       );
-      // Observe a sentinel right before the bar
       const sentinel = document.createElement('div');
       sentinel.style.cssText = 'height:1px;';
       bar.parentElement.insertBefore(sentinel, bar);
       observer.observe(sentinel);
     }
 
-    /* ============ INIT ============ */
     document.addEventListener('DOMContentLoaded', async function () {
       if (typeof initTheme === 'function') initTheme();
       if (typeof loadUser === 'function') loadUser();
@@ -1519,7 +1762,6 @@
       setupStickyFilter();
       bindFilters();
 
-      // Hydrate UI from URL
       if (state.type !== 'all') {
         document.querySelectorAll('#typeTabs .filter-tab').forEach(t => {
           t.classList.toggle('active', t.dataset.type === state.type);
@@ -1536,7 +1778,6 @@
 
       document.getElementById('propertyGrid').innerHTML = skeletonHTML(12);
 
-      // Load data
       let allProducts = [];
       try {
         allProducts = (typeof window.loadProducts === 'function')
@@ -1555,7 +1796,6 @@
         return /land|plot|farm|property|real\s*estate/.test(hay);
       });
 
-      // Animated stats
       animateNumber(document.getElementById('statTotal'), state.all.length, 900);
       animateNumber(document.getElementById('statVerified'), state.all.filter(isVerified).length, 900);
       const statesSet = new Set();
@@ -1566,19 +1806,14 @@
       });
       animateNumber(document.getElementById('statStates'), statesSet.size, 900);
 
-      // Tab counts
       document.getElementById('tabCountAll').textContent = state.all.length;
       document.getElementById('tabCountPlot').textContent = state.all.filter(p => classifyType(p) === 'plot').length;
       document.getElementById('tabCountFarm').textContent = state.all.filter(p => classifyType(p) === 'farm').length;
       document.getElementById('tabCountVerified').textContent = state.all.filter(isVerified).length;
 
-      // Featured shelf
       renderFeaturedShelf();
-
-      // First apply
       applyFilters();
 
-      // FAB
       document.getElementById('fabPostAd')?.addEventListener('click', () => {
         if (typeof currentUser !== 'undefined' && !currentUser) {
           if (typeof openSignup === 'function') openSignup();
