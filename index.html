@@ -1271,6 +1271,8 @@
       </div>
     </section>
 
+    <div id="categoryShelves"></div>
+
     <section class="shelf-section fade-in" aria-labelledby="shelfLandTitle">
       <div class="shelf-head">
         <div class="shelf-head-left">
@@ -2043,6 +2045,32 @@
       setTimeout(() => { if (txt) txt.textContent = 'Updated 1m ago'; }, 60000);
     }
 
+    const CATEGORY_SHELVES = [
+      { title: 'Electronics', slug: 'electronics', match: /electronic|laptop|television/i },
+      { title: 'Phones & Tablets', slug: 'phones', match: /\bphone|smartphone|tablet/i },
+      { title: 'Fashion', slug: 'fashion', match: /fashion|cloth|shoe|bag/i },
+      { title: 'Furniture', slug: 'furniture', match: /furniture/i },
+      { title: 'Home Appliances', slug: 'appliances', match: /appliance|kitchen/i },
+      { title: 'Vehicles', slug: 'vehicles', match: /vehicle|\bcars?\b|motorcycle/i }
+    ];
+
+    function renderCategoryShelves() {
+      const box = document.getElementById('categoryShelves');
+      if (!box) return;
+      box.innerHTML = CATEGORY_SHELVES.map(c => {
+        const items = rankProducts(allProducts.filter(p => c.match.test(p.category || '')), 'new').slice(0, 12);
+        if (items.length < 4) return '';
+        return `
+          <section class="shelf-section">
+            <div class="shelf-head">
+              <h2 class="shelf-title">${escapeHtml(c.title)}</h2>
+              <a class="shelf-seeall" href="/category.html?slug=${c.slug}">See all</a>
+            </div>
+            <div class="shelf-track">${items.map(p => buildCard(p)).join('')}</div>
+          </section>`;
+      }).join('');
+    }
+
     async function loadAllData(forceRefresh) {
       try {
         const products = (typeof window.loadProducts === 'function')
@@ -2104,6 +2132,7 @@
       fillShelf('shelfBudget', budget, p => buildCard(p));
       if (budget.length > 0) setUpdatedChip('budgetChip', 'budgetChipText');
 
+      renderCategoryShelves();
       updateShelfSubtexts();
       updateSeeAllLinks();
       patchTopStoreLogos();
